@@ -1,0 +1,368 @@
+
+
+<div class="form-container">
+    <div class="form-header">
+        <h3 class="form-title">@Title</h3>
+        <p class="form-subtitle">@Subtitle</p>
+    </div>
+
+    <form class="client-form" @onsubmit="HandleSubmit">
+        <div class="form-grid">
+            <div class="form-group">
+                <label class="form-label">Tipo de Cliente *</label>
+                <select class="form-control" @bind="SelectedTipoCliente">
+                    <option value="@TipoCliente.PERSONA">Persona Natural</option>
+                    <option value="@TipoCliente.EMPRESA">Empresa</option>
+                    <option value="@TipoCliente.EXTRANJERO">Extranjero</option>
+                </select>
+            </div>
+
+            @if (ClienteDto.Tipo_Cliente == TipoCliente.EMPRESA)
+            {
+                <div class="form-group full-width">
+                    <label class="form-label">Razón Social / Nombre Comercial *</label>
+                    <input type="text" class="form-control" @bind="ClienteDto.Nombre" placeholder="Ej: Distribuciones XYZ S.A." required />
+                </div>
+            }
+            else
+            {
+                <div class="form-group">
+                    <label class="form-label">Nombres *</label>
+                    <input type="text" class="form-control" @bind="ClienteDto.Nombre" placeholder="Ej: Juan Carlos" required />
+                </div>
+
+                <div class="form-group">
+                    <label class="form-label">Apellidos *</label>
+                    <input type="text" class="form-control" @bind="ClienteDto.Apellido" placeholder="Ej: Pérez García" required />
+                </div>
+            }
+
+
+
+            <div class="form-group">
+                <label class="form-label">Tipo de Documento</label>
+                <select class="form-control" value="@ClienteDto.Tipo_Documento" disabled>
+                    <option value="@TipoDocumento.CEDULA">Cédula</option>
+                    <option value="@TipoDocumento.RUC">RUC</option>
+                    <option value="@TipoDocumento.PASAPORTE">Pasaporte</option>
+                </select>
+            </div>
+
+            <div class="form-group">
+                <label class="form-label">Número de Identificación *</label>
+                <input type="text" class="form-control @(!isDocumentValid ? "is-invalid" : "")" 
+                       @bind-value="DocumentoInput" @bind-value:event="oninput"
+                       placeholder="@GetPlaceholderIdentificacion()" required />
+                @if (!string.IsNullOrEmpty(validationMessage))
+                {
+                    <div class="text-danger small mt-1">
+                        <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="me-1">
+                            <circle cx="12" cy="12" r="10"></circle>
+                            <line x1="12" y1="8" x2="12" y2="12"></line>
+                            <line x1="12" y1="16" x2="12.01" y2="16"></line>
+                        </svg>
+                        @validationMessage
+                    </div>
+                }
+            </div>
+
+            <div class="form-group">
+                <label class="form-label">Dirección</label>
+                <input type="text" class="form-control" @bind="ClienteDto.Direccion" placeholder="Ej: Av. Principal 123" />
+            </div>
+
+            <div class="form-group">
+                <label class="form-label">Email *</label>
+                <input type="email" class="form-control @(!isEmailValid ? "is-invalid" : "")" 
+                       @bind-value="EmailInput" @bind-value:event="oninput"
+                       placeholder="ejemplo@correo.com" required />
+                @if (!string.IsNullOrEmpty(emailValidationMessage))
+                {
+                    <div class="text-danger small mt-1">
+                        <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="me-1">
+                            <circle cx="12" cy="12" r="10"></circle>
+                            <line x1="12" y1="8" x2="12" y2="12"></line>
+                            <line x1="12" y1="16" x2="12.01" y2="16"></line>
+                        </svg>
+                        @emailValidationMessage
+                    </div>
+                }
+            </div>
+
+            <div class="form-group">
+                <label class="form-label">Teléfono *</label>
+                <input type="tel" class="form-control @(!isPhoneValid ? "is-invalid" : "")" 
+                       @bind-value="TelefonoInput" @bind-value:event="oninput"
+                       placeholder="0991234567" required />
+                @if (!string.IsNullOrEmpty(phoneValidationMessage))
+                {
+                    <div class="text-danger small mt-1">
+                        <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="me-1">
+                            <circle cx="12" cy="12" r="10"></circle>
+                            <line x1="12" y1="8" x2="12" y2="12"></line>
+                            <line x1="12" y1="16" x2="12.01" y2="16"></line>
+                        </svg>
+                        @phoneValidationMessage
+                    </div>
+                }
+            </div>
+
+            <div class="form-group full-width">
+                <label class="form-label">Estado</label>
+                <div class="status-toggle-wrapper">
+                    <label class="toggle-switch">
+                        <input type="checkbox" @bind="ClienteDto.Activo">
+                        <span class="slider round"></span>
+                    </label>
+                    <span class="status-label @(ClienteDto.Activo ? "active" : "inactive")">
+                        @(ClienteDto.Activo ? "Cliente Activo" : "Cliente Inactivo")
+                    </span>
+                </div>
+            </div>
+        </div>
+
+        <div class="form-actions">
+            <button type="button" class="btn btn-secondary" @onclick="OnCancel">
+                Cancelar
+            </button>
+            <button type="submit" class="btn btn-primary" disabled="@(!isDocumentValid || !isPhoneValid || !isEmailValid)">
+                <svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                    <path d="M19 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11l5 5v11a2 2 0 0 1-2 2z" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                    <polyline points="17 21 17 13 7 13 7 21" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                    <polyline points="7 3 7 8 15 8" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                </svg>
+                @SubmitButtonText
+            </button>
+        </div>
+    </form>
+</div>
+
+@code {
+    [Parameter] public ClienteDto ClienteDto { get; set; } = new();
+    [Parameter] public string Title { get; set; } = "Nuevo ClienteDto";
+    [Parameter] public string Subtitle { get; set; } = "Complete la información del cliente";
+    [Parameter] public EventCallback OnSave { get; set; }
+    [Parameter] public EventCallback OnCancel { get; set; }
+    [Parameter] public string SubmitButtonText { get; set; } = "Guardar Cliente";
+
+    private string? validationMessage;
+    private string? phoneValidationMessage;
+    private string? emailValidationMessage;
+    private bool isDocumentValid = true;
+    private bool isPhoneValid = true;
+    private bool isEmailValid = true;
+
+    private string DocumentoInput
+    {
+        get => ClienteDto.Num_Documento;
+        set
+        {
+            // Input Sanitation
+            if (string.IsNullOrEmpty(value)) 
+            {
+                ClienteDto.Num_Documento = value;
+            }
+            else
+            {
+                if (ClienteDto.Tipo_Documento == TipoDocumento.PASAPORTE)
+                {
+                    // Alphanumeric only (letters and numbers), no spaces or special chars
+                    ClienteDto.Num_Documento = System.Text.RegularExpressions.Regex.Replace(value, "[^a-zA-Z0-9]", "");
+                }
+                else
+                {
+                    // Numbers only for CEDULA and RUC
+                    ClienteDto.Num_Documento = new string(value.Where(char.IsDigit).ToArray());
+                }
+            }
+            ValidateDocumento();
+        }
+    }
+
+    private string TelefonoInput
+    {
+        get => ClienteDto.Telefono;
+        set
+        {
+            ClienteDto.Telefono = value;
+            ValidateTelefono();
+        }
+    }
+    
+    // Ensure Activo has a default
+    protected override void OnParametersSet()
+    {
+        if (ClienteDto.Id_Cli == 0 && ClienteDto.Activo == false)
+        {
+             // For new clients, default to Active unless explicitly set otherwise (though bool default is false, business logic usually implies new = active)
+             // However, let's respect the object passed. If user passes `new ClienteDto()`, Activo is false by default struct? No, DTO default?
+             // Let's assume the parent sets the default.
+        }
+    }
+
+    private string EmailInput
+    {
+        get => ClienteDto.Correo;
+        set
+        {
+            ClienteDto.Correo = value;
+            ValidateEmail();
+        }
+    }
+
+    private TipoCliente SelectedTipoCliente
+    {
+        get => ClienteDto.Tipo_Cliente;
+        set
+        {
+            ClienteDto.Tipo_Cliente = value;
+            UpdateTipoDocumento(value);
+        }
+    }
+
+    private void UpdateTipoDocumento(TipoCliente tipoCliente)
+    {
+        switch (tipoCliente)
+        {
+            case TipoCliente.PERSONA:
+                ClienteDto.Tipo_Documento = TipoDocumento.CEDULA;
+                break;
+            case TipoCliente.EMPRESA:
+                ClienteDto.Tipo_Documento = TipoDocumento.RUC;
+                break;
+            case TipoCliente.EXTRANJERO:
+                ClienteDto.Tipo_Documento = TipoDocumento.PASAPORTE;
+                break;
+        }
+        ValidateDocumento(); // Re-validate with new type
+    }
+
+    protected override void OnInitialized()
+    {
+        ValidateDocumento();
+        ValidateTelefono();
+        ValidateEmail();
+    }
+
+    private void ValidateEmail()
+    {
+        emailValidationMessage = null;
+        isEmailValid = true;
+        string email = ClienteDto.Correo;
+
+        if (string.IsNullOrWhiteSpace(email))
+        {
+             emailValidationMessage = "El correo es obligatorio.";
+             isEmailValid = false;
+             return;
+        }
+
+        // Basic Regex for email
+        if (!System.Text.RegularExpressions.Regex.IsMatch(email, @"^[^@\s]+@[^@\s]+\.[^@\s]+$"))
+        {
+            emailValidationMessage = "Formato de correo inválido.";
+            isEmailValid = false;
+        }
+    }
+
+    private void ValidateTelefono()
+    {
+        phoneValidationMessage = null;
+        isPhoneValid = true;
+        string phone = ClienteDto.Telefono;
+
+        if (string.IsNullOrWhiteSpace(phone))
+        {
+            return;
+        }
+
+        if (!long.TryParse(phone, out _))
+        {
+            phoneValidationMessage = "El teléfono debe contener solo números.";
+            isPhoneValid = false;
+        }
+        else if (phone.Length != 10)
+        {
+            phoneValidationMessage = "El teléfono debe tener exactamente 10 dígitos.";
+            isPhoneValid = false;
+        }
+    }
+
+    private void ValidateDocumento()
+    {
+        validationMessage = null;
+        isDocumentValid = true;
+        string doc = ClienteDto.Num_Documento;
+
+        if (string.IsNullOrWhiteSpace(doc))
+        {
+            // Allow empty initially or handle as required field
+            return;
+        }
+
+        switch (ClienteDto.Tipo_Documento)
+        {
+            case TipoDocumento.CEDULA:
+                if (!long.TryParse(doc, out _))
+                {
+                    validationMessage = "La cédula debe contener solo números.";
+                    isDocumentValid = false;
+                }
+                else if (doc.Length != 10)
+                {
+                    validationMessage = "La cédula debe tener exactamente 10 dígitos.";
+                    isDocumentValid = false;
+                }
+                break;
+
+            case TipoDocumento.RUC:
+                if (!long.TryParse(doc, out _))
+                {
+                    validationMessage = "El RUC debe contener solo números.";
+                    isDocumentValid = false;
+                }
+                else if (doc.Length != 13)
+                {
+                    validationMessage = "El RUC debe tener exactamente 13 dígitos.";
+                    isDocumentValid = false;
+                }
+                break;
+
+            case TipoDocumento.PASAPORTE:
+                // Alphanumeric check (letters and numbers only)
+                if (!System.Text.RegularExpressions.Regex.IsMatch(doc, "^[a-zA-Z0-9]+$"))
+                {
+                    validationMessage = "El pasaporte solo puede contener letras y números.";
+                    isDocumentValid = false;
+                }
+                else if (doc.Length < 5 || doc.Length > 20)
+                {
+                    validationMessage = "El pasaporte debe tener entre 5 y 20 caracteres.";
+                    isDocumentValid = false;
+                }
+                break;
+        }
+    }
+
+    private async Task HandleSubmit()
+    {
+        ValidateDocumento();
+        ValidateTelefono();
+        ValidateEmail();
+        
+        if (!isDocumentValid || !isPhoneValid || !isEmailValid) return;
+        
+        await OnSave.InvokeAsync();
+    }
+
+    private string GetPlaceholderIdentificacion()
+    {
+        return ClienteDto.Tipo_Documento switch
+        {
+            TipoDocumento.CEDULA => "Ej: 1710000001",
+            TipoDocumento.RUC => "Ej: 0990000000001",
+            TipoDocumento.PASAPORTE => "Ej: A1234567",
+            _ => "Número de identificación"
+        };
+    }
+}

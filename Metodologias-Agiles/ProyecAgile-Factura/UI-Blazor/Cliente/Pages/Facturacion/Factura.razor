@@ -1,0 +1,400 @@
+@page "/facturas"
+@page "/facturas/lista"
+@attribute [Authorize]
+
+@using Cliente.Services
+@using FacturaModel = Application.DTOs.Factura.FacturaDto
+@using Cliente.Components
+@inject FacturaService FacturaService
+@inject FirmaElectronicaHttpClient FirmaService
+@inject Cliente.Services.Sri.SriService SriService
+@inject IJSRuntime JS
+@inject NavigationManager Nav
+
+<PageTitle>Facturas</PageTitle>
+
+<div class="facturas-page">
+    <!-- Header -->
+    <div class="page-header">
+        <div class="header-title-section">
+            <h2 class="page-title">Gestión de Facturas</h2>
+            <p class="page-subtitle">Crea, envía y controla todas tus facturas electrónicas</p>
+        </div>
+    </div>
+
+    <!-- Navegación por pestañas -->
+    <div class="tabs-navigation">
+        <button class="tab-btn @(currentView == "lista" ? "active" : "")" @onclick='() => ChangeView("lista")'>
+            Lista General
+        </button>
+        <button class="tab-btn @(currentView == "nuevo" ? "active" : "")" @onclick='() => ChangeView("nuevo")'>
+            Nueva Factura
+        </button>
+    </div>
+    <!-- Contenido condicional según la vista -->
+    @if (currentView == "lista")
+    {
+        <!-- Tarjetas de resumen -->
+        <div class="summary-cards">
+            <div class="summary-card">
+                <div class="card-icon-wrapper blue-icon">
+                    <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" fill="currentColor" class="bi bi-receipt" viewBox="0 0 16 16">
+                        <path d="M1.92.506a.5.5 0 0 1 .434.14L3 1.293l.646-.647a.5.5 0 0 1 .708 0L5 1.293l.646-.647a.5.5 0 0 1 .708 0L7 1.293l.646-.647a.5.5 0 0 1 .708 0L9 1.293l.646-.647a.5.5 0 0 1 .708 0l.646.647.646-.647a.5.5 0 0 1 .708 0l.646.647.646-.647a.5.5 0 0 1 .801.13l.5 1A.5.5 0 0 1 15 2v12a.5.5 0 0 1-.053.224l-.5 1a.5.5 0 0 1-.8.13L13 14.707l-.646.647a.5.5 0 0 1-.708 0L11 14.707l-.646.647a.5.5 0 0 1-.708 0L9 14.707l-.646.647a.5.5 0 0 1-.708 0L7 14.707l-.646.647a.5.5 0 0 1-.708 0L5 14.707l-.646.647a.5.5 0 0 1-.708 0L3 14.707l-.646.647a.5.5 0 0 1-.801-.13l-.5-1A.5.5 0 0 1 1 14V2a.5.5 0 0 1 .053-.224l.5-1a.5.5 0 0 1 .367-.27zm.217 1.338L2 2.118v11.764l.137.274.51-.51a.5.5 0 0 1 .707 0l.646.647.646-.646a.5.5 0 0 1 .708 0l.646.646.646-.646a.5.5 0 0 1 .708 0l.646.646.646-.646a.5.5 0 0 1 .708 0l.509.509.137-.274V2.118l-.137-.274-.51.51a.5.5 0 0 1-.707 0L12 1.707l-.646.647a.5.5 0 0 1-.708 0L10 1.707l-.646.647a.5.5 0 0 1-.708 0L8 1.707l-.646.647a.5.5 0 0 1-.708 0L6 1.707l-.646.647a.5.5 0 0 1-.708 0L4 1.707l-.646.647a.5.5 0 0 1-.708 0l-.509-.51z"/>
+                        <path d="M3 4.5a.5.5 0 0 1 .5-.5h6a.5.5 0 1 1 0 1h-6a.5.5 0 0 1-.5-.5zm0 2a.5.5 0 0 1 .5-.5h6a.5.5 0 1 1 0 1h-6a.5.5 0 0 1-.5-.5zm0 2a.5.5 0 0 1 .5-.5h6a.5.5 0 1 1 0 1h-6a.5.5 0 0 1-.5-.5zm0 2a.5.5 0 0 1 .5-.5h6a.5.5 0 1 1 0 1h-6a.5.5 0 0 1-.5-.5zm8-6a.5.5 0 0 1 .5-.5h1a.5.5 0 1 1 0 1h-1a.5.5 0 0 1-.5-.5zm0 2a.5.5 0 0 1 .5-.5h1a.5.5 0 1 1 0 1h-1a.5.5 0 0 1-.5-.5zm0 2a.5.5 0 0 1 .5-.5h1a.5.5 0 1 1 0 1h-1a.5.5 0 0 1-.5-.5zm0 2a.5.5 0 0 1 .5-.5h1a.5.5 0 1 1 0 1h-1a.5.5 0 0 1-.5-.5z"/>
+                    </svg>
+                </div>
+                <div class="card-content">
+                    <span class="card-label">Total Facturas</span>
+                    <span class="card-value">@totalFacturasStats</span>
+                </div>
+            </div>
+            <div class="summary-card">
+                <div class="card-icon-wrapper green-icon">
+                    <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" fill="currentColor" class="bi bi-cash-coin" viewBox="0 0 16 16">
+                        <path fill-rule="evenodd" d="M11 15a4 4 0 1 0 0-8 4 4 0 0 0 0 8zm5-4a5 5 0 1 1-10 0 5 5 0 0 1 10 0z"/>
+                        <path d="M9.438 11.944c.047.596.518 1.06 1.363 1.116v.44h.375v-.443c.875-.061 1.386-.529 1.386-1.207 0-.618-.39-.936-1.09-1.1l-.296-.075c-.501-.126-.88-.281-.88-.76 0-.376.364-.63.834-.63.499 0 .863.266.915.688h.459c-.055-.719-.527-1.17-1.29-1.233v-.44h-.375v.442c-.876.061-1.363.513-1.363 1.153 0 .616.398.908 1.09 1.076l.288.075c.547.135.936.31.936.776 0 .428-.406.67-.936.67-.557 0-.915-.316-.957-.75h-.466zm1.144-.015c.66.155 1.145.45 1.145 1.034 0 .622-.524 1.122-1.145 1.122V11.93z"/>
+                        <path fill-rule="evenodd" d="M8 15A7 7 0 1 1 8 1a7 7 0 0 1 0 14zm0 1A8 8 0 1 0 8 0a8 8 0 0 0 0 16z"/>
+                        <path fill-rule="evenodd" d="M4 11a2 2 0 1 1 2 2 2 2 0 0 1-2-2zm2-1a1 1 0 1 0 0-2 1 1 0 0 0 0 2z"/>
+                    </svg>
+                </div>
+                <div class="card-content">
+                    <span class="card-label">Cobrado</span>
+                    <span class="card-value">$ @totalCobradoStats.ToString("N2")</span>
+                </div>
+            </div>
+        </div>
+
+       
+
+        <!-- Tabla -->
+        <div class="table-container">
+            <!-- Filtros y búsqueda -->
+            <div class="search-filter-bar">
+                <!-- Buscador con Icono -->
+                <div class="search-wrapper">
+                    <span class="search-icon">
+                        <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="currentColor" class="bi bi-search" viewBox="0 0 16 16">
+                            <path d="M11.742 10.344a6.5 6.5 0 1 0-1.397 1.398h-.001c.03.04.062.078.098.115l3.85 3.85a1 1 0 0 0 1.415-1.414l-3.85-3.85a1.007 1.007 0 0 0-.115-.1zM12 6.5a5.5 5.5 0 1 1-11 0 5.5 5.5 0 0 1 11 0z"/>
+                        </svg>
+                    </span>
+                    <input type="text" 
+                           class="search-input-styled" 
+                           placeholder="Buscar por ID, Cliente o Documento..." 
+                           @bind="searchTerm" 
+                           @bind:event="oninput" 
+                           @onkeyup="OnSearchInput" />
+                </div>
+                
+                <!-- Selector de Estado -->
+                <div class="filter-wrapper">
+                    <span class="filter-icon">
+                        <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" fill="currentColor" class="bi bi-funnel" viewBox="0 0 16 16">
+                            <path d="M1.5 1.5A.5.5 0 0 1 2 1h12a.5.5 0 0 1 .5.5v2a.5.5 0 0 1-.128.334L10 8.692V13.5a.5.5 0 0 1-.342.474l-3 1A.5.5 0 0 1 6 14.5V8.692L1.628 3.834A.5.5 0 0 1 1.5 3.5v-2zm1 .5v1.308l4.372 4.858A.5.5 0 0 1 7 8.5v5.306l2-.666V8.5a.5.5 0 0 1 .128-.334L13.5 3.308V2h-11z"/>
+                        </svg>
+                    </span>
+                    <select class="form-select-styled" @onchange="OnEstadoChanged">
+                        <option value="">Todos los Estados</option>
+                        <option value="Enviada">Enviada</option>
+                        <option value="Autorizada">Autorizada</option>
+                        <option value="Devuelta">Devuelta</option>
+                        <option value="NoEnviada">No Enviada</option>
+                    </select>
+                </div>
+            </div>
+
+            <table class="styled-table">
+                <thead>
+                    <tr>
+                        <th class="text-center" style="width: 80px;">ID Factura</th>
+                        <th style="width: 30%;">Cliente</th>
+                        <th class="text-center" style="width: 120px;">Fecha</th>
+                        <th class="text-end" style="width: 120px;">Total</th>
+                        <th class="text-center" style="width: 120px;">Estado</th>
+                        <th class="text-center" style="width: 100px;">Acciones</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    @foreach (var f in facturas)
+                    {
+                        <tr>
+                            <td class="text-center"><strong>@f.Id_Fac</strong></td>
+                            <td>@f.ClienteNombre</td>
+                            <td class="text-center">@f.Fec_Fac.ToString("dd/MM/yyyy")</td>
+                            <td class="text-end">$ @f.Tot_Fac_Con_IVA.ToString("N2")</td>
+                            <td class="text-center">
+                                <span class="status-badge @GetEstadoClass(f.Estado)">@f.Estado</span>
+                            </td>
+                            <td class="actions-cell">
+                                <div class="actions-wrapper">
+                                    <!-- Botón Ver Detalle eliminado por solicitud del usuario -->
+
+                                    <!-- Botón Enviar SRI (Icono Nube/Upload) -->
+                                    <button class="action-icon-button sri-btn" @onclick="() => EnviarSri(f.Id_Fac)" title="Enviar al SRI" style="color: #6610f2;">
+                                        <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="currentColor" class="bi bi-cloud-arrow-up-fill" viewBox="0 0 16 16">
+                                            <path d="M8 2a5.53 5.53 0 0 0-3.594 1.342c-.766.66-1.321 1.52-1.464 2.383C1.266 6.095 0 7.555 0 9.318 0 11.366 1.708 13 3.781 13h8.906C14.502 13 16 11.57 16 9.773c0-1.636-1.242-2.969-2.834-3.194C12.923 3.999 10.69 2 8 2zm2.354 5.146a.5.5 0 0 1-.708.708L8.5 6.707V10.5a.5.5 0 0 1-1 0V6.707L6.354 7.854a.5.5 0 1 1-.708-.708l2-2a.5.5 0 0 1 .708 0l2 2z"/>
+                                        </svg>
+                                    </button>
+                                </div>
+                            </td>
+                        </tr>
+                    }
+                </tbody>
+            </table>
+
+            <!-- Paginación Inferior (Restaurada) -->
+            @if (totalPages > 1)
+            {
+                <div class="pagination-container bottom-pagination">
+                    <button class="pagination-btn prev-next" @onclick="() => CambiarPagina(currentPage - 1)" disabled="@(currentPage == 1)">
+                        <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" fill="currentColor" class="bi bi-chevron-left" viewBox="0 0 16 16">
+                            <path fill-rule="evenodd" d="M11.354 1.646a.5.5 0 0 1 0 .708L5.707 8l5.647 5.646a.5.5 0 0 1-.708.708l-6-6a.5.5 0 0 1 0-.708l6-6a.5.5 0 0 1 .708 0z"/>
+                        </svg>
+                    </button>
+
+                    <div class="page-numbers">
+                        @foreach (var p in GetPageNumbers())
+                        {
+                            @if (p == -1)
+                            {
+                                <span class="pagination-ellipsis">...</span>
+                            }
+                            else
+                            {
+                                <button class="pagination-btn number @(p == currentPage ? "active" : "")" 
+                                        @onclick="() => CambiarPagina(p)">
+                                    @p
+                                </button>
+                            }
+                        }
+                    </div>
+
+                    <button class="pagination-btn prev-next" @onclick="() => CambiarPagina(currentPage + 1)" disabled="@(currentPage == totalPages)">
+                        <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" fill="currentColor" class="bi bi-chevron-right" viewBox="0 0 16 16">
+                            <path fill-rule="evenodd" d="M4.646 1.646a.5.5 0 0 1 .708 0l6 6a.5.5 0 0 1 0 .708l-6 6a.5.5 0 0 1-.708-.708L10.293 8 4.646 2.354a.5.5 0 0 1 0-.708z"/>
+                        </svg>
+                    </button>
+                </div>
+            }
+        </div>
+    }
+    else
+    {
+        <!-- Vista de Nueva/Editar Factura -->
+        <FacturaForm Factura="@facturaActual" 
+                     OnGuardar="@GuardarFactura" 
+                     OnCancelar='@(() => ChangeView("lista"))' />
+    }
+</div>
+
+@code {
+    private List<FacturaModel> facturas = new();
+    private string searchTerm = "";
+    private string filtroEstado = "";
+    private string currentView = "lista";
+    private FacturaModel facturaActual = new();
+
+    // Paginación
+    private int currentPage = 1;
+    private int pageSize = 10;
+    private int totalPages = 0;
+    private int totalCount = 0;
+    
+    // Stats Dashboard
+    private int totalFacturasStats = 0;
+    private decimal totalCobradoStats = 0;
+
+    // Debounce Timer con nombre calificado para evitar conflictos
+    private System.Timers.Timer _debounceTimer = null!;
+
+    protected override async Task OnInitializedAsync()
+    {
+        _debounceTimer = new System.Timers.Timer(500); // 500ms delay
+        _debounceTimer.AutoReset = false;
+        _debounceTimer.Elapsed += OnSearchDebounceElapsed;
+        
+        await CargarFacturas();
+    }
+
+    private async Task CargarFacturas()
+    {
+        var result = await FacturaService.GetFacturasAsync(currentPage, pageSize, searchTerm, filtroEstado);
+        facturas = result.Items;
+        totalCount = result.TotalCount;
+        totalPages = result.TotalPages;
+
+        // Fetch Stats
+        var stats = await FacturaService.GetStatsAsync();
+        totalFacturasStats = stats.TotalFacturas;
+        totalCobradoStats = stats.TotalCobrado;
+    }
+
+    private void OnSearchInput(KeyboardEventArgs e)
+    {
+        // Reiniciar timer cada vez que el usuario teclea
+        _debounceTimer.Stop();
+        _debounceTimer.Start();
+    }
+
+    private async void OnSearchDebounceElapsed(object? sender, System.Timers.ElapsedEventArgs e)
+    {
+        // Ejecutar búsqueda después del delay (en el hilo UI)
+        await InvokeAsync(async () => 
+        {
+            currentPage = 1;
+            await CargarFacturas();
+            StateHasChanged();
+        });
+    }
+
+    private async Task OnEstadoChanged(ChangeEventArgs e)
+    {
+        filtroEstado = e.Value?.ToString() ?? "";
+        currentPage = 1;
+        await CargarFacturas();
+    }
+    
+    /* Método OnSearchChanged original eliminado en favor de Debounce */
+
+    private async Task CambiarPagina(int nuevaPagina)
+    {
+        if (nuevaPagina < 1 || nuevaPagina > totalPages) return;
+        
+        currentPage = nuevaPagina;
+        await CargarFacturas();
+    }
+
+    private void ChangeView(string view)
+    {
+        currentView = view;
+        if (view == "nuevo")
+        {
+            facturaActual = new FacturaModel
+            {
+                Fec_Fac = DateTime.Today,
+                Detalles = new() { new DetalleFacturaDto() }
+            };
+        }
+    }
+
+    private void EditarFactura(FacturaModel f)
+    {
+        facturaActual = f;
+        currentView = "nuevo";
+    }
+
+    private async Task GuardarFactura()
+    {
+        if (facturaActual.Id_Fac == 0)
+            await FacturaService.CreateAsync(facturaActual);
+        else
+            await FacturaService.UpdateAsync(facturaActual);
+
+        await CargarFacturas();
+        ChangeView("lista");
+    }
+    
+    private void VerDetalle(int id) => Nav.NavigateTo($"/factura/{id}");
+
+    private string GetEstadoClass(EstadoFactura estado)
+    {
+        return estado.ToString().ToLower().Replace(" ", "-");
+    }
+
+
+
+    private async Task EnviarSri(int idFactura)
+    {
+        try
+        {
+            await JS.InvokeVoidAsync("alert", "Iniciando envío al SRI... Por favor espere.");
+            var response = await SriService.EnviarFacturaSriAsync(idFactura);
+            
+            if (response.Response != null)
+            {
+                string mensaje = $"Fase Recepción: {response.Response.Estado}\n";
+                
+                if (!string.IsNullOrEmpty(response.Response.Mensajes))
+                {
+                    mensaje += $"Mensajes: {response.Response.Mensajes}\n";
+                }
+
+                // SI FUE RECIBIDA, PROCEDER A AUTORIZAR AUTOMÁTICAMENTE
+                if (response.Response.Estado == "RECIBIDA" && !string.IsNullOrEmpty(response.Response.ClaveAcceso))
+                {
+                     await JS.InvokeVoidAsync("alert", $"{mensaje}\nProcesando Autorización...");
+                     
+                     // Llamada a Autorización
+                     var authResult = await SriService.AutorizarFacturaSriAsync(response.Response.ClaveAcceso);
+                     
+                     string msgAuth = $"Fase Autorización: {authResult.Estado}\n";
+                     msgAuth += $"Fecha: {authResult.FechaAutorizacion}\n";
+                     if(!string.IsNullOrEmpty(authResult.Mensajes)) msgAuth += $"Mensajes: {authResult.Mensajes}";
+                     
+                     await JS.InvokeVoidAsync("alert", msgAuth);
+                }
+                else
+                {
+                    // Si fue DEVUELTA o hubo error, mostramos lo que tneemos
+                    if (!string.IsNullOrEmpty(response.Response.ClaveAcceso))
+                         mensaje += $"Clave Acceso: {response.Response.ClaveAcceso}";
+                         
+                    await JS.InvokeVoidAsync("alert", mensaje);
+                }
+            }
+            else
+            {
+                await JS.InvokeVoidAsync("alert", "Respuesta recibida pero sin detalles.");
+            }
+        }
+        catch (Exception ex)
+        {
+            await JS.InvokeVoidAsync("alert", $"Error al enviar al SRI: {ex.Message}");
+        }
+        finally
+        {
+            await CargarFacturas();
+        }
+    }
+
+    private IEnumerable<int> GetPageNumbers()
+    {
+        var pages = new List<int>();
+        var gap = 2; // Rango alrededor de la página actual
+
+        if (totalPages <= 7)
+        {
+            // Mostrar todas si son pocas
+            for (int i = 1; i <= totalPages; i++)
+                pages.Add(i);
+        }
+        else
+        {
+            // Siempre mostrar la primera
+            pages.Add(1);
+
+            if (currentPage > gap + 2)
+            {
+                pages.Add(-1); // Elipse inicial
+            }
+
+            // Rango alrededor de actual
+            var start = Math.Max(2, currentPage - gap);
+            var end = Math.Min(totalPages - 1, currentPage + gap);
+
+            for (int i = start; i <= end; i++)
+            {
+                pages.Add(i);
+            }
+
+            if (currentPage < totalPages - (gap + 1))
+            {
+                pages.Add(-1); // Elipse final
+            }
+
+            // Siempre mostrar la última
+            pages.Add(totalPages);
+        }
+
+        return pages;
+    }
+}

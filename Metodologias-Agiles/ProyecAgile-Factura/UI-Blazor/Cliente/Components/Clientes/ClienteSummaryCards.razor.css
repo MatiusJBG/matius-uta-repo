@@ -1,0 +1,106 @@
+/* Contenedor de tarjetas de resumen - Estilo Estático como Factura */
+.summary-cards-container {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+    gap: 2rem;
+    margin-bottom: 2rem;
+}
+
+/* Tarjeta de resumen - Diseño simple y estático */
+.summary-card {
+    background: white;
+    border-radius: 12px;
+    padding: 1.5rem 1.5rem;
+    display: flex;
+    align-items: center;
+    gap: 1.25rem;
+    border: 1px solid #e2e8f0;
+    box-shadow: 0 1px 3px rgba(0, 0, 0, 0.05);
+}
+
+/* Iconos circulares - Sin animaciones */
+.card-icon {
+    width: 48px;
+    height: 48px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.5rem;
+    flex-shrink: 0;
+}
+
+.card-blue .card-icon {
+    background-color: #eff6ff;
+    color: #3b82f6;
+}
+
+.card-green .card-icon {
+    background-color: #f0fdf4;
+    color: #10b981;
+}
+
+.card-purple .card-icon {
+    background-color: #f3f4f6;
+    color: #6366f1;
+}
+
+.card-orange .card-icon {
+    background-color: #fff7ed;
+    color: #f59e0b;
+}
+
+/* Detalles de la tarjeta */
+.card-details {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+}
+
+.card-label {
+    font-size: 0.85rem;
+    font-weight: 500;
+    color: #64748b;
+    margin-bottom: 0.25rem;
+}
+
+.card-value {
+    font-size: 1.5rem;
+    font-weight: 700;
+    color: #0f172a;
+    line-height: 1.1;
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+    .summary-cards-container {
+        grid-template-columns: 1fr;
+        gap: 1rem;
+        margin-bottom: 1.5rem;
+    }
+
+    .summary-card {
+        padding: 1.25rem;
+    }
+
+    .card-value {
+        font-size: 1.5rem;
+    }
+}
+
+@media (max-width: 480px) {
+    .summary-card {
+        padding: 1.25rem;
+    }
+
+    .card-icon {
+        width: 40px;
+        height: 40px;
+        font-size: 1.25rem;
+    }
+
+    .card-value {
+        font-size: 1.25rem;
+    }
+}
