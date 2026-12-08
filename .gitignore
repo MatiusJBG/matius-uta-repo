@@ -1,0 +1,76 @@
+# Dependencies & virtual environments
+node_modules/
+bower_components/
+vendor/
+.venv/
+venv/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.mypy_cache/
+.pnpm-store/
+
+# Build outputs & IDE caches
+bin/
+obj/
+build/
+dist/
+target/
+.dart_tool/
+.gradle/
+.cxx/
+.vs/
+.idea/
+.next/
+.nuxt/
+.vite/
+.turbo/
+packages/
+TestResults/
+coverage/
+ephemeral/
+Pods/
+cypress-cache/
+*.suo
+*.user
+*.pdb
+*.exe
+*.dll
+*.apk
+*.aab
+
+# Databases & runtime data
+mongo/
+.tmp-pg/
+.tmp/
+*.mdf
+*.ldf
+*.bak
+
+# Environment secrets (keep .env.example)
+.env
+.env.local
+.env.*.local
+.env.production
+.env.development
+
+# LaTeX auxiliary files
+*.aux
+*.log
+*.synctex.gz
+*.fls
+*.fdb_latexmk
+*.toc
+*.out
+*.bcf
+*.run.xml
+*.blg
+*.bbl
+
+# OS & misc
+.DS_Store
+Thumbs.db
+desktop.ini
+*.zip
+*.rar
+*.7z
