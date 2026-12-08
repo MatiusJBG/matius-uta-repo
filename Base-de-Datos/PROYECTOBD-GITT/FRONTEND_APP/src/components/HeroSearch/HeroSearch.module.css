@@ -1,0 +1,162 @@
+/* HeroSearch.module.css — Dark Theme */
+
+.wrapper {
+  position: relative;
+  width: 100%;
+  max-width: 620px;
+  margin: 0 auto;
+}
+
+/* ── Input cápsula ───────────────────────────────────────────────────────────── */
+.inputContainer {
+  display: flex;
+  align-items: center;
+  height: 58px;
+  background: rgba(23, 24, 33, 0.8);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  border-radius: 29px;
+  padding: 0 20px;
+  gap: 12px;
+  box-shadow: 0px 4px 16px rgba(0, 0, 0, 0.2);
+  transition: all 0.2s ease;
+}
+
+.inputContainer:focus-within,
+.inputOpen {
+  border-color: rgba(52, 211, 153, 0.4);
+  box-shadow: 0 0 0 3px rgba(52, 211, 153, 0.1),
+              0px 4px 16px rgba(0, 0, 0, 0.2);
+}
+
+.lupaIcon {
+  color: #a0aec0;
+  flex-shrink: 0;
+}
+
+.input {
+  flex: 1;
+  border: none;
+  outline: none;
+  background: transparent;
+  font-size: 17px;
+  font-family: 'Inter', 'Segoe UI', system-ui, sans-serif;
+  color: #ffffff;
+}
+
+.input::placeholder {
+  color: #4a5568;
+}
+
+/* Quitar el ícono nativo del tipo search en Chrome */
+.input::-webkit-search-cancel-button { display: none; }
+
+.limpiarBtn {
+  background: none;
+  border: none;
+  cursor: pointer;
+  color: #a0aec0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 24px;
+  height: 24px;
+  border-radius: 50%;
+  padding: 0;
+  flex-shrink: 0;
+  transition: all 0.15s ease;
+}
+
+.limpiarBtn:hover {
+  background: rgba(255, 255, 255, 0.05);
+  color: #ffffff;
+}
+
+/* ── Dropdown de resultados ──────────────────────────────────────────────────── */
+.dropdown {
+  position: absolute;
+  top: calc(100% + 8px);
+  left: 0;
+  right: 0;
+  background: #171821;
+  border: 1px solid rgba(255, 255, 255, 0.06);
+  border-radius: 14px;
+  box-shadow: 0px 12px 32px rgba(0, 0, 0, 0.4);
+  list-style: none;
+  padding: 6px 0;
+  margin: 0;
+  z-index: 300;
+  animation: dropIn 0.18s cubic-bezier(0.22, 1, 0.36, 1) both;
+  overflow: hidden;
+}
+
+.dropdownItem {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 10px 16px;
+  cursor: pointer;
+  transition: background 0.12s ease;
+}
+
+.dropdownItem:hover,
+.dropdownItemSel {
+  background: rgba(255, 255, 255, 0.03);
+}
+
+.dropdownAvatar {
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  background: rgba(52, 211, 153, 0.1);
+  color: #34d399;
+  font-size: 14px;
+  font-weight: 700;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.dropdownInfo {
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+  overflow: hidden;
+}
+
+.dropdownNombre {
+  font-size: 14px;
+  font-weight: 500;
+  color: #ffffff;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.dropdownCat {
+  font-size: 12px;
+  color: #a0aec0;
+}
+
+.dropdownDisp {
+  font-size: 11px;
+  font-weight: 600;
+  color: #34d399;
+  background: rgba(52, 211, 153, 0.1);
+  padding: 2px 8px;
+  border-radius: 10px;
+  white-space: nowrap;
+  flex-shrink: 0;
+}
+
+/* ── Keyframes ───────────────────────────────────────────────────────────────── */
+@keyframes dropIn {
+  from { opacity: 0; transform: translateY(-8px); }
+  to   { opacity: 1; transform: translateY(0);    }
+}
+
+/* ── Responsive ──────────────────────────────────────────────────────────────── */
+@media (max-width: 640px) {
+  .inputContainer { height: 50px; }
+  .input          { font-size: 15px; }
+}

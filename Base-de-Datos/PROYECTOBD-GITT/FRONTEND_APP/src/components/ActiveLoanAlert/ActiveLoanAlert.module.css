@@ -1,0 +1,147 @@
+/* ActiveLoanAlert.module.css — Dark Theme */
+
+/* ── Tarjeta base ────────────────────────────────────────────────────────────── */
+.card {
+  display: flex;
+  align-items: center;
+  gap: 20px;
+  padding: 20px 24px;
+  border-radius: 14px;
+  border: 1px solid;
+  animation: slideIn 0.4s cubic-bezier(0.22, 1, 0.36, 1) both;
+  transition: box-shadow 0.2s ease;
+}
+
+.card:hover {
+  box-shadow: 0px 6px 20px rgba(0, 0, 0, 0.3);
+}
+
+/* Variantes de color */
+.cardOk {
+  background: rgba(52, 211, 153, 0.06);
+  border-color: rgba(52, 211, 153, 0.15);
+}
+
+.cardNormal {
+  background: rgba(23, 24, 33, 0.7);
+  border-color: rgba(255, 255, 255, 0.06);
+  box-shadow: 0px 4px 12px rgba(0, 0, 0, 0.2);
+}
+
+.cardUrgente {
+  background: rgba(249, 115, 22, 0.06);
+  border-color: rgba(249, 115, 22, 0.15);
+  box-shadow: 0px 4px 12px rgba(249, 115, 22, 0.08);
+}
+
+.cardVencido {
+  background: rgba(248, 113, 113, 0.06);
+  border-color: rgba(248, 113, 113, 0.15);
+  box-shadow: 0px 4px 12px rgba(248, 113, 113, 0.08);
+  animation: slideIn 0.4s cubic-bezier(0.22, 1, 0.36, 1) both,
+             pulsoRojo 2.5s ease-in-out 1s infinite;
+}
+
+/* ── Icono ────────────────────────────────────────────────────────────────────── */
+.iconWrap {
+  width: 52px;
+  height: 52px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+/* ── Texto ────────────────────────────────────────────────────────────────────── */
+.info {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  flex: 1;
+  min-width: 0;
+}
+
+.titulo {
+  font-size: 15px;
+  font-weight: 600;
+  color: #ffffff;
+  margin: 0;
+}
+
+.equipoNombre {
+  font-size: 14px;
+  color: #a0aec0;
+  margin: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+/* ── Contador ─────────────────────────────────────────────────────────────────── */
+.contador {
+  display: inline-block;
+  font-size: 20px;
+  font-weight: 700;
+  letter-spacing: -0.5px;
+  transition: color 0.4s ease;
+}
+
+.countNormal   { color: #34d399; }
+.countUrgente  { color: #f97316; }
+.countVencido  { color: #f87171; }
+.countSinFecha { color: #a0aec0; font-size: 14px; font-weight: 400; }
+
+.masEquipos {
+  font-size: 12px;
+  color: #a0aec0;
+  margin: 0;
+}
+
+.subtitulo {
+  font-size: 13px;
+  color: #a0aec0;
+  margin: 0;
+  line-height: 1.5;
+}
+
+/* ── Skeleton ─────────────────────────────────────────────────────────────────── */
+.skeleton {
+  background: rgba(23, 24, 33, 0.5);
+  border: 1px solid rgba(255, 255, 255, 0.04);
+  border-radius: 14px;
+  padding: 20px 24px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.skeletonLine {
+  height: 16px;
+  border-radius: 4px;
+  background: linear-gradient(90deg, rgba(255,255,255,0.03) 25%, rgba(255,255,255,0.05) 50%, rgba(255,255,255,0.03) 75%);
+  background-size: 200% 100%;
+  animation: shimmer 1.4s ease-in-out infinite;
+}
+
+/* ── Keyframes ────────────────────────────────────────────────────────────────── */
+@keyframes slideIn {
+  from { opacity: 0; transform: translateX(-12px); }
+  to   { opacity: 1; transform: translateX(0);     }
+}
+
+@keyframes pulsoRojo {
+  0%, 100% { box-shadow: 0px 4px 12px rgba(248, 113, 113, 0.08); }
+  50%       { box-shadow: 0px 4px 20px rgba(248, 113, 113, 0.15); }
+}
+
+@keyframes shimmer {
+  0%   { background-position: 200% 0; }
+  100% { background-position: -200% 0; }
+}
+
+/* ── Responsive ───────────────────────────────────────────────────────────────── */
+@media (max-width: 480px) {
+  .card      { flex-direction: column; align-items: flex-start; gap: 12px; }
+  .contador  { font-size: 18px; }
+}

@@ -1,0 +1,27 @@
+================================================================================
+                         TRABAJO GRUPAL - BASE DE DATOS
+================================================================================
+
+INFORMACIÓN GENERAL:
+───────────────────────────────────────────────────────────────────────────────
+Nombres del grupo:           [Cristian Ango, Matias Morales, Luis Miranda, ]
+Fecha de entrega:            [07/03/2026]
+Asignatura:                  Base de Datos
+Profesor:                    [Nombre del profesor]
+Nivel:                       [4to Semestre]
+
+OBJETIVO DEL TRABAJO:
+───────────────────────────────────────────────────────────────────────────────
+[Comprender y aplicar los fundamentos de Base de Datos]
+
+═════════════════════════════════════════════════════════════════════════════════
+
+Actividad: 
+
+
+
+1. Identificar: datos vs información (10 ejemplos del contexto UTA).
+2. Listar entidades y atributos del caso (mín. 8 entidades).
+3. Definir 5 reglas de negocio (ej.: estado del equipo, plazo de devolución).
+
+

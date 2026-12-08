@@ -1,0 +1,175 @@
+/* ActiveLoanCard.module.css — Dark Theme */
+
+/* ── Tarjeta ────────────────────────────────────────────────────────────────── */
+.card {
+  background: rgba(23, 24, 33, 0.7);
+  border: 1px solid rgba(255, 255, 255, 0.05);
+  border-radius: 14px;
+  display: flex;
+  align-items: center;
+  gap: 20px;
+  padding: 20px;
+  min-width: 300px;
+  cursor: pointer;
+  transition: all 0.22s ease;
+  animation: fadeInUp 0.4s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.card:hover {
+  transform: translateY(-4px);
+  box-shadow: 0px 10px 24px rgba(0, 0, 0, 0.3);
+  border-color: rgba(52, 211, 153, 0.2);
+}
+
+.card:focus-visible {
+  outline: 2px solid #34d399;
+  outline-offset: 2px;
+}
+
+/* ── Imagen / Placeholder ───────────────────────────────────────────────────── */
+.imgWrapper {
+  width: 100px;
+  height: 100px;
+  border-radius: 12px;
+  background: rgba(52, 211, 153, 0.06);
+  border: 1px solid rgba(52, 211, 153, 0.1);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #34d399;
+  flex-shrink: 0;
+}
+
+/* ── Información ────────────────────────────────────────────────────────────── */
+.info {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  min-width: 0;
+  flex: 1;
+}
+
+.categoria {
+  font-size: 11px;
+  font-weight: 600;
+  color: #34d399;
+  text-transform: uppercase;
+  letter-spacing: 0.6px;
+  margin: 0;
+}
+
+.nombre {
+  font-size: 16px;
+  font-weight: 600;
+  color: #ffffff;
+  margin: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.codigo {
+  font-size: 12px;
+  color: #64748b;
+  margin: 0;
+  font-family: ui-monospace, Consolas, monospace;
+}
+
+.ubicacion {
+  font-size: 12px;
+  color: #a0aec0;
+  margin: 0 0 4px;
+}
+
+/* ── Chips de fecha ─────────────────────────────────────────────────────────── */
+.chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 4px 12px;
+  border-radius: 20px;
+  font-size: 12px;
+  font-weight: 500;
+  width: fit-content;
+  white-space: nowrap;
+}
+
+.chipNormal {
+  background: rgba(52, 211, 153, 0.1);
+  color: #34d399;
+}
+
+.chipUrgente {
+  background: rgba(249, 115, 22, 0.1);
+  color: #f97316;
+  animation: pulso 2s ease-in-out infinite;
+}
+
+.chipVencido {
+  background: rgba(248, 113, 113, 0.1);
+  color: #f87171;
+  animation: pulso 1.5s ease-in-out infinite;
+}
+
+.chipSinFecha {
+  background: rgba(255, 255, 255, 0.04);
+  color: #a0aec0;
+}
+
+/* ── Skeleton ───────────────────────────────────────────────────────────────── */
+.skeleton {
+  background: rgba(23, 24, 33, 0.5);
+  border: 1px solid rgba(255, 255, 255, 0.03);
+  border-radius: 14px;
+  display: flex;
+  align-items: center;
+  gap: 20px;
+  padding: 20px;
+  min-width: 300px;
+}
+
+.skeletonImg {
+  width: 100px;
+  height: 100px;
+  border-radius: 12px;
+  flex-shrink: 0;
+  background: linear-gradient(90deg, rgba(255,255,255,0.04) 25%, rgba(255,255,255,0.06) 50%, rgba(255,255,255,0.04) 75%);
+  background-size: 200% 100%;
+  animation: shimmer 1.4s ease-in-out infinite;
+}
+
+.skeletonInfo {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  flex: 1;
+}
+
+.skeletonLine {
+  height: 14px;
+  border-radius: 4px;
+  background: linear-gradient(90deg, rgba(255,255,255,0.04) 25%, rgba(255,255,255,0.06) 50%, rgba(255,255,255,0.04) 75%);
+  background-size: 200% 100%;
+  animation: shimmer 1.4s ease-in-out infinite;
+}
+
+.skeletonShort  { width: 50%;  }
+.skeletonLong   { width: 80%;  height: 18px; }
+.skeletonMedium { width: 60%;  }
+.skeletonChip   { width: 40%;  border-radius: 20px; }
+
+/* ── Keyframes ──────────────────────────────────────────────────────────────── */
+@keyframes fadeInUp {
+  from { opacity: 0; transform: translateY(16px); }
+  to   { opacity: 1; transform: translateY(0);    }
+}
+
+@keyframes shimmer {
+  0%   { background-position: 200% 0; }
+  100% { background-position: -200% 0; }
+}
+
+@keyframes pulso {
+  0%, 100% { opacity: 1;   }
+  50%       { opacity: 0.7; }
+}

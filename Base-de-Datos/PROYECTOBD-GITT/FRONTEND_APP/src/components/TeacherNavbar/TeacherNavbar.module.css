@@ -1,0 +1,321 @@
+/* TeacherNavbar.module.css — Dark Theme */
+
+.navbar {
+  background: rgba(23, 24, 33, 0.95);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+  position: sticky;
+  top: 0;
+  z-index: 90;
+  font-family: 'Inter', 'Segoe UI', system-ui, sans-serif;
+}
+
+.inner {
+  max-width: 1280px;
+  margin: 0 auto;
+  height: 64px;
+  display: flex;
+  align-items: center;
+  gap: 32px;
+  padding: 0 32px;
+}
+
+/* ── Logo ────────────────────────────────────────────────────────────────── */
+.logo {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  text-decoration: none;
+  flex-shrink: 0;
+}
+
+.logoIcon {
+  width: 34px;
+  height: 34px;
+  background: rgba(52, 211, 153, 0.1);
+  border: 1px solid rgba(52, 211, 153, 0.15);
+  border-radius: 10px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 2px 8px rgba(52, 211, 153, 0.1);
+}
+
+.logoText {
+  font-size: 15px;
+  font-weight: 700;
+  color: #ffffff;
+  white-space: nowrap;
+}
+
+/* ── Nav desktop ─────────────────────────────────────────────────────────── */
+.navDesktop {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  flex: 1;
+}
+
+.navLink {
+  padding: 8px 14px;
+  border-radius: 8px;
+  font-size: 14px;
+  font-weight: 500;
+  color: #a0aec0;
+  text-decoration: none;
+  transition: all 0.2s ease;
+  white-space: nowrap;
+}
+
+.navLink:hover {
+  color: #ffffff;
+  background: rgba(255, 255, 255, 0.04);
+}
+
+.navLinkActive {
+  color: #34d399 !important;
+  background: rgba(52, 211, 153, 0.1) !important;
+  font-weight: 600;
+}
+
+/* ── Derecha ─────────────────────────────────────────────────────────────── */
+.right {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-left: auto;
+  flex-shrink: 0;
+}
+
+/* Campana */
+.bellBtn {
+  background: none;
+  border: none;
+  width: 38px;
+  height: 38px;
+  border-radius: 10px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  color: #a0aec0;
+  position: relative;
+  transition: all 0.2s ease;
+}
+
+.bellBtn:hover { background: rgba(255, 255, 255, 0.05); color: #ffffff; }
+
+.bellIcon {
+  animation: balanceo 0.6s ease 0.5s 1;
+}
+
+.bellBadge {
+  position: absolute;
+  top: 10px;
+  right: 10px;
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: #f97316;
+  border: 2px solid #171821;
+}
+
+/* Perfil */
+.profileWrapper { position: relative; }
+
+.profileBtn {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  background: none;
+  border: none;
+  border-radius: 10px;
+  padding: 4px 8px;
+  cursor: pointer;
+  transition: background 0.2s ease;
+}
+
+.profileBtn:hover { background: rgba(255, 255, 255, 0.03); }
+
+.avatar {
+  width: 34px;
+  height: 34px;
+  border-radius: 50%;
+  background: linear-gradient(135deg, #34d399, #059669);
+  border: 1px solid rgba(52, 211, 153, 0.2);
+  color: #ffffff;
+  font-size: 13px;
+  font-weight: 700;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  box-shadow: 0 2px 8px rgba(52, 211, 153, 0.2);
+}
+
+.profileName {
+  font-size: 14px;
+  font-weight: 500;
+  color: #ffffff;
+  white-space: nowrap;
+  max-width: 120px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.chevron { color: #a0aec0; transition: transform 0.2s ease; }
+.chevronOpen { transform: rotate(180deg); }
+
+/* Dropdown */
+.dropdown {
+  position: absolute;
+  top: calc(100% + 8px);
+  right: 0;
+  width: 220px;
+  background: #21222d;
+  border: 1px solid rgba(255, 255, 255, 0.06);
+  border-radius: 12px;
+  box-shadow: 0px 8px 24px rgba(0, 0, 0, 0.4);
+  overflow: hidden;
+  animation: dropDown 0.2s cubic-bezier(0.22, 1, 0.36, 1) both;
+  z-index: 200;
+}
+
+.dropdownHeader {
+  padding: 14px 16px 10px;
+}
+
+.dropdownName {
+  font-size: 14px;
+  font-weight: 600;
+  color: #ffffff;
+  margin: 0 0 2px;
+}
+
+.dropdownRole {
+  font-size: 11px;
+  color: #34d399;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+  margin: 0 0 2px;
+}
+
+.dropdownEmail {
+  font-size: 12px;
+  color: #a0aec0;
+  margin: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.divider { border: none; border-top: 1px solid rgba(255, 255, 255, 0.06); margin: 0; }
+
+.dropdownItem {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  width: 100%;
+  padding: 10px 16px;
+  background: none;
+  border: none;
+  font-size: 14px;
+  color: #a0aec0;
+  cursor: pointer;
+  font-family: inherit;
+  text-align: left;
+  transition: all 0.15s ease;
+}
+
+.dropdownItem:hover { background: rgba(255, 255, 255, 0.03); color: #ffffff; }
+
+.dropdownLogout { color: #f87171; }
+.dropdownLogout:hover { background: rgba(239, 68, 68, 0.1); color: #ffffff; }
+
+/* Hamburguesa móvil */
+.menuMovilBtn {
+  display: none;
+  background: none;
+  border: none;
+  color: #a0aec0;
+  width: 38px;
+  height: 38px;
+  border-radius: 10px;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.menuMovilBtn:hover { background: rgba(255, 255, 255, 0.05); color: #ffffff; }
+
+/* Menú móvil */
+.navMovil {
+  display: flex;
+  flex-direction: column;
+  border-top: 1px solid rgba(255, 255, 255, 0.05);
+  padding: 8px 16px 16px;
+  animation: slideDown 0.22s ease both;
+}
+
+.navMovilLink {
+  padding: 10px 12px;
+  font-size: 14px;
+  font-weight: 500;
+  color: #a0aec0;
+  text-decoration: none;
+  border-radius: 8px;
+  transition: all 0.15s ease;
+}
+
+.navMovilLink:hover { background: rgba(255, 255, 255, 0.03); color: #ffffff; }
+.navMovilLinkActive { color: #34d399; background: rgba(52, 211, 153, 0.1); }
+
+.navMovilLogout {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-top: 8px;
+  padding: 10px 12px;
+  border: none;
+  background: none;
+  color: #f87171;
+  font-size: 14px;
+  font-weight: 500;
+  cursor: pointer;
+  font-family: inherit;
+  border-radius: 8px;
+  transition: all 0.15s ease;
+}
+
+.navMovilLogout:hover { background: rgba(239, 68, 68, 0.1); color: #ffffff; }
+
+/* ── Keyframes ────────────────────────────────────────────────────────────── */
+@keyframes dropDown {
+  from { opacity: 0; transform: translateY(-8px); }
+  to   { opacity: 1; transform: translateY(0);    }
+}
+
+@keyframes slideDown {
+  from { opacity: 0; transform: translateY(-10px); }
+  to   { opacity: 1; transform: translateY(0);     }
+}
+
+@keyframes balanceo {
+  0%, 100% { transform: rotate(0deg);    }
+  20%       { transform: rotate(12deg);  }
+  40%       { transform: rotate(-10deg); }
+  60%       { transform: rotate(8deg);   }
+  80%       { transform: rotate(-6deg);  }
+}
+
+/* ── Responsive ──────────────────────────────────────────────────────────── */
+@media (max-width: 768px) {
+  .inner { padding: 0 16px; gap: 12px; }
+  .navDesktop { display: none; }
+  .menuMovilBtn { display: flex; }
+  .profileName { display: none; }
+  .logoText { font-size: 13px; }
+}

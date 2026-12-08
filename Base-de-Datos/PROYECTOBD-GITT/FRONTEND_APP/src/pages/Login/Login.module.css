@@ -1,0 +1,519 @@
+/* =============================================================================
+   Login.module.css — Modern Dark Theme Login
+   Paleta: fondo #13131a, tarjetas #171821, acento #34d399 (mint green)
+   ============================================================================= */
+
+/* ── Fondo general con partículas animadas ──────────────────────────────────── */
+.fondo {
+  min-height: 100vh;
+  background: #13131a;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+  font-family: 'Inter', 'Segoe UI', system-ui, sans-serif;
+  position: relative;
+  overflow: hidden;
+}
+
+/* Partículas flotantes decorativas */
+.fondo::before,
+.fondo::after {
+  content: '';
+  position: absolute;
+  border-radius: 50%;
+  filter: blur(80px);
+  opacity: 0.15;
+  animation: floatBlob 12s ease-in-out infinite alternate;
+}
+
+.fondo::before {
+  width: 400px;
+  height: 400px;
+  background: #34d399;
+  top: -100px;
+  left: -100px;
+}
+
+.fondo::after {
+  width: 350px;
+  height: 350px;
+  background: #8b5cf6;
+  bottom: -80px;
+  right: -80px;
+  animation-delay: 4s;
+}
+
+/* ── Tarjeta del formulario con glassmorphism ───────────────────────────────── */
+.tarjeta {
+  width: 100%;
+  max-width: 440px;
+  background: rgba(23, 24, 33, 0.85);
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+  border: 1px solid rgba(255, 255, 255, 0.06);
+  border-radius: 20px;
+  padding: 44px 36px;
+  box-shadow:
+    0 8px 32px rgba(0, 0, 0, 0.4),
+    0 0 0 1px rgba(255, 255, 255, 0.03) inset;
+  margin: 20px;
+  position: relative;
+  z-index: 10;
+
+  /* Animación de entrada */
+  opacity: 0;
+  transform: translateY(30px) scale(0.97);
+  transition: opacity 0.5s cubic-bezier(0.22, 1, 0.36, 1),
+              transform 0.5s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.tarjetaVisible {
+  opacity: 1;
+  transform: translateY(0) scale(1);
+}
+
+/* Línea decorativa superior */
+.tarjeta::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 60%;
+  height: 2px;
+  background: linear-gradient(90deg, transparent, #34d399, transparent);
+  border-radius: 2px;
+}
+
+/* ── Cabecera ───────────────────────────────────────────────────────────────── */
+.cabecera {
+  text-align: center;
+  margin-bottom: 36px;
+}
+
+.iconoWrapper {
+  width: 60px;
+  height: 60px;
+  background: rgba(52, 211, 153, 0.1);
+  border: 1px solid rgba(52, 211, 153, 0.15);
+  border-radius: 16px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin: 0 auto 18px;
+  box-shadow: 0 4px 15px rgba(52, 211, 153, 0.15);
+  animation: iconPulse 3s ease-in-out infinite;
+}
+
+@keyframes iconPulse {
+  0%, 100% { box-shadow: 0 4px 15px rgba(52, 211, 153, 0.15); }
+  50% { box-shadow: 0 4px 25px rgba(52, 211, 153, 0.3); }
+}
+
+.iconoAcademico {
+  width: 28px;
+  height: 28px;
+  color: #34d399;
+}
+
+.titulo {
+  font-size: 22px;
+  font-weight: 700;
+  color: #ffffff;
+  margin: 0 0 8px;
+  line-height: 1.3;
+  letter-spacing: 0.3px;
+}
+
+.subtitulo {
+  font-size: 15px;
+  font-weight: 400;
+  color: #a0aec0;
+  margin: 0;
+}
+
+/* ── Formulario ─────────────────────────────────────────────────────────────── */
+.formulario {
+  display: flex;
+  flex-direction: column;
+  gap: 22px;
+}
+
+/* ── Grupo de campo ─────────────────────────────────────────────────────────── */
+.campoGrupo {
+  display: flex;
+  flex-direction: column;
+  gap: 0;
+}
+
+/* ── Etiqueta de campo ──────────────────────────────────────────────────────── */
+.etiqueta {
+  font-size: 13px;
+  font-weight: 500;
+  color: #a0aec0;
+  margin-bottom: 8px;
+  display: block;
+  letter-spacing: 0.3px;
+}
+
+/* ── Input base ─────────────────────────────────────────────────────────────── */
+.input {
+  height: 50px;
+  width: 100%;
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  border-radius: 12px;
+  padding: 0 16px;
+  font-size: 15px;
+  color: #ffffff;
+  background: rgba(255, 255, 255, 0.03);
+  outline: none;
+  transition: all 0.25s ease;
+  box-sizing: border-box;
+  font-family: inherit;
+}
+
+.input:hover {
+  border-color: rgba(255, 255, 255, 0.12);
+  background: rgba(255, 255, 255, 0.04);
+}
+
+.input:focus {
+  border-color: #34d399;
+  box-shadow: 0 0 0 3px rgba(52, 211, 153, 0.12);
+  background: rgba(255, 255, 255, 0.05);
+}
+
+.input:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+.input::placeholder {
+  color: #4a5568;
+}
+
+.inputError {
+  border-color: #f87171;
+  box-shadow: 0 0 0 3px rgba(248, 113, 113, 0.1);
+}
+
+/* ── Wrapper contraseña (input + ojito) ─────────────────────────────────────── */
+.contrasenaWrapper {
+  position: relative;
+  display: flex;
+  align-items: center;
+}
+
+.contrasenaWrapper .input {
+  padding-right: 48px;
+}
+
+/* ── Botón ojito ────────────────────────────────────────────────────────────── */
+.botonOjo {
+  position: absolute;
+  right: 14px;
+  top: 50%;
+  transform: translateY(-50%);
+  background: none;
+  border: none;
+  cursor: pointer;
+  padding: 6px;
+  display: flex;
+  align-items: center;
+  color: #a0aec0;
+  transition: color 0.2s ease, transform 0.2s ease;
+  border-radius: 6px;
+}
+
+.botonOjo:hover {
+  color: #34d399;
+}
+
+.botonOjo:active {
+  transform: translateY(-50%) scale(0.9);
+}
+
+.botonOjo:disabled {
+  opacity: 0.4;
+  cursor: not-allowed;
+}
+
+.botonOjo svg {
+  width: 20px;
+  height: 20px;
+}
+
+/* ── Etiqueta de rol detectado ──────────────────────────────────────────────── */
+.etiquetaRol {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 5px 14px;
+  border-radius: 20px;
+  font-size: 12px;
+  font-weight: 600;
+  margin-top: 10px;
+  background: rgba(52, 211, 153, 0.1);
+  color: #34d399;
+  width: fit-content;
+  border: 1px solid rgba(52, 211, 153, 0.15);
+
+  /* Animación suave de aparición */
+  animation: aparecer 0.35s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.puntito {
+  font-size: 8px;
+  line-height: 1;
+}
+
+/* Variantes de color por rol */
+.rol-admin {
+  background: rgba(52, 211, 153, 0.12);
+  color: #34d399;
+  border-color: rgba(52, 211, 153, 0.2);
+}
+
+.rol-docente {
+  background: rgba(139, 92, 246, 0.12);
+  color: #a78bfa;
+  border-color: rgba(139, 92, 246, 0.2);
+}
+
+.rol-estudiante {
+  background: rgba(6, 182, 212, 0.12);
+  color: #22d3ee;
+  border-color: rgba(6, 182, 212, 0.2);
+}
+
+.rol-neutro {
+  background: rgba(255, 255, 255, 0.04);
+  color: #a0aec0;
+  border-color: rgba(255, 255, 255, 0.06);
+}
+
+/* ── Mensajes de error de campo ─────────────────────────────────────────────── */
+.errorCampo {
+  display: block;
+  color: #f87171;
+  font-size: 12px;
+  margin-top: 8px;
+  animation: aparecer 0.3s ease both;
+}
+
+/* ── Error general (credenciales / red) ─────────────────────────────────────── */
+.errorGeneral {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  background: rgba(248, 113, 113, 0.08);
+  border: 1px solid rgba(248, 113, 113, 0.15);
+  border-radius: 12px;
+  padding: 12px 16px;
+  color: #f87171;
+  font-size: 13px;
+  font-weight: 500;
+}
+
+.iconoError {
+  width: 18px;
+  height: 18px;
+  flex-shrink: 0;
+}
+
+/* ── Botón principal ────────────────────────────────────────────────────────── */
+.botonPrimario {
+  width: 100%;
+  height: 52px;
+  background: linear-gradient(135deg, #34d399, #059669);
+  color: #13131a;
+  border: none;
+  border-radius: 12px;
+  font-size: 15px;
+  font-weight: 700;
+  letter-spacing: 0.5px;
+  cursor: pointer;
+  font-family: inherit;
+  box-shadow: 0 4px 15px rgba(52, 211, 153, 0.25);
+  transition: all 0.25s ease;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  margin-top: 6px;
+  position: relative;
+  overflow: hidden;
+}
+
+/* Efecto shine al hover */
+.botonPrimario::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: -100%;
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(90deg, transparent, rgba(255,255,255,0.15), transparent);
+  transition: left 0.5s ease;
+}
+
+.botonPrimario:hover:not(:disabled)::before {
+  left: 100%;
+}
+
+.botonPrimario:hover:not(:disabled) {
+  transform: translateY(-2px);
+  box-shadow: 0 6px 25px rgba(52, 211, 153, 0.35);
+}
+
+.botonPrimario:active:not(:disabled) {
+  transform: translateY(0);
+  box-shadow: 0 2px 10px rgba(52, 211, 153, 0.2);
+}
+
+.botonPrimario:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+  transform: none;
+}
+
+/* Pulse cuando el formulario es válido */
+.botonPulse {
+  animation: pulse 2.4s ease-in-out infinite;
+}
+
+/* ── Estado de carga ────────────────────────────────────────────────────────── */
+.estadoCarga {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.spinner {
+  width: 20px;
+  height: 20px;
+  border: 2.5px solid rgba(19, 19, 26, 0.3);
+  border-top-color: #13131a;
+  border-radius: 50%;
+  animation: girar 0.75s linear infinite;
+  flex-shrink: 0;
+}
+
+/* ── Footer de enlaces ──────────────────────────────────────────────────────── */
+.enlacesFooter {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  flex-wrap: wrap;
+  margin-top: 4px;
+}
+
+.enlaceTexto {
+  background: none;
+  border: none;
+  font-size: 13px;
+  color: #a0aec0;
+  cursor: pointer;
+  text-decoration: none;
+  font-family: inherit;
+  padding: 0;
+  transition: color 0.2s ease;
+  position: relative;
+}
+
+.enlaceTexto::after {
+  content: '';
+  position: absolute;
+  bottom: -2px;
+  left: 0;
+  width: 0;
+  height: 1px;
+  background: #34d399;
+  transition: width 0.25s ease;
+}
+
+.enlaceTexto:hover {
+  color: #34d399;
+}
+
+.enlaceTexto:hover::after {
+  width: 100%;
+}
+
+.separador {
+  color: rgba(255, 255, 255, 0.1);
+  font-size: 14px;
+  user-select: none;
+}
+
+/* ── Keyframes ──────────────────────────────────────────────────────────────── */
+@keyframes aparecer {
+  from {
+    opacity: 0;
+    transform: translateY(-8px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes girar {
+  to { transform: rotate(360deg); }
+}
+
+@keyframes pulse {
+  0%, 100% {
+    box-shadow: 0 4px 15px rgba(52, 211, 153, 0.25);
+  }
+  50% {
+    box-shadow: 0 6px 28px rgba(52, 211, 153, 0.4);
+  }
+}
+
+@keyframes shake {
+  0%, 100% { transform: translateX(0); }
+  15%       { transform: translateX(-6px); }
+  30%       { transform: translateX(6px); }
+  45%       { transform: translateX(-5px); }
+  60%       { transform: translateX(5px); }
+  75%       { transform: translateX(-3px); }
+  90%       { transform: translateX(3px); }
+}
+
+.shake {
+  animation: shake 0.55s cubic-bezier(0.36, 0.07, 0.19, 0.97) both;
+}
+
+@keyframes floatBlob {
+  0% { transform: translate(0, 0) scale(1); }
+  100% { transform: translate(30px, 20px) scale(1.1); }
+}
+
+/* ── Responsive (móvil) ─────────────────────────────────────────────────────── */
+@media (max-width: 480px) {
+  .tarjeta {
+    padding: 36px 24px;
+    margin: 12px;
+  }
+
+  .titulo {
+    font-size: 20px;
+  }
+
+  .subtitulo {
+    font-size: 14px;
+  }
+
+  .fondo::before {
+    width: 250px;
+    height: 250px;
+  }
+
+  .fondo::after {
+    width: 200px;
+    height: 200px;
+  }
+}
