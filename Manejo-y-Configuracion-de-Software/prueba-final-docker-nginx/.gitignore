@@ -1,0 +1,49 @@
+# ========================================
+# GITIGNORE - Docker Compose Project
+# ========================================
+
+# Variables de entorno (contienen contraseñas)
+.env
+.env.local
+.env.*.local
+
+# Logs
+*.log
+logs/
+
+# Datos de bases de datos (se recrreán con volúmenes)
+mysql/data/
+
+# WordPress
+wordpress/wp-content/plugins/*
+wordpress/wp-content/themes/*
+wordpress/wp-content/uploads/
+!wordpress/wp-content/.gitkeep
+
+# Moodle (datos en volumen)
+moodle/moodledata/
+
+# Nginx
+proxy-nginx/logs/
+proxy-nginx/ssl/
+
+# IDE
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+.DS_Store
+
+# Docker
+docker-compose.override.yml
+
+# Backup
+*.sql
+*.sql.gz
+backup/
+
+# Certificados SSL (si se generan localmente)
+*.pem
+*.key
+*.crt

@@ -1,0 +1,22 @@
+services:
+  proxy-nginx:
+    image: nginx:latest
+    container_name: contenedor-proxy-nginx
+    restart: always
+    ports:
+      - "${NGINX_HTTP_PORT:-80}:80"
+      - "${NGINX_HTTPS_PORT:-443}:443"
+    volumes:
+      - ./conf.d:/etc/nginx/conf.d:ro
+    networks:
+      - net_mycs
+    healthcheck:
+      test: [ "CMD", "wget", "--quiet", "--tries=1", "--spider", "http://localhost/" ]
+      interval: 10s
+      timeout: 5s
+      retries: 3
+      start_period: 10s
+
+networks:
+  net_mycs:
+    external: true

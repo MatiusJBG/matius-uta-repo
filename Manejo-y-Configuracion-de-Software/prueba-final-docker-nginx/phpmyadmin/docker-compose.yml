@@ -1,0 +1,26 @@
+services:
+  phpmyadmin:
+    image: phpmyadmin:latest
+    container_name: contenedor-phpmyadmin
+    restart: always
+    environment:
+      PMA_HOST: contenedor-mysql
+      PMA_PORT: ${PMA_PORT:-3306}
+      PMA_USER: ${PMA_USER:-root}
+      PMA_PASSWORD: ${PMA_PASSWORD:-Sup3rS3cur3M00dleW0rdPr3ss2024!}
+      PMA_ABSOLUTE_URI: http://localhost:8083/
+    # Acceso solo a través del proxy NGINX
+    expose:
+      - "80"
+    networks:
+      - net_mycs
+    healthcheck:
+      test: [ "CMD", "curl", "-f", "http://localhost/" ]
+      interval: 10s
+      timeout: 5s
+      retries: 3
+      start_period: 15s
+
+networks:
+  net_mycs:
+    external: true

@@ -1,0 +1,52 @@
+========================================
+INSTRUCCIONES: Configurar Archivo Hosts
+========================================
+
+El error DNS_PROBE_FINISHED_NXDOMAIN significa que Windows no puede 
+resolver los dominios .local porque no están configurados.
+
+PASOS PARA SOLUCIONAR:
+========================================
+
+OPCIÓN 1 - Script Automático (MÁS FÁCIL):
+------------------------------------------
+1. Click DERECHO en: configurar-proxy.ps1
+2. Selecciona: "Ejecutar con PowerShell"
+3. Acepta el UAC (Control de Cuentas de Usuario)
+4. El script configurará todo automáticamente
+
+OPCIÓN 2 - Manual:
+------------------------------------------
+1. Presiona Windows + X
+2. Selecciona "Terminal (Administrador)" o "PowerShell (Administrador)"
+3. Copia y pega este comando:
+
+notepad C:\Windows\System32\drivers\etc\hosts
+
+4. Al final del archivo que se abre, agrega estas 3 líneas:
+
+127.0.0.1 moodle.local
+127.0.0.1 wordpress.local
+127.0.0.1 phpmyadmin.local
+
+5. Presiona Ctrl + S para guardar
+6. Cierra el Notepad
+
+VERIFICAR QUE FUNCIONÓ:
+========================================
+En PowerShell ejecuta:
+
+ping moodle.local
+
+Deberías ver: "Haciendo ping a moodle.local [127.0.0.1]"
+
+Si ves eso, ¡funcionó! Ahora podrás acceder a:
+- http://moodle.local
+- http://wordpress.local
+- http://phpmyadmin.local
+
+NOTA IMPORTANTE:
+========================================
+NO agregues estas líneas al archivo default.conf de NGINX
+El archivo hosts de Windows es DIFERENTE y está en:
+C:\Windows\System32\drivers\etc\hosts

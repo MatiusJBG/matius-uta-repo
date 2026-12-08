@@ -1,0 +1,30 @@
+services:
+  mysql:
+    image: mysql:8.0
+    container_name: contenedor-mysql
+    restart: always
+    environment:
+      MYSQL_ROOT_PASSWORD: ${MYSQL_ROOT_PASSWORD:-Sup3rS3cur3M00dleW0rdPr3ss2024!}
+      MYSQL_DATABASE: ${MYSQL_DB_MOODLE:-moodle}
+    expose:
+      - "${MYSQL_PORT:-3306}"
+    volumes:
+      - ${VOLUME_DB_DATA:-vol_dbdata}:/var/lib/mysql
+      - ./init.sql:/docker-entrypoint-initdb.d/init.sql:ro
+    networks:
+      - net_mycs
+    healthcheck:
+      test: [ "CMD", "mysqladmin", "ping", "-h", "localhost", "-u", "root", "-p${MYSQL_ROOT_PASSWORD:-Sup3rS3cur3M00dleW0rdPr3ss2024!}" ]
+      interval: 5s
+      timeout: 3s
+      retries: 5
+      start_period: 10s
+    command: --default-authentication-plugin=mysql_native_password --character-set-server=utf8mb4 --collation-server=utf8mb4_unicode_ci
+
+networks:
+  net_mycs:
+    external: true
+
+volumes:
+  vol_dbdata:
+    driver: local

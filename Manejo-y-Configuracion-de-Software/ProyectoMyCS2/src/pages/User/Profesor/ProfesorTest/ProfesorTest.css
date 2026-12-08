@@ -1,0 +1,311 @@
+/* src/pages/User/Profesor/ProfesorTest/ProfesorTest.css */
+/* Importar los estilos base del Test de Estudiante para la coherencia visual */
+@import url("../../Estudiante/EstudianteTest/EstudianteTest.css");
+
+/* Adaptaciones para la vista de Profesor */
+
+.professor-test-container {
+    width: 100%;
+    min-height: 100vh;
+    background: #f8f8f8;
+    padding-bottom: 3rem;
+}
+
+.tests-header-profesor {
+    display: flex;
+    flex-direction: column;
+    gap: 1.5rem;
+    padding: 2rem 2.5rem;
+    background: #ffffff;
+    border-bottom: 1px solid #e0e0e0;
+    box-shadow: 0 2px 6px rgba(0, 0, 0, 0.04);
+}
+
+/* Título y subtítulo ya usan las clases tests-title y tests-subtitle */
+
+.add-test-btn {
+    padding: 0.85rem 1.75rem;
+    background: linear-gradient(135deg, #333, #444);
+    color: #ffffff;
+    border: none;
+    border-radius: 8px;
+    font-size: 1rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.15);
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    width: fit-content;
+}
+
+.add-test-btn:hover {
+    background: linear-gradient(135deg, #444, #555);
+    transform: translateY(-2px);
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.25);
+}
+
+.tests-filters-profesor {
+    /* Reusa tests-filters de EstudianteTest.css */
+    display: flex;
+    gap: 0.75rem;
+    flex-wrap: wrap;
+    align-items: center;
+}
+
+.filter-btn-profesor {
+    padding: 0.65rem 1.3rem;
+    background: #ffffff;
+    border: 1.5px solid #ddd;
+    border-radius: 8px;
+    color: #555;
+    font-size: 0.9rem;
+    font-weight: 500;
+    cursor: pointer;
+    transition: all 0.25s cubic-bezier(0.4, 0, 0.2, 1);
+    box-shadow: 0 1px 3px rgba(0, 0, 0, 0.04);
+}
+
+.filter-btn-profesor:hover {
+    background: #f8f8f8;
+    border-color: #999;
+    transform: translateY(-1px);
+    box-shadow: 0 2px 6px rgba(0, 0, 0, 0.08);
+}
+
+.filter-btn-profesor.active {
+    background: linear-gradient(135deg, #333 0%, #444 100%);
+    color: #ffffff;
+    border-color: #333;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.15);
+}
+
+.filter-btn-profesor.active:hover {
+    background: linear-gradient(135deg, #444 0%, #555 100%);
+    box-shadow: 0 3px 10px rgba(0, 0, 0, 0.2);
+}
+
+.search-input-test {
+    padding: 0.7rem 1.25rem;
+    border: 1px solid #ddd;
+    border-radius: 8px;
+    font-size: 0.9rem;
+    flex-grow: 1;
+}
+
+/* --- Estadísticas (simulando los stat-card) --- */
+.tests-stats-profesor {
+    /* Reusa tests-stats de EstudianteTest.css */
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: 1.5rem;
+    padding: 2rem 2.5rem;
+    max-width: 1400px;
+    margin: 0 auto;
+}
+
+.stat-card-profesor {
+    /* Reusa stat-card de EstudianteTest.css */
+    background: #ffffff;
+    border-radius: 12px;
+    padding: 1.5rem;
+    display: flex;
+    align-items: center;
+    gap: 1.25rem;
+    border: 1px solid rgba(15, 23, 42, 0.06);
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.04);
+    transition: all 0.3s ease;
+}
+
+/* Colores adaptados para el profesor */
+.stat-card-profesor.urgent-profesor {
+    border-left: 4px solid #ff4444;
+}
+
+.stat-card-profesor.warning-profesor {
+    border-left: 4px solid #f59e0b;
+}
+
+.stat-card-profesor.success-profesor {
+    border-left: 4px solid #10b981;
+}
+
+.stat-icon-profesor {
+    font-size: 2.5rem;
+    width: 60px;
+    height: 60px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: #f8f8f8;
+    border-radius: 12px;
+    color: #555;
+}
+
+/* --- Lista de Tests del Profesor --- */
+.tests-list-profesor {
+    /* Reusa tests-list de EstudianteTest.css */
+    max-width: 1400px;
+    margin: 0 auto;
+    padding: 0 2.5rem 2rem;
+    display: flex;
+    flex-direction: column;
+    gap: 1.25rem;
+}
+
+.test-card-profesor {
+    background: #ffffff;
+    border: 1px solid #e0e0e0;
+    border-radius: 12px;
+    padding: 1.75rem;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.04);
+    position: relative;
+    transition: all 0.3s ease;
+}
+
+.test-card-profesor:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 6px 16px rgba(0, 0, 0, 0.1);
+    border-color: #bbb;
+}
+
+.test-card-profesor.activa {
+    border-left: 4px solid #555;
+}
+
+.test-card-profesor.inactiva {
+    border-left: 4px solid #999;
+    opacity: 0.8;
+}
+
+.test-card-profesor.pendiente {
+    border-left: 4px solid #f59e0b;
+}
+
+
+.test-card-content-profesor {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 1.75rem;
+}
+
+.test-info-profesor {
+    flex: 1;
+    min-width: 0;
+}
+
+.test-title-profesor {
+    font-size: 1.2rem;
+    font-weight: 600;
+    color: #333;
+    margin: 0 0 0.3rem 0;
+    line-height: 1.3;
+}
+
+.test-course-profesor {
+    font-size: 0.9rem;
+    color: #666;
+    margin: 0;
+    font-weight: 500;
+}
+
+.test-details-profesor {
+    display: flex;
+    gap: 1.5rem;
+    flex-wrap: wrap;
+    margin-top: 1rem;
+}
+
+.test-actions-profesor {
+    display: flex;
+    flex-direction: column;
+    gap: 0.75rem;
+    flex-shrink: 0;
+    align-items: flex-end;
+}
+
+.btn-primary-test-profesor,
+.btn-secondary-test-profesor {
+    padding: 0.75rem 1.5rem;
+    border-radius: 8px;
+    font-size: 0.95rem;
+    font-weight: 500;
+    cursor: pointer;
+    transition: all 0.25s ease;
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    white-space: nowrap;
+}
+
+.btn-primary-test-profesor {
+    background: linear-gradient(135deg, #333, #444);
+    color: #ffffff;
+    border: none;
+}
+
+.btn-primary-test-profesor:hover {
+    background: linear-gradient(135deg, #444, #555);
+    transform: translateY(-1px);
+    box-shadow: 0 3px 10px rgba(0, 0, 0, 0.2);
+}
+
+.btn-secondary-test-profesor {
+    background: #f8f8f8;
+    border: 1.5px solid #ddd;
+    color: #555;
+}
+
+.btn-secondary-test-profesor:hover {
+    background: #ffffff;
+    border-color: #999;
+    transform: translateY(-1px);
+    box-shadow: 0 2px 6px rgba(0, 0, 0, 0.08);
+}
+
+.status-badge {
+    padding: 0.4rem 1rem;
+    border-radius: 20px;
+    font-size: 0.75rem;
+    font-weight: 700;
+    margin-bottom: 0.5rem;
+    text-transform: uppercase;
+}
+
+.status-badge.activa {
+    background-color: #f8f8f8;
+    color: #555;
+    border: 1px solid #ddd;
+}
+
+.status-badge.inactiva {
+    background-color: #f8f8f8;
+    color: #999;
+    border: 1px solid #e0e0e0;
+}
+
+.status-badge.pendiente {
+    background-color: #fffbeb;
+    color: #f59e0b;
+    border: 1px solid #fde68a;
+}
+
+/* Responsive (mantener la coherencia con EstudianteTest.css) */
+@media (max-width: 1024px) {
+    .test-card-content-profesor {
+        flex-wrap: wrap;
+    }
+
+    .test-actions-profesor {
+        width: 100%;
+        flex-direction: row;
+        justify-content: space-between;
+    }
+
+    .btn-primary-test-profesor,
+    .btn-secondary-test-profesor {
+        flex: 1;
+    }
+}

@@ -1,0 +1,38 @@
+services:
+  moodle:
+    image: jhardison/moodle:latest
+    container_name: contenedor-moodle
+    restart: always
+    environment:
+      MOODLE_URL: http://localhost:8081
+      MOODLE_ADMIN_USER: admin
+      MOODLE_ADMIN_PASSWORD: Admin@2024!
+      MOODLE_DB_TYPE: mysqli
+      MOODLE_DB_HOST: contenedor-mysql
+      MOODLE_DB_PORT: ${MYSQL_PORT:-3306}
+      MOODLE_DB_NAME: ${MOODLE_DB_NAME:-moodle}
+      MOODLE_DB_USER: ${MOODLE_DB_USER:-root}
+      MOODLE_DB_PASSWORD: ${MOODLE_DB_PASSWORD:-Sup3rS3cur3M00dleW0rdPr3ss2024!}
+      MOODLE_LANGUAGE: ${MOODLE_LANGUAGE:-es}
+      MOODLE_SITENAME: "${MOODLE_SITE_NAME:-Moodle LMS}"
+    # Acceso solo a través del proxy NGINX
+    expose:
+      - "80"
+    volumes:
+      - ${VOLUME_MOODLE_DATA:-vol_moodledata}:/var/www/moodledata
+    networks:
+      - net_mycs
+    healthcheck:
+      test: [ "CMD", "curl", "-f", "http://localhost/" ]
+      interval: 10s
+      timeout: 5s
+      retries: 3
+      start_period: 30s
+
+networks:
+  net_mycs:
+    external: true
+
+volumes:
+  vol_moodledata:
+    driver: local
