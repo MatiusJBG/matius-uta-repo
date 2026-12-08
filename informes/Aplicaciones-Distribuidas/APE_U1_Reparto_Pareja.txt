@@ -1,0 +1,215 @@
+================================================================================
+REPARTO DE TRABAJO EN PAREJA (2 PERSONAS)
+APE 1 - FUNDAMENTOS Y MODELOS BASICOS DE LOS SISTEMAS DISTRIBUIDOS
+================================================================================
+Asignatura : Aplicaciones Distribuidas
+Carrera    : Software  |  Nivel: Sexto  |  UOC: Unidad Profesional
+Docente    : Lic. Alex Javier Maigua Quinteros
+Modalidad  : Presencial (12 horas presenciales / 0 no presenciales)
+Documento  : AD_APE_U1.pdf (5 paginas) - Universidad Tecnica de Ambato
+Entrega    : UN UNICO DOCUMENTO PDF con formato institucional
+
+================================================================================
+1. QUE PIDE EL DOCUMENTO (RESUMEN VERIFICADO)
+================================================================================
+Objetivo: analizar principios, caracteristicas y modelos basicos de los sistemas
+distribuidos mediante la configuracion de un entorno virtualizado con varios
+nodos interconectados.
+
+Cinco bloques de instrucciones:
+  B1. Fundamentos de los sistemas distribuidos (teoria + cuadro comparativo)
+  B2. Identificacion de sistemas distribuidos (3 ejemplos reales + arquitecturas)
+  B3. Configuracion del entorno virtualizado (3 VMs: Nodo_01, Nodo_02, Nodo_03)
+  B4. Construccion de un sistema distribuido basico (1 servidor + 2 clientes + fallo)
+  B5. Modelos basicos (cliente-servidor vs punto a punto)
+
+Resultados esperados (VIII):
+  - Diferencia sistemas centralizados de distribuidos.
+  - Analiza modelos basicos mediante arquitecturas y componentes.
+  - Implementa un entorno virtualizado con nodos interconectados y verifica
+    la comunicacion de un sistema distribuido elemental.
+
+Habilidades blandas evaluadas (IX): liderazgo, trabajo en equipo,
+pensamiento critico  ->  el docente SI mira la evidencia de coordinacion.
+
+Entregable obligatorio:
+  -> Guia APE en UN SOLO PDF, formato institucional, con capturas de pantalla
+     y explicacion tecnica de cada actividad (lo exige la instruccion 4 y la
+     recomendacion XI).
+
+================================================================================
+2. QUE SE PUEDE HACER INDIVIDUALMENTE Y QUE OBLIGATORIAMENTE EN PAREJA
+================================================================================
+INDIVIDUAL (trabajo paralelo, sin dependencia entre si):
+  - B1 completo (investigacion, definiciones, cuadro comparativo).
+  - B2 completo (3 ejemplos, diagramas, modelo y comunicacion).
+  - B3 el armado de cada VM se puede repartir: cada uno instala/configura su(s)
+    nodo(s) y deja evidencia (capturas) con nombre propio.
+  - B4 redaccion de secciones tecnicas y documento de la guia.
+  - B5 comparacion conceptual, esquemas y fichas de hardware/software.
+  - Redaccion de conclusiones y recomendaciones (borrador individual).
+
+OBLIGATORIAMENTE EN PAREJA (no se puede simular):
+  - Definir el direccionamiento IP, el esquema de red y el servicio a usar
+    (decision unica del equipo; debe coincidir en las 3 VMs).
+  - Pruebas de conectividad y de solicitudes cliente -> servidor: se necesitan
+    las 3 VMs encendidas al mismo tiempo en la misma red.
+  - Prueba de indisponibilidad: apagar un nodo y medir el comportamiento
+    (uno apaga el nodo, el otro sigue ejecutando solicitudes y cronometra).
+  - Integracion y maquetacion del PDF unico (un solo documento, un solo indice).
+  - Revision final contra la rubrica y firma/portada de los 2 integrantes.
+
+================================================================================
+3. REPARTO - PERSONA A  y  PERSONA B
+================================================================================
+Criterio del reparto: cada bloque tiene UN DUEÑO con responsabilidad unica,
+y las pruebas + integracion son 50/50. Asi nadie se queda esperando al otro.
+
+--------------------------------------------------------------------------------
+PERSONA A - "Teoria y Arquitectura"  (dueño de B1 + B2 + B5 conceptual)
+--------------------------------------------------------------------------------
+A1. Investigar y redactar: sistema centralizado vs sistema distribuido.
+A2. Caracteristicas de un sistema distribuido.
+A3. Definir: nodo, proceso, recurso compartido, comunicacion, concurrencia y
+    escalabilidad.
+A4. Ventajas y limitaciones de los sistemas distribuidos.
+A5. ELABORAR EL CUADRO COMPARATIVO centralizado vs distribuido (tabla formal).
+A6. Seleccionar los 3 sistemas distribuidos reales y justificar la eleccion.
+    Sugerencia: 1 de streaming/nube, 1 de mensajeria o BD distribuida,
+    1 de e-commerce o microservicios.
+A7. Identificar componentes, nodos, servicios y recursos de cada sistema.
+A8. Representar graficamente la arquitectura general de los 3 ejemplos
+    (diagramas de bloques con flechas de comunicacion).
+A9. Determinar el modelo distribuido de cada ejemplo y explicar como se
+    comunican e intercambian informacion (protocolos: HTTP/REST, TCP, colas, etc.).
+A10. B5 conceptual: comparar cliente-servidor vs punto a punto (tabla),
+     esquemas de arquitectura de ambos modelos y explicacion de las
+     responsabilidades de cada nodo.
+A11. Redactar conclusiones y recomendaciones tecnicas del documento.
+
+ENTREGABLES DE PERSONA A (carpeta /01_Teoria_Arquitectura):
+  - APE_U1_B1_Fundamentos.docx
+  - APE_U1_B2_Tres_Sistemas.docx  (+ diagramas en PNG/PDF)
+  - APE_U1_B5_Comparacion_Modelos.docx
+  - Conclusiones_Recomendaciones.docx
+  - Bibliografia usada en formato APA (minimo los 3 libros de la guia).
+
+--------------------------------------------------------------------------------
+PERSONA B - "Infraestructura y Servicio"  (dueño de B3 + B4)
+--------------------------------------------------------------------------------
+B1. Definir con el equipo el esquema de red y el rango de IP privadas.
+B2. Crear/replicar las 3 maquinas virtuales (VirtualBox/VMware/Hyper-V).
+B3. Nombrar correctamente: Nodo_01, Nodo_02, Nodo_03.
+B4. Configurar red interna / adaptador puente segun indique el docente.
+B5. Asignar IPs fijas del rango definido + mascara + gateway (documentar tabla).
+B6. Verificar el arranque y estado de cada VM (nmap o ping a si mismas).
+B7. Comprobar conectividad entre nodos: ping, ip a / ipconfig, arp, traceroute.
+B8. Configurar Nodo_01 como SERVIDOR PRINCIPAL (servicio basico:
+    Apache/Nginx, servidor TCP en Python, API REST, contenedor Docker, etc.).
+B9. Configurar Nodo_02 y Nodo_03 como CLIENTES y publicar el servicio.
+B10. Implementar/desplegar el servicio basico consultable desde los clientes.
+B11. Ejecutar solicitudes cliente -> servidor y registrar la respuesta
+     (HTTP 200, tiempos, payload, logs del servidor).
+B12. PRUEBA DE FALLO: apagar un nodo (ej. Nodo_03 o el servidor) y analizar:
+     - Que pasa con las solicitudes en curso.
+     - Si hay reintentos/timeout/errores.
+     - Tolerancia a fallos y punto unico de fallo.
+B13. Capturar pantallas de TODO (comandos, IP, servicio, navegador, logs) y
+     organizarlas con pies de figura.
+B14. B5 practico: identificar el modelo cliente-servidor dentro del entorno,
+     documentar el hardware/software usado (hipervisor, SO invitado, RAM, CPU,
+     versiones) y las responsabilidades de cada nodo en la practica.
+
+ENTREGABLES DE PERSONA B (carpeta /02_Entorno_Servicio):
+  - APE_U1_B3_Entorno_Virtualizado.docx
+  - APE_U1_B4_Sistema_Distribuido.docx
+  - APE_U1_B5_Entorno_Hardware_Software.docx
+  - /capturas/  (nombradas: B3_ping_nodo01.png, B4_http_200.png, ...)
+  - Tabla_IPs_Nodos.csv o tabla en el documento (nombre, IP, rol, SO, servicio)
+
+--------------------------------------------------------------------------------
+TRABAJO CONJUNTO 50/50 (bloque de integracion y pruebas)
+--------------------------------------------------------------------------------
+J1. Reunion inicial (30 min): fijar IPs, servicio, herramientas, nombres de
+    archivos y fechas. Firmar el acuerdo de reparto de la seccion 3.
+J2. Pruebas cruzadas: Persona A valida los comandos del entorno de Persona B
+    desde SU maquina (verificacion por pares) y corrige lo que falle.
+J3. Prueba de indisponibilidad: Persona B apaga el nodo, Persona A ejecuta
+    solicitudes y cronometra el fallo (y viceversa en un segundo escenario).
+J4. Integracion del PDF unico: portada, indice, numeracion de figuras y tablas,
+    formato institucional, unificar estilo de letra y titulos.
+J5. Revision final contra los 5 bloques de instrucciones + resultados VIII.
+J6. Ensayo de la demostracion/exposicion (si el docente la pide) y subida
+    al aula virtual en un solo PDF.
+
+================================================================================
+4. MATRIZ DE RESPONSABILIDAD (R = responsable, C = colabora, - = no aplica)
+================================================================================
+Bloque / Tarea                              | Persona A | Persona B
+--------------------------------------------+-----------+-----------
+B1 Fundamentos + cuadro comparativo         |     R     |     C
+B2 Tres sistemas distribuidos + diagramas   |     R     |     C
+B3 Creacion y config. de las 3 VMs          |     C     |     R
+B3 Tabla de IPs y esquema de red            |     C     |     R
+B4 Servicio basico servidor + clientes      |     C     |     R
+B4 Pruebas de solicitudes y capturas        |     C     |     R
+B4 Prueba de nodo no disponible             |     R     |     R (50/50)
+B5 Modelos cliente-servidor vs P2P (teoria)|     R     |     C
+B5 Componentes HW/SW del entorno real       |     C     |     R
+Conclusiones, recomendaciones y bibliografia|     R     |     C
+Integracion y formato del PDF unico         |     R     |     R (50/50)
+Revision final y entrega                    |     R     |     R (50/50)
+
+Regla de oro: en cada tarea marcada C se revisa lo del otro antes de integrar;
+en las marcadas R (50/50) ninguna parte se entrega sin el visto bueno del otro.
+
+================================================================================
+5. CRONOGRAMA SUGERIDO (12 horas presenciales)
+================================================================================
+Sesion 1 (2 h) - CONJUNTA
+  Reunion de acuerdos, eleccion del hipervisor, rango de IPs y servicio.
+  Reparto firmado. Persona A ya puede arrancar B1 en paralelo.
+
+Sesion 2 (3 h) - PARALELA
+  Persona A: B1 completo (fundamentos + cuadro comparativo).
+  Persona B: creacion de las 3 VMs, nombres y verificacion individual.
+
+Sesion 3 (3 h) - CONJUNTA (critica)
+  Configuracion de red, IPs, ping entre nodos, montaje del servidor y clientes.
+  Primeras solicitudes exitosas. Capturas numeradas.
+
+Sesion 4 (2 h) - PARALELA
+  Persona A: B2 (3 sistemas + diagramas) y B5 conceptual.
+  Persona B: B4 (servicio, logs, pruebas de carga simple, HW/SW).
+
+Sesion 5 (2 h) - CONJUNTA
+  Prueba de fallo de nodo, integracion del PDF unico, revision contra rubrica
+  y entrega. Cierre de conclusiones en pareja.
+
+Ruta critica: la red y las IPs (Sesion 3) bloquean todo B4.
+Por eso B1/B2/B5 de Persona A se hacen ANTES y en paralelo, para no perder
+tiempo de laboratorio esperando la configuracion.
+
+================================================================================
+6. PENDIENTE DE CONFIRMAR CON EL DOCENTE (bloquea el inicio)
+================================================================================
+[ ] Rango de IP privadas exacto definido por el docente.
+[ ] Hipervisor permitido (VirtualBox / VMware / Hyper-V) y SO invitado.
+[ ] Si usa la maquina virtual proporcionada o se crea una nueva.
+[ ] Tipo de servicio basico esperado (web, API, sockets, contenedor).
+[ ] Fecha y canal de entrega del PDF unico y si habra demostracion en vivo.
+
+================================================================================
+7. CONVENCION DE TRABAJO EN PAREJA (evita el "yo no sabia")
+================================================================================
+- Repositorio/carpeta compartida con la estructura /01_Teoria_Arquitectura,
+  /02_Entorno_Servicio, /capturas y /entrega_final.
+- Capturas nombradas: bloque_tema_detalle.png (ej. B4_servidor_log_200.png).
+- Un solo responsable por archivo; el otro revisa y comenta, no reescribe.
+- Cierre diario de 5 min: que hice, que me bloqueo, que necesito del otro.
+- Toda afirmacion tecnica del documento debe tener evidencia (captura, log o
+  cita bibliografica).
+
+================================================================================
+FIN DEL DOCUMENTO DE REPARTO
+================================================================================

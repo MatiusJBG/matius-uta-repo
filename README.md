@@ -26,6 +26,7 @@ Este repositorio consolida todos los proyectos, prácticas de laboratorio, evalu
 | 12 | [`Realidad-Nacional/`](./Realidad-Nacional) | `infografia-python` (`build_infografia.py` + PDF) e informes LaTeX (`RN_APE_6`, `RN_APE_PDOT`). | Python, LaTeX |
 | 13 | [`Redes-de-Computadores/`](./Redes-de-Computadores) | Topologías en Cisco Packet Tracer (`APE3`, `APE6`, `Examen`, `PROYECTO`), programación de `Sockets` (TCP/UDP en Python), visualizador de protocolos (`Codigo`), `Consulta_Ciclo_de_vida_Software` y documentos/topologías `.pkt`. | Cisco Packet Tracer, Python (TCP/UDP Sockets) |
 | 14 | [`Sistemas-de-Soporte-a-Decisiones-SSD/`](./Sistemas-de-Soporte-a-Decisiones-SSD) | **Suite BI AdventureWorks** (`APE_SSIS_AdventureWorksDW`, `APE5_Tabular_AdventureWorksDW`, `APE6_PowerBI_AdventureWorksDW`, `powerbi`, `scripts`, `sql`), `trabajo-final` (DW Logística + DAX + Power BI), 8 soluciones SSIS/SSAS en `Soluciones-VS/`, scripts SQL e informes LaTeX (`SSD_APE_1..6`, `SSD_TRABAJO_1..2`, `SSD_PRUEBA_1..2`). | SQL Server 2025, SSIS, SSAS (Multidimensional & Tabular), Power BI (`.pbip`/DAX), Excel OLAP, C#, LaTeX |
+| 15 | [`informes/`](./informes) | Informes, guías APE, planes de pruebas, diapositivas y entregables académicos clasificados por materia (`Aplicaciones-Distribuidas`, `Base-de-Datos`, `Computacion-Orientada-a-Servicios-SOA`, `Gestion-de-Pruebas-e-Implantacion-GPIS`, `Interaccion-Humano-Computador-IHC`, `Metodologias-Agiles`, `Realidad-Nacional`, `Sistemas-de-Soporte-a-Decisiones-SSD`). | PDF, DOCX, XLSX, ODT/ODS, PBIX, Markdown |
 
 ---
 
