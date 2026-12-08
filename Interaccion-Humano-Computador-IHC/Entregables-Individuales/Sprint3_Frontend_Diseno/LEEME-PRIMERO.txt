@@ -1,0 +1,27 @@
+SPRINT 3 - DISENO Y FRONTEND (React)
+====================================
+
+QUE HAY EN ESTE ZIP
+- sprint-3-frontend-diseno.md  -> instrucciones completas y el codigo ya escrito y probado.
+
+COMO EMPEZAR (5 minutos)
+1. Crea una carpeta (por ejemplo "proyecto-hci") y copia ahi el archivo .md.
+2. En esa misma carpeta clona el repositorio:
+     git clone https://github.com/AdrianMora8/asistente-ia-usabilidad-hci.git
+   (Adrian ya te agrego como colaborador.)
+3. Abre la carpeta "asistente-ia-usabilidad-hci" en tu IA (Claude Code, Cursor, Copilot, etc.).
+4. Pega este mensaje a la IA y dejala trabajar:
+
+Actúa como desarrollador senior. Lee COMPLETO el archivo `../sprint-3-frontend-diseno.md` (está en la carpeta superior de este repositorio, fuera de él; nunca lo agregues a un commit) y ejecútalo de principio a fin sin hacerme preguntas: crea la rama del sprint, escribe cada archivo exactamente como se indica (no cambies ni una línea de código), ejecuta los comandos y las pruebas, y ve haciendo los commits del plan de la sección 4.1 a medida que avanzas (uno por parte, con el mensaje exacto de la tabla; ni un solo commit gigante al final, ni más commits de los indicados). Al terminar, sube la rama y abre UN solo Pull Request hacia `develop` con las líneas `Closes #n` de las Issues del sprint. NO hagas merge: lo revisa y fusiona Adrián. Si algo falla, corrígelo tú. No agregues líneas `Co-Authored-By` ni menciones de IA en los commits. Al terminar, muéstrame la lista de la sección 9 (Definition of Done) marcada con ✅ o ❌.
+
+5. Si tu IA no lee archivos de tu computador, pegale el contenido completo del .md.
+
+ORDEN: empiezas cuando Adrian te confirme que el Sprint 2 (backend) ya esta fusionado en "develop".
+Comprueba con:  git checkout develop && git pull origin develop && ls backend/src/ai/ai.controller.ts
+Cuando abras tu Pull Request avisa a Adrian; el Sprint 4 empieza cuando el lo fusione.
+No necesitas API key.
+
+COMO SE ENTREGA
+- Una sola rama (feature/sprint-3-frontend-diseno) con 12 commits pequenos (el .md trae la tabla exacta: seccion 4.1).
+- UN solo Pull Request hacia "develop" al terminar todo el sprint. NO hagas merge: Adrian lo revisa y lo fusiona.
+- Al fusionarse, las 6 Issues del sprint (F1 a F6) se cierran solas y pasan a Done en el tablero.

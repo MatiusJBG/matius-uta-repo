@@ -1,0 +1,70 @@
+INSTRUCCIONES PARA MATIAS — RONDA 2, TURNO 2
+=============================================================
+Lee primero ORDEN-GENERAL-RONDA2.txt (esta en este mismo zip) para
+ver el panorama completo.
+
+Repo: git@github.com:AdrianMora8/PruebaHCI.git
+Tu archivo en este zip: 05-metaforas-interfaz.md
+
+Espera a que CRISTIAN te avise "ya mergee Act.8" antes de empezar.
+
+El issue YA ESTA CREADO, no crees otro:
+  Issue #13 - "Act.5 - Metaforas de interfaz"
+  https://github.com/AdrianMora8/PruebaHCI/issues/13
+
+PASO 1 — Actualizar main
+------------------------------------------------
+git checkout main
+git pull
+
+PASO 2 — Verificar que informe/ tenga el trabajo anterior
+------------------------------------------------------
+ls informe/
+Deberias ver ahora tambien 08-recomendacion.md ademas de lo de la
+Ronda 1. Si no aparece, avisa antes de seguir.
+
+PASO 3 — Crear tu rama
+------------------------------------------------
+git checkout -b feature/act5-matias
+
+PASO 4 — Copiar SOLO tu archivo nuevo
+------------------------------------------------
+Copia "05-metaforas-interfaz.md" de este zip dentro de "informe/".
+No toques ningun otro archivo.
+
+PASO 5 — Agregar SOLO tu archivo (nunca "git add .")
+------------------------------------------------------
+git add informe/05-metaforas-interfaz.md
+git status
+(Solo esa linea en verde. Si aparece algo mas, DETENTE.)
+
+PASO 6 — Commit
+------------------------------------------------
+git commit -m "docs: agrega metaforas de interfaz (Act.5)
+
+Closes #13"
+
+PASO 7 — Subir tu rama
+------------------------------------------------
+git push -u origin feature/act5-matias
+
+PASO 8 — Abrir el Pull Request
+------------------------------------------------
+De "feature/act5-matias" hacia "main".
+Titulo: "Act.5 - Metaforas de interfaz"
+
+PASO 9 — Avisar a JULIO
+------------------------------------------------
+"Ya subi mi PR de Act.5, revisalo: <link del PR>"
+(Si Julio sigue sin conexion todavia, avisame a mi -Oscar- y vemos
+si otra persona comenta en su lugar por esta vez, sin cambiar quien
+queda como responsable de Act.4 despues.)
+
+PASO 10 — Esperar comentario y mergear
+------------------------------------------------
+Cuando Julio comente algo real, mergeas tu propio PR.
+
+PASO 11 — Avisar al grupo
+------------------------------------------------
+"Ya mergee Act.5, le toca a Julio con Act.4 (si ya esta
+disponible)"

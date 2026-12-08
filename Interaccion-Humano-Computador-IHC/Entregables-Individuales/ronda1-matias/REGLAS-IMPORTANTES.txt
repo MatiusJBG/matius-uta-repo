@@ -1,0 +1,59 @@
+REGLAS PARA NO SOBRESCRIBIR EL TRABAJO DE OTROS — LEER PRIMERO
+=================================================================
+
+Esto pasa cuando alguien reemplaza una carpeta completa en vez de
+agregar solo su archivo nuevo dentro de ella. Para que NO vuelva a
+pasar, sigue estas 4 reglas sin excepcion:
+
+REGLA 1 — Nunca uses estos comandos:
+   git add .
+   git add -A
+   git add --all
+   rm -rf informe
+   cp -r <tu-carpeta> informe
+Estos comandos pueden borrar o reemplazar archivos de tus
+companeros sin que te des cuenta. SIEMPRE usa "git add" seguido
+del nombre EXACTO de tu archivo, nunca de una carpeta completa.
+
+REGLA 2 — Nunca crees una carpeta nueva con tu nombre o con el
+nombre de la actividad (ej. NO "Acto1/", NO "Julio/"). El unico
+lugar donde se agrega contenido es la carpeta que ya existe:
+   informe/
+Tu unico archivo se copia DENTRO de esa carpeta, con el nombre
+exacto que se te indica. No se crean subcarpetas.
+
+REGLA 3 — Antes de copiar tu archivo, revisa que hiciste
+"git pull" de la version mas reciente de main, y verifica con:
+   ls informe/
+que los archivos de tus companeros que ya se subieron SIGUEN ahi.
+Si no aparecen, DETENTE y avisa antes de continuar (no sigas
+adelante "por si acaso").
+
+REGLA 4 — Despues de "git add", corre:
+   git status
+y verifica que la UNICA linea en verde (staged) sea tu propio
+archivo nuevo. Si ves ahi el nombre de un archivo de otra persona
+en rojo (modified/deleted), DETENTE — algo salio mal, no hagas
+commit todavia, avisa al grupo.
+
+-----------------------------------------------------------------
+ORDEN DE HOY — RONDA 1 (4 actividades, ya redactadas al 100%)
+-----------------------------------------------------------------
+1. JULIO    -> Act.1 (crea la carpeta informe/ por primera vez)
+2. MATIAS   -> Act.2 (informe/ ya existe con el archivo de Julio)
+3. CRISTIAN -> Act.3 (informe/ ya existe con 2 archivos)
+4. OSCAR    -> Act.7 (informe/ ya existe con 3 archivos)
+
+Cada quien espera a que el anterior avise "ya mergee" antes de
+empezar su propio turno, y hace "git checkout main && git pull"
+antes de crear su rama, para partir siempre de lo mas reciente.
+
+Revision cruzada de cada Pull Request (nadie mergea sin comentario
+real de otra persona):
+   Act.1 (Julio)    -> comenta MATIAS
+   Act.2 (Matias)   -> comenta CRISTIAN
+   Act.3 (Cristian) -> comenta OSCAR
+   Act.7 (Oscar)    -> comenta JULIO
+
+La Ronda 2 (Act.4, Act.5, Act.8, Act.6) se hace manana, con sus
+propias instrucciones que llegan por separado.

@@ -1,0 +1,18 @@
+APE6 Fase 1 - Tu parte: Hoja de observacion y SUS
+Issue: https://github.com/Sebasjach21/Ape6-IHC/issues/4
+
+Pasos:
+1. Clona o actualiza el repo:
+   git clone https://github.com/Sebasjach21/Ape6-IHC.git
+   cd Ape6-IHC
+2. Crea tu rama desde main:
+   git checkout main
+   git pull
+   git checkout -b aporte/matias-morales
+3. Copia el archivo "docs/hoja-observacion-sus.md" de este paquete dentro de la carpeta docs/ del repo (reemplaza el que ya existe).
+4. Revisa el contenido y ajusta si hace falta.
+5. Sube tu rama:
+   git add docs/hoja-observacion-sus.md
+   git commit -m "Agrega la hoja de observacion con el SUS"
+   git push -u origin aporte/matias-morales
+6. GitHub abre el pull request automaticamente y lo enlaza al issue #4. Espera la revision del equipo.

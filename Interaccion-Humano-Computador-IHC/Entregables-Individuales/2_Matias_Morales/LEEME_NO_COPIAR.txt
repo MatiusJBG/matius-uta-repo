@@ -1,0 +1,19 @@
+PAQUETE 2 de 3 - Matias Morales   (NO copiar este archivo al repo)
+
+Orden: primero se sube la rama cristian/f3-f4 (Cristian); luego el paquete 1 (Julio), el 2 (Matias) y el 3 (Oscar).
+
+1. git checkout main
+   git pull
+   git checkout -b matias/f3-f4
+2. Descomprime este zip y copia TODAS las carpetas que contiene a la raiz del repo (Ape6-IHC), aceptando reemplazar si ya existe un archivo.
+3. Abre tu archivo resultados/heuristica-*.md y la hoja de sesion que te toca: revisalos con el prototipo y ajusta lo que no estes de acuerdo antes de entregar.
+4. git add .
+   git commit -m "Fases 3 y 4: sesion P3, heuristica E3, consolidado, matriz y triangulacion"
+   git push -u origin matias/f3-f4
+5. Abre el Pull Request hacia main desde el enlace que muestra GitHub y llena la plantilla.
+Archivos incluidos:
+  - resultados/P3.md
+  - resultados/heuristica-matias.md
+  - resultados/heuristica-consolidado.md
+  - resultados/matriz-hallazgos.md
+  - resultados/triangulacion.md

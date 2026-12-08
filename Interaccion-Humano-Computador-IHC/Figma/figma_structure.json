@@ -1,0 +1,38 @@
+﻿{
+    "document":  {
+                     "id":  "0:0",
+                     "name":  "Document",
+                     "type":  "DOCUMENT",
+                     "scrollBehavior":  "SCROLLS",
+                     "children":  [
+                                      {
+                                          "id":  "0:1",
+                                          "name":  "Page 1",
+                                          "type":  "CANVAS",
+                                          "scrollBehavior":  "SCROLLS",
+                                          "children":  "   ",
+                                          "backgroundColor":  "@{r=0.11764705926179886; g=0.11764705926179886; b=0.11764705926179886; a=1.0}",
+                                          "prototypeStartNodeID":  null,
+                                          "flowStartingPoints":  "",
+                                          "prototypeDevice":  "@{type=NONE; rotation=NONE}"
+                                      }
+                                  ]
+                 },
+    "components":  {
+
+                   },
+    "componentSets":  {
+
+                      },
+    "schemaVersion":  0,
+    "styles":  {
+
+               },
+    "name":  "Prueba02",
+    "lastModified":  "2026-09-30T16:23:10Z",
+    "thumbnailUrl":  "https://s3-alpha.figma.com/thumbnails/12858e12-2a09-4515-92e1-34b55898277b?X-Amz-Algorithm=AWS4-HMAC-SHA256\u0026X-Amz-Credential=REDACTED_AWS_KEY%2F20260927%2Fus-west-2%2Fs3%2Faws4_request\u0026X-Amz-Date=20260927T120000Z\u0026X-Amz-Expires=604800\u0026X-Amz-SignedHeaders=host\u0026X-Amz-Signature=e68e274827f39316245407bc57f00ec27d3b46716e9d122bef521322a50c79bf",
+    "version":  "2405050806327604463",
+    "role":  "editor",
+    "editorType":  "figma",
+    "linkAccess":  "plan_edit"
+}

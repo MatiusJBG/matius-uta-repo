@@ -1,0 +1,86 @@
+INSTRUCCIONES PARA MATIAS — RONDA 1, TURNO 2
+=============================================================
+Lee primero REGLAS-IMPORTANTES.txt (esta en este mismo zip).
+
+Repo: git@github.com:AdrianMora8/PruebaHCI.git
+Tu archivo en este zip: 02-usuarios-necesidades.md
+
+IMPORTANTE: espera a que JULIO te avise "ya mergee Act.1" antes de
+empezar. Cuando empieces, la carpeta "informe/" YA EXISTE y ya
+tiene adentro el archivo de Julio (01-flujo-as-is.md). NO LO
+BORRES, NO LO TOQUES — solo vas a agregar tu propio archivo al
+lado del suyo.
+
+PASO 1 — Clonar el repo (si no lo tienes ya)
+------------------------------------------------
+git clone git@github.com:AdrianMora8/PruebaHCI.git
+cd PruebaHCI
+
+PASO 2 — Actualizar main
+------------------------------------------------
+git checkout main
+git pull
+
+PASO 3 — Verificar que el trabajo de Julio esta ahi
+------------------------------------------------------
+ls informe/
+Deberias ver: 01-flujo-as-is.md
+Si no aparece, DETENTE y avisa antes de seguir.
+
+PASO 4 — El issue YA ESTA CREADO, no crees otro
+------------------------------------------------------------
+Oscar ya creo tu issue en GitHub. Es este:
+
+  Issue #2 - "Act.2 - Matriz de usuarios y necesidades"
+  https://github.com/AdrianMora8/PruebaHCI/issues/2
+
+No crees un issue nuevo. Solo usa el numero 2 en el PASO 8
+(Closes #2).
+
+PASO 5 — Crear tu rama
+------------------------------------------------
+git checkout -b feature/act2-matias
+
+PASO 6 — Copiar SOLO tu archivo nuevo
+------------------------------------------------
+Copia "02-usuarios-necesidades.md" de este zip dentro de la
+carpeta "informe/" que ya existe (no crees otra, no reemplaces la
+que hay). No toques 01-flujo-as-is.md.
+
+Verifica que ahora informe/ tiene DOS archivos:
+  informe/01-flujo-as-is.md          (de Julio, no lo tocaste)
+  informe/02-usuarios-necesidades.md (el tuyo, nuevo)
+
+PASO 7 — Agregar SOLO tu archivo (nunca "git add .")
+------------------------------------------------------
+git add informe/02-usuarios-necesidades.md
+git status
+(Debe verse solo esa linea en verde, y NADA sobre el archivo de
+Julio. Si ves su archivo mencionado ahi, DETENTE.)
+
+PASO 8 — Commit
+------------------------------------------------
+git commit -m "docs: agrega matriz de usuarios y necesidades (Act.2)
+
+Closes #2"
+
+PASO 9 — Subir tu rama
+------------------------------------------------
+git push -u origin feature/act2-matias
+
+PASO 10 — Abrir el Pull Request
+------------------------------------------------
+De "feature/act2-matias" hacia "main".
+Titulo: "Act.2 - Usuarios y necesidades"
+
+PASO 11 — Avisar a CRISTIAN
+------------------------------------------------
+"Ya subi mi PR de Act.2, revisalo: <link del PR>"
+
+PASO 12 — Esperar comentario y mergear
+------------------------------------------------
+Cuando Cristian comente algo real, mergeas tu propio PR.
+
+PASO 13 — Avisar al grupo
+------------------------------------------------
+"Ya mergee Act.2, le toca a Cristian con Act.3"

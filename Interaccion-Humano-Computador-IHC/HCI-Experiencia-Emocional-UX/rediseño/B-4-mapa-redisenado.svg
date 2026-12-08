@@ -1,0 +1,155 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="1440" height="900" viewBox="0 0 1440 900" role="img" aria-labelledby="titulo descripcion">
+  <title id="titulo">Rediseño de la pantalla B-4: confirma tu dirección de entrega</title>
+  <desc id="descripcion">Pantalla de compra con un mapa cuyo único marcador de entrega coincide con Calle Inventada 123, una tarjeta de dirección, una opción para editar y un botón claro para confirmar e ir al pago.</desc>
+  <defs>
+    <clipPath id="recorte-mapa"><rect x="84" y="323" width="790" height="470" rx="18"/></clipPath>
+    <pattern id="parque" width="26" height="26" patternUnits="userSpaceOnUse">
+      <circle cx="6" cy="6" r="4" fill="#B8D9BD"/>
+      <circle cx="19" cy="18" r="4" fill="#B8D9BD"/>
+    </pattern>
+  </defs>
+
+  <!-- Fondo y cabecera -->
+  <rect width="1440" height="900" fill="#F7F9F8"/>
+  <rect width="1440" height="88" fill="#FFFFFF"/>
+  <path d="M0 87.5H1440" stroke="#E4EAE7"/>
+  <g id="marca" font-family="Arial, Helvetica, sans-serif">
+    <rect x="84" y="25" width="39" height="39" rx="11" fill="#116F5B"/>
+    <path d="M94 43H114M99 38L103 32L107 38M99 48L103 54L107 48" stroke="#FFFFFF" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"/>
+    <text x="137" y="48" font-size="23" font-weight="700" fill="#17362F">SuperOfertas</text>
+    <text x="308" y="48" font-size="13" font-weight="700" letter-spacing="1.7" fill="#5D746A">ECUADOR</text>
+  </g>
+  <g id="navegacion-cabecera" font-family="Arial, Helvetica, sans-serif" fill="#405C52" font-size="15">
+    <circle cx="1161" cy="44" r="12" fill="none" stroke="#638075" stroke-width="1.7"/>
+    <text x="1157" y="49" font-weight="700" font-size="15">?</text>
+    <text x="1182" y="49">Ayuda</text>
+    <circle cx="1281" cy="44" r="12" fill="none" stroke="#638075" stroke-width="1.7"/>
+    <circle cx="1281" cy="40" r="3" fill="none" stroke="#638075" stroke-width="1.5"/>
+    <path d="M1274 51C1276 46 1286 46 1288 51" fill="none" stroke="#638075" stroke-width="1.5" stroke-linecap="round"/>
+    <text x="1302" y="49">Mi cuenta</text>
+  </g>
+
+  <!-- Progreso de la compra -->
+  <g id="progreso" font-family="Arial, Helvetica, sans-serif">
+    <path d="M139 143H361M420 143H642M701 143H923M982 143H1204" stroke="#D6E2DC" stroke-width="3"/>
+    <path d="M139 143H361M420 143H642M701 143H923" stroke="#116F5B" stroke-width="3"/>
+    <g fill="#116F5B">
+      <circle cx="114" cy="143" r="20"/><circle cx="395" cy="143" r="20"/><circle cx="676" cy="143" r="20"/>
+    </g>
+    <circle cx="957" cy="143" r="22" fill="#FFFFFF" stroke="#116F5B" stroke-width="3"/>
+    <circle cx="1238" cy="143" r="20" fill="#FFFFFF" stroke="#C7D5CE" stroke-width="2"/>
+    <g fill="#FFFFFF" stroke="#FFFFFF" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M107 143L112 148L121 138" fill="none"/>
+      <path d="M388 143L393 148L402 138" fill="none"/>
+      <path d="M669 143L674 148L683 138" fill="none"/>
+    </g>
+    <text x="951" y="150" font-size="19" font-weight="700" fill="#116F5B">4</text>
+    <text x="1232" y="150" font-size="17" font-weight="700" fill="#779087">5</text>
+    <g font-size="14" text-anchor="middle" fill="#596F65">
+      <text x="114" y="186">Carrito</text>
+      <text x="395" y="186">Domicilio</text>
+      <text x="676" y="186">Quién recibe</text>
+      <text x="957" y="186" font-weight="700" fill="#116F5B">Revisar dirección</text>
+      <text x="1238" y="186">Pagar</text>
+    </g>
+  </g>
+
+  <!-- Introducción -->
+  <g id="introduccion" font-family="Arial, Helvetica, sans-serif">
+    <text x="84" y="254" font-size="32" font-weight="700" fill="#17362F">Confirma tu dirección de entrega</text>
+    <text x="84" y="287" font-size="17" fill="#5A7167">Comprueba el punto del mapa antes de continuar al pago.</text>
+    <rect x="1230" y="231" width="126" height="34" rx="17" fill="#E7F4ED"/>
+    <text x="1251" y="253" font-size="14" font-weight="700" fill="#116F5B">Paso 4 de 5</text>
+  </g>
+
+  <!-- Mapa vectorial: las calles y la única ubicación de entrega -->
+  <g id="mapa">
+    <rect x="84" y="323" width="790" height="470" rx="18" fill="#FFFFFF" stroke="#DDE7E1" stroke-width="2"/>
+    <g clip-path="url(#recorte-mapa)">
+      <rect x="84" y="323" width="790" height="470" fill="#EAF0EA"/>
+      <rect x="104" y="343" width="204" height="116" rx="7" fill="#E2E8DB"/>
+      <rect x="328" y="343" width="200" height="116" rx="7" fill="#DFE7D9"/>
+      <rect x="548" y="343" width="152" height="116" rx="7" fill="#DBE8D8"/>
+      <rect x="720" y="343" width="144" height="116" rx="7" fill="#E3E9DD"/>
+      <rect x="104" y="479" width="204" height="163" rx="7" fill="#E2E8DB"/>
+      <rect x="328" y="479" width="200" height="163" rx="7" fill="#E4E9DA"/>
+      <rect x="548" y="479" width="152" height="163" rx="7" fill="url(#parque)"/>
+      <rect x="720" y="479" width="144" height="163" rx="7" fill="#E0E7DC"/>
+      <rect x="104" y="662" width="204" height="111" rx="7" fill="#DFE7DA"/>
+      <rect x="328" y="662" width="200" height="111" rx="7" fill="#E2E8DB"/>
+      <rect x="548" y="662" width="152" height="111" rx="7" fill="#DFE8D8"/>
+      <rect x="720" y="662" width="144" height="111" rx="7" fill="#E3E9DC"/>
+      <!-- Avenidas y calles -->
+      <path d="M318 323V793M538 323V793M710 323V793M84 469H874M84 652H874" stroke="#FFFFFF" stroke-width="20"/>
+      <path d="M318 323V793M538 323V793M710 323V793M84 469H874M84 652H874" stroke="#D9E2D9" stroke-width="1"/>
+      <!-- Bloques de edificio -->
+      <g fill="#CAD8C9" opacity="0.8">
+        <rect x="123" y="360" width="70" height="31" rx="3"/><rect x="203" y="360" width="83" height="31" rx="3"/>
+        <rect x="123" y="401" width="163" height="40" rx="3"/>
+        <rect x="348" y="359" width="161" height="82" rx="3"/>
+        <rect x="735" y="360" width="108" height="80" rx="3"/>
+        <rect x="124" y="496" width="164" height="60" rx="3"/>
+        <rect x="124" y="567" width="164" height="56" rx="3"/>
+        <rect x="348" y="500" width="160" height="59" rx="3"/>
+        <rect x="348" y="574" width="160" height="49" rx="3"/>
+        <rect x="736" y="500" width="106" height="123" rx="3"/>
+        <rect x="123" y="680" width="164" height="72" rx="3"/>
+        <rect x="348" y="680" width="160" height="72" rx="3"/>
+        <rect x="735" y="680" width="108" height="72" rx="3"/>
+      </g>
+      <g font-family="Arial, Helvetica, sans-serif" font-size="14" fill="#6B8175">
+        <text x="139" y="420">Barrio Ejemplo</text>
+        <text x="574" y="569">Parque del barrio</text>
+        <text x="427" y="461">Av. Imaginaria</text>
+        <text x="369" y="647">Calle Inventada</text>
+      </g>
+      <!-- El marcador se apoya en la calle indicada -->
+      <circle cx="453" cy="622" r="36" fill="#116F5B" opacity="0.12"/>
+      <path d="M453 574C434 574 420 589 420 607C420 633 453 659 453 659C453 659 486 633 486 607C486 589 472 574 453 574Z" fill="#116F5B" stroke="#FFFFFF" stroke-width="5"/>
+      <circle cx="453" cy="607" r="11" fill="#FFFFFF"/>
+      <rect x="486" y="566" width="309" height="54" rx="13" fill="#17362F"/>
+      <path d="M486 593L476 601L486 606Z" fill="#17362F"/>
+      <text x="503" y="589" font-family="Arial, Helvetica, sans-serif" font-size="12" font-weight="700" letter-spacing="0.6" fill="#C7EADC">PUNTO DE ENTREGA</text>
+      <text x="503" y="608" font-family="Arial, Helvetica, sans-serif" font-size="16" font-weight="700" fill="#FFFFFF">Calle Inventada 123</text>
+      <!-- Controles visuales del mapa -->
+      <rect x="104" y="507" width="42" height="86" rx="11" fill="#FFFFFF" stroke="#D8E3DC"/>
+      <path d="M105 550H145" stroke="#D8E3DC"/>
+      <path d="M118 529H132M125 522V536M119 572H131" stroke="#46665A" stroke-width="2" stroke-linecap="round"/>
+      <rect x="104" y="747" width="108" height="29" rx="8" fill="#FFFFFF" opacity="0.93"/>
+      <text x="115" y="766" font-family="Arial, Helvetica, sans-serif" font-size="12" fill="#526C61">Mapa ilustrativo</text>
+    </g>
+  </g>
+
+  <!-- Tarjeta de revisión y acciones -->
+  <g id="tarjeta-direccion" font-family="Arial, Helvetica, sans-serif">
+    <rect x="910" y="323" width="446" height="470" rx="18" fill="#FFFFFF" stroke="#DDE7E1" stroke-width="2"/>
+    <circle cx="953" cy="368" r="18" fill="#E7F4ED"/>
+    <path d="M953 355C946 355 941 360 941 367C941 377 953 385 953 385C953 385 965 377 965 367C965 360 960 355 953 355Z" fill="none" stroke="#116F5B" stroke-width="2"/>
+    <circle cx="953" cy="367" r="4" fill="none" stroke="#116F5B" stroke-width="2"/>
+    <text x="982" y="374" font-size="19" font-weight="700" fill="#17362F">Dirección de entrega</text>
+    <path d="M936 401H1330" stroke="#E9EFEB"/>
+    <text x="936" y="434" font-size="13" font-weight="700" letter-spacing="1" fill="#60776C">ENTREGAR EN</text>
+    <text x="936" y="474" font-size="24" font-weight="700" fill="#17362F">Calle Inventada 123</text>
+    <text x="936" y="503" font-size="17" fill="#4D685C">Barrio Ejemplo</text>
+    <text x="936" y="529" font-size="15" fill="#60776C">Ciudad Demo, Provincia Demo</text>
+    <rect x="936" y="553" width="394" height="54" rx="10" fill="#EAF5EE"/>
+    <circle cx="957" cy="580" r="10" fill="#16805B"/>
+    <path d="M952 580L956 584L962 577" fill="none" stroke="#FFFFFF" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+    <text x="976" y="577" font-size="13" font-weight="700" fill="#175A43">Ubicación señalada en el mapa</text>
+    <text x="976" y="594" font-size="12" fill="#3B705A">Revisa el marcador antes de confirmar.</text>
+    <rect x="936" y="625" width="394" height="53" rx="11" fill="#FFFFFF" stroke="#8DAFA0" stroke-width="1.7"/>
+    <path d="M1052 653L1058 647L1063 652L1057 658L1051 659Z" fill="none" stroke="#116F5B" stroke-width="1.8" stroke-linejoin="round"/>
+    <text x="1074" y="658" font-size="16" font-weight="700" fill="#116F5B">Editar dirección</text>
+    <rect x="936" y="691" width="394" height="58" rx="11" fill="#116F5B"/>
+    <text x="967" y="727" font-size="17" font-weight="700" fill="#FFFFFF">Confirmar dirección e ir al pago</text>
+    <path d="M1302 720L1309 727L1302 734" fill="none" stroke="#FFFFFF" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
+    <text x="936" y="774" font-size="13" fill="#61786C">¿No es el lugar correcto? Edita la dirección primero.</text>
+  </g>
+
+  <!-- Retorno al paso anterior y pie informativo -->
+  <g id="pie" font-family="Arial, Helvetica, sans-serif">
+    <path d="M85 842L78 849L85 856" fill="none" stroke="#116F5B" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+    <text x="100" y="855" font-size="15" font-weight="700" fill="#116F5B">Volver a quien recibe</text>
+    <text x="1356" y="855" font-size="13" text-anchor="end" fill="#6F8379">SuperOfertas Ecuador</text>
+  </g>
+</svg>

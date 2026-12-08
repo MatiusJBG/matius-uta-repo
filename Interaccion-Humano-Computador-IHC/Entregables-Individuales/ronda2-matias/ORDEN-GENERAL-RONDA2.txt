@@ -1,0 +1,128 @@
+ORDEN GENERAL — RONDA 2 (Prueba GABO'S, evidencia GitHub)
+=============================================================
+Repo: https://github.com/AdrianMora8/PruebaHCI
+
+IMPORTANTE: Julio no esta disponible por ahora, asi que el orden
+de esta ronda cambio. Va: Cristian -> Matias -> Julio -> Oscar
+(Oscar sigue quedando al final, como en la Ronda 1).
+
+Reparto de esta ronda:
+  Cristian -> Act.8 (Recomendacion final)
+  Matias   -> Act.5 (Metaforas de interfaz)
+  Julio    -> Act.4 (Indicadores de eficiencia)
+  Oscar    -> Act.6 (Prototipo en Figma)
+
+Los issues YA ESTAN CREADOS en GitHub (Oscar los creo, asignados a
+cada quien). Nadie tiene que crear su propio issue esta vez:
+  Issue #12 - "Act.8 - Recomendacion final justificada"   -> Cristian
+  Issue #13 - "Act.5 - Metaforas de interfaz"              -> Matias
+  Issue #14 - "Act.4 - Indicadores de eficiencia por operacion" -> Julio
+  Issue #15 - "Act.6 - Prototipo navegable en Figma"       -> Oscar
+
+Revision cruzada de cada Pull Request (nadie mergea sin comentario
+real de otra persona):
+  Act.8 (Cristian) -> comenta MATIAS
+  Act.5 (Matias)   -> comenta JULIO
+  Act.4 (Julio)    -> comenta OSCAR
+  Act.6 (Oscar)    -> comenta CRISTIAN
+
+Se trabaja EN ORDEN, uno a la vez. Antes de cada turno:
+git checkout main && git pull
+
+----------------------------------------------------------------
+TURNO 1 — CRISTIAN — Actividad 8 (issue #12)
+----------------------------------------------------------------
+1. git checkout main && git pull
+2. git checkout -b feature/act8-cristian
+3. Copiar informe/08-recomendacion.md al repo
+4. git add informe/08-recomendacion.md
+5. git commit -m "docs: agrega recomendacion final justificada (Act.8)
+
+Closes #12"
+6. git push -u origin feature/act8-cristian
+7. Abrir PR "Act.8 - Recomendacion final" hacia main
+8. Avisar a MATIAS: "Ya subi mi PR de Act.8, revisalo"
+9. MATIAS comenta con una observacion real (no un "ok")
+10. Cristian mergea el PR despues del comentario
+11. Avisar al grupo: "Ya mergee Act.8"
+
+----------------------------------------------------------------
+TURNO 2 — MATIAS — Actividad 5 (issue #13)
+----------------------------------------------------------------
+1. git checkout main && git pull
+2. git checkout -b feature/act5-matias
+3. Copiar informe/05-metaforas-interfaz.md al repo
+4. git add informe/05-metaforas-interfaz.md
+5. git commit -m "docs: agrega metaforas de interfaz (Act.5)
+
+Closes #13"
+6. git push -u origin feature/act5-matias
+7. Abrir PR "Act.5 - Metaforas de interfaz" hacia main
+8. Avisar a JULIO: "Ya subi mi PR de Act.5, revisalo" (si Julio
+   sigue sin conexion, puede revisar mas tarde o pide a otro que
+   comente en su lugar y avisame para ajustar)
+9. JULIO comenta con una observacion real
+10. Matias mergea el PR despues del comentario
+11. Avisar al grupo: "Ya mergee Act.5"
+
+----------------------------------------------------------------
+TURNO 3 — JULIO — Actividad 4 (issue #14)
+----------------------------------------------------------------
+1. git checkout main && git pull
+2. git checkout -b feature/act4-julio
+3. Copiar informe/04-indicadores-eficiencia.md al repo
+4. git add informe/04-indicadores-eficiencia.md
+5. git commit -m "docs: agrega indicadores de eficiencia por operacion (Act.4)
+
+Closes #14"
+6. git push -u origin feature/act4-julio
+7. Abrir PR "Act.4 - Indicadores de eficiencia" hacia main
+8. Avisar a OSCAR: "Ya subi mi PR de Act.4, revisalo"
+9. OSCAR comenta con una observacion real
+10. Julio mergea el PR despues del comentario
+11. Avisar al grupo: "Ya mergee Act.4"
+
+----------------------------------------------------------------
+TURNO 4 — OSCAR — Actividad 6 (issue #15)
+----------------------------------------------------------------
+1. git checkout main && git pull
+2. git checkout -b feature/act6-oscar
+3. Verificar que informe/06-prototipo.md tenga el link real del
+   prototipo pegado en "Enlace del prototipo" (no dejar el
+   placeholder)
+4. Copiar informe/06-prototipo.md al repo
+5. git add informe/06-prototipo.md
+6. git commit -m "docs: agrega prototipo navegable en Figma (Act.6)
+
+Closes #15"
+7. git push -u origin feature/act6-oscar
+8. Abrir PR "Act.6 - Prototipo en Figma" hacia main
+9. Avisar a CRISTIAN: "Ya subi mi PR de Act.6, revisalo"
+10. CRISTIAN comenta con una observacion real
+11. Oscar mergea el PR despues del comentario
+12. Avisar al grupo: "Ya mergee Act.6 — Ronda 2 completa, main
+    tiene las 8 actividades minimas"
+
+----------------------------------------------------------------
+CIERRE
+----------------------------------------------------------------
+- Verificar que los issues #12-#15 esten cerrados y las 8
+  actividades completas esten en main dentro de informe/.
+- Redactar entre todos la reflexion grupal (100-150 palabras).
+- Avisar a Oscar/Claude para armar la tabla de trazabilidad final
+  y el PDF "Evidencia_GitHub_Grupo.pdf".
+
+Resultado final por persona en esta ronda:
+  Cristian -> issue cerrado (#12), 1 commit, 1 PR, 1 comentario
+              hecho (en el PR de Oscar, Act.6)
+  Matias   -> issue cerrado (#13), 1 commit, 1 PR, 1 comentario
+              hecho (en el PR de Cristian, Act.8)
+  Julio    -> issue cerrado (#14), 1 commit, 1 PR, 1 comentario
+              hecho (en el PR de Matias, Act.5)
+  Oscar    -> issue cerrado (#15), 1 commit, 1 PR, 1 comentario
+              hecho (en el PR de Julio, Act.4), ademas de haber
+              creado y asignado los 4 issues de esta ronda
+
+Nota: sumado a la Ronda 1, cada integrante termina con 2 issues
+cerrados y 2 commits propios en total, cumpliendo el minimo de la
+rubrica.
