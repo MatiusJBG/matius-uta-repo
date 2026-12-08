@@ -1,0 +1,668 @@
+\documentclass{article}
+
+% Language setting
+\usepackage{booktabs} 
+\usepackage[spanish,es-tabla,es-noshorthands]{babel}
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern} % Fuentes escalables (evita la generación de fuentes PK)
+
+% Page layout
+\usepackage[letterpaper,top=2cm,bottom=5cm,left=3cm,right=3cm,marginparwidth=1.75cm]{geometry}
+
+% Packages
+\usepackage{longtable}
+\usepackage{amsmath, amssymb}
+\usepackage{graphicx}
+\usepackage{xcolor}
+\usepackage{tabularx}
+\usepackage{float}
+\usepackage{tikz}
+\usetikzlibrary{positioning, arrows.meta, shapes.geometric, calc, babel}
+\usepackage[colorlinks=true, allcolors=blue]{hyperref}
+\usepackage{fancyhdr}
+\usepackage{lipsum}
+\usepackage{multicol}
+\usepackage{pifont} % Para símbolos
+\usepackage{enumitem} % Mejoras en listas
+\usepackage[backend=biber,style=ieee]{biblatex} % Formato IEEE
+\addbibresource{referencias.bib}
+\usepackage{listings} % Listados de código para los anexos
+
+% Estilo de los listados de código (scripts SQL)
+\lstdefinestyle{sqlstyle}{
+    language=SQL,
+    basicstyle=\ttfamily\scriptsize,
+    breaklines=true,
+    breakatwhitespace=false,
+    columns=fullflexible,
+    keepspaces=true,
+    frame=single,
+    framesep=3pt,
+    numbers=left,
+    numberstyle=\tiny,
+    numbersep=7pt,
+    keywordstyle=\bfseries\color{blue!70!black},
+    commentstyle=\itshape\color{green!45!black},
+    stringstyle=\color{red!60!black},
+    showstringspaces=false,
+    captionpos=b,
+    xleftmargin=1.6em,
+    extendedchars=true,
+    inputencoding=utf8,
+    literate={á}{{\'a}}1 {é}{{\'e}}1 {í}{{\'i}}1 {ó}{{\'o}}1 {ú}{{\'u}}1
+             {Á}{{\'A}}1 {É}{{\'E}}1 {Í}{{\'I}}1 {Ó}{{\'O}}1 {Ú}{{\'U}}1
+             {ñ}{{\~n}}1 {Ñ}{{\~N}}1 {¿}{{?`}}1 {¡}{{!`}}1
+}
+\lstset{style=sqlstyle}
+
+% Espaciado entre párrafos (equivalente al paquete parskip)
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{0.6em plus 0.1em minus 0.1em}
+
+% Definición de símbolos personalizados
+\newcommand{\checkedbox}{\ding{51}} % símbolo de check
+\newcommand{\squarebox}{\ding{113}} % símbolo de cuadrado vacío
+
+% Encabezado
+\pagestyle{fancy}
+\fancyhf{}
+\setlength{\headheight}{70pt}
+
+\fancyhead[C]{%
+    \begin{minipage}[c]{2.0cm}
+        \centering
+        \includegraphics[width=2.0cm]{imagenes/uta.png}
+    \end{minipage}%
+    \hfill
+    \begin{minipage}[c]{8cm} 
+        \centering
+        \small {\textbf{UNIVERSIDAD TÉCNICA DE AMBATO}} \\[0.1cm]
+        \scriptsize \textit{FACULTAD DE INGENIERÍA EN SISTEMAS ELECTRÓNICA E INDUSTRIAL} \\[0.1cm]
+        \scriptsize \textbf{CARRERA SOFTWARE - APLICACIONES DISTRIBUIDAS} \\[0.1cm]
+        \scriptsize \textbf{CICLO ACADÉMICO: JULIO 2026 - DICIEMBRE 2026}
+    \end{minipage}%
+    \hfill
+    \begin{minipage}[c]{2.0cm}
+        \centering
+        \includegraphics[width=2.0cm]{imagenes/fisei.png}
+    \end{minipage}%
+}
+
+\begin{document}
+
+% =====================================================================
+% INFORME DE GUÍA PRÁCTICA (APE) - APLICACIONES DISTRIBUIDAS
+% APE 1. Fundamentos y modelos básicos de los sistemas distribuidos
+% Datos tomados de: AD_APE_U1-2.pdf
+% =====================================================================
+
+\begin{center}
+    {\large \textbf{\underline{INFORME DE GUÍA PRÁCTICA}}}\\
+\end{center}
+
+\section{PORTADA}
+\begin{flushleft}
+\begin{tabularx}{\textwidth}{@{} l X @{}}
+    \textbf{Tema:} & APE 1. Fundamentos y modelos básicos de los sistemas distribuidos\\
+    \textbf{Unidad de Organización Curricular:} & Unidad Profesional\\
+    \textbf{Nivel y Paralelo:} & Sexto\\
+    \textbf{Alumnos participantes:} & Ango Andrango Cristian Alonso\\
+     & Morales Aigaje Matias Benjamin\\
+    \textbf{Asignatura:} & Aplicaciones Distribuidas\\
+    \textbf{Docente:} & Lic. Alex Javier Maigua Quinteros \\
+\end{tabularx}
+\end{flushleft}
+
+\section{INFORME DE GUÍA PRÁCTICA}
+
+\subsection{Objetivos}
+\subsubsection{General}
+Analizar los principios, características y modelos básicos de los sistemas distribuidos mediante la configuración de un entorno virtualizado compuesto por varios nodos interconectados.
+
+\subsubsection{Específicos}
+\begin{itemize}
+    \item Investigar los conceptos de sistema centralizado y sistema distribuido, así como sus características, nodos, procesos, recursos compartidos, mecanismos de comunicación, concurrencia y escalabilidad, elaborando un cuadro comparativo entre ambos enfoques.
+    \item Identificar los componentes, nodos, servicios y recursos de tres plataformas distribuidas actuales, representando gráficamente su arquitectura general y determinando el modelo distribuido y la forma en que sus componentes se comunican.
+    \item Configurar un entorno virtualizado con tres nodos interconectados (Nodo\_01, Nodo\_02 y Nodo\_03) dentro de una misma red, verificando su conectividad, el intercambio de información y el comportamiento del sistema ante la indisponibilidad de un nodo.
+\end{itemize}
+
+\subsection{Modalidad}
+Presencial.
+
+\subsection{Tiempo de duración}
+\textbf{Presenciales: } 12 horas\\
+
+\textbf{No presenciales: } 0 horas
+
+\subsection{Instrucciones}
+\begin{enumerate}
+    \item \textbf{Fundamentos de los sistemas distribuidos}
+    \begin{itemize}
+        \item Investigar los conceptos de sistema centralizado y sistema distribuido.
+        \item Identificar las principales características de un sistema distribuido.
+        \item Describir los conceptos de nodo, proceso, recurso compartido, comunicación, concurrencia y escalabilidad.
+        \item Analizar las ventajas y limitaciones de los sistemas distribuidos.
+        \item Elaborar un cuadro comparativo entre sistemas centralizados y distribuidos.
+    \end{itemize}
+
+    \item \textbf{Identificación de sistemas distribuidos}
+    \begin{itemize}
+        \item Seleccionar tres aplicaciones o plataformas distribuidas utilizadas actualmente.
+        \item Identificar los componentes, nodos, servicios y recursos que intervienen en cada sistema.
+        \item Representar gráficamente la arquitectura general de cada ejemplo.
+        \item Determinar el modelo distribuido utilizado.
+        \item Explicar la forma en que los componentes se comunican e intercambian información.
+    \end{itemize}
+
+    \item \textbf{Configuración del entorno virtualizado}
+    \begin{itemize}
+        \item Utilizar la máquina virtual proporcionada por el docente o crear una nueva.
+        \item Crear o replicar tres máquinas virtuales.
+        \item Asignar los nombres Nodo\_01, Nodo\_02 y Nodo\_03.
+        \item Configurar las máquinas virtuales dentro de una misma red.
+        \item Asignar direcciones IP del rango privado definido por el docente.
+        \item Verificar el funcionamiento de cada máquina virtual.
+        \item Comprobar la conectividad entre los nodos mediante comandos de red.
+    \end{itemize}
+
+    \item \textbf{Construcción de un sistema distribuido básico}
+    \begin{itemize}
+        \item Configurar el Nodo\_01 como servidor principal.
+        \item Configurar los nodos Nodo\_02 y Nodo\_03 como clientes.
+        \item Implementar un servicio básico que pueda ser consultado desde los nodos clientes.
+        \item Realizar solicitudes desde los clientes hacia el servidor.
+        \item Comprobar la comunicación y el intercambio de información entre los nodos.
+        \item Analizar el comportamiento del sistema cuando uno de los nodos deja de estar disponible.
+        \item Documentar las pruebas realizadas mediante capturas de pantalla.
+    \end{itemize}
+
+    \item \textbf{Modelos básicos de sistemas distribuidos}
+    \begin{itemize}
+        \item Identificar el modelo cliente-servidor dentro del entorno configurado.
+        \item Analizar conceptualmente el modelo punto a punto.
+        \item Comparar los modelos cliente-servidor y punto a punto.
+        \item Elaborar un esquema de arquitectura para cada modelo.
+        \item Identificar los componentes de hardware y software utilizados.
+        \item Explicar las responsabilidades de cada nodo dentro del sistema.
+    \end{itemize}
+\end{enumerate}
+
+\subsection{Listado de equipos, materiales y recursos}
+\textbf{Listado de equipos y materiales generales empleados en la guía práctica:}
+\begin{itemize}
+    \item Computador con software de virtualización (VirtualBox o VMware) para la creación de los nodos virtuales.
+    \item Internet.
+    \item Bases de datos disponibles en la biblioteca virtual de la Universidad.
+    \item Bibliografía de la asignatura.
+    \item Material disponible en el aula virtual de la asignatura.
+\end{itemize}
+
+\textbf{TAC (Tecnologías para el Aprendizaje y Conocimiento) empleados en la guía práctica:}
+\begin{itemize}
+    \item[\checkedbox] Plataformas educativas
+    \item[\squarebox] Simuladores y laboratorios virtuales
+    \item[\squarebox] Aplicaciones educativas
+    \item[\squarebox] Recursos audiovisuales
+    \item[\squarebox] Gamificación
+    \item[\checkedbox] Inteligencia Artificial
+    \item Otros (Especifique): \underline{TAC y aula virtual de la asignatura}
+\end{itemize}
+
+\subsection{Actividades por desarrollar}
+
+% ---------------------------------------------------------------------
+% Desarrollo de la práctica: Fundamentos y modelos básicos de los
+% sistemas distribuidos
+% ---------------------------------------------------------------------
+
+\subsubsection{Sistema Centralizado vs Sistema Distribuido}
+
+El diseño de la arquitectura de sistemas define cómo se procesa, gestiona y almacena la información. Un sistema centralizado es aquel en el que todos los recursos, el procesamiento y la lógica de negocio se concentran en un único nodo principal (un servidor o mainframe). Los terminales o clientes dependen exclusivamente de este núcleo central para operar, actuando en su mayoría como meras interfaces de acceso \cite{tanenbaum}. 
+
+En contraste, un sistema distribuido consiste en un conjunto de computadoras autónomas (nodos) interconectadas a través de una red. Estos equipos colaboran e intercambian mensajes para lograr un objetivo común, pero desde la perspectiva del usuario final, se presentan como un sistema único e integrado. En este modelo, la lógica, la carga de procesamiento y los datos se reparten a lo largo de toda la infraestructura \cite{coulouris}.
+
+\subsubsection{Características de un sistema distribuido}
+
+\begin{itemize}
+    \item \textbf{Transparencia:} El sistema oculta su complejidad física y la distribución de sus componentes, haciendo que el usuario perciba un único recurso lógico (transparencia de acceso, de ubicación, de migración y de fallos) \cite{tanenbaum}.
+    \item \textbf{Tolerancia a fallos:} Posee la capacidad estructural de continuar operando de forma ininterrumpida incluso si uno o más nodos de la red sufren una avería o desconexión.
+    \item \textbf{Escalabilidad:} Permite agregar o retirar nodos dinámicamente para absorber incrementos de carga, sin interrumpir el funcionamiento general ni requerir reestructuraciones masivas.
+    \item \textbf{Concurrencia:} Múltiples procesos y usuarios pueden interactuar con los recursos compartidos del sistema de manera simultánea sin colisiones destructivas \cite{coulouris}.
+    \item \textbf{Apertura (Openness):} Está diseñado bajo protocolos e interfaces estandarizadas que facilitan la integración e interoperabilidad de hardware y software de distintos proveedores.
+\end{itemize}
+
+\subsubsection{Definiciones clave}
+
+\begin{itemize}
+    \item \textbf{Nodo:} Dispositivo físico o virtual (servidor, computadora personal, dispositivo móvil) que forma parte de la red y posee su propia capacidad de procesamiento, memoria local y reloj \cite{tanenbaum}.
+    \item \textbf{Proceso:} Programa en estado de ejecución dentro de un nodo que realiza tareas específicas y se comunica con otros procesos alojados en nodos remotos.
+    \item \textbf{Recurso compartido:} Elementos lógicos o físicos (bases de datos, almacenamiento, impresoras) a los que múltiples nodos pueden acceder concurrentemente.
+    \item \textbf{Comunicación:} Mecanismo mediante el cual los nodos intercambian información, sincronizan estados y coordinan actividades, típicamente a través del paso de mensajes sobre una red \cite{kurose}.
+    \item \textbf{Concurrencia:} La ejecución simultánea de múltiples procesos independientes que cooperan o compiten por los mismos recursos dentro de la arquitectura.
+    \item \textbf{Escalabilidad:} La capacidad intrínseca del sistema para sostener e incrementar su rendimiento proporcionalmente a la adición de recursos informáticos.
+\end{itemize}
+
+\subsubsection{Ventajas y limitaciones de los sistemas distribuidos}
+
+\textbf{Ventajas:} Proporcionan un alto rendimiento mediante el procesamiento paralelo. Garantizan alta disponibilidad y fiabilidad al eliminar el punto único de fallo (SPOF). Ofrecen un crecimiento elástico y económicamente viable mediante el escalado horizontal (añadiendo servidores comerciales estándar en lugar de supercomputadoras).
+
+\textbf{Limitaciones:} La complejidad de desarrollo, despliegue, depuración y monitoreo es significativamente mayor. Existen retos ineludibles asociados a la seguridad perimetral y la latencia de red. Además, mantener la consistencia de los datos en tiempo real entre múltiples nodos es un desafío matemático, tal como postula el Teorema CAP (Consistencia, Disponibilidad, Tolerancia al particionamiento) de Brewer \cite{brewer}.
+
+\subsubsection{Cuadro comparativo: Centralizado vs Distribuido}
+
+\begin{table}[H]
+\centering
+\renewcommand{\arraystretch}{1.4}
+\begin{tabularx}{\textwidth}{@{} l X X @{}}
+\toprule
+\textbf{Característica} & \textbf{Sistema Centralizado} & \textbf{Sistema Distribuido} \\
+\midrule
+\textbf{Arquitectura base} & Un único servidor (mainframe) gestiona el total de operaciones. & Múltiples nodos autónomos interconectados colaborando. \\
+\textbf{Tolerancia a fallos} & Baja (Punto único de fallo). Si el servidor cae, todo se detiene. & Alta. Si un nodo falla, el sistema redirige la carga y sobrevive. \\
+\textbf{Escalamiento} & Vertical (requiere hardware más potente en la misma máquina). & Horizontal (se añaden más máquinas genéricas a la red). \\
+\textbf{Mantenimiento} & Sencillo, la gestión y actualizaciones ocurren en un solo punto. & Complejo, requiere herramientas de orquestación (ej. Kubernetes). \\
+\textbf{Consistencia de datos} & Inmediata y nativa, al existir una única fuente de verdad. & Eventual o compleja de implementar debido a la replicación. \\
+\textbf{Seguridad} & Concentrada; más fácil de auditar, pero un ataque compromete todo. & Distribuida; mayor superficie de ataque, requiere encriptación de red. \\
+\bottomrule
+\end{tabularx}
+\caption{Diferencias estructurales entre sistemas centralizados y distribuidos \cite{tanenbaum}.}
+\label{tab:comparativo}
+\end{table}
+
+\subsubsection{Selección de sistemas distribuidos reales y justificación}
+
+\begin{enumerate}
+    \item \textbf{Netflix (Streaming / Nube):} Representa el referente actual en la escalabilidad global de distribución de contenido. Se selecciona por su modelo híbrido que combina microservicios altamente distribuidos alojados en la nube pública (AWS) para el plano de control, junto con una extensa Red de Entrega de Contenido (CDN) propietaria para transferir petabytes de datos en video de manera local al usuario final \cite{netflix}.
+    \item \textbf{WhatsApp (Mensajería):} Se elige como el paradigma de alta concurrencia y conectividad de baja latencia. Su infraestructura es capaz de enrutar miles de millones de mensajes diarios en tiempo real manteniendo conexiones abiertas concurrentes masivas, apoyándose en un lenguaje (Erlang) y entorno diseñado explícitamente para la distribución y tolerancia a fallos \cite{whatsapp}.
+    \item \textbf{Amazon (E-commerce / Microservicios):} Es el pionero corporativo en la transición de una arquitectura monolítica a una orientada a servicios (SOA). Se selecciona por la forma en que fragmenta de manera aislada los dominios de negocio complejos (manejo de inventario, carritos de compra, pasarelas de pago y logística) empleando arquitecturas como Dynamo \cite{decandia}.
+\end{enumerate}
+
+\subsubsection{Identificación de componentes, nodos, servicios y recursos}
+
+\textbf{Netflix:}
+\begin{itemize}
+    \item \textit{Nodos:} Instancias virtuales (EC2 en AWS), servidores físicos de Open Connect (OCA) instalados dentro de los centros de datos de los ISP (proveedores de internet).
+    \item \textit{Servicios:} Servicio de motor de recomendaciones, servicio de autenticación y perfiles, pasarela API de enrutamiento (Zuul/Envoy), servicio de reproducción.
+    \item \textit{Recursos:} Bases de datos particionadas (Cassandra, DynamoDB), catálogos de metadatos, archivos de video cifrados y comprimidos en múltiples formatos.
+\end{itemize}
+
+\textbf{WhatsApp:}
+\begin{itemize}
+    \item \textit{Nodos:} Dispositivos cliente móviles (smartphones), clústeres masivos de servidores modificados basados en Ejabberd.
+    \item \textit{Servicios:} Enrutamiento y despacho de mensajes, servicio de confirmación de entrega (doble check), gestión de sincronización de contactos, gestión del estado de presencia (en línea/escribiendo).
+    \item \textit{Recursos:} Bases de datos en RAM para procesamiento rápido (Mnesia), colas de almacenamiento temporal (para mensajes entregados a nodos desconectados), repositorios Blob para imágenes y audios.
+\end{itemize}
+
+\textbf{Amazon:}
+\begin{itemize}
+    \item \textit{Nodos:} Servidores de aplicaciones web, instancias de bases de datos relacionales particionadas, balanceadores de carga de red (ELB), nodos de caché de memoria.
+    \item \textit{Servicios:} Microservicio de búsqueda de catálogo, motor de precios dinámicos, gestión de sesiones del carrito de compras, servicio de coordinación logística, pasarela de autorización de tarjetas.
+    \item \textit{Recursos:} Registros de inventario físico, bases de datos con historiales de transacciones, perfiles y direcciones de usuarios.
+\end{itemize}
+
+\subsubsection{Representación gráfica de las arquitecturas generales}
+
+\begin{figure}[H]
+\centering
+\begin{tikzpicture}[
+  box/.style={draw, rounded corners, align=center, minimum height=1cm, minimum width=2.5cm, fill=blue!5},
+  arrow/.style={->, >=Stealth, thick}
+]
+% Nodos Netflix
+\node[box, fill=purple!10] (client) {Clientes\\(Smart TV, Web, App)};
+\node[box, below left=1.5cm and -0.5cm of client] (aws) {AWS API Gateway};
+\node[box, below right=1.5cm and -0.5cm of client, fill=green!10] (cdn) {Open Connect CDN};
+
+\node[box, below left=1.5cm and 0.5cm of aws] (acc) {Cuentas};
+\node[box, below=1.5cm of aws] (rec) {Recomendación};
+\node[box, below right=1.5cm and 0.5cm of aws] (cat) {Catálogo};
+
+\node[box, below=1.5cm of rec, fill=orange!10] (db) {Base de Datos\\(Cassandra)};
+\node[box, below=4cm of cdn, fill=orange!10] (video) {Archivos de Video};
+
+% Conexiones
+\draw[arrow, <->] (client) -- node[above left, scale=0.8] {Control (HTTP)} (aws);
+\draw[arrow, <->] (client) -- node[above right, scale=0.8] {Datos (TCP)} (cdn);
+\draw[arrow, <->] (aws) -- (acc);
+\draw[arrow, <->] (aws) -- (rec);
+\draw[arrow, <->] (aws) -- (cat);
+\draw[arrow, <->] (acc) -- (db);
+\draw[arrow, <->] (rec) -- (db);
+\draw[arrow, <->] (cat) -- (db);
+\draw[arrow, <->] (cdn) -- (video);
+\end{tikzpicture}
+\caption{Arquitectura híbrida de microservicios y CDN de Netflix.}
+\label{fig:netflix}
+\end{figure}
+
+\begin{figure}[H]
+\centering
+\begin{tikzpicture}[
+  box/.style={draw, rounded corners, align=center, minimum height=1cm, minimum width=2.5cm, fill=teal!5},
+  arrow/.style={->, >=Stealth, thick}
+]
+% Nodos WhatsApp
+\node[box, fill=purple!10] (usrA) {Usuario A};
+\node[box, right=1.5cm of usrA] (lb) {Balanceador\\de Carga};
+\node[box, right=1.5cm of lb, fill=blue!10] (cluster) {Clúster Servidores\\(Erlang/Ejabberd)};
+\node[box, below=1.2cm of usrA] (cdn) {Media CDN};
+\node[box, below=1.2cm of lb, fill=orange!10] (db) {Mnesia DB};
+\node[box, below=1.2cm of cluster] (push) {Notificaciones Push};
+\node[box, below=3cm of usrA, fill=purple!10] (usrB) {Usuario B};
+
+% Conexiones
+\draw[arrow, <->] (usrA) -- node[above, scale=0.8] {XMPP/TCP} (lb);
+\draw[arrow, <->] (lb) -- (cluster);
+\draw[arrow, <->] (cluster) -- (cdn);
+\draw[arrow, <->] (cluster) -- (db);
+\draw[arrow, <->] (cluster) -- (push);
+\draw[arrow, <->] (usrB) -| node[above left, scale=0.8] {XMPP/TCP} (lb);
+\end{tikzpicture}
+\caption{Arquitectura de mensajería masiva y baja latencia de WhatsApp.}
+\label{fig:whatsapp}
+\end{figure}
+
+\begin{figure}[H]
+\centering
+\begin{tikzpicture}[
+  box/.style={draw, rounded corners, align=center, minimum height=1cm, minimum width=2.5cm, fill=yellow!10},
+  arrow/.style={->, >=Stealth, thick}
+]
+% Nodos Amazon
+\node[box, fill=purple!10] (client) {Cliente Web / Móvil};
+\node[box, below=1cm of client] (elb) {Elastic Load Balancer};
+\node[box, below=1cm of elb] (api) {AWS API Gateway};
+
+\node[box, below=1.5cm of api] (cart) {MS Carrito};
+\node[box, left=0.5cm of cart] (inv) {MS Inventario};
+\node[box, right=0.5cm of cart] (pay) {MS Pagos};
+
+\node[box, below=1.5cm of inv, fill=orange!10] (dbInv) {BD Catálogo};
+\node[box, below=1.5cm of cart, fill=orange!10] (dbCart) {DynamoDB / Redis};
+\node[box, below=1.5cm of pay, fill=green!10] (gwPay) {Pasarela Bancaria};
+
+% Conexiones
+\draw[arrow, <->] (client) -- node[right, scale=0.8] {HTTPS} (elb);
+\draw[arrow, <->] (elb) -- (api);
+\draw[arrow, <->] (api) -- (inv);
+\draw[arrow, <->] (api) -- (cart);
+\draw[arrow, <->] (api) -- (pay);
+\draw[arrow, <->] (inv) -- (dbInv);
+\draw[arrow, <->] (cart) -- (dbCart);
+\draw[arrow, <->] (pay) -- (gwPay);
+\end{tikzpicture}
+\caption{Arquitectura Orientada a Microservicios (SOA) de Amazon.}
+\label{fig:amazon}
+\end{figure}
+
+\subsubsection{Modelos de distribución y protocolos de comunicación}
+
+\begin{itemize}
+    \item \textbf{Netflix:} Utiliza un modelo de \textit{Microservicios en la nube con red descentralizada de entrega de contenido (CDN)}. En el entorno de AWS, los microservicios se comunican de forma síncrona mediante \textbf{HTTP/REST} y \textbf{gRPC}, y de forma asíncrona mediante Kafka. Para el streaming final desde la CDN, los datos viajan sobre \textbf{TCP} garantizando la entrega de los paquetes de video adaptativo al cliente.
+    \item \textbf{WhatsApp:} Opera bajo un modelo híbrido \textit{Cliente-Servidor masivamente distribuido y concurrente}. La comunicación entre el teléfono móvil y el servidor central utiliza una versión altamente optimizada del protocolo \textbf{XMPP (Extensible Messaging and Presence Protocol)} sobre sockets \textbf{TCP} de larga duración, minimizando la latencia \cite{whatsapp}.
+    \item \textbf{Amazon:} Emplea una \textit{Arquitectura Orientada a Servicios (SOA) y Microservicios desacoplados}. La comunicación de los clientes con el backend se realiza por \textbf{HTTP/HTTPS y REST}. Internamente, para operaciones críticas asíncronas, utilizan sistemas de colas de mensajes como \textbf{Amazon SQS / SNS}, basándose en un patrón de publicación-suscripción \cite{newman}.
+\end{itemize}
+
+\subsubsection{Cliente-Servidor vs Punto a Punto (P2P)}
+
+\begin{figure}[H]
+\centering
+\begin{tikzpicture}[
+  node distance=1.5cm, 
+  main node/.style={circle,draw,thick,minimum size=0.8cm, fill=blue!10}, 
+  server/.style={rectangle,draw,thick,fill=gray!20,minimum size=1.2cm}
+]
+
+% Cliente-Servidor
+\node[server] (srv) {Servidor};
+\node[main node] (c1) [above left=of srv] {C1};
+\node[main node] (c2) [above right=of srv] {C2};
+\node[main node] (c3) [below left=of srv] {C3};
+\node[main node] (c4) [below right=of srv] {C4};
+
+\draw[<->, thick] (c1) -- (srv);
+\draw[<->, thick] (c2) -- (srv);
+\draw[<->, thick] (c3) -- (srv);
+\draw[<->, thick] (c4) -- (srv);
+
+\node[yshift=-3.2cm] at (srv.south) {\textbf{Topología Cliente-Servidor}};
+
+% P2P
+\begin{scope}[xshift=8cm]
+\node[main node] (p1) at (90:1.8) {P1};
+\node[main node] (p2) at (162:1.8) {P2};
+\node[main node] (p3) at (234:1.8) {P3};
+\node[main node] (p4) at (306:1.8) {P4};
+\node[main node] (p5) at (18:1.8) {P5};
+
+\draw[<->, thick] (p1) -- (p2);
+\draw[<->, thick] (p2) -- (p3);
+\draw[<->, thick] (p3) -- (p4);
+\draw[<->, thick] (p4) -- (p5);
+\draw[<->, thick] (p5) -- (p1);
+\draw[<->, thick] (p1) -- (p3);
+\draw[<->, thick] (p1) -- (p4);
+\draw[<->, thick] (p2) -- (p4);
+\draw[<->, thick] (p2) -- (p5);
+\draw[<->, thick] (p3) -- (p5);
+
+\node[yshift=-3cm] at (0,0) {\textbf{Topología Punto a Punto (P2P)}};
+\end{scope}
+
+\end{tikzpicture}
+\caption{Visualización de conexiones entre nodos para ambas arquitecturas.}
+\label{fig:modelos}
+\end{figure}
+
+\begin{table}[H]
+\centering
+\renewcommand{\arraystretch}{1.4}
+\begin{tabularx}{\textwidth}{@{} l X X @{}}
+\toprule
+\textbf{Criterio} & \textbf{Modelo Cliente-Servidor} & \textbf{Modelo Punto a Punto (P2P)} \\
+\midrule
+\textbf{Estructura} & Asimétrica. El servidor provee el servicio; el cliente lo consume. & Simétrica. Cada nodo actúa simultáneamente como cliente y servidor. \\
+\textbf{Almacenamiento} & Centralizado en bases de datos gestionadas por servidores backend. & Distribuido a lo largo del almacenamiento de todos los nodos participantes. \\
+\textbf{Punto de fallo} & Sujeto a caída si el servidor principal falla. & Inmune a caídas individuales; la red se reestructura dinámicamente. \\
+\textbf{Administración} & Centralizada; facilita auditorías y políticas de seguridad. & Descentralizada; autogestionada bajo protocolos de confianza. \\
+\bottomrule
+\end{tabularx}
+\caption{Comparación técnica entre arquitecturas Cliente-Servidor y P2P \cite{kurose}.}
+\label{tab:cs-p2p}
+\end{table}
+
+\textbf{Responsabilidades operativas de los nodos:}
+\begin{itemize}
+    \item \textbf{En Cliente-Servidor:} El \textit{Servidor} mantiene puertos a la escucha, procesa la lógica principal, autentica identidades y accede a persistencia. El \textit{Cliente} inicia activamente las solicitudes, captura los eventos del usuario y renderiza visualmente las respuestas \cite{kurose}.
+    \item \textbf{En Punto a Punto:} Todo \textit{nodo (peer)} es responsable de descubrir a otros pares mediante tablas de ruteo distribuidas (ej. DHT), proporcionar un fragmento de su ancho de banda para atender peticiones externas y, simultáneamente, solicitar a la red la información que necesita.
+\end{itemize}
+
+\subsubsection{Configuración del entorno virtualizado y construcción del sistema distribuido básico}
+
+Las pruebas se ejecutaron sobre tres nodos virtualizados, cada uno con su propia instancia del motor de base de datos, dentro de una misma red y comunicados de forma local (127.0.0.1) y de forma remota a través de la VPN institucional (26.230.129.171). La configuración empleada se resume en la Tabla~\ref{tab:nodos}.
+
+\begin{table}[H]
+\centering
+\renewcommand{\arraystretch}{1.4}
+\begin{tabularx}{\textwidth}{@{} l X X c @{}}
+\toprule
+\textbf{Nodo} & \textbf{Equipo / Entorno} & \textbf{IP / Host} & \textbf{Puerto} \\
+\midrule
+Nodo\_01 (Sitio A) & Máquina Virtual (NodoA) & 127.0.0.1 (Local) / 26.230.129.171 (VPN) & 1450 \\
+Nodo\_02 (Sitio B) & Integrante 1 (NodoB) & 127.0.0.1 (Local) / 26.230.129.171 (VPN) & 1441 \\
+Nodo\_03 (Sitio C) & Máquina Virtual (NodoC) & 127.0.0.1 (Local) / 26.230.129.171 (VPN) & 1442 \\
+Backend (API) & Integrante 2 & 127.0.0.1 & 5070 \\
+\bottomrule
+\end{tabularx}
+\caption{Configuración de nodos, equipos, direcciones y puertos del entorno distribuido.}
+\label{tab:nodos}
+\end{table}
+
+Las responsabilidades de cada componente del entorno son las siguientes:
+
+\begin{itemize}
+    \item \textbf{Nodo\_01 (Sitio A, puerto 1450):} aloja la base de datos \texttt{MEDICITY\_A} con las tablas de ciudades, pacientes y citas médicas; actúa como origen de los datos clínicos consultados por los demás sitios.
+    \item \textbf{Nodo\_02 (Sitio B, puerto 1441):} es el nodo integrador; mantiene los servidores vinculados (\textit{linked servers}) hacia los Sitios A y C y concentra las vistas globales y los procedimientos almacenados que centralizan la información.
+    \item \textbf{Nodo\_03 (Sitio C, puerto 1442):} aloja la base de datos \texttt{MEDICITY\_C} con las tablas de medicamentos y recetas médicas.
+    \item \textbf{Backend (API, puerto 5070):} servicio desarrollado en .NET que expone la lógica de negocio y consume la información distribuida para atender a los clientes.
+\end{itemize}
+
+La verificación del entorno contempla la comprobación de conectividad entre nodos, la ejecución de consultas remotas entre sitios y la documentación de las pruebas con capturas de pantalla, evaluando además el comportamiento del sistema ante la desconexión de uno de los nodos. La Figura~\ref{fig:nodos} evidencia el entorno virtualizado en ejecución con las tres máquinas nombradas Nodo\_01, Nodo\_02 y Nodo\_03 dentro de la misma red.
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.85\textwidth]{imagenes/nodos.jpeg}
+\caption{Entorno virtualizado con los tres nodos (Nodo\_01, Nodo\_02 y Nodo\_03) interconectados en una misma red.}
+\label{fig:nodos}
+\end{figure}
+
+\subsubsection{Verificación de los nodos y de la conectividad entre sitios}
+
+Con los contenedores del Sitio A y del Sitio C en ejecución (Figura~\ref{fig:nodo-c}), se verificó la comunicación entre los tres nodos mediante consultas locales y remotas, comprobando la disponibilidad del Sitio A (Figura~\ref{fig:conexion-a}) y del Sitio B (Figura~\ref{fig:conexion-b}) desde el nodo integrador.
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.92\textwidth]{imagenes/nodo_c_corriendo.png}
+\caption{Nodo\_03 (Sitio C) en ejecución junto con los contenedores del Sitio A.}
+\label{fig:nodo-c}
+\end{figure}
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.85\textwidth]{imagenes/conexion_sitio_a.png}
+\caption{Comprobación de conexión al Sitio A (puerto 1450) desde el nodo integrador.}
+\label{fig:conexion-a}
+\end{figure}
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.75\textwidth]{imagenes/conexion_sitio_b.png}
+\caption{Comprobación de conexión al Sitio B (puerto 1441).}
+\label{fig:conexion-b}
+\end{figure}
+
+\subsubsection{Servicio distribuido: consultas cruzadas y API en .NET}
+
+Una vez establecidos los enlaces entre sitios, se ejecutaron consultas que integran información de los tres nodos: la consulta general de pacientes (Figura~\ref{fig:consulta-pacientes}) recupera los registros del Sitio A y los cruza con las citas, los doctores y las recetas del Sitio C. El acceso a esta información desde la capa de presentación se realiza a través de la API desarrollada en .NET (Figura~\ref{fig:api}).
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.8\textwidth]{imagenes/consulta_pacientes.png}
+\caption{Consulta general de pacientes integrando datos del Sitio A y del Sitio C.}
+\label{fig:consulta-pacientes}
+\end{figure}
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=\textwidth]{imagenes/api_dotnet.png}
+\caption{API en .NET del backend en ejecución sobre el puerto 5070.}
+\label{fig:api}
+\end{figure}
+
+\subsubsection{Vistas globales y operación del sistema}
+
+La centralización de los datos se materializa en las vistas globales creadas en el Sitio B. La vista general de pacientes (Figura~\ref{fig:vista-pacientes}) consolida la información clínica distribuida, mientras que la vista general de doctores (Figura~\ref{fig:vista-doctores}) integra a los profesionales con su especialidad, sus citas y los pacientes atendidos. Finalmente, la Figura~\ref{fig:receta} muestra la creación de una receta médica en el Sitio C, operación que se registra de forma remota desde el nodo integrador.
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.9\textwidth]{imagenes/vista_pacientes.png}
+\caption{Vista general de pacientes consolidada desde los tres sitios.}
+\label{fig:vista-pacientes}
+\end{figure}
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.9\textwidth]{imagenes/vista_doctores.png}
+\caption{Vista general de doctores con su especialidad, citas y pacientes.}
+\label{fig:vista-doctores}
+\end{figure}
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.9\textwidth]{imagenes/receta_sitio_c.png}
+\caption{Creación de una receta médica en el Sitio C a través del procedimiento almacenado remoto.}
+\label{fig:receta}
+\end{figure}
+
+\subsubsection{Prueba de tolerancia a fallos del entorno}
+
+Para analizar el comportamiento del sistema ante la indisponibilidad de un nodo, se detuvo el Nodo\_03 (Sitio C) (Figura~\ref{fig:caida-c}). Se comprobó que los demás sectores continuaron operando con normalidad: el Sitio A y el nodo integrador mantuvieron el servicio y las consultas sobre los datos aún disponibles, evidenciando la tolerancia a fallos propia de la arquitectura distribuida (Figura~\ref{fig:continuidad}).
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=\textwidth]{imagenes/caida_nodo_c.png}
+\caption{Caída del Nodo\_03 (Sitio C) y su efecto sobre el sistema.}
+\label{fig:caida-c}
+\end{figure}
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=\textwidth]{imagenes/continuidad_tras_caida.png}
+\caption{Funcionamiento correcto de los demás sectores tras la caída del Nodo\_03.}
+\label{fig:continuidad}
+\end{figure}
+
+\subsection{Resultados obtenidos}
+Una vez ejecutadas las actividades descritas, se alcanzaron los siguientes resultados:
+\begin{itemize}
+    \item Se identificaron los principios fundamentales y las características de los sistemas distribuidos, diferenciándolos de los sistemas centralizados mediante un cuadro comparativo (Tabla~\ref{tab:comparativo}).
+    \item Se analizaron los modelos básicos de los sistemas distribuidos a través de la representación gráfica de las arquitecturas de Netflix, WhatsApp y Amazon (Figuras~\ref{fig:netflix}--\ref{fig:amazon}), junto con la identificación de sus componentes, nodos, servicios, recursos y mecanismos de comunicación.
+    \item Se configuró el entorno virtualizado con los nodos Nodo\_01, Nodo\_02 y Nodo\_03 interconectados en una misma red (Tabla~\ref{tab:nodos} y Figura~\ref{fig:nodos}), cada uno con su propia instancia de base de datos y su puerto de servicio, verificando su ejecución y la conectividad entre sitios (Figuras~\ref{fig:nodo-c}--\ref{fig:conexion-b}).
+    \item Se implementó un sistema distribuido básico mediante servidores vinculados entre los tres sitios, lo que permitió ejecutar consultas cruzadas (Figura~\ref{fig:consulta-pacientes}), exponer el servicio a través de una API en .NET (Figura~\ref{fig:api}) y centralizar la información en vistas globales de pacientes y doctores (Figuras~\ref{fig:vista-pacientes}--\ref{fig:receta}).
+    \item Se comprobó la tolerancia a fallos del entorno: tras la caída del Nodo\_03 (Figura~\ref{fig:caida-c}), los demás nodos continuaron operando y atendiendo las consultas (Figura~\ref{fig:continuidad}).
+    \item Se elaboró el esquema comparativo entre los modelos Cliente-Servidor y Punto a Punto (Figura~\ref{fig:modelos} y Tabla~\ref{tab:cs-p2p}), determinando las responsabilidades operativas de cada nodo.
+\end{itemize}
+
+\subsection{Habilidades blandas empleadas en la práctica}
+\begin{itemize}
+    \item[\checkedbox] Liderazgo
+    \item[\checkedbox] Trabajo en equipo
+    \item[\squarebox] Comunicación asertiva
+    \item[\squarebox] La empatía
+    \item[\checkedbox] Pensamiento crítico
+    \item[\squarebox] Flexibilidad
+    \item[\squarebox] La resolución de conflictos
+    \item[\squarebox] Adaptabilidad
+    \item[\squarebox] Responsabilidad
+\end{itemize}
+
+\subsection{Conclusiones}
+\begin{itemize}
+    \item Se comprendieron los principios fundamentales de los sistemas distribuidos, identificando sus características y diferencias con respecto a los sistemas centralizados.
+    \item Se analizaron los modelos básicos de sistemas distribuidos mediante la identificación de sus componentes, arquitecturas y mecanismos de interacción entre nodos.
+    \item Se comprobó el funcionamiento de un entorno distribuido básico utilizando máquinas virtuales interconectadas, evidenciando la comunicación entre nodos y la importancia de la virtualización para el estudio de aplicaciones distribuidas.
+\end{itemize}
+
+\subsection{Recomendaciones}
+\begin{itemize}
+    \item Revisar previamente el material de estudio y la bibliografía proporcionada antes de desarrollar la práctica.
+    \item Verificar la correcta configuración y conectividad de las máquinas virtuales antes de realizar las pruebas del entorno distribuido.
+    \item Documentar cada actividad con capturas de pantalla y una explicación técnica que evidencie el aprendizaje alcanzado.
+\end{itemize}
+
+\subsection{Referencias bibliográficas}
+\printbibliography
+
+\subsection{Anexos}
+La evidencia gráfica de la práctica (entorno virtualizado, conectividad entre sitios, consultas cruzadas, API, vistas globales y prueba de caída de nodo) se encuentra incorporada en la sección \textit{Actividades por desarrollar}, en las Figuras~\ref{fig:nodos} a \ref{fig:continuidad}. En este apartado se incluyen los scripts empleados en la construcción del sistema distribuido.
+
+\subsubsection{Anexo A. Creación de la estructura del Sitio A (MEDICITY\_A, puerto 1450)}
+\lstinputlisting{anexos/01_sitio_a_medicity_a.sql}
+
+\subsubsection{Anexo B. Creación de la estructura del Sitio C (MEDICITY\_C, puerto 1442)}
+\lstinputlisting{anexos/02_sitio_c_medicity_c.sql}
+
+\subsubsection{Anexo C. Configuración de servidores vinculados en el Sitio B (puerto 1441)}
+\lstinputlisting{anexos/03_linked_servers_sitio_b.sql}
+
+\subsubsection{Anexo D. Consultas remotas de verificación entre sitios}
+\lstinputlisting{anexos/04_consultas_remotas.sql}
+
+\subsubsection{Anexo E. Vistas globales y procedimientos almacenados (Sitio B)}
+\lstinputlisting{anexos/05_vistas_y_procedimientos.sql}
+
+\vfill
+
+
+\end{document}

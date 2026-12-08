@@ -1,0 +1,27 @@
+<?xml version="1.0" ?>
+<Factura>
+  <Cabecera>
+    <Numero>F001-000010</Numero>
+    <Fecha>2026-11-04</Fecha>
+  </Cabecera>
+  <Cliente>
+    <Nombre>Ana López</Nombre>
+    <CedulaRUC>1804567890</CedulaRUC>
+    <Correo>ana@email.com</Correo>
+    <Direccion>Ambato, Ecuador</Direccion>
+  </Cliente>
+  <Detalle>
+    <Producto>
+      <Nombre>Ventilado RGB</Nombre>
+      <Cantidad>6</Cantidad>
+      <PrecioUnitario>200.00</PrecioUnitario>
+      <Subtotal>1200.00</Subtotal>
+    </Producto>
+  </Detalle>
+  <Totales>
+    <Subtotal>1200.00</Subtotal>
+    <IVA>180.00</IVA>
+    <Total>1380.00</Total>
+  </Totales>
+  <Estado>Generada</Estado>
+</Factura>

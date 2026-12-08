@@ -1,0 +1,27 @@
+<?xml version="1.0" ?>
+<Factura>
+  <Cabecera>
+    <Numero>F001-000010</Numero>
+    <Fecha>2026-11-04</Fecha>
+  </Cabecera>
+  <Cliente>
+    <Nombre>Ana López</Nombre>
+    <CedulaRUC>1804567890</CedulaRUC>
+    <Correo>ana@email.com</Correo>
+    <Direccion>Ambato, Ecuador</Direccion>
+  </Cliente>
+  <Detalle>
+    <Producto>
+      <Nombre>Mouse Inalámbrico</Nombre>
+      <Cantidad>29</Cantidad>
+      <PrecioUnitario>250.00</PrecioUnitario>
+      <Subtotal>7250.00</Subtotal>
+    </Producto>
+  </Detalle>
+  <Totales>
+    <Subtotal>7250.00</Subtotal>
+    <IVA>1087.50</IVA>
+    <Total>8337.50</Total>
+  </Totales>
+  <Estado>Generada</Estado>
+</Factura>

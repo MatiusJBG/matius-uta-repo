@@ -1,0 +1,30 @@
+-- =====================================================================
+-- 2. CREACIÓN DE LA ESTRUCTURA EN EL SITIO C (PUERTO 1442)
+--    Base de datos: MEDICITY_C
+-- =====================================================================
+CREATE DATABASE MEDICITY_C;
+GO
+
+USE MEDICITY_C;
+GO
+
+CREATE TABLE MEDICAMENTO_C(
+    ID INT IDENTITY(1,1) PRIMARY KEY,
+    NOMBRE VARCHAR(100),
+    LABORATORIO VARCHAR(100),
+    PRECIO DECIMAL(10,2)
+);
+
+CREATE TABLE RECETA_C(
+    ID INT IDENTITY(1,1) PRIMARY KEY,
+    ID_CITA INT NOT NULL,
+    ID_MEDICAMENTO INT NOT NULL,
+    CANTIDAD INT,
+    INDICACIONES VARCHAR(500),
+    FOREIGN KEY (ID_MEDICAMENTO) REFERENCES MEDICAMENTO_C(ID)
+);
+
+-- Datos de prueba
+INSERT INTO MEDICAMENTO_C (NOMBRE, LABORATORIO, PRECIO)
+VALUES ('Paracetamol 500mg', 'Genfar', 2.50);
+GO

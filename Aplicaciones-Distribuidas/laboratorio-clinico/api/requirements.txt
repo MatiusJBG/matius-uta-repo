@@ -1,0 +1,11 @@
+Flask>=3.0,<4
+gunicorn>=22,<24
+pyodbc>=5.1,<6
+PyJWT>=2.8,<3
+stripe>=12,<13
+requests>=2.31,<3
+psycopg[binary]>=3.2,<4
+pymongo>=4.8,<5
+defusedxml>=0.7,<1
+reportlab>=4.2,<5
+confluent-kafka>=2.5,<3

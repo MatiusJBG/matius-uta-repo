@@ -1,0 +1,27 @@
+<?xml version="1.0" ?>
+<Factura>
+  <Cabecera>
+    <Numero>F001-000010</Numero>
+    <Fecha>2026-11-04</Fecha>
+  </Cabecera>
+  <Cliente>
+    <Nombre>Ana López</Nombre>
+    <CedulaRUC>1804567890</CedulaRUC>
+    <Correo>ana@email.com</Correo>
+    <Direccion>Ambato, Ecuador</Direccion>
+  </Cliente>
+  <Detalle>
+    <Producto>
+      <Nombre>In-ears KZ Pro</Nombre>
+      <Cantidad>2</Cantidad>
+      <PrecioUnitario>150.00</PrecioUnitario>
+      <Subtotal>300.00</Subtotal>
+    </Producto>
+  </Detalle>
+  <Totales>
+    <Subtotal>300.00</Subtotal>
+    <IVA>45.00</IVA>
+    <Total>345.00</Total>
+  </Totales>
+  <Estado>Generada</Estado>
+</Factura>

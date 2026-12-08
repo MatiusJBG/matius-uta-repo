@@ -1,0 +1,2 @@
+<?xml version='1.0' encoding='utf-8'?>
+<factura><cabecera><numero>F001-00003</numero><Fecha>2026-11-04</Fecha></cabecera><cliente><nombre>Matias Morales</nombre><cedulaRUC>1500973183</cedulaRUC></cliente><detalle /><producto><nombre>Teclado Mecanico RedDragon</nombre><cantidad>1</cantidad><Precio Unitario>65.00</Precio Unitario></producto><totales><subtotal>65.00</subtotal><IVA>9.75</IVA><total /></totales><Estado>Aprobada</Estado></factura>

@@ -1,0 +1,43 @@
+@ApiSegura_HostAddress = http://localhost:5000
+@token = TOKEN_AQUI
+
+### Login
+POST {{ApiSegura_HostAddress}}/api/auth/login
+Content-Type: application/json
+
+{
+  "usuario": "admin",
+  "password": "12345"
+}
+
+### Listar productos (protegido)
+GET {{ApiSegura_HostAddress}}/api/productos
+Authorization: Bearer {{token}}
+
+### Crear producto (protegido)
+POST {{ApiSegura_HostAddress}}/api/productos
+Authorization: Bearer {{token}}
+Content-Type: application/json
+
+{
+  "nombre": "Monitor 24",
+  "precio": 1200.00,
+  "imagen": "",
+  "stock": 10
+}
+
+### Actualizar producto (protegido)
+PUT {{ApiSegura_HostAddress}}/api/productos/1
+Authorization: Bearer {{token}}
+Content-Type: application/json
+
+{
+  "nombre": "Mouse Inalámbrico",
+  "precio": 260.00,
+  "imagen": "",
+  "stock": 45
+}
+
+### Eliminar producto (protegido)
+DELETE {{ApiSegura_HostAddress}}/api/productos/1
+Authorization: Bearer {{token}}

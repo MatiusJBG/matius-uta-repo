@@ -1,0 +1,34 @@
+<?xml version='1.0' encoding='utf-8'?>
+<factura>
+  <cabecera>
+    <numero>F001-00004</numero>
+    <fecha>2026-11-04</fecha>
+  </cabecera>
+  <cliente>
+    <nombre>Carlos Medina</nombre>
+    <CedulaRuc>1801234567</CedulaRuc>
+  </cliente>
+  <Detalle>
+    <producto>
+      <Nombre>Teclado Mecanico RedDragon</Nombre>
+      <Cantidad>1</Cantidad>
+      <PrecioUnitario>65.00</PrecioUnitario>
+    </producto>
+    <producto>
+      <Nombre>Mouse Gamer</Nombre>
+      <Cantidad>2</Cantidad>
+      <PrecioUnitario>25.50</PrecioUnitario>
+    </producto>
+    <producto>
+      <Nombre>Audifonos</Nombre>
+      <Cantidad>1</Cantidad>
+      <PrecioUnitario>40.00</PrecioUnitario>
+    </producto>
+  </Detalle>
+  <Totales>
+    <Subtotal>156.00</Subtotal>
+    <IVA>23.40</IVA>
+    <Total>179.40</Total>
+  </Totales>
+  <Estado>Generada</Estado>
+</factura>

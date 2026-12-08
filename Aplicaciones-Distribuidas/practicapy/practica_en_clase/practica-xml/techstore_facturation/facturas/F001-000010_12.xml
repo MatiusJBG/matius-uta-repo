@@ -1,0 +1,27 @@
+<?xml version="1.0" ?>
+<Factura>
+  <Cabecera>
+    <Numero>F001-000010</Numero>
+    <Fecha>2026-11-04</Fecha>
+  </Cabecera>
+  <Cliente>
+    <Nombre>Ana López</Nombre>
+    <CedulaRUC>1804567890</CedulaRUC>
+    <Correo>ana@email.com</Correo>
+    <Direccion>Ambato, Ecuador</Direccion>
+  </Cliente>
+  <Detalle>
+    <Producto>
+      <Nombre>Teclado Mecánico</Nombre>
+      <Cantidad>25</Cantidad>
+      <PrecioUnitario>750.00</PrecioUnitario>
+      <Subtotal>18750.00</Subtotal>
+    </Producto>
+  </Detalle>
+  <Totales>
+    <Subtotal>18750.00</Subtotal>
+    <IVA>2812.50</IVA>
+    <Total>21562.50</Total>
+  </Totales>
+  <Estado>Generada</Estado>
+</Factura>

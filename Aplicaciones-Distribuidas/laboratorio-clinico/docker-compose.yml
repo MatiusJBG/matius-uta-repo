@@ -1,0 +1,294 @@
+# Entorno LOCAL que reproduce la topologia de Azure:
+#   cliente -> lb (imita Azure Load Balancer) -> vm1 | vm2 (Nginx) -> api1..api4 (Flask) -> bases de datos
+# Uso: docker compose up -d --build
+# Las credenciales viven en .env (no se sube al repositorio). Ver .env.example.
+
+x-api: &api
+  build: ./api
+  restart: unless-stopped
+  depends_on:
+    db-init:
+      condition: service_completed_successfully
+  environment: &api-env
+    DB_HOST: mssql
+    DB_PORT: "1433"
+    DB_NAME: lab_clinico
+    DB_USER: lab_api
+    DB_PASSWORD: ${DB_PASSWORD}
+    DB_TRUST_SERVER_CERT: "yes"   # solo local: el SQL Server del contenedor usa certificado autofirmado
+    JWT_SECRET: ${JWT_SECRET:?Falta JWT_SECRET en .env}
+    JWT_TTL_MINUTES: "120"
+    # Pasarela de pago y correo: simulados por defecto (pruebas automaticas sin internet ni cuotas).
+    # Para usar los servicios reales:  PASARELA=stripe CORREO=brevo docker compose up -d
+    # Claves reales: STRIPE_SECRET_KEY, BREVO_API_KEY y BREVO_SENDER_EMAIL en .env
+    PASARELA: ${PASARELA:-simulada}
+    CORREO: ${CORREO:-simulado}
+    STRIPE_SECRET_KEY: ${STRIPE_SECRET_KEY:-}
+    STRIPE_PUBLISHABLE_KEY: ${STRIPE_PUBLISHABLE_KEY:-}   # clave publicable (pk_test_): publica por diseno, la usa el navegador
+    STRIPE_WEBHOOK_SECRET: ${STRIPE_WEBHOOK_SECRET:-whsec_local_de_pruebas}   # valor local de pruebas, no es un secreto real
+    BREVO_API_KEY: ${BREVO_API_KEY:-}
+    BREVO_SENDER_EMAIL: ${BREVO_SENDER_EMAIL:-}
+    BREVO_SENDER_NAME: ${BREVO_SENDER_NAME:-Laboratorio Clinico}
+    # Alternativa a Brevo: CORREO=smtp. En Gmail, SMTP_PASSWORD es una "contrasena de aplicacion" (no la de la cuenta).
+    SMTP_HOST: ${SMTP_HOST:-smtp.gmail.com}
+    SMTP_PORT: ${SMTP_PORT:-465}
+    SMTP_USER: ${SMTP_USER:-}
+    SMTP_PASSWORD: ${SMTP_PASSWORD:-}
+    SMTP_FROM_NAME: ${SMTP_FROM_NAME:-Laboratorio Clinico}
+    NOTIF_INTERVALO: "1"
+    NOTIF_BACKOFF_SEGUNDOS: "1"
+    # Replicacion. En local, contenedores equivalentes a Supabase (Postgres) y MongoDB Atlas, solo en 127.0.0.1.
+    # La contrasena local no es un secreto real. En Azure estas variables apuntan a Supabase y Atlas de verdad.
+    # FIJOS a los contenedores locales: NUNCA se leen del .env. Las cadenas de la nube (Supabase y Atlas reales) viven en el
+    # .env para el despliegue en Azure; si este compose las usara, el entorno local escribiria datos de prueba en la nube.
+    SUPABASE_DSN: postgresql://postgres:supabase_local_dev@supabase:5432/postgres
+    MONGO_URI: mongodb://atlas:27017
+    MONGO_DB: lab_clinico
+    REPL_INTERVALO: "1"
+    REPL_BACKOFF_SEGUNDOS: "1"
+    REPL_BACKOFF_MAX: "3"
+    KAFKA_BOOTSTRAP: kafka:9092
+
+services:
+  mssql:
+    image: mcr.microsoft.com/mssql/server:2022-latest
+    environment:
+      ACCEPT_EULA: "Y"
+      MSSQL_SA_PASSWORD: ${MSSQL_SA_PASSWORD}
+    ports:
+      - "127.0.0.1:1433:1433"
+    volumes:
+      - mssql_data:/var/opt/mssql
+    healthcheck:
+      test: ["CMD-SHELL", "/opt/mssql-tools18/bin/sqlcmd -C -S localhost -U sa -P \"$$MSSQL_SA_PASSWORD\" -Q 'SELECT 1' -b"]
+      interval: 5s
+      timeout: 5s
+      retries: 20
+      start_period: 10s
+
+  db-init:
+    image: mcr.microsoft.com/mssql/server:2022-latest
+    depends_on:
+      mssql:
+        condition: service_healthy
+    environment:
+      ACCEPT_EULA: "Y"
+      MSSQL_SA_PASSWORD: ${MSSQL_SA_PASSWORD}
+      DB_PASSWORD: ${DB_PASSWORD}
+    volumes:
+      - ./db:/scripts:ro
+    entrypoint: ["bash", "/scripts/init.sh"]
+    restart: "no"
+
+  api1:
+    <<: *api
+    environment: { <<: *api-env, INSTANCE_NAME: api1 }
+    networks:
+      default:
+        ipv4_address: 172.30.0.11
+  api2:
+    <<: *api
+    environment: { <<: *api-env, INSTANCE_NAME: api2 }
+    networks:
+      default:
+        ipv4_address: 172.30.0.12
+  api3:
+    <<: *api
+    environment: { <<: *api-env, INSTANCE_NAME: api3 }
+    networks:
+      default:
+        ipv4_address: 172.30.0.13
+  api4:
+    <<: *api
+    environment: { <<: *api-env, INSTANCE_NAME: api4 }
+    networks:
+      default:
+        ipv4_address: 172.30.0.14
+
+  supabase:
+    image: postgres:16-alpine
+    environment:
+      POSTGRES_PASSWORD: supabase_local_dev
+    ports:
+      - "127.0.0.1:5434:5432"
+    volumes:
+      - supabase_data:/var/lib/postgresql/data
+      - ./supabase/esquema.sql:/docker-entrypoint-initdb.d/01-esquema.sql:ro
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U postgres"]
+      interval: 5s
+      timeout: 3s
+      retries: 20
+    restart: unless-stopped
+
+  atlas:
+    image: mongo:7
+    ports:
+      - "127.0.0.1:27018:27017"
+    volumes:
+      - atlas_data:/data/db
+    healthcheck:
+      test: ["CMD-SHELL", "mongosh --quiet --eval 'db.runCommand({ping:1}).ok' | grep -q 1"]
+      interval: 5s
+      timeout: 5s
+      retries: 20
+    restart: unless-stopped
+
+  # Kafka (modo KRaft, un solo broker): transporte de la replicacion Azure SQL -> Supabase y MongoDB.
+  # Interno: kafka:9092. Desde el host (pruebas y demostracion): localhost:9094.
+  kafka:
+    image: apache/kafka:3.9.0
+    environment:
+      KAFKA_NODE_ID: "1"
+      KAFKA_PROCESS_ROLES: broker,controller
+      KAFKA_LISTENERS: INTERNAL://:9092,EXTERNAL://:9094,CONTROLLER://:9093
+      KAFKA_ADVERTISED_LISTENERS: INTERNAL://kafka:9092,EXTERNAL://localhost:9094
+      KAFKA_LISTENER_SECURITY_PROTOCOL_MAP: INTERNAL:PLAINTEXT,EXTERNAL:PLAINTEXT,CONTROLLER:PLAINTEXT
+      KAFKA_INTER_BROKER_LISTENER_NAME: INTERNAL
+      KAFKA_CONTROLLER_LISTENER_NAMES: CONTROLLER
+      KAFKA_CONTROLLER_QUORUM_VOTERS: 1@kafka:9093
+      KAFKA_OFFSETS_TOPIC_REPLICATION_FACTOR: "1"
+      KAFKA_TRANSACTION_STATE_LOG_REPLICATION_FACTOR: "1"
+      KAFKA_TRANSACTION_STATE_LOG_MIN_ISR: "1"
+      KAFKA_GROUP_INITIAL_REBALANCE_DELAY_MS: "0"
+      KAFKA_AUTO_CREATE_TOPICS_ENABLE: "false"
+      KAFKA_HEAP_OPTS: -Xms256m -Xmx512m
+    ports:
+      - "127.0.0.1:9094:9094"
+    volumes:
+      - kafka_data:/var/lib/kafka/data
+    healthcheck:
+      test: ["CMD-SHELL", "/opt/kafka/bin/kafka-broker-api-versions.sh --bootstrap-server localhost:9092 >/dev/null 2>&1"]
+      interval: 5s
+      timeout: 10s
+      retries: 30
+    restart: unless-stopped
+
+  kafka-init:
+    image: apache/kafka:3.9.0
+    depends_on:
+      kafka: { condition: service_healthy }
+    entrypoint: ["/bin/sh", "-c"]
+    command:
+      - |
+        /opt/kafka/bin/kafka-topics.sh --bootstrap-server kafka:9092 --create --if-not-exists --topic lab.cambios --partitions 4 --replication-factor 1
+        /opt/kafka/bin/kafka-topics.sh --bootstrap-server kafka:9092 --create --if-not-exists --topic lab.cambios.dlq --partitions 1 --replication-factor 1
+    restart: "no"
+
+  # Publicador (productor): uno por VM. Se reparten la cola de cambios sin publicar nada dos veces.
+  # Consumidores: un grupo por destino (supabase, mongo); sus particiones se reparten entre las dos VMs.
+  publicador1:
+    <<: *api
+    command: ["python", "-m", "app.worker_replicador", "publicador"]
+    healthcheck: { disable: true }
+    depends_on: &dep-kafka
+      db-init: { condition: service_completed_successfully }
+      kafka-init: { condition: service_completed_successfully }
+      supabase: { condition: service_healthy }
+      atlas: { condition: service_healthy }
+    environment: { <<: *api-env, INSTANCE_NAME: publicador1 }
+  publicador2:
+    <<: *api
+    command: ["python", "-m", "app.worker_replicador", "publicador"]
+    healthcheck: { disable: true }
+    depends_on: *dep-kafka
+    environment: { <<: *api-env, INSTANCE_NAME: publicador2 }
+  consumidor-supabase1:
+    <<: *api
+    command: ["python", "-m", "app.worker_replicador", "supabase"]
+    healthcheck: { disable: true }
+    depends_on: *dep-kafka
+    environment: { <<: *api-env, INSTANCE_NAME: consumidor-supabase1 }
+  consumidor-supabase2:
+    <<: *api
+    command: ["python", "-m", "app.worker_replicador", "supabase"]
+    healthcheck: { disable: true }
+    depends_on: *dep-kafka
+    environment: { <<: *api-env, INSTANCE_NAME: consumidor-supabase2 }
+  consumidor-mongo1:
+    <<: *api
+    command: ["python", "-m", "app.worker_replicador", "mongo"]
+    healthcheck: { disable: true }
+    depends_on: *dep-kafka
+    environment: { <<: *api-env, INSTANCE_NAME: consumidor-mongo1 }
+  consumidor-mongo2:
+    <<: *api
+    command: ["python", "-m", "app.worker_replicador", "mongo"]
+    healthcheck: { disable: true }
+    depends_on: *dep-kafka
+    environment: { <<: *api-env, INSTANCE_NAME: consumidor-mongo2 }
+
+  # Servicio de notificaciones: uno por VM. Se reparten la cola sin enviar nunca un correo dos veces.
+  notificador1:
+    <<: *api
+    command: ["python", "-m", "app.worker"]
+    healthcheck: { disable: true }
+    environment: { <<: *api-env, INSTANCE_NAME: notificador1 }
+  notificador2:
+    <<: *api
+    command: ["python", "-m", "app.worker"]
+    healthcheck: { disable: true }
+    environment: { <<: *api-env, INSTANCE_NAME: notificador2 }
+
+  # Solo para administrar Azure SQL desde esta maquina (perfil "azure": no arranca con "up"). Las contrasenas vienen del .env.
+  azure-sql-tools:
+    profiles: ["azure"]
+    image: mcr.microsoft.com/mssql/server:2022-latest
+    entrypoint: ["/bin/true"]
+    environment:
+      AZURE_SQL_SERVER: ${AZURE_SQL_SERVER:-sqlriofrio-zqbvo.database.windows.net}
+      AZURE_SQL_DB: ${AZURE_SQL_DB:-AppDistribuidas_2026_DB}
+      AZURE_SQL_ADMIN_USER: ${AZURE_SQL_ADMIN_USER:-sqladmin}
+      AZURE_SQL_ADMIN_PASSWORD: ${AZURE_SQL_ADMIN_PASSWORD:-}
+      # Bases REALES de la nube (Supabase y Atlas), solo para administrarlas desde aqui. El entorno local NUNCA las usa.
+      SUPABASE_DSN_NUBE: ${SUPABASE_DSN:-}
+      MONGO_URI_NUBE: ${MONGO_URI:-}
+
+  vm1:
+    image: nginx:1.27-alpine
+    depends_on: [api1, api2]
+    volumes:
+      - ./deploy/nginx/vm1.conf:/etc/nginx/conf.d/default.conf:ro
+      - ./web:/usr/share/nginx/html:ro
+    networks:
+      default:
+        ipv4_address: 172.30.0.21
+    restart: unless-stopped
+
+  vm2:
+    image: nginx:1.27-alpine
+    depends_on: [api3, api4]
+    volumes:
+      - ./deploy/nginx/vm2.conf:/etc/nginx/conf.d/default.conf:ro
+      - ./web:/usr/share/nginx/html:ro
+    networks:
+      default:
+        ipv4_address: 172.30.0.22
+    restart: unless-stopped
+
+  lb:
+    image: nginx:1.27-alpine
+    depends_on: [vm1, vm2]
+    ports:
+      - "127.0.0.1:${LB_PUERTO:-8080}:80"   # si el 8080 esta ocupado: LB_PUERTO=8090 docker compose up -d
+    volumes:
+      - ./deploy/nginx/lb.conf:/etc/nginx/conf.d/default.conf:ro
+    networks:
+      default:
+        ipv4_address: 172.30.0.30
+    restart: unless-stopped
+
+volumes:
+  mssql_data:
+  supabase_data:
+  atlas_data:
+  kafka_data:
+
+# Red con direcciones fijas. Nginx resuelve los nombres de sus servidores una sola vez al arrancar;
+# si un contenedor reiniciado cambiara de IP, Nginx seguiria apuntando a la direccion vieja.
+networks:
+  default:
+    ipam:
+      config:
+        - subnet: 172.30.0.0/24
+          ip_range: 172.30.0.128/25     # las IP automaticas salen de aqui y nunca chocan con las fijas (.11-.14, .21, .22, .30)

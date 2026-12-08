@@ -1,0 +1,1036 @@
+\documentclass{article}
+
+% =====================================================================
+% AD_APE_3 - Infraestructura y seguridad en entornos distribuidos
+% Asignatura: Aplicaciones Distribuidas (UTA - Sexto "A")
+% Documento derivado de AD/_PLANTILLA_AD (base de la materia).
+% =====================================================================
+
+% Codificación e idioma
+\usepackage{booktabs}
+\usepackage[spanish,es-tabla,es-noshorthands]{babel}
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+
+% Diseño de página
+\usepackage[letterpaper,top=2cm,bottom=5cm,left=3cm,right=3cm,marginparwidth=1.75cm]{geometry}
+
+% Paquetes
+\usepackage{longtable}
+\usepackage{array}
+\usepackage{tabularx}
+\usepackage{amsmath, amssymb}
+\usepackage{graphicx}
+\usepackage[table]{xcolor}
+\usepackage{float}
+\usepackage[colorlinks=true, allcolors=blue]{hyperref}
+\usepackage{fancyhdr}
+\usepackage{multicol}
+\usepackage{pifont}
+\usepackage{enumitem}
+\usepackage{listings}
+\usepackage[backend=biber,style=ieee]{biblatex}
+\addbibresource{referencias.bib}
+\DefineBibliographyStrings{spanish}{url = {URL}}
+
+\definecolor{tabhead}{RGB}{31,78,121}
+\definecolor{tabalt}{RGB}{221,230,241}
+
+% Espaciado entre párrafos (parskip.sty no está instalado: AGENTS.md §7.4)
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{0.6em plus 0.1em minus 0.1em}
+\emergencystretch=3em
+\raggedbottom
+
+% Listas con guion
+\setlist[itemize]{label=--}
+
+% Sub-apartado dentro de una sección (subtítulo en línea propia)
+\newcommand{\subapartado}[1]{%
+    \par\addvspace{0.8em}%
+    \noindent{\bfseries #1}%
+    \par\nobreak\vspace{0.1em}%
+}
+
+% Definición de símbolos personalizados
+\newcommand{\checkedbox}{\ding{51}}
+\newcommand{\squarebox}{\ding{113}}
+
+% Listados de comandos con soporte UTF-8 (AGENTS.md §7.9)
+\lstset{
+  basicstyle=\ttfamily\footnotesize,
+  breaklines=true,
+  breakatwhitespace=true,
+  columns=fullflexible,
+  keepspaces=true,
+  showstringspaces=false,
+  frame=single,
+  aboveskip=8pt,
+  belowskip=8pt,
+  literate={á}{{\'a}}1 {é}{{\'e}}1 {í}{{\'i}}1 {ó}{{\'o}}1 {ú}{{\'u}}1
+           {Á}{{\'A}}1 {É}{{\'E}}1 {Í}{{\'I}}1 {Ó}{{\'O}}1 {Ú}{{\'U}}1
+           {ñ}{{\~n}}1 {Ñ}{{\~N}}1 {ü}{{\"u}}1
+}
+
+% Encabezado
+\pagestyle{fancy}
+\fancyhf{}
+\setlength{\headheight}{70pt}
+
+\fancyhead[C]{%
+    \begin{minipage}[c]{2.0cm}
+        \centering
+        \includegraphics[width=2.0cm]{imagenes/uta.png}
+    \end{minipage}%
+    \hfill
+    \begin{minipage}[c]{8cm}
+        \centering
+        \small {\textbf{UNIVERSIDAD TÉCNICA DE AMBATO}} \\[0.1cm]
+        \scriptsize \textit{FACULTAD DE INGENIERÍA EN SISTEMAS ELECTRÓNICA E INDUSTRIAL} \\[0.1cm]
+        \scriptsize \textbf{CARRERA SOFTWARE - APLICACIONES DISTRIBUIDAS} \\[0.1cm]
+        \scriptsize \textbf{CICLO ACADÉMICO: JULIO 2026 - DICIEMBRE 2026}
+    \end{minipage}%
+    \hfill
+    \begin{minipage}[c]{2.0cm}
+        \centering
+        \includegraphics[width=2.0cm]{imagenes/fisei.png}
+    \end{minipage}%
+}
+
+\begin{document}
+
+\begin{center}
+    {\large \textbf{\underline{INFORME DE GUÍA PRÁCTICA}}}\\
+\end{center}
+
+\section{PORTADA}
+\begin{flushleft}
+\begin{tabular}{@{}p{6.4cm} p{8.6cm}@{}}
+    \textbf{Tema:} & APE 3. Infraestructura y seguridad en entornos distribuidos\\
+    \textbf{Unidad de Organización Curricular:} & Unidad Profesional\\
+    \textbf{Nivel y Paralelo:} & Sexto - A \\
+    \textbf{Alumnos participantes:} & Ango Andrango Cristian Alonso\\
+     & Morales Aigaje Matias Benjamin\\
+    \textbf{Asignatura:} & Aplicaciones Distribuidas \\
+    \textbf{Docente:} & Lic. Alex Javier Maigua Quinteros \\
+\end{tabular}
+\end{flushleft}
+
+\section{INFORME DE GUÍA PRÁCTICA}
+
+\subsection{Objetivos}
+\subsubsection{General}
+Implementar una infraestructura distribuida utilizando máquinas virtuales o contenedores, aplicando mecanismos de autenticación, control de acceso, monitoreo y respaldo para fortalecer la seguridad de los servicios distribuidos.
+
+\subsubsection{Específicos}
+\begin{itemize}
+    \item Desplegar y acoplar los componentes de procesamiento de aplicación y de almacenamiento en base de datos bajo un esquema distribuido desacoplado.
+    \item Configurar políticas de autenticación, control de acceso granular a nivel de red y de base de datos, y mecanismos de respaldo de la información.
+    \item Evaluar el consumo de recursos de la infraestructura y auditar posibles brechas de seguridad mediante controles preventivos.
+\end{itemize}
+
+\subsection{Modalidad}
+Presencial
+
+\subsection{Tiempo de duración}
+\textbf{Presenciales: } 12
+
+\textbf{No presenciales: } 0
+
+\subsection{Instrucciones}
+A continuación se resumen las actividades solicitadas en la guía para el desarrollo de la práctica:
+
+\begin{itemize}
+    \item \textbf{Implementación de la infraestructura distribuida:} crear un entorno distribuido con máquinas virtuales o contenedores Docker; implementar al menos un servidor de aplicaciones y un servidor de base de datos; documentar la arquitectura identificando sus componentes y servicios.
+    \item \textbf{Configuración de autenticación y control de acceso:} crear usuarios con diferentes niveles de privilegios; configurar políticas de contraseñas seguras; implementar autenticación mediante SSH con claves públicas o mecanismos equivalentes; verificar los accesos autorizados y restringir los no permitidos.
+    \item \textbf{Respaldo y recuperación:} diseñar un procedimiento de respaldo de la información del sistema; automatizar su ejecución mediante tareas programadas; verificar la recuperación de la información respaldada y documentar el procedimiento.
+    \item \textbf{Monitoreo de la infraestructura:} instalar una herramienta de monitoreo (Munin, Netdata, Prometheus u otra equivalente); supervisar el consumo de CPU, memoria, almacenamiento y red; analizar el comportamiento de la infraestructura a partir de las métricas y presentar evidencias.
+    \item \textbf{Evaluación de seguridad:} ejecutar herramientas de análisis de vulnerabilidades sobre el entorno distribuido; identificar riesgos, proponer medidas de mitigación y elaborar el informe técnico con los resultados obtenidos.
+\end{itemize}
+
+\subsection{Listado de equipos, materiales y recursos}
+\textbf{Listado de equipos y materiales generales empleados en la guía práctica:}
+\begin{itemize}
+    \item Computadora personal con navegador web y cliente SSH, Internet, suscripción educativa Microsoft Azure for Students (máquina virtual Ubuntu Server 24.04 LTS, Azure SQL Database y Network Security Group), cuentas en GitHub y Render, cliente SQL Server Management Studio (SSMS), material disponible en el aula virtual de la asignatura, bases de datos de la biblioteca virtual de la Universidad y bibliografía de la asignatura.
+    \item Software de servidor y de monitoreo: sistema operativo Ubuntu Server 24.04 LTS, Apache2 2.4.58, PHP 8.3 con sus módulos de integración, MariaDB Server 10.11.14, WordPress, Flask con el conector \texttt{pytds}, Netdata y Nmap.
+\end{itemize}
+
+\textbf{TAC (Tecnologías para el Aprendizaje y Conocimiento) empleados en la guía práctica:}
+\begin{itemize}
+    \item[\squarebox] Plataformas educativas
+    \item[\checkedbox] Simuladores y laboratorios virtuales
+    \item[\squarebox] Aplicaciones educativas
+    \item[\squarebox] Recursos audiovisuales
+    \item[\squarebox] Gamificación
+    \item[\checkedbox] Inteligencia Artificial
+    \item Otros (Especifique): \underline{Microsoft Azure for Students y Render}
+\end{itemize}
+
+\subsection{Actividades por desarrollar}
+
+La práctica se desarrolló sobre una arquitectura distribuida de tres capas desplegada en la nube: una máquina virtual Ubuntu Server que actúa como servidor de aplicaciones y de base de datos relacional local (WordPress sobre Apache2, PHP y MariaDB), una base de datos relacional gestionada en Azure SQL Database que almacena el catálogo de productos y una API REST desarrollada en Flask y publicada en Render que expone ese catálogo en formato JSON. La integración entre capas se realizó mediante el consumo de la API desde WordPress, de modo que la aplicación web presenta información que reside en un almacén de datos externo y administrado de forma independiente.
+
+Los componentes de la solución implementada se resumen en la Tabla~\ref{tab:componentes}.
+
+\begin{table}[H]
+\centering
+\caption{Componentes de la arquitectura distribuida implementada.}
+\label{tab:componentes}
+\renewcommand{\arraystretch}{1.35}
+\begin{tabularx}{\textwidth}{@{}>{\raggedright\arraybackslash}p{3.3cm} >{\raggedright\arraybackslash}X >{\raggedright\arraybackslash}p{4.1cm}@{}}
+\toprule
+\rowcolor{tabhead}
+\textcolor{white}{\textbf{Componente}} & \textcolor{white}{\textbf{Función en la arquitectura}} & \textcolor{white}{\textbf{Tecnología / ubicación}} \\
+\midrule
+Servidor de aplicaciones & Aloja el sitio WordPress y atiende las peticiones HTTP del cliente web. & VM Ubuntu 24.04 LTS en Azure (IP pública 68.211.113.141), Apache2 2.4.58 y PHP 8.3 \\
+\rowcolor{tabalt}
+Servidor de base de datos local & Persiste la información transaccional propia de WordPress (entradas, usuarios, configuración). & MariaDB Server 10.11.14 en la misma VM, escucha en 127.0.0.1:3306 \\
+Base de datos gestionada & Almacena el catálogo de productos consultado por la aplicación. & Azure SQL Database (Serverless, 1 vCore, almacenamiento LRS) \\
+\rowcolor{tabalt}
+Servicio de integración & Expone el catálogo de productos en formato JSON para su consumo remoto. & API REST en Flask con \texttt{pytds}, desplegada en Render \\
+Red y perímetro & Filtra el tráfico entrante y restringe el acceso a los servicios expuestos. & Network Security Group \texttt{ad-2026-nsg} y firewall de Azure SQL \\
+\rowcolor{tabalt}
+Estación de administración & Cliente de escritorio para la administración remota por SSH y la gestión de la base de datos en la nube. & Windows con cliente SSH y SQL Server Management Studio (SSMS) \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\subsubsection{Implementación de la infraestructura distribuida}
+
+El aprovisionamiento se realizó sobre la suscripción educativa Microsoft Azure for Students. En primer lugar se revisaron las directivas de cumplimiento del espacio de trabajo, verificando las regiones geográficas autorizadas para el despliegue de recursos; posteriormente se creó una máquina virtual con la imagen oficial de Ubuntu Server 24.04 LTS Gen 2 x64, seleccionando un perfil de hardware equilibrado entre CPU, memoria RAM y consumo de créditos. En el grupo de seguridad de red se habilitaron únicamente los puertos TCP 22 (administración remota SSH) y TCP 80 (servicio web), siguiendo el criterio de reducir la superficie de exposición a los servicios estrictamente necesarios~\cite{scarfone2008}, y se configuró una parada automática diaria a las 21:00 (UTC-5) con notificación por correo institucional para evitar el consumo innecesario de créditos.
+
+Una vez validado el resumen de configuración, la plataforma aprovisionó la instancia, la interfaz de red, el grupo de seguridad y la dirección IP pública. A continuación se estableció la conexión remota por SSH y se preparó el sistema operativo: actualización del catálogo de paquetes y parcheo de seguridad, instalación y habilitación de Apache2, verificación del servicio mediante una solicitud HTTP local y desde el navegador, instalación de MariaDB Server, creación de la base de datos de WordPress con juego de caracteres \texttt{utf8mb4}, creación del usuario de aplicación \texttt{wpuser} con privilegios exclusivos sobre ese esquema, instalación de PHP 8.3 y sus módulos de integración, y despliegue de WordPress con asignación de permisos UNIX bajo el principio de mínimo privilegio (755 para directorios y 644 para archivos).
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=\linewidth]{imagenes/fig01.png}
+    \caption{Acceso al portal de búsqueda del beneficio académico Azure for Students}
+    \label{fig:f01}
+    \par\vspace{0.35em}
+    {\raggedright\noindent Se consultó en el navegador el beneficio Azure for Students ofrecido por Microsoft, verificando las condiciones de la cuenta educativa y el crédito disponible para desplegar los servicios del laboratorio en la nube.\par}
+\end{figure}
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=\linewidth]{imagenes/fig02.png}
+    \caption{Interfaz de bienvenida de Microsoft Azure Hub previa a la instanciación de servicios}
+    \label{fig:f02}
+    \par\vspace{0.35em}
+    {\raggedright\noindent Se accedió al portal de Azure con la cuenta institucional y se verificó el panel principal de la consola, desde el cual se administran los recursos y servicios disponibles en la suscripción educativa.\par}
+\end{figure}
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=\linewidth]{imagenes/fig03.png}
+    \caption{Módulo de directivas de seguridad y gobernanza (Azure Policy) en la consola central}
+    \label{fig:f03}
+    \par\vspace{0.35em}
+    {\raggedright\noindent Se localizó el módulo de directivas de seguridad y gobernanza mediante el buscador de la consola, comprobando que la plataforma agrupa los servicios de control disponibles para la suscripción educativa.\par}
+\end{figure}
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=\linewidth]{imagenes/fig04.png}
+    \caption{Directivas de cumplimiento aplicadas al espacio de trabajo y regiones autorizadas}
+    \label{fig:f04}
+    \par\vspace{0.35em}
+    {\raggedright\noindent Se consultaron las directivas aplicadas al espacio de trabajo y se verificó la restricción del despliegue a las regiones geográficas autorizadas, evidenciando el control de gobernanza previo a la creación de recursos.\par}
+\end{figure}
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=\linewidth]{imagenes/fig05.png}
+    \caption{Selección de la opción para instanciar nuevos recursos en la nube}
+    \label{fig:f05}
+    \par\vspace{0.35em}
+    {\raggedright\noindent Se identificó la opción de creación de recursos dentro del menú lateral de la consola, ruta empleada como punto de entrada para instanciar los componentes que alojarían los servicios del laboratorio.\par}
+\end{figure}
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=\linewidth]{imagenes/fig06.png}
+    \caption{Selección de la categoría de cómputo para provisionar una máquina virtual Linux}
+    \label{fig:f06}
+    \par\vspace{0.35em}
+    {\raggedright\noindent Se desplegó el catálogo de servicios de la plataforma y se seleccionó la categoría de máquina virtual como origen del aprovisionamiento, revisando previamente las opciones de cómputo ofrecidas por el proveedor.\par}
+\end{figure}
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=\linewidth]{imagenes/fig07.png}
+    \caption{Elección de la imagen oficial Ubuntu Server 24.04 LTS Gen 2 x64}
+    \label{fig:f07}
+    \par\vspace{0.35em}
+    {\raggedright\noindent Se eligió la imagen oficial de Ubuntu Server en su variante de soporte de largo plazo para el nodo anfitrión, verificando la compatibilidad de la compilación con el hardware virtualizado disponible.\par}
+\end{figure}
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=\linewidth]{imagenes/fig08.png}
+    \caption{Comparativa de perfiles de hardware (SKU) según CPU, RAM y consumo de créditos}
+    \label{fig:f08}
+    \par\vspace{0.35em}
+    {\raggedright\noindent Se compararon los perfiles de hardware disponibles en la suscripción y se seleccionó el tamaño que equilibraba el rendimiento de cómputo, la memoria ofrecida y el costo en créditos del laboratorio.\par}
+\end{figure}
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=\linewidth]{imagenes/fig09.png}
+    \caption{Configuración de la cuenta administrativa de inicio de sesión del sistema Linux}
+    \label{fig:f09}
+    \par\vspace{0.35em}
+    {\raggedright\noindent Se configuró la cuenta administrativa del sistema Linux mediante autenticación por contraseña, definiendo el usuario de acceso y resguardando la credencial para completar la configuración del nodo.\par}
+\end{figure}
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=\linewidth]{imagenes/fig10.png}
+    \caption{Reglas perimetrales del NSG con tráfico entrante por TCP 22 (SSH) y TCP 80 (HTTP)}
+    \label{fig:f10}
+    \par\vspace{0.35em}
+    {\raggedright\noindent Se restringieron las reglas de entrada del grupo de seguridad para habilitar únicamente el tráfico web y la administración remota, reduciendo así la superficie de exposición del perímetro del nodo.\par}
+\end{figure}
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=\linewidth]{imagenes/fig11.png}
+    \caption{Parada automática diaria a las 21:00 (UTC-5) con notificación por correo institucional}
+    \label{fig:f11}
+    \par\vspace{0.35em}
+    {\raggedright\noindent Se programó el apagado automático diario del nodo en la zona horaria local, con aviso previo, para detener la instancia fuera del horario de uso y evitar el consumo innecesario de los créditos de la suscripción.\par}
+\end{figure}
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=\linewidth]{imagenes/fig12.png}
+    \caption{Revisión técnica final y validación de términos previa al despliegue de la máquina virtual}
+    \label{fig:f12}
+    \par\vspace{0.35em}
+    {\raggedright\noindent Se revisó el resumen de configuración técnica y se aceptaron las condiciones de uso de la plataforma, paso previo al aprovisionamiento de la instancia con su interfaz de red y su dirección pública.\par}
+\end{figure}
+
+
+Finalmente se configuró el archivo \texttt{wp-config.php} con los parámetros de conexión a MariaDB, se incorporaron claves criptográficas y sales de autenticación obtenidas del generador oficial de WordPress y se endurecieron los permisos del archivo de configuración (propietario \texttt{root}, grupo \texttt{www-data}, modo 640) para restringir la lectura de credenciales sensibles. También se habilitó el módulo de reescritura de URLs de Apache y se ajustó el Virtual Host para permitir directivas \texttt{.htaccess}, validando la sintaxis antes de reiniciar el servicio.
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=\linewidth]{imagenes/fig13.png}
+    \caption{Conexión por SSH al servidor y ejecución de la actualización del catálogo de paquetes}
+    \label{fig:f13}
+    \par\vspace{0.35em}
+    {\raggedright\noindent Se estableció la conexión remota al nodo mediante SSH con el usuario administrativo y se ejecutó la actualización del catálogo de paquetes como primera tarea de preparación del sistema operativo.\par}
+\end{figure}
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=\linewidth]{imagenes/fig14.png}
+    \caption{Resolución de dependencias y repositorios de Ubuntu Archive sin advertencias de red}
+    \label{fig:f14}
+    \par\vspace{0.35em}
+    {\raggedright\noindent Se verificó la salida del proceso de actualización, comprobando que los repositorios de la distribución respondieron correctamente y que los índices de paquetes se descargaron sin errores de red.\par}
+\end{figure}
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=\linewidth]{imagenes/fig15.png}
+    \caption{Actualización y parcheo de seguridad del sistema operativo con sudo apt -y upgrade}
+    \label{fig:f15}
+    \par\vspace{0.35em}
+    {\raggedright\noindent Se ejecutó la actualización del software del sistema operativo y se verificó que los paquetes pendientes, incluidos los parches de seguridad, se descargaran y aplicaran correctamente en el nodo.\par}
+\end{figure}
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=\linewidth]{imagenes/fig16.png}
+    \caption{Instalación de Apache2 y sus librerías mediante APT}
+    \label{fig:f16}
+    \par\vspace{0.35em}
+    {\raggedright\noindent Se instaló el servidor web Apache junto con sus dependencias mediante el gestor de paquetes del sistema, comprobando que la descarga y el despliegue de los binarios se completaran sin errores ni advertencias.\par}
+\end{figure}
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=\linewidth]{imagenes/fig17.png}
+    \caption{Habilitación de Apache2 en el arranque y verificación de estado activo (running)}
+    \label{fig:f17}
+    \par\vspace{0.35em}
+    {\raggedright\noindent Se verificó el estado del servicio del servidor web mediante el gestor de servicios, comprobando que se encontraba habilitado en el arranque y en ejecución activa, sin fallos registrados en el nodo.\par}
+\end{figure}
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=\linewidth]{imagenes/fig18.png}
+    \caption{Prueba local del servicio web con curl -I http://localhost y respuesta HTTP 200 OK}
+    \label{fig:f18}
+    \par\vspace{0.35em}
+    {\raggedright\noindent Se ejecutó una consulta desde la consola del servidor hacia la dirección local para comprobar la respuesta del servidor web, verificando que el servicio entrega correctamente las cabeceras de una página activa.\par}
+\end{figure}
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=\linewidth]{imagenes/fig19.png}
+    \caption{Página de prueba de Apache2 accesible desde el navegador mediante la IP pública}
+    \label{fig:f19}
+    \par\vspace{0.35em}
+    {\raggedright\noindent Se verificó desde un navegador externo que la página predeterminada de Apache responde mediante la dirección pública de la máquina virtual, confirmando que el servicio web quedó accesible tras su publicación.\par}
+\end{figure}
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=\linewidth]{imagenes/fig20.png}
+    \caption{Instalación de MariaDB Server mediante APT}
+    \label{fig:f20}
+    \par\vspace{0.35em}
+    {\raggedright\noindent Se instaló el servidor de base de datos MariaDB mediante el gestor de paquetes del sistema, confirmando la descarga y el despliegue correcto de todos los componentes requeridos para el almacenamiento local.\par}
+\end{figure}
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=\linewidth]{imagenes/fig21.png}
+    \caption{Servicio mariadb.service activo y escuchando en 127.0.0.1:3306}
+    \label{fig:f21}
+    \par\vspace{0.35em}
+    {\raggedright\noindent Se comprobó el estado del servicio de base de datos, verificando que se encuentra activo, habilitado para iniciar con el sistema y escuchando conexiones locales para atender las solicitudes de la aplicación.\par}
+\end{figure}
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=\linewidth]{imagenes/fig22.png}
+    \caption{Acceso administrativo a la consola de MariaDB con sudo mariadb}
+    \label{fig:f22}
+    \par\vspace{0.35em}
+    {\raggedright\noindent Se accedió de forma administrativa a la consola interactiva de MariaDB, verificando que el motor acepta la autenticación del usuario del sistema y queda disponible para ejecutar las sentencias de aprovisionamiento.\par}
+\end{figure}
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=\linewidth]{imagenes/fig23.png}
+    \caption{Creación de la base de datos wordpress con utf8mb4 y verificación con show databases}
+    \label{fig:f23}
+    \par\vspace{0.35em}
+    {\raggedright\noindent Se creó la base de datos destinada a la aplicación con codificación compatible con texto multilingüe y se verificó su registro en el catálogo del motor, comprobando que convive con los esquemas internos.\par}
+\end{figure}
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=\linewidth]{imagenes/fig24.png}
+    \caption{Creación del usuario de aplicación wpuser@localhost para WordPress}
+    \label{fig:f24}
+    \par\vspace{0.35em}
+    {\raggedright\noindent Se registró una cuenta de base de datos exclusiva para la aplicación, evitando el uso del superusuario del motor, como paso previo a la asignación de permisos restringidos al esquema del sitio.\par}
+\end{figure}
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=\linewidth]{imagenes/fig25.png}
+    \caption{Instalación de PHP 8.3 y módulos de integración (php-mysql, php-curl, php-gd, php-xml)}
+    \label{fig:f25}
+    \par\vspace{0.35em}
+    {\raggedright\noindent Se instaló el motor de procesamiento PHP junto con los módulos de integración requeridos por la aplicación web, confirmando la resolución de dependencias y la correcta incorporación de los paquetes.\par}
+\end{figure}
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=\linewidth]{imagenes/fig26.png}
+    \caption{Asignación de privilegios al usuario wpuser sobre el esquema wordpress}
+    \label{fig:f26}
+    \par\vspace{0.35em}
+    {\raggedright\noindent Se otorgaron privilegios a la cuenta de la aplicación únicamente sobre su propia base de datos, aplicando el principio de mínimo privilegio y dejando constancia de la secuencia de autorización.\par}
+\end{figure}
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=\linewidth]{imagenes/fig27.png}
+    \caption{Parámetros de conexión a MariaDB en wp-config.php}
+    \label{fig:f27}
+    \par\vspace{0.35em}
+    {\raggedright\noindent Se configuró el archivo de configuración de WordPress con los parámetros de conexión a la base de datos local, vinculando la aplicación con el motor y conservando la codificación definida en el esquema.\par}
+\end{figure}
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=\linewidth]{imagenes/fig28.png}
+    \caption{Claves criptográficas y sales de autenticación incorporadas en wp-config.php}
+    \label{fig:f28}
+    \par\vspace{0.35em}
+    {\raggedright\noindent Se incorporaron claves y sales criptográficas únicas en el archivo de configuración, reemplazando los valores de ejemplo para fortalecer la protección de las sesiones y las cookies de autenticación.\par}
+\end{figure}
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=\linewidth]{imagenes/fig29.png}
+    \caption{Sitio WordPress en funcionamiento}
+    \label{fig:f29}
+    \par\vspace{0.35em}
+    {\raggedright\noindent Se verificó el funcionamiento del sitio WordPress a través de su dirección pública, comprobando que la página principal se muestra correctamente y que la aplicación opera con la base de datos configurada.\par}
+\end{figure}
+
+
+\subsubsection{Base de datos distribuida, API REST e integración con WordPress}
+
+Para desacoplar el catálogo de productos del servidor de aplicaciones se aprovisionó una instancia de Azure SQL Database con autenticación dual (cuentas nativas de SQL y Microsoft Entra ID), nivel de cómputo sin servidor con autoescalado, 1 vCore estándar Gen 5, almacenamiento escalable de 32 GB y redundancia local (LRS) para los respaldos automáticos y la recuperación a un punto en el tiempo (PITR). La conexión desde el cliente SSMS con cifrado obligatorio fue rechazada inicialmente con el error 47073, lo que evidenció que el cortafuegos de la base de datos bloqueaba el acceso desde la red pública. El incidente se resolvió habilitando el acceso público restringido a ``redes seleccionadas'' y registrando explícitamente la dirección IPv4 del cliente en el cortafuegos, tras lo cual la conexión autenticada al servidor se completó correctamente.
+
+Sobre la base de datos se creó, mediante un script DDL, la tabla relacional \texttt{products} con registros iniciales de inventario y la vista \texttt{products\_vm}. La lógica de exposición se implementó en una aplicación Flask que consulta la tabla y entrega el resultado serializado en JSON; los parámetros de conexión (host, base de datos y credenciales) se extrajeron del código hacia variables de entorno del sistema mediante \texttt{os.environ}. El proyecto se versionó con Git y se publicó en GitHub (\texttt{Azure-Distribuidas}), y desde ese repositorio se desplegó el servicio web en Render, donde se definieron el comando de inicio, el plan de cómputo y las variables de entorno de conexión. Como el tráfico de salida de Render es variable, se consultaron sus direcciones IP de salida y se registraron en el cortafuegos de Azure SQL para autorizar únicamente ese origen.
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=\linewidth]{imagenes/fig30.png}
+    \caption{Sección de bases de datos relacionales administradas en la nube (Azure SQL Database)}
+    \label{fig:f30}
+    \par\vspace{0.35em}
+    {\raggedright\noindent Se accedió a la sección de bases de datos relacionales administradas del portal en la nube, verificando la disponibilidad del servicio y el recurso existente dentro de la suscripción académica.\par}
+\end{figure}
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=\linewidth]{imagenes/fig31.png}
+    \caption{Parametrización del recurso Azure SQL (suscripción, grupo de recursos y nombre lógico)}
+    \label{fig:f31}
+    \par\vspace{0.35em}
+    {\raggedright\noindent Se inició la creación de la base de datos en la nube, definiendo la suscripción, el grupo de recursos y el nombre del recurso como parámetros iniciales del aprovisionamiento del servicio para el proyecto.\par}
+\end{figure}
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=\linewidth]{imagenes/fig32.png}
+    \caption{Esquema de autenticación dual del servidor SQL: cuentas nativas y Microsoft Entra ID}
+    \label{fig:f32}
+    \par\vspace{0.35em}
+    {\raggedright\noindent Se configuró el servidor lógico de la base de datos, estableciendo su ubicación y el esquema de autenticación combinado que admite cuentas propias del motor y credenciales institucionales del administrador.\par}
+\end{figure}
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=\linewidth]{imagenes/fig33.png}
+    \caption{Servidor lógico y nivel de cómputo sin servidor (Serverless) con autoescalado}
+    \label{fig:f33}
+    \par\vspace{0.35em}
+    {\raggedright\noindent Se seleccionó la modalidad de cómputo sin servidor para el recurso, verificando que la configuración permite el escalado automático y la suspensión por inactividad según la demanda del servicio.\par}
+\end{figure}
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=\linewidth]{imagenes/fig34.png}
+    \caption{Recursos de proceso (1 vCore Gen 5, 32 GB) y redundancia local (LRS) para respaldos y PITR}
+    \label{fig:f34}
+    \par\vspace{0.35em}
+    {\raggedright\noindent Se definieron los recursos de proceso y almacenamiento del servicio y se eligió la política de redundancia local para las copias de seguridad, completando la configuración previa a la creación del recurso.\par}
+\end{figure}
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=\linewidth]{imagenes/fig35.png}
+    \caption{Información general de la base de datos: FQDN público y estado del servicio}
+    \label{fig:f35}
+    \par\vspace{0.35em}
+    {\raggedright\noindent Se revisó en el portal la información general del recurso de base de datos y se confirmó su estado operativo, la ubicación del servidor y el nombre de dominio público que se emplearía después en la cadena de conexión.\par}
+\end{figure}
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.55\linewidth]{imagenes/fig36.png}
+    \caption{Parámetros de conexión en SSMS con autenticación de base de datos y cifrado obligatorio}
+    \label{fig:f36}
+    \par\vspace{0.35em}
+    {\raggedright\noindent Se configuraron los parámetros de conexión en el cliente de gestión de bases de datos, empleando autenticación nativa y cifrado del canal, con el propósito de validar el acceso al servidor alojado en la nube.\par}
+\end{figure}
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=\linewidth]{imagenes/fig37.png}
+    \caption{Error 47073 de SQL Server: bloqueo del cortafuegos por falta de acceso público}
+    \label{fig:f37}
+    \par\vspace{0.35em}
+    {\raggedright\noindent Se documentó el intento de conexión rechazado por el servidor, que evidenció el bloqueo del cortafuegos ante la falta de acceso público y permitió identificar la corrección necesaria en la configuración de red.\par}
+\end{figure}
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=\linewidth]{imagenes/fig38.png}
+    \caption{Panel de conectividad y seguridad de red de la base de datos SQL}
+    \label{fig:f38}
+    \par\vspace{0.35em}
+    {\raggedright\noindent Se identificó en el portal el apartado de inicio rápido del recurso, utilizado como ruta de acceso a las opciones de conectividad y seguridad de red de la base de datos, sin recurrir al menú lateral.\par}
+\end{figure}
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=\linewidth]{imagenes/fig39.png}
+    \caption{Acceso público restringido a redes seleccionadas}
+    \label{fig:f39}
+    \par\vspace{0.35em}
+    {\raggedright\noindent Se ajustó el acceso público del servidor para admitir únicamente redes seleccionadas, de modo que la base de datos dejara de estar expuesta a Internet y quedara sujeta a reglas explícitas de autorización.\par}
+\end{figure}
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=\linewidth]{imagenes/fig40.png}
+    \caption{Registro de la dirección IPv4 del cliente en el cortafuegos de Azure SQL}
+    \label{fig:f40}
+    \par\vspace{0.35em}
+    {\raggedright\noindent Se registró la dirección del equipo cliente en las reglas del cortafuegos del servidor, con lo que se habilitó el acceso desde la estación de administración y se mantuvo restringido el resto del tráfico.\par}
+\end{figure}
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=\linewidth]{imagenes/fig41.png}
+    \caption{Conexión autenticada exitosa al servidor de base de datos desde SSMS}
+    \label{fig:f41}
+    \par\vspace{0.35em}
+    {\raggedright\noindent Se verificó la conexión autenticada al servidor desde el cliente de gestión y se comprobó que el árbol de objetos mostrara las bases de datos y los inicios de sesión disponibles para el administrador.\par}
+\end{figure}
+
+
+Finalmente, el endpoint público de la API se verificó devolviendo el catálogo en formato JSON, y su consumo se integró en WordPress mediante un \textit{shortcode} que renderiza el listado de productos en una página del sitio. De este modo, la página publicada presenta un catálogo dinámico cuyo origen de datos es un servicio externo, lo que materializa el esquema distribuido de aplicación y almacenamiento planteado en la guía. La superficie web resultante debe considerarse frente a riesgos de aplicación como los descritos en el OWASP Top 10~\cite{owasp2025}.
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=\linewidth]{imagenes/fig42.png}
+    \caption{Script DDL de la tabla products, inserción de registros y vista products\_vm}
+    \label{fig:f42}
+    \par\vspace{0.35em}
+    {\raggedright\noindent Se ejecutó el script de definición y carga inicial de la tabla de productos en la base de datos en la nube, y se comprobó que la estructura y los registros quedaran creados correctamente en el esquema.\par}
+\end{figure}
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=\linewidth]{imagenes/fig43.png}
+    \caption{Código Flask con el conector de base de datos para el endpoint REST}
+    \label{fig:f43}
+    \par\vspace{0.35em}
+    {\raggedright\noindent Se revisó el código del servicio web y se identificó la función que construye la conexión a la base de datos en la nube, con los datos de acceso escritos directamente en el archivo fuente del proyecto.\par}
+\end{figure}
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.55\linewidth]{imagenes/fig44.png}
+    \caption{Prueba funcional de la API con el catálogo serializado en JSON y cabecera de éxito}
+    \label{fig:f44}
+    \par\vspace{0.35em}
+    {\raggedright\noindent Se ejecutó el servicio en el entorno local y se verificó mediante el navegador que el endpoint de productos devolviera el catálogo en formato JSON, confirmando la comunicación con la base de datos.\par}
+\end{figure}
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=\linewidth]{imagenes/fig45.png}
+    \caption{Secretos de conexión extraídos a variables de entorno con os.environ}
+    \label{fig:f45}
+    \par\vspace{0.35em}
+    {\raggedright\noindent Se refactorizó la conexión del servicio para leer los datos de acceso desde variables de entorno y emplear un controlador con validación de certificados, evitando el almacenamiento de credenciales en el código.\par}
+\end{figure}
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=\linewidth]{imagenes/fig46.png}
+    \caption{Servicio web de Render vinculado al repositorio del proyecto}
+    \label{fig:f46}
+    \par\vspace{0.35em}
+    {\raggedright\noindent Se creó un servicio web en la plataforma de despliegue a partir del repositorio del proyecto, que fue reconocido como una aplicación en Python y quedó vinculado a la rama principal del código.\par}
+\end{figure}
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=\linewidth]{imagenes/fig47.png}
+    \caption{Comando de inicio y plan de cómputo definidos en Render}
+    \label{fig:f47}
+    \par\vspace{0.35em}
+    {\raggedright\noindent Se definió el comando de arranque del servicio mediante un servidor de aplicaciones y se seleccionó una instancia de cómputo acorde con los recursos disponibles para la práctica, sin costo adicional.\par}
+\end{figure}
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=\linewidth]{imagenes/fig48.png}
+    \caption{Variables de entorno para la conexión a Azure SQL en Render}
+    \label{fig:f48}
+    \par\vspace{0.35em}
+    {\raggedright\noindent Se configuraron las variables de entorno con los datos de conexión a la base de datos, de manera que el servicio desplegado resolviera el acceso sin exponer credenciales dentro del repositorio.\par}
+\end{figure}
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=\linewidth]{imagenes/fig49.png}
+    \caption{Direcciones IP de salida (Outbound IP Addresses) del servicio en Render}
+    \label{fig:f49}
+    \par\vspace{0.35em}
+    {\raggedright\noindent Se verificó el estado del servicio desplegado y se consultaron las direcciones de salida de la plataforma, necesarias para autorizar su tráfico en el cortafuegos de la base de datos en la nube.\par}
+\end{figure}
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=\linewidth]{imagenes/fig50.png}
+    \caption{Reglas de firewall en Azure SQL para el tráfico de Render y clientes locales}
+    \label{fig:f50}
+    \par\vspace{0.35em}
+    {\raggedright\noindent Se incorporaron en el cortafuegos las reglas correspondientes al tráfico del servicio en la nube y al equipo de administración, con lo que la base de datos quedó accesible solo desde esos orígenes.\par}
+\end{figure}
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=\linewidth]{imagenes/fig51.png}
+    \caption{Respuesta JSON del endpoint de productos de la API desplegada en Render}
+    \label{fig:f51}
+    \par\vspace{0.35em}
+    {\raggedright\noindent Se consultó el endpoint público del servicio desplegado y se comprobó que devolviera el catálogo en formato JSON, confirmando el funcionamiento de la conexión entre la aplicación y la base de datos.\par}
+\end{figure}
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=\linewidth]{imagenes/fig52.png}
+    \caption{Shortcode de WordPress para consumir la API y renderizar el catálogo}
+    \label{fig:f52}
+    \par\vspace{0.35em}
+    {\raggedright\noindent Se revisó en el editor de WordPress la función que registra el shortcode y consume el servicio remoto, verificando que la petición al endpoint y el procesamiento de la respuesta construyen el catálogo de productos del sitio.\par}
+\end{figure}
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=\linewidth]{imagenes/fig53.png}
+    \caption{Inserción del bloque shortcode del catálogo en una página de WordPress}
+    \label{fig:f53}
+    \par\vspace{0.35em}
+    {\raggedright\noindent Se insertó el shortcode en la página de productos desde el editor de bloques de WordPress, con lo que se vinculó el contenido de la página con la función registrada previamente y quedó listo para publicarse.\par}
+\end{figure}
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=\linewidth]{imagenes/fig54.png}
+    \caption{Catálogo dinámico de productos publicado en WordPress}
+    \label{fig:f54}
+    \par\vspace{0.35em}
+    {\raggedright\noindent Se verificó la página publicada del catálogo, donde se muestran las tarjetas de productos con sus precios y existencias, confirmando que el contenido se genera en ejecución a partir de los datos obtenidos de la API.\par}
+\end{figure}
+
+
+\subsubsection{Autenticación y control de acceso}
+
+El control de acceso se abordó en tres niveles complementarios: el sistema operativo, el servicio SSH y la base de datos. En el sistema operativo se creó la cuenta estándar \texttt{operador} y se comprobó, mediante \texttt{sudo -l}, que no dispone de privilegios administrativos, aplicando así el principio de mínimo privilegio. En el plano de las credenciales se instaló el módulo PAM \texttt{libpam-pwquality} y se configuraron directivas de complejidad en \texttt{pwquality.conf}: longitud mínima de 12 caracteres y exigencia de dígitos, mayúsculas y caracteres especiales, verificadas luego con una consulta sobre las directivas activas; estas directrices son consistentes con las recomendaciones vigentes de autenticación del NIST~\cite{temoshok2025}.
+
+Para el acceso remoto se generó un par de claves Ed25519 en la estación cliente, se registró la clave pública en \texttt{~/.ssh/authorized\_keys} con permisos 700 para el directorio y 600 para el archivo, y se deshabilitó la autenticación por contraseña en la configuración del demonio SSH, reiniciando el servicio. La verificación final confirmó el ingreso con la clave privada sin solicitud de contraseña, tal como lo define el protocolo de transporte SSH~\cite{ylonen2006}. En el plano de la base de datos, el usuario de aplicación \texttt{wpuser} se creó con privilegios acotados exclusivamente al esquema \texttt{wordpress}, y la cuenta administrativa de la base de datos en la nube se gestionó desde SSMS con autenticación de base de datos y cifrado obligatorio.
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=\linewidth]{imagenes/fig55.png}
+    \caption{Creación del usuario operador y verificación de restricción de privilegios}
+    \label{fig:f55}
+    \par\vspace{0.35em}
+    {\raggedright\noindent Se creó una cuenta de operador en el servidor y se comprobó que su acceso a tareas administrativas está restringido, lo que evidencia la aplicación del principio de mínimo privilegio en la administración del sistema.\par}
+\end{figure}
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=\linewidth]{imagenes/fig56.png}
+    \caption{Instalación del módulo libpam-pwquality para las políticas de contraseñas}
+    \label{fig:f56}
+    \par\vspace{0.35em}
+    {\raggedright\noindent Se instaló el módulo de calidad de contraseñas del sistema mediante el gestor de paquetes, verificando que las dependencias requeridas quedaron resueltas y que el componente de autenticación se encuentra disponible.\par}
+\end{figure}
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=\linewidth]{imagenes/fig57.png}
+    \caption{Configuración de los parámetros de complejidad en pwquality.conf}
+    \label{fig:f57}
+    \par\vspace{0.35em}
+    {\raggedright\noindent Se configuró la política de contraseñas en el archivo del módulo, definiendo la longitud mínima y los requisitos de complejidad, con lo que quedaron establecidas las condiciones que el sistema exige a las credenciales.\par}
+\end{figure}
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=\linewidth]{imagenes/fig58.png}
+    \caption{Verificación de las políticas de contraseñas robustas con PAM}
+    \label{fig:f58}
+    \par\vspace{0.35em}
+    {\raggedright\noindent Se verificó mediante una consulta al archivo de configuración que las directivas de longitud y complejidad de contraseñas están activas, confirmando que la política definida se aplica en el proceso de autenticación.\par}
+\end{figure}
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=\linewidth]{imagenes/fig59.png}
+    \caption{Generación del par de claves SSH Ed25519 en la estación cliente}
+    \label{fig:f59}
+    \par\vspace{0.35em}
+    {\raggedright\noindent Se consultó en la estación de trabajo la clave pública generada para el acceso remoto, comprobando su formato y contenido antes de trasladarla al servidor para habilitar la autenticación sin contraseña.\par}
+\end{figure}
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=\linewidth]{imagenes/fig60.png}
+    \caption{Clave pública insertada en el archivo de claves autorizadas del servidor}
+    \label{fig:f60}
+    \par\vspace{0.35em}
+    {\raggedright\noindent Se registró la clave pública del cliente en el archivo de claves autorizadas del servidor, verificando que la entrada quedó íntegra y que los permisos del archivo cumplen lo exigido por el servicio de acceso remoto.\par}
+\end{figure}
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=\linewidth]{imagenes/fig61.png}
+    \caption{Autenticación remota exitosa mediante la clave privada SSH}
+    \label{fig:f61}
+    \par\vspace{0.35em}
+    {\raggedright\noindent Se estableció la conexión remota al servidor mediante la clave privada, sin solicitud de contraseña, y se comprobó el ingreso con la cuenta configurada, confirmando que la autenticación por clave sustituyó al método tradicional.\par}
+\end{figure}
+
+
+\subsubsection{Respaldo y recuperación}
+
+Se diseñó una rutina de respaldo lógico de la base de datos \texttt{wordpress} alojada en MariaDB. Para ello se creó el directorio \texttt{/backups}, se asignó su propiedad a la cuenta administrativa y se elaboró el script \texttt{backup.sh}, que genera un volcado SQL con marca temporal mediante \texttt{mysqldump} y lo almacena con el nombre \texttt{db\_wordpress\_AAAAMMDD\_HHMMSS.sql}. El script se ejecutó manualmente para validar su funcionamiento y luego se programó su ejecución diaria a las 02:00 mediante una tarea de \texttt{cron}, verificando la programación con \texttt{crontab -l}.
+
+La recuperación se comprobó mediante una prueba de pérdida controlada: se eliminó la tabla \texttt{wp\_comments} y se restauró la base de datos a partir del volcado más reciente, confirmando con \texttt{SHOW TABLES} que la tabla volvió a existir. Se repitió el procedimiento con la tabla \texttt{prueba\_recuperacion}, restaurando el respaldo más reciente y consultando su contenido, con lo que se verificó la integridad de los registros recuperados. El procedimiento de respaldo y restauración quedó documentado y es replicable mediante la tarea programada descrita en el Anexo D.
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=\linewidth]{imagenes/fig62.png}
+    \caption{Ejecución del script de respaldo lógico de MariaDB y verificación del volcado}
+    \label{fig:f62}
+    \par\vspace{0.35em}
+    {\raggedright\noindent Se ejecutó el script de respaldo de la base de datos y se verificó la creación del archivo de volcado en el directorio destinado, comprobando su tamaño y sus permisos como evidencia de que la copia se completó.\par}
+\end{figure}
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=\linewidth]{imagenes/fig63.png}
+    \caption{Programación de la tarea periódica de respaldo mediante cron}
+    \label{fig:f63}
+    \par\vspace{0.35em}
+    {\raggedright\noindent Se programó la ejecución automática del respaldo mediante una tarea del sistema y se verificó su registro en la lista de tareas, confirmando que la copia de la base de datos se realizará de forma desatendida.\par}
+\end{figure}
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=\linewidth]{imagenes/fig64.png}
+    \caption{Verificación y restauración de los datos respaldados en MariaDB}
+    \label{fig:f64}
+    \par\vspace{0.35em}
+    {\raggedright\noindent Se comprobó el proceso de recuperación de la base de datos, restaurando el respaldo más reciente y verificando que la información y la estructura de las tablas quedaron disponibles tras la operación.\par}
+\end{figure}
+
+
+\subsubsection{Monitoreo de la infraestructura}
+
+Con el objetivo de supervisar el comportamiento del nodo distribuido se instaló el agente Netdata en modo no interactivo mediante su instalador oficial y se verificó el levantamiento del demonio \texttt{netdata} en estado activo. Para habilitar el panel web de administración se agregó una regla de entrada en el grupo de seguridad de red de Azure (\texttt{ad-2026-nsg}) que autoriza el tráfico TCP sobre el puerto 19999 hacia la máquina virtual.
+
+El panel de telemetría permitió supervisar de forma continua los cuatro vectores de hardware: uso de CPU (3,5185\%), consumo de memoria RAM (16,37\%), escrituras en disco (282,7 KiB/s, con lecturas en 0 B/s) y tráfico bidireccional de red (94,64 kbit/s de entrada y 219,7 kbit/s de salida). Estos valores, junto con el historial de métricas que conserva la herramienta, permiten analizar el comportamiento de la infraestructura y detectar desviaciones de consumo.
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=\linewidth]{imagenes/fig65.png}
+    \caption{Servicio de monitoreo Netdata en estado activo}
+    \label{fig:f65}
+    \par\vspace{0.35em}
+    {\raggedright\noindent Se verificó el estado del servicio de monitoreo del servidor, comprobando que se encuentra activo y que recolecta métricas de los recursos del sistema para su posterior visualización en el panel.\par}
+\end{figure}
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=\linewidth]{imagenes/fig66.png}
+    \caption{Regla de entrada Netdata\_Port (prioridad 320) habilitada en el NSG de Azure}
+    \label{fig:f66}
+    \par\vspace{0.35em}
+    {\raggedright\noindent Se configuró en el portal de nube la regla de entrada que habilita el acceso al panel de monitoreo, verificando que la apertura del puerto se resolvió en el perímetro de la red virtual del servidor.\par}
+\end{figure}
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=\linewidth]{imagenes/fig67.png}
+    \caption{Dashboard de Netdata con telemetría de CPU, memoria, almacenamiento y red}
+    \label{fig:f67}
+    \par\vspace{0.35em}
+    {\raggedright\noindent Se verificó el panel de monitoreo del servidor, donde se visualizan los indicadores de uso de disco, procesador, memoria y red, confirmando que las métricas del nodo se recopilan y se presentan correctamente.\par}
+\end{figure}
+
+
+\subsubsection{Evaluación de seguridad}
+
+La auditoría se realizó con un escaneo de puertos y detección de versiones de servicios mediante \texttt{nmap -sV 127.0.0.1} sobre el nodo anfitrión. La metodología de descubrimiento de red y detección de versiones empleada se apoya en el manual oficial del proyecto~\cite{lyon2009}. El escaneo identificó OpenSSH 9.6p1 en el puerto 22, Apache 2.4.58 en los puertos 80 y 443, y MariaDB 10.11.14 en el puerto 3306. A partir de estos hallazgos se evaluó el nivel de exposición de cada servicio y se consolidó la matriz de riesgos y medidas de mitigación de la Tabla~\ref{tab:riesgos}.
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=\linewidth]{imagenes/fig68.png}
+    \caption{Auditoría de seguridad y detección de versiones de servicios con Nmap}
+    \label{fig:f68}
+    \par\vspace{0.35em}
+    {\raggedright\noindent Se ejecutó un escaneo de puertos y servicios sobre el servidor, identificando los servicios expuestos y sus versiones, lo que permitió contrastar la superficie de exposición real con la prevista.\par}
+\end{figure}
+
+
+\begin{table}[H]
+\centering
+\caption{Riesgos identificados y medidas de mitigación propuestas para los servicios del nodo.}
+\label{tab:riesgos}
+\renewcommand{\arraystretch}{1.3}
+\begin{tabularx}{\textwidth}{@{}>{\raggedright\arraybackslash}p{2.7cm} >{\raggedright\arraybackslash}p{4.2cm} >{\raggedright\arraybackslash}p{1.4cm} >{\raggedright\arraybackslash}X@{}}
+\toprule
+\rowcolor{tabhead}
+\textcolor{white}{\textbf{Puerto / servicio}} & \textcolor{white}{\textbf{Riesgo identificado}} & \textcolor{white}{\textbf{Nivel}} & \textcolor{white}{\textbf{Medida de mitigación}} \\
+\midrule
+TCP 22 (OpenSSH 9.6p1) & Ataques de fuerza bruta y denegación de servicio contra las credenciales de acceso. & Medio & Mitigado: se inhabilitó el inicio por contraseñas y se obligó el uso exclusivo de claves asimétricas Ed25519, complementado con las políticas PAM de complejidad. \\
+\rowcolor{tabalt}
+TCP 80 (Apache 2.4.58) & Transmisión de credenciales y datos web en texto claro, sin cifrado perimetral. & Alto & Habilitar certificados TLS/SSL mediante Let's Encrypt (Certbot) y forzar la redirección automática del tráfico HTTP hacia HTTPS en el puerto 443. \\
+TCP 3306 (MariaDB 10.11.14) & Posible vector de inyección SQL o exposición de credenciales si el puerto se abriera a redes públicas. & Alto & Mitigado: la directiva \texttt{bind-address} se fijó exclusivamente en 127.0.0.1, lo que impide cualquier intento de conexión desde interfaces externas. \\
+\rowcolor{tabalt}
+Divulgación de cabeceras & Detección de la versión del sistema operativo y del software de servidor en las respuestas de red. & Bajo & Ajustar \texttt{ServerTokens Prod} y \texttt{ServerSignature Off} en la configuración de Apache para ocultar la huella del software ante escaneos automatizados. \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\subsection{Resultados obtenidos}
+\begin{itemize}
+    \item Se implementó una infraestructura distribuida de tres capas con un servidor de aplicaciones (Ubuntu Server, Apache2, PHP y WordPress) y almacenamiento desacoplado en una base de datos relacional gestionada (Azure SQL Database), integrados mediante una API REST en Flask desplegada en Render; el sitio publicado consume el catálogo remoto en formato JSON.
+    \item Se configuraron mecanismos de autenticación y control de acceso en el sistema operativo, en el servicio SSH y en la base de datos: cuentas con privilegios diferenciados, políticas PAM de contraseñas robustas, autenticación exclusiva por clave pública Ed25519 y permisos acotados sobre el esquema de la aplicación.
+    \item Se automatizó el respaldo lógico diario de la base de datos mediante \texttt{mysqldump} y \texttt{cron}, y se verificó la recuperación de la información tras una pérdida controlada de tablas, validando la integridad de los datos restaurados.
+    \item Se desplegó una herramienta de monitoreo (Netdata) que permite supervisar en tiempo real el consumo de CPU, memoria, almacenamiento y red del nodo, con evidencia de las métricas registradas en el panel de telemetría.
+    \item Se ejecutó una auditoría de servicios con Nmap que permitió identificar la superficie de exposición del nodo y priorizar medidas de mitigación para los riesgos de nivel alto, medio y bajo detectados.
+\end{itemize}
+
+\subsection{Habilidades blandas empleadas en la práctica}
+\begin{itemize}
+    \item[\checkedbox] Liderazgo
+    \item[\checkedbox] Trabajo en equipo
+    \item[\squarebox] Comunicación asertiva
+    \item[\squarebox] La empatía
+    \item[\checkedbox] Pensamiento crítico
+    \item[\squarebox] Flexibilidad
+    \item[\squarebox] La resolución de conflictos
+    \item[\squarebox] Adaptabilidad
+    \item[\squarebox] Responsabilidad
+\end{itemize}
+
+\subsection{Conclusiones}
+\begin{itemize}
+    \item La implementación demostró que la seguridad de un entorno distribuido es una propiedad del conjunto de la arquitectura y no de un servicio aislado: el control de acceso se sostuvo en capas complementarias (sistema operativo, SSH, base de datos y red), de modo que la desactivación de la autenticación por contraseña, la aplicación de políticas de complejidad y el filtrado perimetral se refuerzan mutuamente.
+    \item El desacoplamiento entre la aplicación y el almacenamiento de datos, materializado en la integración de WordPress con una API REST que consulta Azure SQL Database, evidenció que es posible distribuir la información en servicios administrados externos sin degradar la experiencia del sitio web, siempre que se gestionen adecuadamente las credenciales mediante variables de entorno y reglas de cortafuegos específicas.
+    \item La automatización del respaldo con \texttt{cron} y la verificación de la restauración tras una pérdida controlada confirmaron que un procedimiento de recuperación solo es confiable cuando se prueba: la existencia del volcado no garantiza por sí sola la recuperabilidad de la información.
+    \item Las métricas de Netdata y el escaneo con Nmap permitieron pasar de una postura reactiva a una preventiva, al identificar la superficie de exposición real del nodo y priorizar las mitigaciones pendientes, en particular el cifrado TLS del servicio web y la protección del panel de monitoreo.
+\end{itemize}
+
+\subsection{Recomendaciones}
+\begin{itemize}
+    \item Se recomienda habilitar TLS con certificados de Let's Encrypt y forzar la redirección de HTTP a HTTPS, dado que el servicio web aún transporta credenciales de administración de WordPress y del catálogo en texto claro.
+    \item Resulta conveniente restringir el acceso al panel de Netdata mediante un proxy inverso con autenticación o un túnel SSH, en lugar de exponer el puerto 19999 directamente en el grupo de seguridad de red.
+    \item Se sugiere cifrar los respaldos y almacenarlos en una ubicación externa al nodo (almacenamiento de objetos o disco adicional), además de verificar periódicamente la integridad de los volcados con pruebas de restauración programadas.
+    \item Se recomienda complementar la autenticación SSH con segundo factor o con un sistema de detección de intentos de acceso (por ejemplo, fail2ban), y ajustar \texttt{ServerTokens} y \texttt{ServerSignature} en Apache para reducir la información revelada ante escaneos.
+    \item Sería conveniente automatizar el aprovisionamiento de la infraestructura mediante infraestructura como código y scripts reproducibles, de manera que las configuraciones de seguridad documentadas puedan replicarse y auditarse de forma consistente.
+\end{itemize}
+
+\subsection{Referencias bibliográficas}
+\printbibliography[heading=none]
+
+\subsection{Anexos}
+
+\textbf{Anexo A. Comandos de la fase de implementación de la infraestructura.}
+
+\begin{lstlisting}
+sudo apt update
+sudo apt -y upgrade
+sudo apt install -y apache2
+sudo systemctl enable --now apache2
+curl -I http://localhost
+sudo apt install -y mariadb-server
+sudo systemctl enable --now mariadb
+sudo mariadb
+CREATE DATABASE wordpress CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci;
+CREATE USER 'wpuser'@'localhost' IDENTIFIED BY '********';
+GRANT ALL PRIVILEGES ON wordpress.* TO 'wpuser'@'localhost';
+FLUSH PRIVILEGES;
+sudo apt install -y php php-mysql php-curl php-gd php-xml libapache2-mod-php
+sudo systemctl restart apache2
+sudo apt install -y wget tar
+cd /tmp
+wget https://wordpress.org/latest.tar.gz
+tar -xzvf latest.tar.gz
+sudo cp -a /tmp/wordpress/. /var/www/html
+sudo rm -f /var/www/html/index.html
+sudo chown -R www-data:www-data /var/www/html
+sudo find /var/www/html -type d -exec chmod 755 {} \;
+sudo find /var/www/html -type f -exec chmod 644 {} \;
+cd /var/www/html
+sudo cp wp-config-sample.php wp-config.php
+sudo nano wp-config.php
+sudo chown root:www-data /var/www/html/wp-config.php
+sudo chmod 640 /var/www/html/wp-config.php
+sudo a2enmod rewrite
+sudo nano /etc/apache2/sites-available/000-default.conf
+sudo systemctl restart apache2
+\end{lstlisting}
+
+\textbf{Anexo B. Comandos de la fase de integración con la base de datos distribuida.}
+
+\begin{lstlisting}
+git init
+git add app.py requirements.txt
+git commit -m "first commit"
+git branch -M main
+git remote add origin https://github.com/CristianDDGA/Azure-Distribuidas.git
+git push -u origin main
+\end{lstlisting}
+
+\textbf{Anexo C. Comandos de la fase de autenticación y control de acceso.}
+
+\begin{lstlisting}
+sudo adduser operador
+su - operador
+sudo -l
+sudo apt install -y libpam-pwquality
+sudo nano /etc/security/pwquality.conf
+minlen = 12
+dcredit = -1
+ucredit = -1
+ocredit = -1
+grep -E '^(minlen|dcredit|ucredit|ocredit)' /etc/security/pwquality.conf
+ssh-keygen -t ed25519 -C "admin-distribuidas"
+type C:\Users\crisa\.ssh\id_ed25519.pub
+mkdir -p ~/.ssh
+chmod 700 ~/.ssh
+nano ~/.ssh/authorized_keys
+chmod 600 ~/.ssh/authorized_keys
+sudo nano /etc/ssh/sshd_config.d/50-cloud-init.conf
+sudo systemctl restart ssh
+ssh -i C:\Users\crisa\.ssh\id_ed25519 azureuser@68.211.113.141
+\end{lstlisting}
+
+\textbf{Anexo D. Comandos de la fase de respaldo y recuperación.}
+
+\begin{lstlisting}
+sudo mkdir -p /backups
+sudo chown -R azureuser:azureuser /backups
+nano /backups/backup.sh
+chmod +x /backups/backup.sh
+/backups/backup.sh
+ls -lh /backups
+crontab -e
+0 2 * * * /backups/backup.sh
+crontab -l
+sudo mariadb -e "USE wordpress; DROP TABLE wp_comments;"
+mariadb -u wpuser -p******** wordpress < /backups/db_wordpress_20261104_011031.sql
+sudo mariadb -e "USE wordpress; SHOW TABLES LIKE 'wp_comments';"
+sudo mariadb -e "USE wordpress; DROP TABLE prueba_recuperacion;"
+mariadb -u wpuser -p******** wordpress < $(ls -t /backups/*.sql | head -n1)
+sudo mariadb -e "USE wordpress; SELECT * FROM prueba_recuperacion;"
+\end{lstlisting}
+
+Contenido del script \texttt{/backups/backup.sh}:
+
+\begin{lstlisting}
+#!/bin/bash
+FECHA=$(date +%Y%m%d_%H%M%S)
+mysqldump -u wpuser -p******** wordpress > /backups/db_wordpress_$FECHA.sql
+\end{lstlisting}
+
+\textbf{Anexo E. Comandos de la fase de monitoreo.}
+
+\begin{lstlisting}
+wget -O /tmp/netdata-kickstart.sh https://get.netdata.cloud/kickstart.sh
+sh /tmp/netdata-kickstart.sh --non-interactive
+sudo systemctl status netdata
+\end{lstlisting}
+
+\textbf{Anexo F. Comandos de la fase de evaluación de seguridad.}
+
+\begin{lstlisting}
+nmap -sV 127.0.0.1
+\end{lstlisting}
+
+\vfill
+
+\end{document}

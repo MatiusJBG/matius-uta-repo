@@ -1,0 +1,33 @@
+<?xml version="1.0" ?>
+<Factura>
+  <Cabecera>
+    <Numero>F001-000010</Numero>
+    <Fecha>2026-11-04</Fecha>
+  </Cabecera>
+  <Cliente>
+    <Nombre>Ana López</Nombre>
+    <CedulaRUC>1804567890</CedulaRUC>
+    <Correo>ana@email.com</Correo>
+    <Direccion>Ambato, Ecuador</Direccion>
+  </Cliente>
+  <Detalle>
+    <Producto>
+      <Nombre>Mouse Inalámbrico</Nombre>
+      <Cantidad>3</Cantidad>
+      <PrecioUnitario>250.00</PrecioUnitario>
+      <Subtotal>750.00</Subtotal>
+    </Producto>
+    <Producto>
+      <Nombre>Auriculares Gamer</Nombre>
+      <Cantidad>1</Cantidad>
+      <PrecioUnitario>550.00</PrecioUnitario>
+      <Subtotal>550.00</Subtotal>
+    </Producto>
+  </Detalle>
+  <Totales>
+    <Subtotal>1300.00</Subtotal>
+    <IVA>195.00</IVA>
+    <Total>1495.00</Total>
+  </Totales>
+  <Estado>Generada</Estado>
+</Factura>

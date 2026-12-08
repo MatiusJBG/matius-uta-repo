@@ -1,0 +1,33 @@
+<?xml version="1.0" ?>
+<Factura>
+  <Cabecera>
+    <Numero>F001-000010</Numero>
+    <Fecha>2026-11-04</Fecha>
+  </Cabecera>
+  <Cliente>
+    <Nombre>Ana López</Nombre>
+    <CedulaRUC>1804567890</CedulaRUC>
+    <Correo>ana@email.com</Correo>
+    <Direccion>Ambato, Ecuador</Direccion>
+  </Cliente>
+  <Detalle>
+    <Producto>
+      <Nombre>Teclado Mecánico</Nombre>
+      <Cantidad>5</Cantidad>
+      <PrecioUnitario>750.00</PrecioUnitario>
+      <Subtotal>3750.00</Subtotal>
+    </Producto>
+    <Producto>
+      <Nombre>Auriculares Gamer</Nombre>
+      <Cantidad>4</Cantidad>
+      <PrecioUnitario>550.00</PrecioUnitario>
+      <Subtotal>2200.00</Subtotal>
+    </Producto>
+  </Detalle>
+  <Totales>
+    <Subtotal>5950.00</Subtotal>
+    <IVA>892.50</IVA>
+    <Total>6842.50</Total>
+  </Totales>
+  <Estado>Generada</Estado>
+</Factura>

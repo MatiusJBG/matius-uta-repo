@@ -1,0 +1,42 @@
+# --- Secretos y Agentes Locales ---
+# AGENTS.md y .agents/ son configuración local de agentes: no se suben al remoto.
+.env
+*.env
+!.env.example
+AGENTS.md
+.agents/
+
+# --- Python / backend ---
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+.pytest_cache/
+.coverage
+htmlcov/
+*.egg-info/
+
+# --- Flutter / frontend ---
+frontend/.dart_tool/
+frontend/build/
+frontend/.flutter-plugins
+frontend/.flutter-plugins-dependencies
+frontend/.packages
+frontend/e2e/node_modules/
+frontend/e2e/playwright-report/
+frontend/e2e/test-results/
+frontend/e2e/.cache/
+
+# --- IDE / SO ---
+.vscode/
+.idea/
+*.iml
+.DS_Store
+Thumbs.db
+
+# --- Artefactos locales de análisis (no se suben) ---
+.jscpd-report/
+.tmp-metrics/
+.tmp-test.log
+coverage/
+lcov.info

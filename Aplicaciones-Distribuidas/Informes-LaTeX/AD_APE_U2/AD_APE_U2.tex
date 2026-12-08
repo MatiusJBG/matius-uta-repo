@@ -1,0 +1,509 @@
+\documentclass{article}
+
+% Language setting
+\usepackage{booktabs} 
+\usepackage[spanish]{babel}
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+
+% Page layout
+\usepackage[letterpaper,top=2cm,bottom=5cm,left=3cm,right=3cm,marginparwidth=1.75cm]{geometry}
+
+% Packages
+\usepackage{longtable}
+\usepackage{amsmath, amssymb}
+\usepackage{graphicx}
+\usepackage[colorlinks=true, allcolors=blue]{hyperref}
+\usepackage{fancyhdr}
+\usepackage{lipsum}
+\usepackage{multicol}
+\usepackage{pifont} % Para símbolos
+\usepackage{enumitem} % Mejoras en listas
+\usepackage[table]{xcolor} % Colores y filas de color en tablas
+\usepackage{tikz} % Diagramas
+\usetikzlibrary{positioning, arrows.meta, shapes.geometric}
+% Colores de la tabla de nodos
+\definecolor{tabhead}{RGB}{31,78,121}
+\definecolor{tabalt}{RGB}{221,230,241}
+\usepackage{float} % Figuras en posición fija [H]
+\usepackage{listings} % Listados de comandos
+\lstset{
+  basicstyle=\ttfamily,
+  breaklines=true,
+  breakatwhitespace=true,
+  columns=fullflexible,
+  keepspaces=true,
+  showstringspaces=false,
+  frame=single,
+  aboveskip=8pt,
+  belowskip=8pt
+}
+\usepackage[backend=biber,style=ieee]{biblatex} % <-- Cambiado de APA a IEEE
+\addbibresource{referencias.bib}
+
+% Definición de símbolos personalizados
+\newcommand{\checkedbox}{\ding{51}} % símbolo de check
+\newcommand{\squarebox}{\ding{113}} % símbolo de cuadrado vacío
+
+% Encabezado
+\pagestyle{fancy}
+\fancyhf{}
+\setlength{\headheight}{70pt}
+
+\fancyhead[C]{%
+    \begin{minipage}[c]{2.0cm}
+        \centering
+        \includegraphics[width=2.0cm]{imagenes/uta.png}
+    \end{minipage}%
+    \hfill
+    \begin{minipage}[c]{8cm} 
+        \centering
+        \small {\textbf{UNIVERSIDAD TÉCNICA DE AMBATO}} \\[0.1cm]
+        \scriptsize \textit{FACULTAD DE INGENIERÍA EN SISTEMAS ELECTRÓNICA E INDUSTRIAL} \\[0.1cm]
+        \scriptsize \textbf{CARRERA SOFTWARE - APLICACIONES DISTRIBUIDAS} \\[0.1cm]
+        \scriptsize \textbf{CICLO ACADÉMICO: JULIO 2026 - DICIEMBRE 2026}
+    \end{minipage}%
+    \hfill
+    \begin{minipage}[c]{2.0cm}
+        \centering
+        \includegraphics[width=2.0cm]{imagenes/fisei.png}
+    \end{minipage}%
+}
+
+\begin{document}
+
+% =====================================================================
+% APE 2 - Comunicación y arquitectura cliente-servidor en sistemas distribuidos
+% Asignatura: Aplicaciones Distribuidas
+% =====================================================================
+
+\begin{center}
+    {\large \textbf{\underline{INFORME DE GUÍA PRÁCTICA}}}\\
+\end{center}
+
+\section{PORTADA}
+\begin{flushleft}
+\begin{tabular}{@{}p{6.4cm} p{8.6cm}@{}}
+    \textbf{Tema:} & APE 2. Comunicación y arquitectura cliente-servidor en sistemas distribuidos\\
+    \textbf{Unidad de Organización Curricular:} & Unidad Profesional\\
+    \textbf{Nivel y Paralelo:} & Sexto - A \\
+    \textbf{Alumnos participantes:} & Ango Andrango Cristian Alonso\\
+     & Morales Aigaje Matias Benjamin\\
+    \textbf{Asignatura:} & Aplicaciones Distribuidas \\
+    \textbf{Docente:} & Lic. Alex Javier Maigua Quinteros \\
+\end{tabular}
+\end{flushleft}
+
+\section{INFORME DE GUÍA PRÁCTICA}
+
+\subsection{Objetivos}
+\subsubsection{General}
+Implementar una arquitectura cliente-servidor distribuida mediante la configuración de nodos virtuales, servicios web y mecanismos de comunicación basados en TCP/IP y HTTP.
+
+\subsubsection{Específicos}
+\begin{itemize}
+    \item Configurar tres nodos virtuales (Servidor, Cliente\_01 y Cliente\_02) interconectados a través de una red privada con direccionamiento IP estático.
+    \item Desplegar un servicio web sobre NGINX y verificar la comunicación entre clientes y servidor mediante los protocolos TCP/IP y HTTP.
+    \item Integrar un balanceador de carga básico y analizar la distribución de las solicitudes entre dos servicios web.
+\end{itemize}
+
+\subsection{Modalidad}
+Presencial
+
+\subsection{Tiempo de duración}
+\textbf{Presenciales: } 12\\
+
+\textbf{No presenciales: } 0
+
+\subsection{Instrucciones}
+A continuación se resumen las actividades solicitadas para el desarrollo de la práctica:
+
+\begin{itemize}
+    \item \textbf{Configuración del entorno distribuido:} crear tres máquinas virtuales (Servidor, Cliente\_01 y Cliente\_02), configurar una red privada para la comunicación entre los nodos, asignar direcciones IP estáticas y verificar la conectividad.
+    \item \textbf{Implementación de la arquitectura cliente-servidor:} instalar un servidor web (Apache o NGINX), crear una página web básica, configurar los clientes para acceder al servicio mediante HTTP y verificar el intercambio de información.
+    \item \textbf{Comunicación mediante protocolos de red:} comprobar la comunicación con TCP/IP y HTTP, realizar pruebas de conectividad con ping y traceroute, analizar el flujo de comunicación y registrar las evidencias.
+    \item \textbf{Arquitectura distribuida:} elaborar el diagrama de la arquitectura, identificar los componentes físicos y lógicos y explicar el funcionamiento del modelo cliente-servidor implementado.
+    \item \textbf{Balanceo de carga básico:} instalar y configurar un balanceador con NGINX o HAProxy, configurar dos servicios web, verificar la distribución de solicitudes y analizar sus ventajas.
+\end{itemize}
+
+\subsection{Listado de equipos, materiales y recursos}
+\textbf{Listado de equipos y materiales generales empleados en la guía práctica:}
+\begin{itemize}
+    \item Computadora con soporte de virtualización, Oracle VM VirtualBox, sistemas operativos Ubuntu Server y Arch Linux (máquinas virtuales), Windows 11 (anfitrión), Internet y material disponible en el aula virtual de la asignatura.
+\end{itemize}
+
+\textbf{TAC (Tecnologías para el Aprendizaje y Conocimiento) empleados en la guía práctica:}
+\begin{itemize}
+    \item[\squarebox] Plataformas educativas
+    \item[\checkedbox] Simuladores y laboratorios virtuales
+    \item[\squarebox] Aplicaciones educativas
+    \item[\squarebox] Recursos audiovisuales
+    \item[\squarebox] Gamificación
+    \item[\checkedbox] Inteligencia Artificial
+    \item Otros (Especifique): \underline{\hspace{5cm}}
+\end{itemize}
+
+\subsection{Actividades por desarrollar}
+
+\subsubsection{Configuración del entorno distribuido}
+En primer lugar se configuró el entorno virtualizado sobre Oracle VM VirtualBox. Se crearon tres nodos interconectados mediante una red interna de tipo Sólo-Anfitrión (Host-Only), a la que se asignó la subred 192.168.56.0/24. Con el propósito de garantizar un direccionamiento estable y predecible, se desactivó el servidor DHCP y se asignaron direcciones IP estáticas a cada máquina, tal como se detalla en la Tabla~\ref{tab:nodos}.
+
+\begin{table}[H]
+\centering
+\caption{Asignación de nodos, roles y direccionamiento IP del entorno distribuido.}
+\label{tab:nodos}
+\renewcommand{\arraystretch}{1.4}
+\begin{tabular}{l l l l l}
+\toprule
+\rowcolor{tabhead}
+\textcolor{white}{\textbf{Nodo (SO)}} & \textcolor{white}{\textbf{Rol}} & \textcolor{white}{\textbf{Dirección IP}} & \textcolor{white}{\textbf{Máscara}} & \textcolor{white}{\textbf{Adaptador}} \\
+\midrule
+\rowcolor{tabalt}
+Ubuntu Server (VM) & Servidor & 192.168.56.10 & 255.255.255.0 (/24) & Sólo-Anfitrión \\
+Arch Linux (VM) & Cliente\_01 & 192.168.56.11 & 255.255.255.0 (/24) & Sólo-Anfitrión \\
+\rowcolor{tabalt}
+Windows (Host) & Cliente\_02 & 192.168.56.1 & 255.255.255.0 (/24) & VirtualBox Host-Only \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=\linewidth]{imagenes/config_red_host_only.png}
+    \caption{Ajustes avanzados de red de VirtualBox en los que se habilita el modo Sólo-Anfitrión para construir la red privada estática de la práctica.}
+\end{figure}
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.55\linewidth]{imagenes/dhcp_desactivado.png}
+    \caption{Desactivación del servidor DHCP del adaptador anfitrión, necesaria para asignar manualmente las direcciones IP estáticas de cada nodo.}
+\end{figure}
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.85\linewidth]{imagenes/config_maquina_servidor.png}
+    \caption{Configuración de la máquina virtual Ubuntu Server, que asume el rol de anfitrión (servidor) dentro de la topología.}
+\end{figure}
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.6\linewidth]{imagenes/ip_estatica_servidor.png}
+    \caption{Asignación de la dirección IP estática 192.168.56.10 al servidor Ubuntu Server.}
+\end{figure}
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.6\linewidth]{imagenes/ip_estatica_cliente1.png}
+    \caption{Asignación de la dirección IP estática 192.168.56.11 al Cliente\_01 (Arch Linux).}
+\end{figure}
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.55\linewidth]{imagenes/ping_cliente1.png}
+    \caption{Verificación de conectividad mediante ping: el Cliente\_01 (Arch Linux) responde a las peticiones ICMP enviadas desde los demás nodos.}
+\end{figure}
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.55\linewidth]{imagenes/ping_servidor.png}
+    \caption{Verificación de conectividad desde el servidor (Ubuntu Server), que confirma el intercambio de paquetes con los dos clientes.}
+\end{figure}
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.75\linewidth]{imagenes/ping_cliente2.png}
+    \caption{Verificación de conectividad desde el Cliente\_02 (Windows), que alcanza tanto al servidor como al Cliente\_01.}
+\end{figure}
+
+\subsubsection{Implementación de la arquitectura cliente-servidor}
+Una vez establecida la conectividad, se instaló el servidor web NGINX sobre el nodo Servidor y se publicó una página web básica. Posteriormente, los clientes accedieron al servicio mediante la dirección \texttt{http://192.168.56.10/}, verificando así el intercambio de información a través del protocolo HTTP.
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.8\linewidth]{imagenes/instalacion_nginx.png}
+    \caption{Instalación del servidor web NGINX sobre Ubuntu Server para publicar el servicio solicitado.}
+\end{figure}
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.6\linewidth]{imagenes/pagina_html.png}
+    \caption{Creación de una página web básica en el servidor, destinada a ser servida a los clientes mediante HTTP.}
+\end{figure}
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.85\linewidth]{imagenes/acceso_web_cliente1.png}
+    \caption{Acceso desde el Cliente\_01 (Arch Linux) a \texttt{http://192.168.56.10/}, donde se muestra la página publicada por el servidor.}
+\end{figure}
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=\linewidth]{imagenes/acceso_web_cliente2_1.png}
+    \caption{Acceso desde el Cliente\_02 (Windows) al servicio web a través del navegador.}
+\end{figure}
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=\linewidth]{imagenes/acceso_web_cliente2_2.png}
+    \caption{El Cliente\_02 abre el servicio en dos navegadores simultáneamente, lo que confirma la disponibilidad de la página web.}
+\end{figure}
+
+\subsubsection{Comunicación mediante protocolos de red}
+La verificación de la comunicación se llevó a cabo en dos niveles. En el nivel de red, se emplearon los comandos ping y traceroute para validar la conectividad y el número de saltos entre los nodos. En el nivel de aplicación, se analizó el flujo HTTP generado por los navegadores, identificando peticiones GET con códigos de respuesta 200 y 304 en función del tipo de recarga realizada.
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.8\linewidth]{imagenes/traceroute_cliente1.png}
+    \caption{Prueba de diagnóstico con traceroute desde el Cliente\_01 (Arch Linux) hacia el servidor; se observa un único salto, propio de una red privada.}
+\end{figure}
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.75\linewidth]{imagenes/traceroute_cliente2.png}
+    \caption{Prueba de traceroute desde el Cliente\_02 (Windows), que confirma igualmente un único salto en la traza.}
+\end{figure}
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.8\linewidth]{imagenes/cliente1_sin_request.png}
+    \caption{Página web abierta en el Cliente\_01 sin solicitudes HTTP registradas todavía en el navegador.}
+\end{figure}
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.8\linewidth]{imagenes/cliente1_refresco.png}
+    \caption{El Cliente\_01 refresca la página y se verifica el archivo cargado por el navegador.}
+\end{figure}
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.8\linewidth]{imagenes/flujo_http_cliente1.png}
+    \caption{Flujo HTTP capturado en el Cliente\_01 (Arch Linux), donde se aprecia la petición GET dirigida al servidor.}
+\end{figure}
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=\linewidth]{imagenes/flujo_http_cliente2.png}
+    \caption{Flujo HTTP completo generado en el Cliente\_02 (Windows) durante la carga de la página.}
+\end{figure}
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.7\linewidth]{imagenes/archivo_recibido_cliente2.png}
+    \caption{Muestra del archivo HTML recibido y renderizado en el Cliente\_02.}
+\end{figure}
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.6\linewidth]{imagenes/log_nginx_1.png}
+    \caption{Registro de la comunicación HTTP observado desde el servidor NGINX, que refleja las peticiones entrantes.}
+\end{figure}
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=\linewidth]{imagenes/log_nginx_2.png}
+    \caption{Registro ampliado del servidor NGINX con las peticiones recibidas desde los clientes.}
+\end{figure}
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.5\linewidth]{imagenes/respuestas_get_200_304.png}
+    \caption{Respuestas GET con códigos 200 y 304 según el tipo de recarga, diferenciadas por la dirección IP de cada cliente.}
+\end{figure}
+
+\subsubsection{Balanceo de carga básico}
+Para distribuir la carga, se crearon dos servicios web independientes y se declaró un bloque upstream en la configuración de NGINX \cite{dejonghe2020}. El balanceador, operando con el algoritmo Round-Robin, alternó las solicitudes entre ambos servicios; se comprobó que, pese a la alternancia, la URL y la dirección IP percibidas por el cliente permanecían invariables, lo que confirma que la distribución ocurre de forma transparente en el servidor.
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.55\linewidth]{imagenes/html_servicio_web1.png}
+    \caption{Creación del contenido HTML del primer servicio web (Servicio Web 1).}
+\end{figure}
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.55\linewidth]{imagenes/html_servicio_web2.png}
+    \caption{Creación del contenido HTML del segundo servicio web (Servicio Web 2).}
+\end{figure}
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.55\linewidth]{imagenes/upstream_nginx_1.png}
+    \caption{Definición del bloque upstream en la configuración de NGINX, con el registro de los dos servicios web.}
+\end{figure}
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.9\linewidth]{imagenes/upstream_nginx_ssh.png}
+    \caption{Edición del archivo de configuración de NGINX mediante una conexión SSH, para incorporar los servidores web al balanceador.}
+\end{figure}
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=\linewidth]{imagenes/balanceo_cliente2_1.png}
+    \caption{Balanceo de carga en el Cliente\_02 (Windows): la solicitud se distribuye al primer servicio web.}
+\end{figure}
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=\linewidth]{imagenes/balanceo_cliente2_2.png}
+    \caption{Al recargar la página, la solicitud del Cliente\_02 se balancea hacia el otro servicio web sin que cambien la URL ni la dirección IP.}
+\end{figure}
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.85\linewidth]{imagenes/balanceo_cliente1_1.png}
+    \caption{Balanceo de carga en el Cliente\_01 (Arch Linux), que recibe la respuesta desde el primer servicio web.}
+\end{figure}
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.8\linewidth]{imagenes/balanceo_cliente1_2.png}
+    \caption{El Cliente\_01 confirma el balanceo: la IP y la URL permanecen inalteradas mientras cambia el servicio que responde.}
+\end{figure}
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=\linewidth]{imagenes/balanceo_general.png}
+    \caption{Vista general del balanceo de carga en funcionamiento, donde ambos clientes acceden de forma transparente a los dos servicios web.}
+\end{figure}
+
+\subsubsection{Arquitectura distribuida}
+Finalmente se consolidó la arquitectura del sistema, identificando los componentes físicos y lógicos que la conforman y elaborando un diagrama que representa el flujo de comunicación entre los clientes, la red, el balanceador y los servicios web \cite{tanenbaum2007}.
+
+\begin{figure}[H]
+    \centering
+    \resizebox{\textwidth}{!}{%
+    \begin{tikzpicture}[
+        box/.style={draw, rounded corners=2pt, align=center, thick, minimum width=3.0cm, minimum height=1.35cm},
+        client/.style={box, fill=cyan!12, draw=cyan!55!black},
+        server/.style={box, fill=orange!15, draw=orange!70!black},
+        service/.style={box, fill=green!12, draw=green!55!black},
+        net/.style={draw, ellipse, align=center, minimum width=2.4cm, minimum height=1.9cm, thick, dashed, fill=yellow!8, draw=yellow!60!black},
+        arr/.style={-{Stealth[length=2.5mm,width=2mm]}, thick},
+        parr/.style={arr, dashed, red!70!black},
+        lab/.style={font=\footnotesize, fill=white, inner sep=1pt},
+    ]
+        % Clientes
+        \node[client] (c1) at (0, 1.15) {\textbf{Cliente\_01}\\Arch Linux (VM)\\192.168.56.11};
+        \node[client] (c2) at (0,-1.15) {\textbf{Cliente\_02}\\Windows (Host)\\192.168.56.1};
+        % Red
+        \node[net] (net) at (4.3, 0) {\textbf{Red privada}\\Host-Only\\192.168.56.0/24};
+        % Servidor
+        \node[server] (srv) at (8.1, 0) {\textbf{Servidor}\\Ubuntu Server (VM)\\192.168.56.10\\[2pt]\textbf{NGINX}\\Balanceador de carga};
+        % Servicios web
+        \node[service] (w1) at (11.9, 1.15) {\textbf{Servicio Web 1}\\puerto 8081};
+        \node[service] (w2) at (11.9,-1.15) {\textbf{Servicio Web 2}\\puerto 8082};
+        % Conexiones
+        \draw[arr, blue!55!black] (c1.east) -- (net.west) node[lab, midway, above, sloped] {HTTP / TCP/IP};
+        \draw[arr, blue!55!black] (c2.east) -- (net.west) node[lab, midway, below, sloped] {HTTP / TCP/IP};
+        \draw[arr, blue!55!black] (net.east) -- (srv.west) node[lab, midway, above] {HTTP};
+        \draw[parr] (srv.east) -- (w1.west) node[lab, midway, above, sloped] {Round-Robin};
+        \draw[parr] (srv.east) -- (w2.west) node[lab, midway, below, sloped] {Round-Robin};
+    \end{tikzpicture}%
+    }
+    \caption{Arquitectura cliente-servidor distribuida con balanceo de carga mediante NGINX.}
+    \label{fig:arquitectura}
+\end{figure}
+
+\textbf{Componentes físicos.} El hardware del equipo anfitrión (procesador, memoria RAM y tarjeta de red física) es el encargado de proveer los recursos computacionales que sustentan la topología virtualizada.
+
+\textbf{Componentes lógicos.}
+\begin{itemize}
+    \item Hipervisor: Oracle VM VirtualBox, responsable de la gestión de la virtualización y de la red aislada.
+    \item Sistemas operativos: Windows 11 (Cliente\_02), Arch Linux (Cliente\_01) y Ubuntu Server (Servidor).
+    \item Servicios y protocolos: servidor web NGINX, protocolo de transporte TCP/IP, protocolo de aplicación HTTP y capa de red virtual (adaptador Host-Only en la subred 192.168.56.0/24).
+\end{itemize}
+
+\textbf{Funcionamiento del modelo.} El sistema implementado responde a un modelo cliente-servidor de tres capas. Los nodos cliente, representados por Arch Linux (Cliente\_01) y Windows (Cliente\_02), actúan como consumidores del servicio y envían peticiones HTTP de tipo GET a través de una red virtual privada configurada en modo Host-Only sobre la subred 192.168.56.0/24. Estas solicitudes convergen en el nodo servidor (Ubuntu Server), que concentra el tráfico en el puerto 80 mediante NGINX, configurado a la vez como servidor web, proxy inverso y balanceador de carga. A partir de la directiva upstream y del algoritmo Round-Robin, el servidor distribuye cada petición de forma alternada y equitativa entre dos servicios web internos que escuchan en los puertos 8081 y 8082. Una vez procesada, la respuesta HTML correspondiente se devuelve al cliente que originó la solicitud, completando así un ciclo de comunicación transparente para el usuario final.
+
+\subsection{Resultados obtenidos}
+\begin{itemize}
+    \item Se implementó una arquitectura cliente-servidor distribuida mediante la configuración de nodos virtuales y servicios web, conforme se evidencia en la sección de actividades desarrolladas.
+    \item Se verificó la comunicación entre los componentes del sistema utilizando los protocolos TCP/IP y HTTP, mediante pruebas de conectividad (ping y traceroute) y el análisis del flujo de peticiones GET.
+    \item Se evaluó el funcionamiento del sistema a través de pruebas de conectividad, distribución de solicitudes y disponibilidad de los servicios, confirmando el balanceo de carga entre los dos servicios web.
+\end{itemize}
+
+\subsection{Habilidades blandas empleadas en la práctica}
+\begin{itemize}
+    \item[\checkedbox] Liderazgo
+    \item[\checkedbox] Trabajo en equipo
+    \item[\squarebox] Comunicación asertiva
+    \item[\squarebox] La empatía
+    \item[\checkedbox] Pensamiento crítico
+    \item[\squarebox] Flexibilidad
+    \item[\squarebox] La resolución de conflictos
+    \item[\squarebox] Adaptabilidad
+    \item[\squarebox] Responsabilidad
+\end{itemize}
+
+\subsection{Conclusiones}
+\begin{itemize}
+    \item La configuración de tres nodos interconectados mediante una red Host-Only demostró de forma práctica que una arquitectura cliente-servidor distribuida puede implementarse íntegramente con herramientas de virtualización de código abierto, manteniendo el control del direccionamiento IP y del aislamiento del entorno.
+    \item Las pruebas de conectividad con ping y traceroute, junto con el análisis del flujo HTTP (respuestas GET 200 y 304), confirmaron que la comunicación entre clientes y servidor se sustenta correctamente sobre los protocolos TCP/IP y HTTP, evidenciando un único salto de red propio del entorno privado.
+    \item La incorporación de NGINX como balanceador de carga con el algoritmo Round-Robin evidenció que es posible distribuir las solicitudes entre dos servicios web sin modificar la URL ni la dirección IP percibida por el cliente, lo que refuerza la disponibilidad y la escalabilidad horizontal del sistema.
+\end{itemize}
+
+\subsection{Recomendaciones}
+\begin{itemize}
+    \item Se recomienda incorporar métricas de monitoreo sobre el balanceador (número de conexiones activas, latencia y distribución por servicio) para validar cuantitativamente la equidad del algoritmo Round-Robin y detectar posibles cuellos de botella.
+    \item Resulta conveniente extender la práctica incorporando mecanismos de persistencia de sesión y pruebas de alta disponibilidad, de modo que se analice el comportamiento del sistema ante la caída de uno de los servicios web.
+    \item Se sugiere documentar la configuración mediante scripts reproducibles (aprovisionamiento automatizado de las máquinas virtuales y de NGINX), lo que facilitaría la replicación del entorno y la comparación de resultados en futuras prácticas.
+\end{itemize}
+
+\subsection{Referencias bibliográficas}
+\printbibliography
+
+\subsection{Anexos}
+
+\textbf{Anexo A. Guía de comandos del proyecto.} Comandos empleados durante el desarrollo de la práctica, agrupados por fase.
+
+\textbf{Fase 1: Configuración de Red y Conectividad}
+
+\begin{lstlisting}
+sudo nano /etc/netplan/00-installer-config.yaml
+sudo netplan apply
+New-NetFirewallRule -DisplayName "Permitir Ping VirtualBox" -Direction Inbound -Protocol ICMPv4 -IcmpType 8 -Action Allow
+ping -c 4 192.168.56.10
+ping -c 4 192.168.56.1
+\end{lstlisting}
+
+\textbf{Fase 2: Configuración del Servidor Web Nativo en Ubuntu Server}
+
+\begin{lstlisting}
+sudo apt update
+sudo apt install nginx -y
+sudo systemctl status nginx
+sudo nano /var/www/html/index.html
+sudo ufw allow 80/tcp
+sudo ufw disable
+\end{lstlisting}
+
+\textbf{Fase 3: Comunicación y Diagnóstico (TCP/IP y HTTP)}
+
+\begin{lstlisting}
+sudo rm /var/lib/pacman/db.lck
+sudo pacman -S traceroute
+traceroute 192.168.56.10
+tracert 192.168.56.10
+sudo tail -f /var/log/nginx/access.log
+\end{lstlisting}
+
+\textbf{Fase 4: Implementación del Balanceo de Carga Nativo (Round-Robin)}
+
+\begin{lstlisting}
+sudo mkdir -p /var/www/web1 /var/www/web2
+sudo nano /var/www/web1/index.html
+sudo nano /var/www/web2/index.html
+sudo mv /etc/nginx/nginx.conf /etc/nginx/nginx.conf.backup
+sudo rm /etc/nginx/sites-enabled/default
+sudo nano /etc/nginx/nginx.conf
+sudo nginx -t
+sudo systemctl restart nginx
+sudo tail -f /var/log/nginx/access.log
+\end{lstlisting}
+
+\vfill
+
+
+\end{document}

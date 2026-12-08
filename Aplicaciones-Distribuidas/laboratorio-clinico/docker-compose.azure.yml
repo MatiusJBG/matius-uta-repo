@@ -1,0 +1,117 @@
+# Despliegue en las VMs de Azure. Cada VM ejecuta SOLO su perfil:
+#   vm1: docker compose -f docker-compose.azure.yml --profile vm1 up -d --build   (api1, api2, Nginx, Kafka, publicador y consumidores)
+#   vm2: docker compose -f docker-compose.azure.yml --profile vm2 up -d --build   (api3, api4, Nginx, publicador y consumidores)
+# Las bases (Azure SQL, Supabase, Atlas) son servicios gestionados: no hay contenedores de base de datos aqui.
+# Variables: .env (claves de Supabase, Atlas, Stripe, SMTP; las pone el usuario) y azure.env (generado por deploy/azure/03_generar_entorno.py;
+# prevalece sobre .env). Kafka corre en vm1 (10.20.1.4): es un solo broker, punto unico de falla documentado; si cae, los cambios
+# esperan en la cola de Azure SQL y se publican al volver.
+
+x-api: &api
+  build: ./api
+  restart: unless-stopped
+  env_file: [.env, azure.env]
+
+x-worker: &worker
+  <<: *api
+  healthcheck: { disable: true }
+
+services:
+  # ------------------------------------------------------------------ VM1
+  api1:
+    <<: *api
+    profiles: [vm1]
+    environment: { INSTANCE_NAME: api1 }
+    networks: { default: { ipv4_address: 172.30.0.11 } }
+  api2:
+    <<: *api
+    profiles: [vm1]
+    environment: { INSTANCE_NAME: api2 }
+    networks: { default: { ipv4_address: 172.30.0.12 } }
+  vm1:
+    image: nginx:1.27-alpine
+    profiles: [vm1]
+    depends_on: [api1, api2]
+    ports: ["80:80", "443:443"]
+    volumes:
+      - ./deploy/nginx/azure/vm1.conf:/etc/nginx/conf.d/default.conf:ro
+      - ./web:/usr/share/nginx/html:ro
+      - /etc/letsencrypt:/etc/letsencrypt:ro      # certificado de Let's Encrypt emitido por certbot en la VM
+    restart: unless-stopped
+  kafka:
+    image: apache/kafka:3.9.0
+    profiles: [vm1]
+    environment:
+      KAFKA_NODE_ID: "1"
+      KAFKA_PROCESS_ROLES: broker,controller
+      KAFKA_LISTENERS: INTERNAL://:9092,CONTROLLER://:9093
+      KAFKA_ADVERTISED_LISTENERS: INTERNAL://10.20.1.4:9092
+      KAFKA_LISTENER_SECURITY_PROTOCOL_MAP: INTERNAL:PLAINTEXT,CONTROLLER:PLAINTEXT
+      KAFKA_INTER_BROKER_LISTENER_NAME: INTERNAL
+      KAFKA_CONTROLLER_LISTENER_NAMES: CONTROLLER
+      KAFKA_CONTROLLER_QUORUM_VOTERS: 1@localhost:9093
+      KAFKA_OFFSETS_TOPIC_REPLICATION_FACTOR: "1"
+      KAFKA_TRANSACTION_STATE_LOG_REPLICATION_FACTOR: "1"
+      KAFKA_TRANSACTION_STATE_LOG_MIN_ISR: "1"
+      KAFKA_GROUP_INITIAL_REBALANCE_DELAY_MS: "0"
+      KAFKA_AUTO_CREATE_TOPICS_ENABLE: "false"
+      KAFKA_HEAP_OPTS: -Xms256m -Xmx768m
+    ports: ["10.20.1.4:9092:9092"]          # solo accesible dentro de la red privada de las VMs
+    volumes: [kafka_data:/var/lib/kafka/data]
+    healthcheck:
+      test: ["CMD-SHELL", "/opt/kafka/bin/kafka-broker-api-versions.sh --bootstrap-server 10.20.1.4:9092 >/dev/null 2>&1"]
+      interval: 5s
+      timeout: 10s
+      retries: 30
+    restart: unless-stopped
+  kafka-init:
+    image: apache/kafka:3.9.0
+    profiles: [vm1]
+    depends_on: { kafka: { condition: service_healthy } }
+    entrypoint: ["/bin/sh", "-c"]
+    command:
+      - |
+        /opt/kafka/bin/kafka-topics.sh --bootstrap-server 10.20.1.4:9092 --create --if-not-exists --topic lab.cambios --partitions 4 --replication-factor 1
+        /opt/kafka/bin/kafka-topics.sh --bootstrap-server 10.20.1.4:9092 --create --if-not-exists --topic lab.cambios.dlq --partitions 1 --replication-factor 1
+    restart: "no"
+  publicador1: { <<: *worker, profiles: [vm1], command: [python, -m, app.worker_replicador, publicador], environment: { INSTANCE_NAME: publicador1 } }
+  consumidor-supabase1: { <<: *worker, profiles: [vm1], command: [python, -m, app.worker_replicador, supabase], environment: { INSTANCE_NAME: consumidor-supabase1 } }
+  consumidor-mongo1: { <<: *worker, profiles: [vm1], command: [python, -m, app.worker_replicador, mongo], environment: { INSTANCE_NAME: consumidor-mongo1 } }
+  notificador1: { <<: *worker, profiles: [vm1], command: [python, -m, app.worker], environment: { INSTANCE_NAME: notificador1 } }
+
+  # ------------------------------------------------------------------ VM2
+  api3:
+    <<: *api
+    profiles: [vm2]
+    environment: { INSTANCE_NAME: api3 }
+    networks: { default: { ipv4_address: 172.30.0.13 } }
+  api4:
+    <<: *api
+    profiles: [vm2]
+    environment: { INSTANCE_NAME: api4 }
+    networks: { default: { ipv4_address: 172.30.0.14 } }
+  vm2:
+    image: nginx:1.27-alpine
+    profiles: [vm2]
+    depends_on: [api3, api4]
+    ports: ["80:80", "443:443"]
+    volumes:
+      - ./deploy/nginx/azure/vm2.conf:/etc/nginx/conf.d/default.conf:ro
+      - ./web:/usr/share/nginx/html:ro
+      - /etc/letsencrypt:/etc/letsencrypt:ro      # certificado de Let's Encrypt emitido por certbot en la VM
+    restart: unless-stopped
+  publicador2: { <<: *worker, profiles: [vm2], command: [python, -m, app.worker_replicador, publicador], environment: { INSTANCE_NAME: publicador2 } }
+  consumidor-supabase2: { <<: *worker, profiles: [vm2], command: [python, -m, app.worker_replicador, supabase], environment: { INSTANCE_NAME: consumidor-supabase2 } }
+  consumidor-mongo2: { <<: *worker, profiles: [vm2], command: [python, -m, app.worker_replicador, mongo], environment: { INSTANCE_NAME: consumidor-mongo2 } }
+  notificador2: { <<: *worker, profiles: [vm2], command: [python, -m, app.worker], environment: { INSTANCE_NAME: notificador2 } }
+
+volumes:
+  kafka_data:
+
+# IPs fijas para las APIs: Nginx resuelve los nombres de sus servidores UNA sola vez al arrancar; si una API recreada tomara otra IP,
+# Nginx seguiria apuntando a la vieja y la VM saldria de rotacion (502). Las IP automaticas salen de otro rango, sin choques.
+networks:
+  default:
+    ipam:
+      config:
+        - subnet: 172.30.0.0/24
+          ip_range: 172.30.0.128/25

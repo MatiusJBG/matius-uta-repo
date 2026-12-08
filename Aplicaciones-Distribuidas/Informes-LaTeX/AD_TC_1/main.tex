@@ -1,0 +1,68 @@
+\documentclass{article}
+
+% Language setting
+\usepackage[spanish,es-tabla,es-noshorthands]{babel}
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+
+% Page layout
+\usepackage[letterpaper,top=2cm,bottom=3cm,left=3cm,right=3cm,marginparwidth=1.75cm]{geometry}
+
+% Packages
+\usepackage{tabularx}
+\usepackage{graphicx}
+\usepackage[colorlinks=true, allcolors=blue]{hyperref}
+\usepackage{fancyhdr}
+\usepackage{enumitem}
+
+% Espaciado entre párrafos
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{0.6em plus 0.1em minus 0.1em}
+
+% Encabezado institucional
+\pagestyle{fancy}
+\fancyhf{}
+\setlength{\headheight}{70pt}
+
+\fancyhead[C]{%
+    \begin{minipage}[c]{2.0cm}
+        \centering
+        \includegraphics[width=2.0cm]{imagenes/uta.png}
+    \end{minipage}%
+    \hfill
+    \begin{minipage}[c]{8cm}
+        \centering
+        \small {\textbf{UNIVERSIDAD TÉCNICA DE AMBATO}} \\[0.1cm]
+        \scriptsize \textit{FACULTAD DE INGENIERÍA EN SISTEMAS ELECTRÓNICA E INDUSTRIAL} \\[0.1cm]
+        \scriptsize \textbf{CARRERA SOFTWARE - APLICACIONES DISTRIBUIDAS} \\[0.1cm]
+        \scriptsize \textbf{CICLO ACADÉMICO: JULIO 2026 - DICIEMBRE 2026}
+    \end{minipage}%
+    \hfill
+    \begin{minipage}[c]{2.0cm}
+        \centering
+        \includegraphics[width=2.0cm]{imagenes/fisei.png}
+    \end{minipage}%
+}
+
+\begin{document}
+
+\begin{center}
+    {\large \textbf{\underline{INFORME DE TRABAJO EN CASA}}}
+\end{center}
+
+\begin{flushleft}
+\begin{tabularx}{\textwidth}{@{} l X @{}}
+    \textbf{Tema:} & Cuadro comparativo entre API en Python (Flask) y API en .NET (ASP.NET Core)\\
+    \textbf{Estudiante:} & Morales Aigaje Matias Benjamin\\
+    \textbf{Nivel y Paralelo:} & Sexto A\\
+    \textbf{Asignatura:} & Aplicaciones Distribuidas\\
+    \textbf{Docente:} & Lic. Alex Javier Maigua Quinteros \\
+\end{tabularx}
+\end{flushleft}
+
+\vspace{0.4cm}
+
+El backend de .NET está completo porque crea, consulta, actualiza y elimina productos, ya que es lo que se desarrollo completamente desde un principio, en lo que mas destaca Python gracias al Flask es que es más rápido de levantar y .NET cuesta más al inicio, al momento de escalar siempre .Net ha destacado, pero en esta practica Python es más cómodo para avanzar y llamar estas las rutas con el DAL, tecnicamente el MVC parecía más facil de implementar pese a que siempre he utilizado C\# gracias a la Universidad. La verda en si se me dificulta una eleccion, pero a decir verdad la versatilidad de python me atrajo mucho más, ya que .Net genera más dificultad a la hora incluso de implementar.
+
+\end{document}

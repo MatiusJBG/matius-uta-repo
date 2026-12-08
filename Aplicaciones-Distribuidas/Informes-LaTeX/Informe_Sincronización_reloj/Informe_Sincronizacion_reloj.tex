@@ -1,0 +1,419 @@
+\documentclass{article}
+
+% Language setting
+\usepackage{booktabs} 
+\usepackage[spanish]{babel}
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+
+% Page layout
+\usepackage[letterpaper,top=2cm,bottom=5cm,left=3cm,right=3cm,marginparwidth=1.75cm]{geometry}
+
+% Packages
+\usepackage{array}
+\usepackage{longtable}
+\usepackage{amsmath, amssymb}
+\usepackage{graphicx}
+\usepackage[colorlinks=true, allcolors=blue]{hyperref}
+\usepackage{fancyhdr}
+\usepackage{lipsum}
+\usepackage{multicol}
+\usepackage{pifont} % Para símbolos
+\usepackage{enumitem} % Mejoras en listas
+\usepackage[table]{xcolor} % Colores y filas de color en tablas
+\usepackage{tikz} % Diagramas
+\usetikzlibrary{positioning, arrows.meta, shapes.geometric}
+% Colores de las tablas
+\definecolor{tabhead}{RGB}{31,78,121}
+\definecolor{tabalt}{RGB}{221,230,241}
+\usepackage{float} % Figuras en posición fija [H]
+\usepackage{listings} % Listados de comandos
+\lstset{
+  basicstyle=\ttfamily,
+  breaklines=true,
+  breakatwhitespace=true,
+  columns=fullflexible,
+  keepspaces=true,
+  showstringspaces=false,
+  frame=single,
+  aboveskip=8pt,
+  belowskip=8pt
+}
+\usepackage[backend=biber,style=ieee]{biblatex} % <-- Cambiado de APA a IEEE
+\addbibresource{referencias.bib}
+
+% Este entorno no dispone de las fuentes de versalitas (eccc): se evita su uso
+% para que la bibliografía IEEE pueda componerse sin generar fuentes bitmap.
+\renewcommand*{\mkbibacro}[1]{#1}
+\let\scshape\relax
+
+% Definición de símbolos personalizados
+\newcommand{\checkedbox}{\ding{51}} % símbolo de check
+\newcommand{\squarebox}{\ding{113}} % símbolo de cuadrado vacío
+
+% Encabezado
+\pagestyle{fancy}
+\fancyhf{}
+\setlength{\headheight}{70pt}
+
+\fancyhead[C]{%
+    \begin{minipage}[c]{2.0cm}
+        \centering
+        \includegraphics[width=2.0cm]{imagenes/uta.png}
+    \end{minipage}%
+    \hfill
+    \begin{minipage}[c]{8cm} 
+        \centering
+        \small {\textbf{UNIVERSIDAD TÉCNICA DE AMBATO}} \\[0.1cm]
+        \scriptsize \textit{FACULTAD DE INGENIERÍA EN SISTEMAS ELECTRÓNICA E INDUSTRIAL} \\[0.1cm]
+        \scriptsize \textbf{CARRERA SOFTWARE - APLICACIONES DISTRIBUIDAS} \\[0.1cm]
+        \scriptsize \textbf{CICLO ACADÉMICO: JULIO 2026 - DICIEMBRE 2026}
+    \end{minipage}%
+    \hfill
+    \begin{minipage}[c]{2.0cm}
+        \centering
+        \includegraphics[width=2.0cm]{imagenes/fisei.png}
+    \end{minipage}%
+}
+
+\begin{document}
+
+% =====================================================================
+% Informe: Sincronización de relojes en sistemas distribuidos
+% y su impacto en bases de datos
+% Asignatura: Aplicaciones Distribuidas
+% =====================================================================
+
+\begin{center}
+    {\large \textbf{\underline{INFORME DE PRÁCTICA}}}\\
+\end{center}
+
+\section{PORTADA}
+\begin{flushleft}
+\begin{tabular}{@{}p{6.4cm} p{8.6cm}@{}}
+    \textbf{Tema:} & Sincronización de relojes en sistemas distribuidos y su impacto en las bases de datos\\
+    \textbf{Unidad de Organización Curricular:} & Unidad Profesional\\
+    \textbf{Nivel y Paralelo:} & Sexto - A \\
+    \textbf{Alumnos participantes:} & Ango Andrango Cristian Alonso\\
+     & Morales Aigaje Matias Benjamin\\
+    \textbf{Asignatura:} & Aplicaciones Distribuidas \\
+    \textbf{Docente:} & Ing. Mg. Alex Maigua Quinteros \\
+\end{tabular}
+\end{flushleft}
+
+\section{INFORME DE PRÁCTICA}
+
+\subsubsection{Fundamentos de la sincronización de relojes}
+En el ámbito de las aplicaciones distribuidas, la sincronización de relojes comprende el conjunto de técnicas algorítmicas y protocolos de red orientados a coordinar y mantener la coherencia temporal entre los osciladores locales de múltiples nodos independientes. Cada máquina dispone de un temporizador físico basado en un oscilador de cristal de cuarzo que, debido a imperfecciones térmicas, mecánicas y a las fluctuaciones de voltaje, no vibra a una frecuencia perfectamente constante. De esa limitación se derivan dos fenómenos inherentes: la deriva de reloj (\textit{clock drift}), entendida como la tasa a la cual un reloj se desvía respecto de una referencia temporal perfecta, y el sesgo o desfase temporal (\textit{clock skew}), que corresponde a la distancia absoluta entre las lecturas de dos relojes físicos en un instante determinado. Para un reloj físico $C_i(t)$, la deriva debe permanecer acotada según
+
+\[
+\left| \frac{dC_i(t)}{dt} - 1 \right| < \kappa,
+\]
+
+donde $\kappa$ representa la cota máxima admisible de deriva del reloj \cite{lamport1978}. La sincronización persigue, precisamente, mantener el sesgo dentro de un margen acotado que permita referenciar los eventos bajo una escala temporal comparable.
+
+La necesidad de esta disciplina temporal se explica por la propia naturaleza del cómputo distribuido. A diferencia de un sistema centralizado, donde todos los procesos acceden a un bus y a una memoria física compartida, un sistema distribuido está conformado por procesos espacialmente separados que se comunican exclusivamente mediante el paso de mensajes asíncronos sujetos a latencias de red impredecibles. Como demostró Leslie Lamport en su trabajo seminal de 1978, en ausencia de un reloj global no existe una relación de orden total natural entre los eventos \cite{lamport1978}; si dos procesos ejecutan acciones de manera aislada, no es posible determinar mediante marcas de tiempo locales cuál ocurrió primero sin vulnerar el principio de causalidad. La sincronización constituye, por lo tanto, el pilar sobre el cual se construyen la consistencia, el consenso distribuido, los acuerdos de ordenación total y la validez de los estados del sistema.
+
+Cuando la desincronización física entre los nodos se materializa, emergen fallas críticas que conviene anticipar:
+\begin{itemize}
+    \item \textbf{Violación de causalidad:} un mensaje recibido puede aparentar haberse transmitido en el futuro, o una respuesta transaccional puede quedar registrada antes de su propia solicitud de origen \cite{lamport1978}.
+    \item \textbf{Inconsistencia en políticas Last-Write-Wins (LWW):} en almacenes distribuidos sin cerrojos centralizados, las colisiones entre escrituras concurrentes se resuelven preservando el registro con la marca de tiempo más alta; si un nodo mantiene el reloj adelantado, sobrescribirá datos recientes con datos desactualizados y destruirá la integridad del almacén \cite{kleppmann2017}.
+    \item \textbf{Fallas de seguridad y autenticación:} los protocolos basados en tickets o tokens fallan cuando la hora del emisor y la del receptor difieren más allá del margen de tolerancia admitido, lo que produce rechazos ilegítimos o la aceptación de credenciales vencidas.
+    \item \textbf{Colapso de la detección de caídas:} en algoritmos de consenso como Raft o Paxos, los líderes conservan arriendos temporales (\textit{leases}) regulados por tiempos de espera; si el reloj del líder o el de sus seguidores se acelera o se atrasa, se desencadenan elecciones espurias o escenarios de partición dividida (\textit{split-brain}) \cite{kleppmann2017}.
+\end{itemize}
+
+\subsubsection{Mecanismos y protocolos de sincronización}
+En la Tabla~\ref{tab:mecanismos} se describen los principales protocolos y mecanismos formales empleados en entornos concurrentes y distribuidos, contrastando su tipo de reloj, su precisión típica y su principio de funcionamiento.
+
+\begin{table}[H]
+\centering
+\caption{Mecanismos y protocolos de sincronización de relojes.}
+\label{tab:mecanismos}
+\renewcommand{\arraystretch}{1.3}
+\footnotesize
+\begin{tabular}{@{}>{\raggedright\arraybackslash}p{2.9cm} >{\raggedright\arraybackslash}p{1.6cm} >{\raggedright\arraybackslash}p{2.1cm} >{\raggedright\arraybackslash}p{7.1cm}@{}}
+\toprule
+\rowcolor{tabhead}
+\textcolor{white}{\textbf{Mecanismo / protocolo}} & \textcolor{white}{\textbf{Tipo de reloj}} & \textcolor{white}{\textbf{Precisión típica}} & \textcolor{white}{\textbf{Principio de funcionamiento}} \\
+\midrule
+\rowcolor{tabalt}
+Relojes lógicos de Lamport \cite{lamport1978} & Lógico & N/A (mantiene orden causal) & Contadores monótonos locales. Si $a \rightarrow b$, entonces $C(a) < C(b)$. En cada envío se adjunta el contador $t$ y el receptor actualiza $C_{rec} = \max(C_{rec}, t) + 1$. \\
+Algoritmo de Cristian & Físico & Milisegundos & Servidor pasivo: el cliente mide el tiempo de ida y vuelta ($RTT = T_4 - T_1$) y asume simetría en la red, de modo que $T_{nuevo} = T_{servidor} + RTT/2$. \\
+\rowcolor{tabalt}
+Algoritmo de Berkeley & Físico & Milisegundos & Coordinador activo que sondea a los nodos, promedia las lecturas descartando valores atípicos (\textbf{outliers}) y comunica a cada nodo la cantidad exacta que debe sumar o restar. \\
+NTPv4 (RFC 5905) \cite{rfc5905} & Físico & 1--50 ms (WAN) y menos de 1 ms (LAN) & Arquitectura jerárquica de estratos sobre UDP 123, con filtros estadísticos (algoritmo de intersección de Marzullo) que disciplinan el reloj de manera gradual (\textbf{slewing}). \\
+\rowcolor{tabalt}
+PTP (IEEE 1588) \cite{ieee1588} & Físico & Sub-microsegundos y nanosegundos & Sincronización asistida por hardware mediante el sellado de tiempo en la tarjeta de red (\textbf{NIC timestamps}) sobre redes locales dedicadas. \\
+Google TrueTime (API Spanner) \cite{corbett2013} & Físico con incertidumbre & Acotada ($\epsilon \le 7$ ms) & Combina receptores GPS y relojes atómicos de rubidio en centros de datos; expone el tiempo como un intervalo $[t_{earliest}, t_{latest}]$ y emplea la técnica \textbf{commit-wait} para garantizar consistencia externa. \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsubsection{Relación entre el sistema operativo y la base de datos}
+Un motor de base de datos relacional no implementa un oscilador propio: delega la obtención del tiempo al kernel del sistema operativo. En entornos Linux, el motor invoca llamadas al sistema mediante la interfaz VDSO (\textit{Virtual Dynamic Shared Object}) para evitar la sobrecarga de un cambio de contexto a nivel de kernel, leyendo \texttt{CLOCK\_REALTIME} a través de \texttt{clock\_gettime()}; en Windows Server, consulta interfaces del subsistema Win32 como \texttt{GetSystemTimePreciseAsFileTime} \cite{msdnsysinfo}. La Figura~\ref{fig:kernel_dbms} sintetiza esa interrelación entre el motor, el kernel y los demonios de tiempo.
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.85\linewidth]{imagenes/fig1_kernel_dbms.png}
+    \caption{Interacción entre el motor de base de datos, el kernel del sistema operativo y los demonios de tiempo. El motor obtiene la marca temporal mediante llamadas de bajo nivel (vDSO y \texttt{CLOCK\_REALTIME}), mientras que el demonio de sincronización disciplina el hardware local (RTC, TSC y oscilador de cuarzo) contra una referencia externa.}
+    \label{fig:kernel_dbms}
+\end{figure}
+
+El modo en que el sistema operativo ajusta su reloj determina la seguridad del motor de base de datos:
+\begin{itemize}
+    \item \textbf{Ajuste por salto (stepping):} cuando el demonio detecta una diferencia considerable (superior a 128 ms en NTP clásico o a 1 segundo en Chrony), puede forzar un salto abrupto hacia adelante o hacia atrás. Un salto hacia atrás provoca que transacciones posteriores reciban una marca temporal menor que la de transacciones ya confirmadas, lo que invalida archivos de bitácora transaccional (WAL en PostgreSQL o LDF en SQL Server), corrompe el orden de los puntos de control y puede detener el servicio.
+    \item \textbf{Ajuste gradual (slewing):} el demonio acelera o frena infinitesimalmente la frecuencia de las interrupciones del reloj del sistema mediante la llamada \texttt{adjtimex} de Linux, hasta absorber el desfase sin que el tiempo retroceda jamás. Este constituye el único modo de sincronización seguro para motores de bases de datos de misión crítica.
+\end{itemize}
+
+\subsubsection{Impacto de la desincronización en bases de datos y procesos distribuidos}
+\begin{itemize}
+    \item \textbf{Control de concurrencia multiversión (MVCC) y serializabilidad:} los motores modernos asignan versiones a las tuplas basándose en identificadores transaccionales vinculados a marcas temporales \cite{silberschatz2020}. Si dos nodos aplican transacciones sobre tablas distribuidas con relojes desfasados, la visibilidad de las instantáneas (\textit{snapshot isolation}) se corrompe: una transacción $T_2$ iniciada causalmente después de $T_1$ podría resultar invisible para los lectores si su marca temporal asignada es menor que la de $T_1$.
+    \item \textbf{Inversión en auditorías y análisis forense:} en sistemas regulados, un registro de aprobación de crédito no puede presentar una marca temporal anterior a la solicitud que lo origina; si ambos eventos se procesan en microservicios alojados en servidores con relojes discrepantes, la auditoría forense concluiría erróneamente que existió fraude o alteración de registros.
+    \item \textbf{Entrelazado de logs y depuración:} al agregar registros distribuidos con herramientas como Graylog, Datadog o Elasticsearch, las entradas se ordenan cronológicamente por su campo de marca temporal; los relojes no sincronizados desordenan las trazas de depuración e impiden reconstruir la cascada real de errores entre servicios.
+\end{itemize}
+
+\subsubsection{Arquitectura y topología del entorno de práctica}
+La práctica se diseñó con el propósito de demostrar empíricamente el comportamiento de un sistema transaccional distribuido ante la presencia y posterior corrección de un sesgo temporal. Para ello se desplegó una topología de dos nodos acoplada a un motor relacional:
+\begin{itemize}
+    \item \textbf{Nodo 1 (host físico):} entorno Microsoft Windows 11 Enterprise (Build 26200.9457), que representa el nodo transaccional disciplinado por la referencia horaria estándar de red.
+    \item \textbf{Nodo 2 (máquina virtual):} entorno Arch Linux x86\_64 ejecutado sobre Oracle VM VirtualBox, en el cual se administra el servicio de tiempo \texttt{systemd-timesyncd} y se aloja el contenedor con el motor de base de datos.
+    \item \textbf{Servidor de base de datos:} contenedor Docker con Microsoft SQL Server 2022 para Linux, que hospeda la base de datos \texttt{PracticaDistribuidas} y la tabla \texttt{RegistroAuditoria}.
+\end{itemize}
+
+La Figura~\ref{fig:arquitectura} representa la arquitectura descrita, incluyendo la anomalía observada durante el desfase y el orden restaurado tras reactivar la sincronización.
+
+\begin{figure}[H]
+    \centering
+    \begin{tikzpicture}[
+        box/.style={draw, rounded corners=2pt, align=center, thick, minimum width=3.7cm, minimum height=1.6cm, font=\footnotesize},
+        host/.style={box, fill=cyan!12, draw=cyan!55!black},
+        vm/.style={box, fill=orange!15, draw=orange!70!black},
+        db/.style={box, fill=green!12, draw=green!55!black},
+        ntp/.style={draw, ellipse, align=center, minimum width=3.8cm, minimum height=1.7cm, thick, dashed, fill=yellow!10, draw=yellow!60!black, font=\footnotesize},
+        note/.style={draw, rounded corners=2pt, align=center, thick, text width=12.6cm, minimum height=1.0cm, font=\footnotesize, fill=gray!8, draw=gray!60!black},
+        arr/.style={-{Stealth[length=2.5mm,width=2mm]}, thick},
+        lab/.style={font=\scriptsize, fill=white, inner sep=1.5pt},
+    ]
+        \node[ntp] (ntp) at (4.2, 3.2) {\textbf{Servidor NTP de referencia}\\Jerarquía de estratos (UDP 123)};
+        \node[host] (host) at (0.7, 1.0) {\textbf{Nodo 1: host físico}\\Windows 11 Enterprise\\Reloj local (UTC$-$05)};
+        \node[vm] (vm) at (7.7, 1.0) {\textbf{Nodo 2: máquina virtual}\\Arch Linux x86\_64\\systemd-timesyncd};
+        \node[db] (db) at (7.7, -1.5) {\textbf{Contenedor Docker}\\Microsoft SQL Server 2022\\BD PracticaDistribuidas};
+        \node[note] (n1) at (4.2, -3.4) {\textbf{Desfase inducido:} la aprobación del pago \#809 (11:10:00) se registra antes que su creación (11:43:00), pese a que ambas transacciones arribaron en el mismo segundo real (16:12:43 UTC).};
+        \node[note] (n2) at (4.2, -4.9) {\textbf{Tras reactivar NTP:} el lote \#810 recupera el orden causal, con la creación (16:53:25) anterior a la aprobación (16:53:27).};
+
+        \draw[arr, yellow!60!black] (ntp.south west) -- (host.north) node[lab, midway, above, sloped] {NTP};
+        \draw[arr, yellow!60!black] (ntp.south east) -- (vm.north) node[lab, midway, above, sloped] {NTP};
+        \draw[arr, blue!55!black] (host.east) -- (vm.west) node[lab, midway, above] {TDS/SQL (1433)};
+        \draw[arr, green!50!black] (vm.south) -- (db.north) node[lab, midway, right] {docker exec};
+        \draw[arr, gray!60!black] (db.south) -- (n1.north) node[lab, midway, right] {auditoría};
+        \draw[arr, red!65!black] (n1.south) -- (n2.north) node[lab, midway, right] {set-ntp true};
+    \end{tikzpicture}
+    \caption{Arquitectura del entorno de práctica: nodo físico Windows 11, máquina virtual Arch Linux con \texttt{systemd-timesyncd} y contenedor con Microsoft SQL Server 2022, disciplinados por un servidor NTP de referencia.}
+    \label{fig:arquitectura}
+\end{figure}
+
+\textbf{Componentes físicos.} El hardware del equipo anfitrión (procesador, memoria RAM y tarjeta de red física) provee los recursos computacionales que sustentan la topología virtualizada.
+
+\textbf{Componentes lógicos.}
+\begin{itemize}
+    \item Hipervisor: Oracle VM VirtualBox, responsable de la gestión de la virtualización y de la red aislada entre los nodos.
+    \item Sistemas operativos: Windows 11 Enterprise (nodo 1) y Arch Linux x86\_64 (nodo 2), ambos con sus respectivos subsistemas de tiempo.
+    \item Servicios y protocolos: protocolo NTP sobre UDP 123, servicio \texttt{systemd-timesyncd}, motor Microsoft SQL Server 2022 en contenedor Docker, cliente \texttt{sqlcmd} y protocolo TDS sobre el puerto 1433.
+\end{itemize}
+
+\textbf{Funcionamiento del modelo.} El nodo virtualizado mantiene su reloj bajo la disciplina de \texttt{systemd-timesyncd}, que consulta periódicamente a un servidor NTP de referencia y ajusta el reloj del kernel. Sobre ese mismo nodo se ejecuta el contenedor que aloja el motor SQL Server, de manera que las marcas temporales generadas por el servidor de base de datos dependen directamente del reloj del sistema operativo anfitrión del contenedor. El nodo Windows actúa como cliente transaccional y remite sus operaciones al motor a través del puerto 1433. Cuando la disciplina temporal se suspende, las marcas aportadas por cada nodo dejan de ser comparables y el orden de auditoría se invierte; cuando el servicio NTP se restablece, el reloj converge con la referencia y la secuencia de eventos recupera su coherencia causal.
+
+\subsubsection{Estructura de la tabla de prueba}
+Se implementó la tabla \texttt{RegistroAuditoria}, diseñada para contrastar la marca temporal originada por cada nodo emisor (\texttt{FechaHoraNodo}) frente a la marca absoluta provista por el motor de base de datos (\texttt{FechaHoraServidor}):
+
+\begin{lstlisting}
+CREATE TABLE RegistroAuditoria (
+    Id INT IDENTITY(1,1) PRIMARY KEY,
+    NodoOrigen VARCHAR(50) NOT NULL,
+    Transaccion VARCHAR(150) NOT NULL,
+    FechaHoraNodo DATETIME2 NOT NULL,
+    FechaHoraServidor DATETIME2 DEFAULT SYSDATETIME()
+);
+\end{lstlisting}
+
+\subsubsection{Procedimiento ejecutado}
+\begin{enumerate}
+    \item \textbf{Verificación de línea base:} se comprobó la hora en ambos nodos mediante \texttt{echo \%DATE\% \%TIME\%} en Windows y \texttt{timedatectl} en Arch Linux, validando que el servicio NTP se encontrara activo y que el reloj estuviera sincronizado.
+    \item \textbf{Desactivación de la sincronización y modificación del reloj:} en el nodo virtualizado se desactivó el protocolo de red con \texttt{sudo timedatectl set-ntp false} y se forzó un retraso superior a 30 minutos con la instrucción \texttt{sudo date -s 11:10:00}.
+    \item \textbf{Ejecución transaccional con desfase:} se insertó una operación secuencial de dos fases (creación de la orden \#809 desde Windows con la hora real, seguida de la aprobación del pago \#809 desde Arch Linux con su reloj retrasado). Posteriormente se consultaron los registros ordenados ascendentemente por la fecha del nodo.
+    \item \textbf{Aplicación de la solución (NTP):} se reactivó la sincronización en Arch Linux mediante \texttt{sudo timedatectl set-ntp true}, verificando la convergencia del reloj con el estrato correspondiente.
+    \item \textbf{Comprobación posterior a la sincronización:} se procesó una nueva orden secuencial (\#810) con una separación determinista de 2 segundos (\texttt{WAITFOR DELAY}), validando la reconstrucción del orden causal.
+\end{enumerate}
+
+\subsection{Resultados obtenidos}
+Las evidencias recopiladas durante la ejecución de la práctica se presentan a continuación, ordenadas según las cinco etapas del procedimiento.
+
+\subsubsection{Evidencia 1: estado inicial de sincronización (línea base)}
+Se constató la sincronía horaria inicial entre el host Windows y la máquina virtual Arch Linux. El servicio NTP reportó estado activo y el reloj del nodo virtualizado apareció marcado como sincronizado, tal como se aprecia en la Figura~\ref{fig:linea_base}.
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=\linewidth]{imagenes/fig2_linea_base.png}
+    \caption{Línea base de la práctica: verificación de la fecha y hora del host Windows mediante \texttt{echo \%DATE\% \%TIME\%} y estado del servicio de tiempo en Arch Linux (\texttt{timedatectl}), con NTP activo y reloj sincronizado sobre la zona horaria America/Guayaquil (UTC$-$05).}
+    \label{fig:linea_base}
+\end{figure}
+
+\subsubsection{Evidencia 2: desactivación de la sincronización y retraso horario}
+Se desactivó NTP en Arch Linux y se retrasó la hora del sistema a las 11:10:00 frente a las 11:43:31 registradas en el host Windows. En la misma sesión se creó la base de datos \texttt{PracticaDistribuidas} y el esquema de la tabla de auditoría, según se observa en la Figura~\ref{fig:ntp_desactivado}.
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=\linewidth]{imagenes/fig3_ntp_desactivado.png}
+    \caption{Desactivación de NTP e inducción del desfase temporal en el nodo virtualizado: el servicio aparece como inactivo, el reloj queda sin sincronizar y la hora local se fuerza a las 11:10:00, mientras el host conserva las 11:43:31.}
+    \label{fig:ntp_desactivado}
+\end{figure}
+
+\subsubsection{Evidencia 3: anomalía transaccional e inversión de causalidad}
+Al consultar los registros generados durante el desfase mediante \texttt{ORDER BY FechaHoraNodo ASC}, se evidenció que la aprobación del pago (\#809) se listó con una fecha anterior a la creación de la orden. La Figura~\ref{fig:causalidad} muestra la salida del motor, en la que la fila del nodo virtualizado antecede a la del host.
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.78\linewidth]{imagenes/fig4_inversion_causalidad.png}
+    \caption{Salida de SQL Server que evidencia la inversión de causalidad: la aprobación registrada por la máquina virtual (11:10:00) se ordena antes que la creación registrada por el host (11:43:00), aunque ambas filas comparten la misma marca del servidor (16:12:43 UTC).}
+    \label{fig:causalidad}
+\end{figure}
+
+Los datos registrados en el motor durante las pruebas se resumen en la Tabla~\ref{tab:consolidado}.
+
+\begin{table}[H]
+\centering
+\caption{Consolidado de transacciones registradas en SQL Server.}
+\label{tab:consolidado}
+\renewcommand{\arraystretch}{1.4}
+\footnotesize
+\begin{tabular}{@{}>{\centering\arraybackslash}p{0.7cm} >{\raggedright\arraybackslash}p{2.3cm} >{\raggedright\arraybackslash}p{4.9cm} p{2.9cm} p{2.9cm}@{}}
+\toprule
+\rowcolor{tabhead}
+\textcolor{white}{\textbf{Id}} & \textcolor{white}{\textbf{Nodo origen}} & \textcolor{white}{\textbf{Transacción}} & \textcolor{white}{\textbf{FechaHoraNodo}} & \textcolor{white}{\textbf{FechaServidorBD (UTC)}} \\
+\midrule
+\rowcolor{tabalt}
+1 & Host-Windows & Creación orden transferencia \#809 & 2026-09-27 11:43:00 & 2026-09-27 16:12:43 \\
+2 & VM-ArchLinux & Aprobación pago transferencia \#809 & 2026-09-27 11:10:00 & 2026-09-27 16:12:43 \\
+\rowcolor{tabalt}
+3 & Host-Windows & Creación orden transferencia \#810 & 2026-09-27 16:53:25 & 2026-09-27 16:53:25 \\
+4 & VM-ArchLinux & Aprobación pago transferencia \#810 & 2026-09-27 16:53:27 & 2026-09-27 16:53:27 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsubsection{Evidencia 4: reactivación del protocolo NTP}
+Se restableció el servicio de sincronización automática por red. El sistema actualizó el reloj local y convergió con el tiempo universal, como se aprecia en la Figura~\ref{fig:ntp_reactivado}, donde el servicio vuelve a reportarse como activo y el reloj como sincronizado.
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=\linewidth]{imagenes/fig5_ntp_reactivado.png}
+    \caption{Reactivación de la sincronización NTP y confirmación de la convergencia: tras ejecutar \texttt{set-ntp true} y una breve espera, el nodo virtualizado recupera el estado sincronizado y el servicio de tiempo activo.}
+    \label{fig:ntp_reactivado}
+\end{figure}
+
+\subsubsection{Evidencia 5: registro transaccional posterior a la sincronización}
+Al repetir el flujo con los nodos sincronizados, la transacción de creación antecedió debidamente a la aprobación por 2 segundos, tal como se muestra en la Figura~\ref{fig:post_sincronizacion}.
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.85\linewidth]{imagenes/fig6_post_sincronizacion.png}
+    \caption{Registro consistente y ordenado en SQL Server tras restaurar la sincronización: la creación de la orden \#810 (16:53:25) precede a su aprobación (16:53:27), restableciendo el orden causal en la auditoría.}
+    \label{fig:post_sincronizacion}
+\end{figure}
+
+\subsubsection{Análisis de los resultados}
+\begin{enumerate}
+    \item \textbf{Inconsistencia temporal y ruptura causal:} la columna \texttt{FechaServidorBD} certifica que ambas transacciones del lote \#809 arribaron físicamente en el mismo segundo (16:12:43 UTC). No obstante, al auditar a través de \texttt{FechaHoraNodo}, la aprobación figura 33 minutos antes que la creación. El experimento demuestra empíricamente la afirmación de Lamport: el tiempo físico de nodos desacoplados no puede definir el orden de los eventos sin introducir comportamientos anómalos severos \cite{lamport1978}.
+    \item \textbf{Vulnerabilidad de los mecanismos de consistencia:} en arquitecturas distribuidas gobernadas por reglas Last-Write-Wins, un desfase de magnitud similar provocaría que escrituras inválidas o atrasadas sobrescribieran datos legítimos basándose en una marca temporal desfasada \cite{kleppmann2017}.
+    \item \textbf{Convergencia y monotonía:} el restablecimiento de NTP permitió sincronizar el reloj del kernel sin requerir reinicios. En el lote \#810 se obtuvo una correspondencia exacta entre la causalidad física y el orden de auditoría (16:53:25 menor que 16:53:27).
+    \item \textbf{Asimetría de las referencias temporales registradas:} las marcas del nodo correspondientes al lote \#809 conservan la hora local (UTC$-$05) y las del lote \#810 se obtuvieron con la función \texttt{SYSDATETIME()} del motor, es decir, en UTC y desde una única sesión de cliente. Esta diferencia confirma que la práctica resulta concluyente respecto de la ruptura del orden causal, pero también revela la conveniencia de que cada nodo aporte su propia marca local para auditar de forma independiente la disciplina de ambos relojes.
+\end{enumerate}
+
+\subsection{Referencias}
+\printbibliography
+
+\subsection{Anexos}
+
+\textbf{Anexo A. Comandos empleados en la práctica.} Se listan los comandos y sentencias ejecutados, agrupados por fase; las credenciales del motor se presentan enmascaradas.
+
+\textbf{Fase 1: Verificación de la línea base y del servicio de tiempo}
+
+\begin{lstlisting}
+echo %DATE% %TIME%
+timedatectl
+\end{lstlisting}
+
+\textbf{Fase 2: Despliegue del contenedor y creación de la base de datos}
+
+\begin{lstlisting}
+docker exec -it sqlserver_practica /opt/mssql-tools18/bin/sqlcmd -S 127.0.0.1 -U sa -P '********' -C -Q "
+CREATE DATABASE PracticaDistribuidas;
+GO
+USE PracticaDistribuidas;
+GO
+CREATE TABLE RegistroAuditoria (
+    Id INT IDENTITY(1,1) PRIMARY KEY,
+    NodoOrigen VARCHAR(50) NOT NULL,
+    Transaccion VARCHAR(150) NOT NULL,
+    FechaHoraNodo DATETIME2 NOT NULL,
+    FechaHoraServidor DATETIME2 DEFAULT SYSDATETIME()
+);
+GO"
+\end{lstlisting}
+
+\textbf{Fase 3: Desactivación de la sincronización e inducción del desfase}
+
+\begin{lstlisting}
+sudo timedatectl set-ntp false
+sudo date -s "11:10:00"
+timedatectl
+\end{lstlisting}
+
+\textbf{Fase 4: Ejecución transaccional con desfase}
+
+\begin{lstlisting}
+docker exec -it sqlserver_practica /opt/mssql-tools18/bin/sqlcmd -S 127.0.0.1 -U sa -P '********' -C -Q "
+USE PracticaDistribuidas;
+INSERT INTO RegistroAuditoria (NodoOrigen, Transaccion, FechaHoraNodo)
+VALUES ('Host-Windows', 'Creacion_Orden_Transferencia_#809', '2026-09-27 11:43:00');
+INSERT INTO RegistroAuditoria (NodoOrigen, Transaccion, FechaHoraNodo)
+VALUES ('VM-ArchLinux', 'Aprobacion_Pago_Transferencia_#809', '2026-09-27 11:10:00');
+SELECT Id, NodoOrigen, Transaccion, FechaHoraNodo, FechaHoraServidor
+FROM RegistroAuditoria
+ORDER BY FechaHoraNodo ASC;"
+\end{lstlisting}
+
+\textbf{Fase 5: Reactivación de NTP y verificación de la convergencia}
+
+\begin{lstlisting}
+sudo timedatectl set-ntp true
+sleep 3
+timedatectl
+\end{lstlisting}
+
+\textbf{Fase 6: Comprobación posterior a la sincronización}
+
+\begin{lstlisting}
+docker exec -it sqlserver_practica /opt/mssql-tools18/bin/sqlcmd -S 127.0.0.1 -U sa -P '********' -C -w 120 -Q "
+SET NOCOUNT ON;
+USE PracticaDistribuidas;
+INSERT INTO RegistroAuditoria (NodoOrigen, Transaccion, FechaHoraNodo)
+VALUES ('Host-Windows', 'Creacion_Orden_Transferencia_#810', SYSDATETIME());
+WAITFOR DELAY '00:00:02';
+INSERT INTO RegistroAuditoria (NodoOrigen, Transaccion, FechaHoraNodo)
+VALUES ('VM-ArchLinux', 'Aprobacion_Pago_Transferencia_#810', SYSDATETIME());
+SELECT
+    Id,
+    CAST(NodoOrigen AS VARCHAR(14)) AS [Nodo],
+    CAST(Transaccion AS VARCHAR(35)) AS [Transaccion],
+    CONVERT(VARCHAR(19), FechaHoraNodo, 120) AS [FechaHoraNodo],
+    CONVERT(VARCHAR(19), FechaHoraServidor, 120) AS [FechaServidorBD]
+FROM RegistroAuditoria
+WHERE Transaccion LIKE '%#810%'
+ORDER BY FechaHoraNodo ASC;"
+\end{lstlisting}
+
+\vfill
+
+
+\end{document}

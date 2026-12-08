@@ -1,0 +1,23 @@
+digraph replicacion {
+  graph [rankdir=TB, fontname="Arial", fontsize=12, nodesep=0.5, ranksep=0.5, pad=0.3];
+  node  [fontname="Arial", fontsize=11, shape=box, style="rounded,filled", fillcolor="#FFFFFF", color="#2F5597", penwidth=1.3, margin="0.18,0.10"];
+  edge  [fontname="Arial", fontsize=9, color="#44546A", arrowsize=0.8];
+
+  sql   [label="1. La API escribe en Azure SQL (tablas de negocio)\nUn trigger anota el cambio en la misma transacción", fillcolor="#D6E4F5", penwidth=2];
+  cola  [label="2. dbo.cola_replicacion (outbox)\nPENDIENTE → PROCESANDO → PUBLICADO → OK (o ERROR)", fillcolor="#D6E4F5"];
+  pub   [label="3. Publicador\nproductor idempotente, acks=all"];
+  kafka [label="4. Kafka: tópico lab.cambios\n4 particiones, clave = tabla:id", fillcolor="#FFF2CC", color="#BF9000"];
+  gs    [label="5. Grupo replicador-supabase", fillcolor="#E2F0D9", color="#548235"];
+  gm    [label="5. Grupo replicador-mongo", fillcolor="#E2F0D9", color="#548235"];
+  supa  [label="6. Supabase\nupsert idempotente", fillcolor="#E2F0D9", color="#548235"];
+  mongo [label="6. MongoDB Atlas\ndocumento por solicitud y auditoría", fillcolor="#E2F0D9", color="#548235"];
+  dlq   [label="lab.cambios.dlq\nmensajes fallidos tras 3 reintentos", fillcolor="#FCE4D6", color="#C55A11"];
+  acuse [label="7. Acuse en la cola de Azure SQL\n(supabase_ok y mongo_ok; ambos = OK)", fillcolor="#D6E4F5"];
+
+  sql -> cola -> pub -> kafka;
+  kafka -> gs; kafka -> gm;
+  gs -> supa; gm -> mongo;
+  supa -> acuse [style=dashed]; mongo -> acuse [style=dashed];
+  gs -> dlq [color="#C55A11"]; gm -> dlq [color="#C55A11"];
+  {rank=same; gs; gm; dlq}
+}

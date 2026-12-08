@@ -1,0 +1,37 @@
+digraph arquitectura {
+  graph [rankdir=TB, fontname="Arial", fontsize=12, nodesep=0.5, ranksep=0.6, pad=0.3, compound=true];
+  node  [fontname="Arial", fontsize=11, shape=box, style="rounded,filled", fillcolor="#FFFFFF", color="#2F5597", penwidth=1.3, margin="0.18,0.10"];
+  edge  [fontname="Arial", fontsize=9, color="#44546A", arrowsize=0.8];
+
+  cliente [label="Clientes\nPortal del paciente (Flutter web), panel del personal (Angular)\ny sistemas externos (SOAP)", fillcolor="#EAF1FB"];
+  dns     [label="DuckDNS: lab-clinico-uta.duckdns.org", fillcolor="#EAF1FB"];
+  lb      [label="Azure Load Balancer Standard (IP pública 20.206.88.114)\nSonda HTTP /health cada 5 s, reglas 80 y 443", fillcolor="#D6E4F5", penwidth=2];
+
+  subgraph cluster_vm1 {
+    label="vm1 (Azure, 2 vCPU)"; style="rounded,dashed"; color="#7F7F7F"; fontcolor="#44546A";
+    nginx1 [label="Nginx\nTLS y balanceo"];
+    api1   [label="API 1\nFlask + gunicorn"];
+    api2   [label="API 2\nFlask + gunicorn"];
+  }
+  subgraph cluster_vm2 {
+    label="vm2 (Azure, 2 vCPU)"; style="rounded,dashed"; color="#7F7F7F"; fontcolor="#44546A";
+    nginx2 [label="Nginx\nTLS y balanceo"];
+    api3   [label="API 3\nFlask + gunicorn"];
+    api4   [label="API 4\nFlask + gunicorn"];
+  }
+
+  rep   [label="Replicación con Kafka\nKafka (KRaft) en vm1\nPublicadores y consumidores en vm1 y vm2", fillcolor="#FFF2CC", color="#BF9000"];
+  sql   [label="Azure SQL Database\nBase principal: lectura y escritura\n19 tablas, cola de replicación (outbox)", fillcolor="#D6E4F5", penwidth=2];
+  supa  [label="Supabase (PostgreSQL)\nCopia de contingencia: las APIs leen\nde aquí (solo lectura) si Azure SQL cae", fillcolor="#E2F0D9", color="#548235"];
+  mongo [label="MongoDB Atlas\nDocumentos clínicos y auditoría", fillcolor="#E2F0D9", color="#548235"];
+
+  cliente -> dns [label=" HTTPS"];
+  dns -> lb;
+  lb -> nginx1; lb -> nginx2;
+  nginx1 -> api1; nginx1 -> api2;
+  nginx2 -> api3; nginx2 -> api4;
+
+  api1 -> sql; api2 -> sql; api3 -> sql; api4 -> sql;
+  sql -> rep [label=" cola de replicación", dir=both];
+  rep -> supa; rep -> mongo;
+}
