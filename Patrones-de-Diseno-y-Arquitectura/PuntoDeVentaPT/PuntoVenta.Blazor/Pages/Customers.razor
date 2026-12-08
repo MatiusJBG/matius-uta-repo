@@ -1,0 +1,399 @@
+@page "/clientes"
+@attribute [Authorize]
+@implements IDisposable
+@using Microsoft.AspNetCore.Components.Authorization
+@using PuntoVenta.Blazor.Models
+@using PuntoVenta.Blazor.Services
+@inject CustomerApiService CustomerApiService
+@inject AuthenticationStateProvider AuthStateProvider
+
+<PageTitle>Clientes — Punto de Venta</PageTitle>
+
+<div class="section-gap">
+    <div>
+        <h1 style="font-size:var(--font-size-2xl); font-weight:var(--font-weight-bold); color:var(--color-text-primary); margin-bottom:4px;">Clientes</h1>
+        <p class="text-muted">Consulta el catálogo de clientes y administra su estado.</p>
+    </div>
+
+    <div class="card">
+        <div class="card-header">
+            <span class="card-title">Filtros</span>
+            @if (_isAdmin)
+            {
+                <button class="btn btn--secondary btn--sm ml-auto" @onclick="OpenCreateModal">
+                    <i class="ph ph-plus"></i> Nuevo Cliente
+                </button>
+            }
+        </div>
+
+        <div style="display:grid; grid-template-columns: 180px 1fr; gap:var(--spacing-md); align-items:flex-end;">
+            <div class="field-group">
+                <label class="field-label" style="display:flex; align-items:center; gap:6px;">
+                    Documento
+                    <span style="font-size:10px; background:rgba(99,102,241,0.15); color:#818cf8; border-radius:999px; padding:1px 8px; font-weight:normal; letter-spacing:0.03em;">En vivo</span>
+                </label>
+                <input class="field-input" @bind="SearchDocument" @bind:event="oninput" placeholder="Ej: 1720..." />
+            </div>
+            <div class="field-group">
+                <label class="field-label" style="display:flex; align-items:center; gap:6px;">
+                    Apellido
+                    <span style="font-size:10px; background:rgba(99,102,241,0.15); color:#818cf8; border-radius:999px; padding:1px 8px; font-weight:normal; letter-spacing:0.03em;">En vivo</span>
+                </label>
+                <input class="field-input" @bind="SearchLastName" @bind:event="oninput" placeholder="Buscar por apellido" />
+            </div>
+        </div>
+    </div>
+
+    @if (!string.IsNullOrWhiteSpace(_message))
+    {
+        <div class="alert @(_isError ? "alert--error" : "alert--success")">@_message</div>
+    }
+
+    <div class="card">
+        @if (_isLoading)
+        {
+            <div class="flex-center" style="padding:var(--spacing-xl);"><div class="loader-ring"></div></div>
+        }
+        else if ((_pagedResult?.Items.Count ?? 0) == 0)
+        {
+            <div class="empty-state">
+                <p class="empty-state-text">No se encontraron clientes.</p>
+            </div>
+        }
+        else
+        {
+            <div style="overflow-x:auto;">
+                <table class="data-table">
+                    <thead>
+                        <tr>
+                            <th>ID</th>
+                            <th>Documento</th>
+                            <th>Nombre</th>
+                            <th>Apellido</th>
+                            <th>Ciudad</th>
+                            <th>Email</th>
+                            <th class="align-center">Estado</th>
+                            @if (_isAdmin)
+                            {
+                                <th class="align-center">Acciones</th>
+                            }
+                        </tr>
+                    </thead>
+                    <tbody>
+                        @foreach (var customer in _pagedResult?.Items ?? [])
+                        {
+                            <tr>
+                                <td class="font-mono">@customer.CustomerId</td>
+                                <td>@customer.DocumentNumber</td>
+                                <td>@customer.FirstName</td>
+                                <td>@customer.LastName</td>
+                                <td>@customer.City</td>
+                                <td>@customer.Email</td>
+                                <td class="align-center">
+                                    <span class="badge @(customer.IsActive ? "badge--success" : "badge--error")">
+                                        @(customer.IsActive ? "Activo" : "Inactivo")
+                                    </span>
+                                </td>
+                                @if (_isAdmin)
+                                {
+                                    <td class="align-center">
+                                        @if (customer.IsActive)
+                                        {
+                                            <button class="btn btn--danger btn--sm" @onclick="() => DeleteCustomerAsync(customer)" disabled="@_isBusy">Eliminar</button>
+                                        }
+                                        else
+                                        {
+                                            <button class="btn btn--success btn--sm" @onclick="() => ActivateAsync(customer.CustomerId)" disabled="@_isBusy">Activar</button>
+                                        }
+                                    </td>
+                                }
+                            </tr>
+                        }
+                    </tbody>
+                </table>
+            </div>
+
+            <div style="display:flex; justify-content:space-between; margin-top:var(--spacing-lg); align-items:center; gap:var(--spacing-md); flex-wrap:wrap;">
+                <span class="text-muted">@(_pagedResult?.TotalCount ?? 0) cliente(s) · Página @_currentPage de @(_pagedResult?.TotalPages ?? 1)</span>
+                <div style="display:flex; align-items:center; gap:var(--spacing-md);">
+                    <div style="display:flex; align-items:center; gap:8px;">
+                        <span class="text-muted" style="font-size:var(--font-size-xs);">Mostrar:</span>
+                        <select class="field-input" style="width:75px; padding:4px 8px; font-size:var(--font-size-sm); cursor:pointer;" value="@_pageSize" @onchange="OnPageSizeChanged">
+                            <option value="10">10</option>
+                            <option value="15">15</option>
+                            <option value="20">20</option>
+                            <option value="30">30</option>
+                        </select>
+                    </div>
+                    <div class="pagination">
+                        <button class="pagination-btn" @onclick="() => LoadPageAsync(_currentPage - 1)" disabled="@(_currentPage <= 1)">‹ Anterior</button>
+                        <button class="pagination-btn" @onclick="() => LoadPageAsync(_currentPage + 1)" disabled="@(_currentPage >= (_pagedResult?.TotalPages ?? 1))">Siguiente ›</button>
+                    </div>
+                </div>
+            </div>
+        }
+    </div>
+    <ConfirmModal @ref="_confirmModal" />
+</div>
+
+@if (_isCreateModalOpen)
+{
+    <div class="modal-overlay">
+        <div class="modal-box" style="max-width: 600px;" @onclick:stopPropagation>
+            <div class="modal-header">
+                <span class="modal-title">Nuevo cliente</span>
+                <button class="btn btn--ghost btn--icon" @onclick="CloseCreateModal"><i class="ph ph-x"></i></button>
+            </div>
+            <EditForm Model="_newCustomer" OnValidSubmit="CreateCustomerAsync">
+                <DataAnnotationsValidator />
+                <div class="modal-body">
+                    <div class="form-grid" style="grid-template-columns: 1fr 1fr; gap:var(--spacing-md);">
+                        <div class="field-group">
+                            <label class="field-label">Documento</label>
+                            <InputText class="field-input" maxlength="20" @bind-Value="_newCustomer.DocumentNumber" />
+                            <ValidationMessage For="@(() => _newCustomer.DocumentNumber)" class="alert alert--error" style="margin-top:4px; padding:4px;" />
+                        </div>
+                        <div class="field-group">
+                            <label class="field-label">Nombre</label>
+                            <InputText class="field-input" @bind-Value="_newCustomer.FirstName" />
+                            <ValidationMessage For="@(() => _newCustomer.FirstName)" class="alert alert--error" style="margin-top:4px; padding:4px;" />
+                        </div>
+                        <div class="field-group">
+                            <label class="field-label">Apellido</label>
+                            <InputText class="field-input" @bind-Value="_newCustomer.LastName" />
+                            <ValidationMessage For="@(() => _newCustomer.LastName)" class="alert alert--error" style="margin-top:4px; padding:4px;" />
+                        </div>
+                        <div class="field-group">
+                            <label class="field-label">Teléfono</label>
+                            <InputText class="field-input" maxlength="10" @bind-Value="_newCustomer.Phone" />
+                            <ValidationMessage For="@(() => _newCustomer.Phone)" class="alert alert--error" style="margin-top:4px; padding:4px;" />
+                        </div>
+                        <div class="field-group">
+                            <label class="field-label">Dirección</label>
+                            <InputText class="field-input" @bind-Value="_newCustomer.Address" />
+                            <ValidationMessage For="@(() => _newCustomer.Address)" class="alert alert--error" style="margin-top:4px; padding:4px;" />
+                        </div>
+                        <div class="field-group">
+                            <label class="field-label">Ciudad</label>
+                            <InputText class="field-input" @bind-Value="_newCustomer.City" />
+                            <ValidationMessage For="@(() => _newCustomer.City)" class="alert alert--error" style="margin-top:4px; padding:4px;" />
+                        </div>
+                        <div class="field-group" style="grid-column: span 2;">
+                            <label class="field-label">Email</label>
+                            <InputText class="field-input" @bind-Value="_newCustomer.Email" />
+                            <ValidationMessage For="@(() => _newCustomer.Email)" class="alert alert--error" style="margin-top:4px; padding:4px;" />
+                        </div>
+                    </div>
+                    @if (!string.IsNullOrWhiteSpace(_modalMessage))
+                    {
+                        <div class="alert @(_isModalError ? "alert--error" : "alert--success")" style="margin-top:var(--spacing-md);">@_modalMessage</div>
+                    }
+                </div>
+                <div class="modal-footer" style="justify-content: flex-end;">
+                    <button type="button" class="btn btn--ghost" @onclick="CloseCreateModal">Cancelar</button>
+                    <button type="submit" class="btn btn--success" disabled="@_isBusy">Crear cliente</button>
+                </div>
+            </EditForm>
+        </div>
+    </div>
+}
+
+@code {
+    private ConfirmModal _confirmModal = default!;
+    private PagedResultModel<CustomerModel>? _pagedResult;
+    private int _currentPage = 1;
+    private int _pageSize = 10;
+    private string _searchDocument = string.Empty;
+    private string _searchLastName = string.Empty;
+    private bool _isLoading;
+    private bool _isBusy;
+    private bool _isAdmin;
+    private string? _message;
+    private bool _isError;
+    private bool _isCreateModalOpen;
+    private string? _modalMessage;
+    private bool _isModalError;
+    private readonly CreateCustomerModel _newCustomer = new();
+    private System.Threading.Timer? _debounceTimer;
+
+    private string SearchDocument
+    {
+        get => _searchDocument;
+        set
+        {
+            if (_searchDocument != value)
+            {
+                _searchDocument = value;
+                OnSearchInput();
+            }
+        }
+    }
+
+    private string SearchLastName
+    {
+        get => _searchLastName;
+        set
+        {
+            if (_searchLastName != value)
+            {
+                _searchLastName = value;
+                OnSearchInput();
+            }
+        }
+    }
+
+    private void OnSearchInput()
+    {
+        _debounceTimer?.Dispose();
+        _debounceTimer = new System.Threading.Timer(async _ =>
+        {
+            await InvokeAsync(async () =>
+            {
+                await LoadPageAsync(1);
+                StateHasChanged();
+            });
+        }, null, 350, System.Threading.Timeout.Infinite);
+    }
+
+    public void Dispose()
+    {
+        _debounceTimer?.Dispose();
+    }
+
+    protected override async Task OnInitializedAsync()
+    {
+        await ResolveRoleAsync();
+        await LoadPageAsync(1);
+    }
+
+    private async Task ResolveRoleAsync()
+    {
+        var authState = await AuthStateProvider.GetAuthenticationStateAsync();
+        _isAdmin = authState.User.IsInRole("Admin");
+    }
+
+    private async Task LoadPageAsync(int page)
+    {
+        _isLoading = true;
+        _currentPage = page < 1 ? 1 : page;
+
+        try
+        {
+            _pagedResult = await CustomerApiService.SearchPagedAsync(
+                documentNumber: string.IsNullOrWhiteSpace(_searchDocument) ? null : _searchDocument.Trim(),
+                lastName: string.IsNullOrWhiteSpace(_searchLastName) ? null : _searchLastName.Trim(),
+                page: _currentPage,
+                pageSize: _pageSize);
+        }
+        finally
+        {
+            _isLoading = false;
+        }
+    }
+
+    private void OpenCreateModal()
+    {
+        _isCreateModalOpen = true;
+        _modalMessage = null;
+        _newCustomer.DocumentNumber = string.Empty;
+        _newCustomer.FirstName = string.Empty;
+        _newCustomer.LastName = string.Empty;
+        _newCustomer.Phone = null;
+        _newCustomer.Address = null;
+        _newCustomer.City = null;
+        _newCustomer.Email = null;
+    }
+
+    private void CloseCreateModal()
+    {
+        _isCreateModalOpen = false;
+    }
+
+    private async Task CreateCustomerAsync()
+    {
+        _isBusy = true;
+        _modalMessage = null;
+
+        try
+        {
+            var saved = await CustomerApiService.CreateAsync(_newCustomer);
+            if (saved is null)
+            {
+                _modalMessage = "No se pudo crear el cliente.";
+                _isModalError = true;
+                return;
+            }
+
+            SetMessage("Cliente creado correctamente.", false);
+            CloseCreateModal();
+            await LoadPageAsync(1);
+        }
+        finally
+        {
+            _isBusy = false;
+        }
+    }
+
+    private async Task ActivateAsync(int customerId)
+    {
+        _isBusy = true;
+        SetMessage(null, false);
+
+        try
+        {
+            var success = await CustomerApiService.ActivateAsync(customerId);
+            SetMessage(success ? "Cliente activado." : "No se pudo activar el cliente.", !success);
+            await LoadPageAsync(_currentPage);
+        }
+        finally
+        {
+            _isBusy = false;
+        }
+    }
+
+    private async Task OnPageSizeChanged(ChangeEventArgs e)
+    {
+        if (int.TryParse(e.Value?.ToString(), out var size))
+        {
+            _pageSize = size;
+            await LoadPageAsync(1);
+        }
+    }
+
+    private async Task DeleteCustomerAsync(CustomerModel customer)
+    {
+        var confirmed = await _confirmModal.ShowAsync(
+            message: $"¿Está seguro de que desea eliminar al cliente '{customer.FullName}'?",
+            title: "Eliminar Cliente",
+            confirmText: "Sí, eliminar");
+
+        if (!confirmed) return;
+
+        _isBusy = true;
+        SetMessage(null, false);
+
+        try
+        {
+            var result = await CustomerApiService.DeleteAsync(customer.CustomerId);
+            if (result is not null && result.Success)
+            {
+                SetMessage(result.Message, false);
+                await LoadPageAsync(_currentPage);
+            }
+            else
+            {
+                SetMessage(result?.Message ?? "No se pudo eliminar al cliente.", true);
+            }
+        }
+        finally
+        {
+            _isBusy = false;
+        }
+    }
+
+    private void SetMessage(string? message, bool isError)
+    {
+        _message = message;
+        _isError = isError;
+    }
+}

@@ -1,0 +1,11 @@
+<Solution>
+  <Folder Name="/FactoryMethod/">
+    <Project Path="TransportApplication/TransportApplication.csproj" Id="f7d60a89-5bee-4f18-9eba-9c9372274b16" />
+  </Folder>
+  <Folder Name="/Mediator/">
+    <Project Path="Chat/Chat.csproj" />
+  </Folder>
+  <Folder Name="/Singleton/">
+    <Project Path="MyLogExample/MyLogExample.csproj" />
+  </Folder>
+</Solution>

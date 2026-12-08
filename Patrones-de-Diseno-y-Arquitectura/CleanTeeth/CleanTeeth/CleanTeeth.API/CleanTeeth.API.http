@@ -1,0 +1,15 @@
+@CleanTeethAPI_HostAddress = https://localhost:7158
+
+### Crear un consultorio dental
+POST {{CleanTeethAPI_HostAddress}}/api/dentaloffices
+Content-Type: application/json
+
+{
+  "name": "Clínica Norte"
+}
+
+###
+
+### Obtener un consultorio por id (reemplaza el GUID con el que te devolvió el POST)
+GET {{CleanTeethAPI_HostAddress}}/api/dentaloffices/00000000-0000-0000-0000-000000000000
+Accept: application/json

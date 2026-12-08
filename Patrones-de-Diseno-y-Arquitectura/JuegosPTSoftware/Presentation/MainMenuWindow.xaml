@@ -1,0 +1,17 @@
+﻿<Window x:Class="Presentation.MainMenuWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Title="Patrones de Búsqueda - FISEI" Height="450" Width="350" WindowStartupLocation="CenterScreen" Background="#0D0D0D">
+
+    <StackPanel HorizontalAlignment="Center" VerticalAlignment="Center" Width="250">
+        <TextBlock Text="MENÚ PRINCIPAL" FontSize="24" FontWeight="Bold" Foreground="#00FFCC" HorizontalAlignment="Center" Margin="0,0,0,30"/>
+
+        <Button Content="1. N Reinas (Jumbo)" Margin="0,5" Height="35" Background="Coral" Foreground="White" Click="btnAbrirNReinas_Click"/>
+        <Button Content="2. Caballo Ajedrez (Matias)" Margin="0,5" Height="35" Background="#62E548" Foreground="White" Click="btnAbrirCaballo_Click"/>
+        <Button Content="3. Laberinto (Alexis)" Margin="0,5" Height="35" Background="#00AAFF" Foreground="White" FontWeight="Bold" Click="BtnLaberinto_Click"/>
+        <Button Content="4. Agente Viajero (Miranda)" Margin="0,5" Height="35" Background="#D15FE8" Foreground="White" Click="btnAbrirViajero_Click"/>
+        <Button Content="5. Lobo, Cabra y Col" Margin="0,5" Height="35" Background="#FFB000" Foreground="Black" FontWeight="Bold" Click="BtnAbrirWolfGoatCabbage_Click"/>
+        <Button Content="6. Tic-Tac-Toe (Cristian)" Margin="0,5" Height="35" Background="#FF0055" Foreground="White" FontWeight="Bold" Click="BtnTicTacToe_Click"/>
+        <Button Content="7. Shortest Path Finder" Margin="0,5" Height="35" Background="#00FFCC" Foreground="Black" FontWeight="Bold" Click="BtnShortestPath_Click"/>
+    </StackPanel>
+</Window>

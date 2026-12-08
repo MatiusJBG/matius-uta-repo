@@ -1,0 +1,13 @@
+<Solution>
+  <Folder Name="/Core/">
+    <Project Path="CleanTeeth.API/CleanTeeth.API.csproj" Id="c06c6c95-b44f-4d02-8b1f-2b6a8299b695" />
+    <Project Path="CleanTeeth.Application/CleanTeeth.Application.csproj" Id="53762ab6-4741-4a15-b32a-4331b591653c" />
+    <Project Path="CleanTeeth.Domain/CleanTeeth.Domain.csproj" />
+  </Folder>
+  <Folder Name="/Infrastructure/">
+    <Project Path="CleanTeeth.Persistence/CleanTeeth.Persistence.csproj" Id="62276c36-f92b-4c94-afc8-13b7d1befab4" />
+  </Folder>
+  <Folder Name="/Tests/" />
+  <Folder Name="/UI/" />
+  <Folder Name="/UI/API/" />
+</Solution>

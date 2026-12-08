@@ -1,0 +1,12 @@
+services:
+  mongo-bd:
+    image: mongo:6.0.6
+    container_name: mongo-curso # Agregado para identificarlo fácil
+    restart: always
+    environment:
+      - MONGO_INITDB_ROOT_USERNAME=mongo-user
+      - MONGO_INITDB_ROOT_PASSWORD=123456
+    volumes:
+      - ./mongo:/data/db
+    ports:
+      - "27017:27017"

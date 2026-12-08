@@ -1,0 +1,199 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description"
+    content="MonkeyType — Practica tu velocidad de escritura. Compite con el mundo y supera tus récords personales." />
+  <title>MonkeyType — Typing Speed Test</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@300;400;500;600;700&family=Inter:wght@300;400;500;600;700&display=swap"
+    rel="stylesheet" />
+  <link rel="stylesheet" href="/styles.css" />
+</head>
+
+<body>
+
+  <!-- ================= PÁGINA DE AUTH ================= -->
+  <div id="auth-page" class="page active">
+    <div class="auth-bg">
+      <div class="auth-particles" id="particles-container"></div>
+    </div>
+    <div class="auth-container">
+      <div class="auth-logo">
+        <span class="logo-monkey">🐒</span>
+        <span class="logo-text">MonkeyType</span>
+      </div>
+      <p class="auth-tagline">Practica. Compite. Mejora.</p>
+
+      <!-- Tabs -->
+      <div class="auth-tabs">
+        <button class="tab-btn active" id="tab-login" onclick="switchTab('login')">Iniciar Sesión</button>
+        <button class="tab-btn" id="tab-register" onclick="switchTab('register')">Registrarse</button>
+      </div>
+
+      <!-- Login Form -->
+      <form id="login-form" class="auth-form" onsubmit="handleLogin(event)">
+        <div class="form-group">
+          <label for="login-email">Correo electrónico</label>
+          <input type="email" id="login-email" placeholder="tu@correo.com" required autocomplete="email" />
+        </div>
+        <div class="form-group">
+          <label for="login-password">Contraseña</label>
+          <div class="input-password-wrapper">
+            <input type="password" id="login-password" placeholder="••••••••" required
+              autocomplete="current-password" />
+            <button type="button" class="toggle-password" onclick="togglePassword('login-password')">👁</button>
+          </div>
+        </div>
+        <div id="login-error" class="form-error hidden"></div>
+        <button type="submit" class="btn-primary" id="login-btn">
+          <span class="btn-text">Entrar</span>
+          <span class="btn-loader hidden"></span>
+        </button>
+      </form>
+
+      <!-- Register Form -->
+      <form id="register-form" class="auth-form hidden" onsubmit="handleRegister(event)">
+        <div class="form-group">
+          <label for="reg-name">Nombre de usuario</label>
+          <input type="text" id="reg-name" placeholder="Tu nombre" required autocomplete="name" />
+        </div>
+        <div class="form-group">
+          <label for="reg-email">Correo electrónico</label>
+          <input type="email" id="reg-email" placeholder="tu@correo.com" required autocomplete="email" />
+        </div>
+        <div class="form-group">
+          <label for="reg-password">Contraseña</label>
+          <div class="input-password-wrapper">
+            <input type="password" id="reg-password" placeholder="Mínimo 6 caracteres" required
+              autocomplete="new-password" />
+            <button type="button" class="toggle-password" onclick="togglePassword('reg-password')">👁</button>
+          </div>
+        </div>
+        <div id="register-error" class="form-error hidden"></div>
+        <button type="submit" class="btn-primary" id="register-btn">
+          <span class="btn-text">Crear cuenta</span>
+          <span class="btn-loader hidden"></span>
+        </button>
+      </form>
+    </div>
+  </div>
+
+  <!-- ================= PÁGINA DEL JUEGO ================= -->
+  <div id="game-page" class="page hidden">
+
+    <!-- Navbar -->
+    <nav class="navbar">
+      <div class="nav-logo">
+        <span class="logo-monkey-sm">🐒</span>
+        <span>MonkeyType</span>
+      </div>
+      <div class="nav-center">
+        <div class="time-selector">
+          <button class="time-btn active" data-time="15" onclick="selectTime(15)">15s</button>
+          <button class="time-btn" data-time="30" onclick="selectTime(30)">30s</button>
+          <button class="time-btn" data-time="60" onclick="selectTime(60)">60s</button>
+          <button class="time-btn" data-time="120" onclick="selectTime(120)">120s</button>
+        </div>
+      </div>
+      <div class="nav-right">
+        <span id="nav-username" class="nav-username"></span>
+        <button id="leaderboard-btn" class="btn-icon" onclick="showLeaderboard()" title="Leaderboard">🏆</button>
+        <button class="btn-icon" onclick="logout()" title="Cerrar sesión">⏻</button>
+      </div>
+    </nav>
+
+    <!-- Game Area -->
+    <main class="game-main">
+
+      <!-- Stats bar (visible durante el juego) -->
+      <div class="stats-bar" id="stats-bar">
+        <div class="stat-item">
+          <span class="stat-label">WPM</span>
+          <span class="stat-value" id="live-wpm">0</span>
+        </div>
+        <div class="stat-timer">
+          <span id="timer-display">15</span>
+        </div>
+        <div class="stat-item">
+          <span class="stat-label">ACC</span>
+          <span class="stat-value" id="live-acc">100%</span>
+        </div>
+      </div>
+
+      <!-- Typing Area -->
+      <div class="typing-container" id="typing-container">
+        <div class="words-display" id="words-display"></div>
+        <div class="caret" id="caret"></div>
+      </div>
+
+      <!-- Instrucción -->
+      <p class="hint-text" id="hint-text">Haz clic aquí o presiona cualquier tecla para comenzar</p>
+
+      <!-- Restart -->
+      <button class="restart-btn" id="restart-btn" onclick="restartGame()" title="Reiniciar (Tab)">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+          stroke-linejoin="round">
+          <polyline points="1 4 1 10 7 10"></polyline>
+          <path d="M3.51 15a9 9 0 1 0 .49-3.12"></path>
+        </svg>
+      </button>
+
+      <!-- Results panel (aparece al terminar) -->
+      <div class="results-panel hidden" id="results-panel">
+        <h2 class="results-title">Resultados</h2>
+        <div class="results-grid">
+          <div class="result-card">
+            <span class="result-label">WPM</span>
+            <span class="result-value accent" id="result-wpm">0</span>
+          </div>
+          <div class="result-card">
+            <span class="result-label">Precisión</span>
+            <span class="result-value" id="result-acc">0%</span>
+          </div>
+          <div class="result-card">
+            <span class="result-label">Palabras</span>
+            <span class="result-value" id="result-words">0</span>
+          </div>
+          <div class="result-card">
+            <span class="result-label">Errores</span>
+            <span class="result-value error" id="result-errors">0</span>
+          </div>
+        </div>
+        <div class="results-actions">
+          <button class="btn-primary" onclick="restartGame()">Volver a intentar</button>
+          <button class="btn-secondary" onclick="showLeaderboard()">Ver ranking</button>
+        </div>
+      </div>
+    </main>
+  </div>
+
+  <!-- ================= MODAL LEADERBOARD ================= -->
+  <div class="modal-overlay hidden" id="modal-overlay" onclick="closeModal()">
+    <div class="modal" onclick="event.stopPropagation()">
+      <div class="modal-header">
+        <h2>🏆 Ranking Global</h2>
+        <button class="modal-close" onclick="closeModal()">✕</button>
+      </div>
+      <div class="modal-tabs">
+        <button class="modal-tab active" onclick="switchLeaderboardTab('global')">Top Global</button>
+        <button class="modal-tab" onclick="switchLeaderboardTab('me')">Mis resultados</button>
+        <button class="modal-tab" onclick="switchLeaderboardTab('stats')">Mis estadísticas</button>
+      </div>
+      <div class="modal-body" id="modal-body">
+        <div class="loading-spinner">Cargando...</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ================= TOAST ================= -->
+  <div id="toast" class="toast hidden"></div>
+
+  <script src="/app.js"></script>
+</body>
+
+</html>
