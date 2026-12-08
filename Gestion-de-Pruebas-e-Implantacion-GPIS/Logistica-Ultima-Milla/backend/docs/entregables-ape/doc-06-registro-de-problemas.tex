@@ -1,0 +1,81 @@
+\documentclass{article}
+\newcommand{\TituloDoc}{Evidencias}
+\newcommand{\TemaDoc}{Evidencias del Entregable 06 --- Registro Consolidado de Problemas}
+\input{preambulo.tex}
+\hypersetup{pdftitle={Evidencias - Entregable 06 - Registro de Problemas - Sistema de Pedidos Millast}}
+\begin{document}
+
+% ===================== TÍTULO =====================
+\begin{center}
+    {\large \textbf{\TituloDoc}}\\[0.35cm]
+\end{center}
+
+% ===================== PORTADA =====================
+\section{Portada}
+\begin{flushleft}
+\begin{tabular}{@{}l L{8.9cm}@{}}
+    \textbf{Tema:} & \TemaDoc \\
+    \textbf{Unidad de Organización Curricular:} & PROFESIONAL \\
+    \textbf{Nivel y Paralelo:} & 6 -- ``A'' \\
+    \textbf{Alumnos participantes:} & Morales Aigaje Matias Benjamin \\
+                                   & Ojeda Castillo Jonathan Fabricio \\
+    \textbf{Asignatura:} & Gestión de Pruebas e Implantación de Software \\
+    \textbf{Docente:} & Ing. Mg. Leonardo Torres \\
+    \textbf{Fecha:} & 04/12/2026 \\
+\end{tabular}
+\end{flushleft}
+
+% ===================== RESULTADOS OBTENIDOS =====================
+\section{Resultados obtenidos}
+
+Severidad: \textbf{crítica} (bloquea la implantación), \textbf{alta} (afecta la carga o la seguridad relevante), \textbf{media} (degradación o endurecimiento con mitigación acotada) y \textbf{baja} (estética o de proceso). El registro reúne 11 problemas: 1 de severidad alta, 6 medias y 4 bajas; 10 permanecen abiertos y 1 se cierra como lección aprendida.
+
+\subsection{Registro consolidado de problemas}
+
+\begin{table}[H]
+\centering
+\caption{Resumen del registro de problemas por severidad.}
+\tabfont
+\begin{tabular}{@{}L{3.2cm}r@{}}
+\toprule
+\textbf{Severidad} & \textbf{Cantidad} \\
+\midrule
+Crítica & 0 \\
+Alta & 1 \\
+Media & 6 \\
+Baja & 4 \\
+\textbf{Total} & \textbf{11} \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+{\scriptsize
+\setlength{\tabcolsep}{2.5pt}
+\begin{longtable}{@{}L{1.0cm}L{3.5cm}L{1.1cm}L{3.8cm}L{3.6cm}L{1.3cm}@{}}
+\caption{Registro consolidado de problemas (P-01 a P-11).}\\
+\toprule
+\textbf{ID} & \textbf{Problema} & \textbf{Sev.} & \textbf{Evidencia} & \textbf{Mejora propuesta} & \textbf{Estado} \\
+\midrule
+\endfirsthead
+\multicolumn{6}{@{}l}{\small\itshape Tabla \thetable{} (continuación)}\\
+\toprule
+\textbf{ID} & \textbf{Problema} & \textbf{Sev.} & \textbf{Evidencia} & \textbf{Mejora propuesta} & \textbf{Estado} \\
+\midrule
+\endhead
+\bottomrule
+\endlastfoot
+P-01 & Sobre $\approx$100 usuarios sin pausa, p95 sube a 3.346 ms (umbral 2.000 ms) con 58 errores 503 en \texttt{POST /orders} y 34 \textit{timeouts} ($>$ 15 s). & Alta & 02-Rendimiento-JMeter.pdf; \texttt{resultados/estres/index.html} & Ajustar \texttt{DB\_POOL\_MAX}, añadir caché corta (30--60 s) a \texttt{/zones} y \texttt{/store/categories}, y devolver 429 \textit{Retry-After} ante saturación. & Abierto \\
+P-02 & Con 2.000 pedidos adicionales, el listado \texttt{GET /orders} se vuelve $\approx$49$\times$ más lento (media 9 ms $\rightarrow$ 441 ms; p95 = 764 ms). & Media & 02-Rendimiento-JMeter.pdf; \texttt{resultados/volumen/index.html} & Crear índice compuesto \texttt{orders(delivery\_date, created\_at)}, usar paginación por cursor y limitar \texttt{pageSize} $\leq$ 50. & Abierto \\
+P-03 & El botón ``Continuar con Google'' devuelve 403 en consola en \texttt{localhost:5173} por origen no autorizado en el Client ID. & Media & 03-Compatibilidad.pdf; \texttt{evidencias/*\_01-login.png} & Autorizar \texttt{http://localhost:5173} en Google Cloud (o usar un Client ID de desarrollo) y ocultar el botón si falla la carga. & Abierto \\
+P-04 & En móvil (390 px), la barra de pestañas del administrador se recorta a la derecha sin señal visual de desplazamiento. & Baja & \texttt{chrome\_movil\_03-*.png} & Añadir degradado o flecha lateral, o un menú compacto en anchos menores a 480 px. & Abierto \\
+P-05 & El umbral CA-03 ($\geq$ 20 pet/s) no coincidía con el ritmo máximo de la carga modelada (25 usuarios con pausa de $\approx$1 s). & Baja & 02-Rendimiento-JMeter.pdf (nota CA-03) & Calcular el umbral de throughput a partir de la carga diseñada o medir la capacidad máxima solo en estrés. & Lección aprendida \\
+P-06 & Ausencia de cabecera Content-Security-Policy (CSP) en la Web (OWASP A05:2021). & Media & \texttt{zap-web-report.html} (regla 10038, 3 inst.) & Configurar CSP restrictiva en \texttt{nginx.conf} y cabeceras de producción. & Abierto \\
+P-07 & Ausencia de cabecera anti-clickjacking X-Frame-Options / \texttt{frame-ancestors} en la Web (OWASP A05:2021). & Media & \texttt{zap-web-report.html} (regla 10020, 3 inst.) & Añadir \texttt{X-Frame-Options: DENY} y \texttt{frame-ancestors 'none'} en \texttt{nginx.conf} y \texttt{render.yaml}. & Abierto \\
+P-08 & Carga de fuentes y scripts externos sin Subresource Integrity (SRI) en \texttt{index.html} (OWASP A08:2021). & Media & \texttt{zap-web-report.html} (regla 90003, 3 inst.) & Empaquetar las fuentes en el \textit{build} de Vite y restringir Google GSI mediante CSP estricta. & Abierto \\
+P-09 & Exposición de \texttt{Server: nginx} y ausencia de Permissions-Policy, COOP, COEP y CORP en Web/API (OWASP A05:2021). & Baja & \texttt{zap-web-report.html} (10036, 10063, 90004); \texttt{zap-api-report.html} & Añadir \texttt{server\_tokens off;}, Permissions-Policy restrictiva, \texttt{COOP: same-origin-allow-popups} y \texttt{CORP: same-site}. & Abierto \\
+P-10 & Contraste insuficiente en \texttt{.mlg-eyebrow} (WCAG 1.4.3) y uso de \texttt{\detokenize{role="tabpanel"}} sobre \texttt{<form>} (WCAG 4.1.2) en el login. & Media & \texttt{lighthouse-01-login.html} (96/100); \texttt{axe-01-login.json} & Oscurecer el texto a \#0b49c6 y mover \texttt{\detokenize{role="tabpanel"}} a un \texttt{<div>} contenedor del formulario. & Abierto \\
+P-11 & Desajuste entre texto visible y \texttt{aria-label} (WCAG 2.5.3) en los botones de cuenta, Actualizar y Carrito de las 4 vistas internas. & Baja & \texttt{axe-02-admin-zonas.json} a \texttt{axe-05-*.json} & Iniciar el \texttt{aria-label} con el texto visible exacto del botón o retirar los \texttt{aria-label} redundantes. & Abierto \\
+\end{longtable}
+}
+
+\end{document}

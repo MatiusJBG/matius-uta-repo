@@ -1,0 +1,3143 @@
+\documentclass{article}
+
+% =====================================================================
+% APE GPIS 4: Diseño y ejecución de pruebas (Grupo G)
+% Informe de guía práctica con el formato institucional de las APE
+% (formato_apes). Contenido tomado de INFORME_APE4_GRUPO-G.pdf.
+% =====================================================================
+
+% Codificación e idioma
+\usepackage{booktabs}
+\usepackage[spanish,es-tabla,es-noshorthands]{babel}
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+
+% Diseño de página
+\usepackage[letterpaper,top=2cm,bottom=5cm,left=3cm,right=3cm,marginparwidth=1.75cm]{geometry}
+
+% Paquetes
+\usepackage{longtable}
+\usepackage{array}
+\usepackage{tabularx}
+\usepackage{amsmath, amssymb}
+\usepackage{graphicx}
+\usepackage[table]{xcolor}
+\usepackage{float}
+\usepackage[colorlinks=true, allcolors=blue]{hyperref}
+\usepackage{fancyhdr}
+\usepackage{multicol}
+\usepackage{pifont} % Para símbolos
+\usepackage{enumitem} % Mejoras en listas
+\usepackage{listings}
+\usepackage[backend=biber,style=ieee,sorting=none]{biblatex} % Referencias IEEE
+\addbibresource{referencias.bib}
+
+% Espaciado entre párrafos (parskip.sty no está instalado: AGENTS.md §7.4)
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{0.6em plus 0.1em minus 0.1em}
+\emergencystretch=3em
+
+% Listas con guion, según el estilo del documento original
+\setlist[itemize]{label=--}
+
+% Sub-apartado dentro de una sección (subtítulo en línea propia)
+\newcommand{\subapartado}[1]{%
+    \par\addvspace{0.8em}%
+    \noindent{\bfseries #1}%
+    \par\nobreak\vspace{0.1em}%
+}
+
+% Colores de las tablas (AGENTS.md §4.3)
+\definecolor{tabhead}{RGB}{47,62,79}
+\definecolor{tabalt}{RGB}{242,245,248}
+\definecolor{fichatitle}{RGB}{47,62,79}
+\definecolor{fichalabel}{RGB}{232,238,244}
+
+% Ajuste de tablas para el texto largo
+\renewcommand{\arraystretch}{1.22}
+\setlength{\tabcolsep}{5pt}
+
+% Listados de consola y pseudocódigo
+\lstdefinestyle{constyle}{
+    basicstyle=\ttfamily\scriptsize,
+    breaklines=true,
+    breakatwhitespace=false,
+    columns=fullflexible,
+    keepspaces=true,
+    frame=single,
+    framesep=3pt,
+    showstringspaces=false,
+    extendedchars=true,
+    inputencoding=utf8,
+    literate={á}{{\'a}}1 {é}{{\'e}}1 {í}{{\'i}}1 {ó}{{\'o}}1 {ú}{{\'u}}1
+             {Á}{{\'A}}1 {É}{{\'E}}1 {Í}{{\'I}}1 {Ó}{{\'O}}1 {Ú}{{\'U}}1
+             {ñ}{{\~n}}1 {Ñ}{{\~N}}1 {¿}{{?`}}1 {¡}{{!`}}1
+             {✓}{{$\checkmark$}}1 {→}{{$\rightarrow$}}1 {↓}{{$\downarrow$}}1
+             {•}{{$\bullet$}}1 {—}{{\textemdash}}1
+}
+
+% Definición de símbolos personalizados
+\newcommand{\checkedbox}{\ding{51}} % símbolo de check
+\newcommand{\squarebox}{\ding{113}} % símbolo de cuadrado vacío
+
+% Encabezado
+\pagestyle{fancy}
+\fancyhf{}
+\setlength{\headheight}{70pt}
+
+\fancyhead[C]{%
+    \begin{minipage}[c]{2.0cm}
+        \centering
+        \includegraphics[width=2.0cm]{imagenes/uta.png}
+    \end{minipage}%
+    \hfill
+    \begin{minipage}[c]{8cm}
+        \centering
+        \small {\textbf{UNIVERSIDAD TÉCNICA DE AMBATO}} \\[0.1cm]
+        \scriptsize \textit{FACULTAD DE INGENIERÍA EN SISTEMAS ELECTRÓNICA E INDUSTRIAL} \\[0.1cm]
+        \scriptsize \textbf{CARRERA DE SOFTWARE} \\[0.1cm]
+        \scriptsize \textbf{CICLO ACADÉMICO: JULIO -- DICIEMBRE 2026}
+    \end{minipage}%
+    \hfill
+    \begin{minipage}[c]{2.0cm}
+        \centering
+        \includegraphics[width=2.0cm]{imagenes/fisei.png}
+    \end{minipage}%
+}
+
+\begin{document}
+
+% =====================================================================
+% APE GPIS 4: Diseño y ejecución de pruebas
+% =====================================================================
+
+\begin{center}
+    {\large \textbf{\underline{INFORME DE GUÍA PRÁCTICA}}}\\
+\end{center}
+
+\section{PORTADA}
+\begin{flushleft}
+\begin{tabularx}{\textwidth}{@{} l X @{}}
+    \textbf{Tema:} & APE GPIS 4: Diseño y ejecución de pruebas\\
+    \textbf{Unidad de Organización Curricular:} & Unidad Profesional\\
+    \textbf{Nivel y Paralelo:} & Sexto -- A\\
+    \textbf{Alumnos participantes:} & Ango Andrango Cristian Alonso\\
+     & Jumbo Cardenas Jhon Francis\\
+     & Lopez Guerrero Alexis Eduardo\\
+     & Morales Aigaje Matias Benjamin\\
+    \textbf{Asignatura:} & Gestión de Pruebas e Implantación de Software\\
+    \textbf{Docente:} & Ing. Leonardo David Torres Valverde, Mg.\\
+\end{tabularx}
+\end{flushleft}
+
+\section{INFORME DE GUÍA PRÁCTICA}
+
+\subsection{Objetivos}
+
+\subsubsection{General}
+
+Diseñar y ejecutar casos de prueba que permitan validar el correcto funcionamiento de un sistema de software.
+
+\subsubsection{Específicos}
+
+\begin{itemize}
+    \item Identificar las reglas de negocio y vincularlas con casos de prueba verificables.
+    \item Documentar entradas, acciones, resultados esperados y evidencias de las pruebas funcionales y no funcionales.
+    \item Comparar los resultados registrados con los criterios de aceptación y establecer las acciones pendientes.
+\end{itemize}
+
+\subsection{Modalidad}
+Presencial.
+
+\subsection{Tiempo de duración}
+\textbf{Presenciales: } 8 horas\\
+
+\textbf{No presenciales: } 0 horas
+
+\subsection{Instrucciones}
+En base a los requerimientos definidos para el desarrollo del sistema realice lo siguiente:
+\begin{itemize}
+    \item \textbf{Análisis de requisitos:} revisar la documentación del sistema para identificar qué funcionalidades deben probarse.
+    \item \textbf{Diseño de pruebas:} elaborar los casos de prueba especificando entradas, acciones, resultados esperados y criterios de aceptación.
+    \item \textbf{Preparación del entorno:} asegurarse de contar con los datos de prueba y el ambiente configurado.
+    \item \textbf{Ejecución de pruebas:} realizar las pruebas según lo planificado, registrando los resultados obtenidos.
+    \item \textbf{Registro de incidentes:} documentar cualquier error o comportamiento inesperado en un reporte de defectos.
+    \item \textbf{Verificación de resultados:} comparar los resultados reales con los esperados y concluir si las pruebas fueron exitosas.
+    \item \textbf{Entrega de evidencias:} generar un documento en formato PDF en base al formato indicado.
+\end{itemize}
+
+\subsection{Listado de equipos, materiales y recursos}
+\textbf{Listado de equipos y materiales generales empleados en la guía práctica:}
+\begin{itemize}
+    \item Inteligencia artificial, TAC.
+    \item Internet.
+    \item Apuntes de clase.
+    \item Computador.
+\end{itemize}
+
+\textbf{TAC (Tecnologías para el Aprendizaje y Conocimiento) empleados en la guía práctica:}
+\begin{itemize}
+    \item[\squarebox] Plataformas educativas
+    \item[\squarebox] Simuladores y laboratorios virtuales
+    \item[\squarebox] Aplicaciones educativas
+    \item[\squarebox] Recursos audiovisuales
+    \item[\squarebox] Gamificación
+    \item[\checkedbox] Inteligencia Artificial
+    \item[] Otros (Especifique): \underline{TAC}
+\end{itemize}
+
+\subsection{Actividades por desarrollar}
+\label{sec:actividades}
+
+Desarrollar la guía APE en base al formato y las instrucciones brindadas.
+
+Las actividades se organizaron en un primer momento de diseño y preparación y en un segundo momento de ejecución. La revisión de la documentación del sistema permitió delimitar el alcance y especificar los requisitos funcionales y no funcionales con su trazabilidad; con esa base se definieron el entorno de ejecución, los datos de prueba, las particiones, los valores límite y las variantes, y se diseñaron las dieciocho fichas de caso de prueba. Después se ejecutaron las pruebas unitarias, de integración con PostgreSQL, de interfaz web y de sistema móvil, el análisis pasivo de seguridad y las pruebas de carga y estrés, y se registraron los incidentes, las correcciones y las evidencias de cada corrida. Los apartados 2.6.1 a 2.6.39 documentan el desarrollo y su evidencia; la síntesis de los resultados se presenta en el apartado~\ref{sec:resultados}.
+
+\subsubsection{Alcance y resumen del sistema}
+
+El sistema de logística de última milla organiza pedidos por zona y fecha de entrega, genera rutas con capacidad limitada, asigna repartidores y registra el avance de las entregas. El backend expone una API HTTP con persistencia PostgreSQL; la aplicación web administra zonas y pedidos, y el módulo móvil consulta la ruta asignada al repartidor. El informe reúne el diseño de pruebas y las ejecuciones registradas por los integrantes durante los sprints 1 a 4. La evidencia de cada revisión se conserva con su alcance: un resultado histórico no acredita automáticamente la versión integrada actual. Las pruebas propuestas sin salida de ejecución permanecen pendientes y las dependencias que impidieron ejecutar se registran como bloqueos. Se incluyen validaciones de entradas, filtros, integridad de cupos, concurrencia, idempotencia, asignaciones, estados de entrega, consulta web, pruebas unitarias, seguridad pasiva y diseño de carga. No se considera implementada una autenticación completa, seguimiento GPS, pagos, optimización geográfica ni una validación móvil en dispositivo real.
+
+\subsubsection{Personal involucrado}
+
+\begin{table}[H]
+\centering
+\small
+\caption{Integrantes y responsabilidades documentadas}
+\label{tab:1}
+\begin{tabularx}{\textwidth}{@{}>{\raggedright\arraybackslash}p{4.60cm} >{\raggedright\arraybackslash}p{10.53cm}@{}}
+\toprule
+\rowcolor{tabhead}
+\textcolor{white}{\textbf{Integrante}} & \textcolor{white}{\textbf{Participación y responsabilidades}} \\
+\midrule
+Ango Andrango Cristian Alonso & Backend de pedidos y rutas. Contratos HTTP, planificación, reordenamiento, pedidos tardíos e integración con PostgreSQL. Registro de pruebas y análisis estático. \\
+\rowcolor{tabalt}
+Jumbo       Cardenas    Jhon Francis & Backend de zonas, repartidores, asignaciones y entregas. Preparación de pruebas de carga con k6 y poblado de datos; revisión de integridad y concurrencia. \\
+Lopez Guerrero         Alexis Eduardo & Frontend web de pedidos, filtros y detalle. Pruebas del recorrido de consulta y suite unitaria del dominio de rutas. \\
+\rowcolor{tabalt}
+Morales Matias & Consulta móvil de la ruta asignada y preparación de Detox. Escaneo pasivo con OWASP ZAP, análisis de alertas y documentación de seguridad. \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+Categoría profesional de los participantes: estudiantes de la carrera de Software. Las responsabilidades descritas corresponden a los documentos de entrega; no implican una asignación adicional de liderazgo ni una aprobación formal del trabajo de otro integrante.
+
+\subsubsection{Definiciones acrónimos y abreviaturas}
+
+\begin{table}[H]
+\centering
+\small
+\caption{Definiciones, acrónimos y abreviaturas empleados en el informe}
+\label{tab:definiciones}
+\begin{tabularx}{\textwidth}{@{}>{\raggedright\arraybackslash}p{3.15cm} >{\raggedright\arraybackslash}p{11.98cm}@{}}
+\toprule
+\rowcolor{tabhead}
+\textcolor{white}{\textbf{Término}} & \textcolor{white}{\textbf{Significado}} \\
+\midrule
+API / HTTP & Interfaz de servicios y protocolo usado por los clientes web y móvil. \\
+\rowcolor{tabalt}
+UUID & Identificador usado para zonas, pedidos, rutas y repartidores. \\
+Idempotencia & Repetir una solicitud con la misma clave y datos conserva la respuesta sin duplicar la operación. \\
+\rowcolor{tabalt}
+Concurrencia & Solicitudes que compiten por recursos como el último cupo de una ruta. \\
+Prueba unitaria & Valida lógica aislada, sin red ni base de datos. \\
+\rowcolor{tabalt}
+Prueba de integración & Comprueba HTTP, aplicación, adaptadores y PostgreSQL reales en conjunto. \\
+E2E / VU / DAST & Recorrido de extremo a extremo / usuario virtual / análisis dinámico de seguridad. \\
+\rowcolor{tabalt}
+p95 / p99 & Percentiles de latencia: el 95 \% / 99 \% de las muestras queda en ese valor o por debajo. \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\subsubsection{Resumen del proyecto}
+
+La distribución de última milla requiere coordinar pedidos, zonas de cobertura, capacidad de transporte y disponibilidad de repartidores. Una asignación incorrecta puede duplicar pedidos, sobrecargar una ruta o registrar entregas fuera de secuencia. El proyecto centraliza estas operaciones mediante una API y una base PostgreSQL, con clientes web y móvil para consultar la información operativa. La validación se organiza en cuatro niveles: reglas puras de dominio, integración de servicios con persistencia, recorridos de usuario y atributos no funcionales. Las comprobaciones estáticas complementan estos niveles al detectar errores de tipos y dependencias, mientras que el registro de incidentes permite conservar el motivo de un fallo, su corrección y la repetición necesaria para verificarlo.
+
+\subsubsection{Descripción general}
+
+\subapartado{Perspectiva del producto}
+
+La solución se divide en dos repositorios de aplicación. El backend implementa zonas, pedidos, rutas, repartidores y entregas; el frontend contiene la aplicación web y un proyecto móvil independiente. Los clientes consumen contratos HTTP y no acceden directamente a PostgreSQL. El paquete externo de base de datos mantiene las funciones SQL, restricciones, permisos y datos de prueba originales. La composición actual reúne los módulos del backend en un servidor principal y comparte el cliente de persistencia y la política CORS. La arquitectura separa dominio, aplicación, infraestructura y presentación. Esta separación permite comprobar reglas de capacidad e inmutabilidad sin abrir sockets y reservar las pruebas de integración para los contratos y efectos reales sobre los datos.
+
+\begin{table}[H]
+\centering
+\small
+\caption{Características de los usuarios y participantes de prueba}
+\label{tab:2}
+\begin{tabularx}{\textwidth}{@{}>{\raggedright\arraybackslash}p{2.70cm} >{\raggedright\arraybackslash}p{4.72cm} >{\raggedright\arraybackslash}p{7.28cm}@{}}
+\toprule
+\rowcolor{tabhead}
+\textcolor{white}{\textbf{Perfil}} & \textcolor{white}{\textbf{Habilidades}} & \textcolor{white}{\textbf{Actividades}} \\
+\midrule
+Operador       de logística & Manejo básico de formularios, filtros y consultas web. & Registrar zonas/pedidos; consultar fecha, zona y detalle; verificar mensajes de validación. \\
+\rowcolor{tabalt}
+Planificador     o despachador & Comprensión de capacidad, disponibilidad y agrupación por fecha/zona. & Generar rutas, asignar repartidores y revisar movimientos o pedidos tardíos mediante los servicios disponibles. \\
+Repartidor & Consulta de información operativa desde un dispositivo móvil. & Revisar su ruta y paradas. Las transiciones de entrega se validan en la API con un actor de servidor autorizado. \\
+\rowcolor{tabalt}
+Equipo de pruebas & Uso de terminal, contratos HTTP y reportes automatizados. & Preparar datos aislados, ejecutar casos, comparar resultados y documentar incidentes. \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+Estos perfiles describen las tareas del sistema; no representan una autenticación por roles completamente implementada en todos los clientes. Las operaciones del planificador se prueban por API cuando no existe una pantalla web equivalente.
+
+Restricciones del sistema
+
+\begin{table}[H]
+\centering
+\small
+\caption{Restricciones que condicionan el diseño de las pruebas}
+\label{tab:3}
+\begin{tabularx}{\textwidth}{@{}>{\raggedright\arraybackslash}p{2.78cm} >{\raggedright\arraybackslash}p{12.35cm}@{}}
+\toprule
+\rowcolor{tabhead}
+\textcolor{white}{\textbf{Ámbito}} & \textcolor{white}{\textbf{Restricción y comprobación asociada}} \\
+\midrule
+Integridad de datos & Un pedido no puede ocupar dos rutas vigentes ni provocar sobrecapacidad. Se comprueba estado antes/después y se incluyen carreras por el último cupo. \\
+\rowcolor{tabalt}
+Persistencia & La API utiliza logistica app y funciones autorizadas. Las pruebas no amplían permisos ni modifican el SQL para forzar resultados positivos. \\
+Fecha y hora & La fecha de entrega se trata como día local; los casos de hoy usan America/ Guayaquil. Los datos para altas deben respetar el rechazo de fechas pasadas. \\
+\rowcolor{tabalt}
+Compatibilidad & Prisma y TypeScript mantienen las versiones del proyecto. Cada evidencia debe identificar la revisión que usó y el entorno de ejecución. \\
+Comunicación & Se validan UUID, JSON, tamaño de cuerpo y sobre de errores. Las respuestas no deben exponer SQLSTATE, consultas o trazas internas. \\
+\rowcolor{tabalt}
+Alcance móvil & El cliente móvil implementa consulta de ruta; no registra estados, GPS, mapas ni operaciones administrativas. \\
+Carga y seguridad & El poblado y los escaneos se realizan contra datos de prueba. El baseline ZAP es pasivo y los scripts k6 requieren ejecución para acreditar rendimiento. \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\subapartado{Suposiciones y dependencias}
+
+Se requiere Docker con contenedores Linux para las ejecuciones PostgreSQL del harness, el paquete de base de datos canónico y la ruta DATABASE PACKAGE DIR configurada. El frontend necesita una URL de API accesible y compatible con el origen web permitido; un emulador Android requiere una dirección del anfitrión alcanzable desde su propia red. Las pruebas móviles dependen de JDK 17, SDK Android, ADB, un AVD, APK de pruebas y datos reales de repartidor/ruta. La carga depende de k6, API en funcionamiento y una base aislada con datos suficientes. La disponibilidad de herramientas no reemplaza el reporte: cada ejecución debe conservar salida, fecha, revisión y resultado observado.
+
+\subsubsection{Requisitos y trazabilidad}
+
+Se asignan identificadores de trazabilidad para este informe a las funcionalidades descritas en los contratos, README y documentos de sprint. Los identificadores APE4-CP organizan las fichas del informe y conservan la correspondencia con los casos históricos cuando existe.
+
+\begin{table}[H]
+\centering
+\small
+\caption{Requisitos funcionales y casos asociados}
+\label{tab:4}
+\begin{tabularx}{\textwidth}{@{}>{\raggedright\arraybackslash}p{1.41cm} >{\raggedright\arraybackslash}p{11.88cm} >{\raggedright\arraybackslash}p{1.41cm}@{}}
+\toprule
+\rowcolor{tabhead}
+\textcolor{white}{\textbf{ID}} & \textcolor{white}{\textbf{Requisito y criterio principal}} & \textcolor{white}{\textbf{Casos}} \\
+\midrule
+RF01 & Crear y consultar zonas; rechazar datos inválidos y conflictos. & 01 \\
+\rowcolor{tabalt}
+RF02 & Registrar pedidos válidos; identidad y estado inicial controlados por persistencia. & 02, 03 \\
+RF03 & Consultar pedidos por fecha y zona con filtros AND y detalle recuperable. & 04, 12 \\
+\rowcolor{tabalt}
+RF04 & Planificar rutas por fecha y zona sin exceder cupos ni duplicar pedidos. & 05, 13 \\
+RF05 & Registrar repartidores y controlar disponibilidad y capacidad. & 06 \\
+\rowcolor{tabalt}
+RF06 & Asignar rutas a repartidores elegibles, sin reservas incompatibles. & 07 \\
+RF07 & Mover pedidos y reordenar paradas antes de iniciar una ruta. & 08 \\
+\rowcolor{tabalt}
+RF08 & Incorporar pedidos tardíos con respuesta idempotente y alternativa de espera. & 09 \\
+RF09 & Registrar estados de entrega y cerrar rutas solo cuando corresponda. & 10, 11 \\
+\rowcolor{tabalt}
+RF10 & Consultar la ruta asignada desde el cliente móvil. & 15 \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\begin{table}[H]
+\centering
+\small
+\caption{Requisitos no funcionales y estado de validación}
+\label{tab:5}
+\begin{tabularx}{\textwidth}{@{}>{\raggedright\arraybackslash}p{1.42cm} >{\raggedright\arraybackslash}p{6.71cm} >{\raggedright\arraybackslash}p{6.57cm}@{}}
+\toprule
+\rowcolor{tabhead}
+\textcolor{white}{\textbf{ID}} & \textcolor{white}{\textbf{Requisito}} & \textcolor{white}{\textbf{Validación}} \\
+\midrule
+RNF01 & Integridad, atomicidad y concurrencia. & Casos 05, 07, 08 y 09; evidencia SQL e integración histórica. \\
+\rowcolor{tabalt}
+RNF02 & Lógica de dominio aislada y mantenible. & Casos 13 y 14; 26 unitarias documentadas. \\
+RNF03 & Respuestas controladas y cabeceras de seguridad. & Caso 16; ZAP pasivo y revisión de código. \\
+\rowcolor{tabalt}
+RNF04 & Rendimiento con carga normal y demanda alta. & Humo aprobado; estrés fallido por latencia. Casos 17 y 18. \\
+RNF05 & Interfaz web con filtros y recuperación de la consulta. & Caso 12; recorrido Cypress histórico. \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\subsubsection{Especificación de requisitos funcionales}
+
+Los requisitos se describen con actor, precondición, flujo normal, alternativa y postcondición. Las alternativas permiten derivar casos negativos y verificar que un rechazo no deje cambios parciales en la base de datos.
+
+\begin{table}[H]
+\centering
+\small
+\caption{Especificación del requisito funcional RF01: gestión de zonas}
+\label{tab:rf01}
+\begin{tabularx}{\textwidth}{@{}>{\raggedright\arraybackslash}p{2.93cm} >{\raggedright\arraybackslash}p{12.19cm}@{}}
+\toprule
+\rowcolor{tabhead}
+\textcolor{white}{\textbf{Campo}} & \textcolor{white}{\textbf{Especificación}} \\
+\midrule
+Actor & Operador de logística \\
+\rowcolor{tabalt}
+Precondiciones & API y base disponibles; nombre de zona de prueba. \\
+Flujo normal & 1. Registrar una zona con POST /zones. 2. Guardar el identificador. 3. Consultar catálogo y detalle. \\
+\rowcolor{tabalt}
+Flujo alternativo & Datos incompletos o conflicto: rechazar con error controlado y conservar el conteo previo. \\
+Postcondición & Zona persistida y recuperable; identificador generado por el sistema. \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\begin{table}[H]
+\centering
+\small
+\caption{Especificación del requisito funcional RF02: registro de pedidos}
+\label{tab:rf02}
+\begin{tabularx}{\textwidth}{@{}>{\raggedright\arraybackslash}p{2.82cm} >{\raggedright\arraybackslash}p{12.31cm}@{}}
+\toprule
+\rowcolor{tabhead}
+\textcolor{white}{\textbf{Campo}} & \textcolor{white}{\textbf{Especificación}} \\
+\midrule
+Actor & Operador de logística \\
+\rowcolor{tabalt}
+Precondiciones & Zona activa y fecha/hora de entrega válidas. \\
+Flujo normal & 1. Ingresar zona, dirección, fecha y hora. 2. Enviar POST /orders. 3. Recuperar el pedido por UUID. \\
+\rowcolor{tabalt}
+Flujo alternativo & Campos inválidos, fecha pasada o zona inactiva: impedir el alta; no aceptar identidad ni estado impuestos por el cliente. \\
+Postcondición & Pedido pendiente almacenado con identidad y metadatos de persistencia. \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\begin{table}[H]
+\centering
+\small
+\caption{Especificación del requisito funcional RF03: consulta y detalle de pedidos}
+\label{tab:rf03}
+\begin{tabularx}{\textwidth}{@{}>{\raggedright\arraybackslash}p{2.62cm} >{\raggedright\arraybackslash}p{12.51cm}@{}}
+\toprule
+\rowcolor{tabhead}
+\textcolor{white}{\textbf{Campo}} & \textcolor{white}{\textbf{Especificación}} \\
+\midrule
+Actor & Operador de logística \\
+\rowcolor{tabalt}
+Precondiciones & Pedidos de varias fechas y zonas; cliente web conectado. \\
+Flujo normal & 1. Consultar listado. 2. Filtrar fecha/zona. 3. Abrir detalle. 4. Volver o recargar conservando la consulta. \\
+\rowcolor{tabalt}
+Flujo alternativo & Sin coincidencias: colección vacía; UUID inexistente: ausencia controlada; fallo de red: mensaje de error. \\
+Postcondición & Lista coherente con filtros AND y detalle del pedido seleccionado. \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\begin{table}[H]
+\centering
+\small
+\caption{Especificación del requisito funcional RF04: planificación de rutas}
+\label{tab:rf04}
+\begin{tabularx}{\textwidth}{@{}>{\raggedright\arraybackslash}p{2.78cm} >{\raggedright\arraybackslash}p{12.35cm}@{}}
+\toprule
+\rowcolor{tabhead}
+\textcolor{white}{\textbf{Campo}} & \textcolor{white}{\textbf{Especificación}} \\
+\midrule
+Actor & Planificador \\
+\rowcolor{tabalt}
+Precondiciones & Pedidos pendientes agrupables por fecha/zona; capacidad entera positiva y clave UUID. \\
+Flujo normal & 1. Solicitar plan. 2. Agrupar sin mezclar fecha ni zona. 3. Consultar rutas y paradas. 4. Repetir la clave. \\
+\rowcolor{tabalt}
+Flujo alternativo & Sin pendientes: plan vacío; misma clave con datos incompatibles dentro de su alcance: conflicto. \\
+Postcondición & Rutas sin sobrecapacidad ni pedidos duplicados; respuesta idempotente. \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\begin{table}[H]
+\centering
+\small
+\caption{Especificación del requisito funcional RF05: gestión de repartidores}
+\label{tab:rf05}
+\begin{tabularx}{\textwidth}{@{}>{\raggedright\arraybackslash}p{2.72cm} >{\raggedright\arraybackslash}p{12.40cm}@{}}
+\toprule
+\rowcolor{tabhead}
+\textcolor{white}{\textbf{Campo}} & \textcolor{white}{\textbf{Especificación}} \\
+\midrule
+Actor & Despachador \\
+\rowcolor{tabalt}
+Precondiciones & Nombre y capacidad máxima válidos. \\
+Flujo normal & 1. Registrar repartidor. 2. Consultar listado. 3. Cambiar disponibilidad con un booleano. \\
+\rowcolor{tabalt}
+Flujo alternativo & Capacidad o tipo de disponibilidad inválidos: rechazo; una reserva activa sigue limitando la elegibilidad. \\
+Postcondición & Repartidor persistido; disponibilidad y capacidad consultables. \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\begin{table}[H]
+\centering
+\small
+\caption{Especificación del requisito funcional RF06: asignación de rutas}
+\label{tab:rf06}
+\begin{tabularx}{\textwidth}{@{}>{\raggedright\arraybackslash}p{2.70cm} >{\raggedright\arraybackslash}p{12.43cm}@{}}
+\toprule
+\rowcolor{tabhead}
+\textcolor{white}{\textbf{Campo}} & \textcolor{white}{\textbf{Especificación}} \\
+\midrule
+Actor & Despachador \\
+\rowcolor{tabalt}
+Precondiciones & Ruta asignable y repartidor habilitado, disponible y con capacidad suficiente. \\
+Flujo normal & 1. Elegir ruta/repartidor. 2. Solicitar asignación. 3. Consultar la ruta del repartidor. \\
+\rowcolor{tabalt}
+Flujo alternativo & No elegible, sin capacidad o reserva incompatible: conflicto; dos solicitudes concurrentes dejan un solo ganador. \\
+Postcondición & Asignación única, persistente y sin cambios parciales ante rechazo. \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\begin{table}[H]
+\centering
+\small
+\caption{Especificación del requisito funcional RF07: reorganización de paradas}
+\label{tab:rf07}
+\begin{tabularx}{\textwidth}{@{}>{\raggedright\arraybackslash}p{2.75cm} >{\raggedright\arraybackslash}p{12.38cm}@{}}
+\toprule
+\rowcolor{tabhead}
+\textcolor{white}{\textbf{Campo}} & \textcolor{white}{\textbf{Especificación}} \\
+\midrule
+Actor & Planificador \\
+\rowcolor{tabalt}
+Precondiciones & Rutas compatibles y no iniciadas; lista completa de pedidos para reordenar. \\
+Flujo normal & 1. Mover pedido entre rutas. 2. Consultar origen/destino. 3. Enviar lista completa para reordenar. 4. Confirmar el orden. \\
+\rowcolor{tabalt}
+Flujo alternativo & Otra zona/fecha, sin cupo, lista incompleta o ruta iniciada: rechazo sin modificar el estado. \\
+Postcondición & Pedido único en destino; origen actualizado; orden persistido y capacidad respetada. \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\begin{table}[H]
+\centering
+\small
+\caption{Especificación del requisito funcional RF08: incorporación de pedidos tardíos}
+\label{tab:rf08}
+\begin{tabularx}{\textwidth}{@{}>{\raggedright\arraybackslash}p{2.81cm} >{\raggedright\arraybackslash}p{12.32cm}@{}}
+\toprule
+\rowcolor{tabhead}
+\textcolor{white}{\textbf{Campo}} & \textcolor{white}{\textbf{Especificación}} \\
+\midrule
+Actor & Planificador \\
+\rowcolor{tabalt}
+Precondiciones & Pedido pendiente y clave de operación; rutas y repartidores de prueba. \\
+Flujo normal & 1. Solicitar incorporación. 2. Usar ruta compatible con cupo o crear/asignar una alternativa. 3. Repetir solicitud. \\
+\rowcolor{tabalt}
+Flujo alternativo & Sin alternativa: mantener pendiente con NO AVAILABLE COURIER; la misma clave conserva la respuesta registrada. \\
+Postcondición & Pedido ubicado una sola vez o pendiente con motivo explícito; sin sobrecapacidad. \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\begin{table}[H]
+\centering
+\small
+\caption{Especificación del requisito funcional RF09: estados de entrega y cierre}
+\label{tab:rf09}
+\begin{tabularx}{\textwidth}{@{}>{\raggedright\arraybackslash}p{2.75cm} >{\raggedright\arraybackslash}p{12.38cm}@{}}
+\toprule
+\rowcolor{tabhead}
+\textcolor{white}{\textbf{Campo}} & \textcolor{white}{\textbf{Especificación}} \\
+\midrule
+Actor & Actor de servidor autorizado \\
+\rowcolor{tabalt}
+Precondiciones & Pedido asignado y versión vigente; ruta con pedidos verificables. \\
+Flujo normal & 1. Consultar estado/versión. 2. Registrar recogido, en camino y entregado. 3. Cerrar ruta al completar pedidos. \\
+\rowcolor{tabalt}
+Flujo alternativo & Versión antigua o transición incompatible: conflicto; actor no autorizado: rechazo; ruta incompleta: no cerrar. \\
+Postcondición & Estado e historial coherentes; finalización únicamente cuando se cumple la política. \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\begin{table}[H]
+\centering
+\small
+\caption{Especificación del requisito funcional RF10: consulta móvil de ruta}
+\label{tab:rf10}
+\begin{tabularx}{\textwidth}{@{}>{\raggedright\arraybackslash}p{2.72cm} >{\raggedright\arraybackslash}p{12.40cm}@{}}
+\toprule
+\rowcolor{tabhead}
+\textcolor{white}{\textbf{Campo}} & \textcolor{white}{\textbf{Especificación}} \\
+\midrule
+Actor & Repartidor \\
+\rowcolor{tabalt}
+Precondiciones & Aplicación Android construida; API accesible; repartidor fixture. \\
+Flujo normal & 1. Abrir consulta. 2. Solicitar GET /couriers/id/route. 3. Mostrar paradas en orden. \\
+\rowcolor{tabalt}
+Flujo alternativo & Sin ruta o servicio inaccesible: representar ausencia o error de forma diferenciada. \\
+Postcondición & Información de ruta visible sin realizar escrituras ni alterar estados. \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\subsubsection{Especificación de requisitos no funcionales}
+
+\begin{table}[H]
+\centering
+\small
+\caption{Atributos de calidad y criterios verificables}
+\label{tab:6}
+\begin{tabularx}{\textwidth}{@{}>{\raggedright\arraybackslash}p{2.69cm} >{\raggedright\arraybackslash}p{7.63cm} >{\raggedright\arraybackslash}p{4.38cm}@{}}
+\toprule
+\rowcolor{tabhead}
+\textcolor{white}{\textbf{ID y atributo}} & \textcolor{white}{\textbf{Criterio verificable}} & \textcolor{white}{\textbf{Método}} \\
+\midrule
+RNF01 Integridad & Cero duplicados y sobrecapacidad; conflictos concurrentes sin pérdida ni cambios parciales. & Comparación            de snapshots;      aserciones SQL y solicitudes concurrentes. \\
+\rowcolor{tabalt}
+RNF02 Mantenibilidad & Dominio aislado de Express/Prisma; tipos y compilación válidos; copias defensivas comprobadas. & TypeScript, ESLint, inspección de capas y unitarias. \\
+RNF03      Seguridad & Errores sanitizados, entradas validadas y nosniff presente; alertas pasivas tratadas según política explícita. & Revisión HTTP, código y ZAP Baseline. \\
+\rowcolor{tabalt}
+RNF04       Rendimiento & Humo: p95 por endpoint < 150 ms. Estrés: lectura p95 < 200 ms y escritura p95 < 500 ms; errores < 1 \%. & k6 con resúmenes y thresholds reales; sin sustituir medición por ejemplos. \\
+RNF05 Uso y recuperación & Consulta web recuperable al recargar y navegar; carga, ausencia y error diferenciados en los clientes. & Recorrido web y prueba móvil de sistema con datos reales. \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+Los límites de latencia provienen de los scripts del proyecto. Las ejecuciones reales posteriores aprobaron humo e incumplieron latencias de estrés; RNF04 no se acepta integralmente. La seguridad pasiva se acepta en su alcance configurado y la prueba móvil permanece bloqueada por ausencia de entorno Android.
+
+\subsubsection{Entorno datos y estrategia de ejecución}
+
+\begin{table}[H]
+\centering
+\small
+\caption{Configuración de referencia y herramientas}
+\label{tab:7}
+\begin{tabularx}{\textwidth}{@{}>{\raggedright\arraybackslash}p{2.52cm} >{\raggedright\arraybackslash}p{12.61cm}@{}}
+\toprule
+\rowcolor{tabhead}
+\textcolor{white}{\textbf{Componente}} & \textcolor{white}{\textbf{Configuración y finalidad}} \\
+\midrule
+Backend & Node 24.22.2 y npm 11 en la configuración actual; TypeScript 6.0.3, Express 5.3.0 y Prisma 7.10.1. Los registros antiguos pueden usar otra revisión de Node 24. \\
+\rowcolor{tabalt}
+Persistencia & Paquete SQL externo canónico; PostgreSQL 18 en las ejecuciones oficiales descritas. Rol restringido logistica app; sin ampliar permisos para aprobar pruebas. \\
+Integración & Jest y Supertest contra una base temporal. El harness valida la identidad del contenedor y elimina solo recursos de la ejecución. \\
+\rowcolor{tabalt}
+Frontend web & React y Vite; VITE API BASE URL identifica la API. La revisión actual no incluye los scripts Cypress y lint descritos en el entorno histórico de Alexis. \\
+Móvil & React Native 0.84.1 y Detox 20.51.4; requiere JDK 17, Android SDK, ADB y AVD. No hay APK ni ejecución Detox acreditados. \\
+\rowcolor{tabalt}
+Calidad y seguridad & TypeScript, ESLint, build, SonarQube local y ZAP Baseline. Sonar y ZAP tienen alcances diferentes. \\
+Carga & Grafana k6 con scripts de humo y estrés; API actual en puerto 3000 y datos de prueba aislados. \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+Preparación de datos: usar dos zonas activas, una zona inactiva, pedidos de dos fechas y varios horarios, rutas con capacidad exacta y sin cupo, repartidores disponibles/no disponibles y claves UUID independientes. Se emplean datos ficticios y una fecha futura, por ejemplo 2027-02-14 para el escenario San Valentín. Los UUID se toman de las altas reales; no se sustituyen por identificadores inexistentes en el caso positivo. Orden de ejecución: (1) tipos, lint, compilación y unitarias; (2) SQL e integración PostgreSQL; (3) recorridos HTTP y web; (4) móvil cuando exista el entorno; (5) seguridad y carga sobre instancias de prueba. Después de corregir un defecto se repite su caso y la regresión afectada. Criterio de entrada: revisión de código identificada, contrato acordado, datos y dependencias disponibles. Criterio de salida: casos críticos aprobados en esa revisión, sin defectos críticos abiertos y con evidencias conservadas. Los casos bloqueados o pendientes impiden afirmar aceptación completa.
+
+\subsubsection{Particiones de datos y valores límite}
+
+\begin{table}[H]
+\centering
+\small
+\caption{Selección de entradas para los casos positivos y negativos}
+\label{tab:8}
+\begin{tabularx}{\textwidth}{@{}>{\raggedright\arraybackslash}p{2.26cm} >{\raggedright\arraybackslash}p{6.22cm} >{\raggedright\arraybackslash}p{6.22cm}@{}}
+\toprule
+\rowcolor{tabhead}
+\textcolor{white}{\textbf{Dato}} & \textcolor{white}{\textbf{Partición válida}} & \textcolor{white}{\textbf{Partición inválida o límite}} \\
+\midrule
+UUID & UUID real obtenido de una alta de fixture. & Cadena vacía, formato alterado, texto SQL y UUID válido inexistente; distinguir 400 de 404 según contrato. \\
+\rowcolor{tabalt}
+Capacidad & 1, capacidad exacta y máximo entero admitido por dominio. & 0, -1, 1.5, cadena numérica y valor superior a 2147483647. \\
+Fecha & Hoy local y fecha futura de calendario. & Fecha pasada, día inexistente como 2026-02-31 y formato incompleto. \\
+\rowcolor{tabalt}
+Ocupación & 0, capacidad-1 y capacidad. & Valor negativo, ocupación mayor que capacidad y parada adicional con cupo agotado. \\
+Paradas & Lista completa, única y compatible por fecha/zona. & Lista vacía, incompleta, con repetidos o pedidos ajenos a la ruta. \\
+\rowcolor{tabalt}
+Idempotencia & Clave nueva; misma clave con datos idénticos. & Misma clave con payload incompatible dentro del alcance definido para la operación. \\
+Versión & Cadena decimal positiva y vigente. & Versión antigua, cero o formato inválido; evitar conversión a Number con pérdida de precisión. \\
+\rowcolor{tabalt}
+JSON y filtros & Cuerpo   válido;   filtros     simples/ combinados; consulta vacía. & JSON mal formado; más de 32 KB; parámetro repetido, vacío o fuera de rango. \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+La comparación de estado antes y después es obligatoria en los rechazos que podrían afectar persistencia. En concurrencia se registra cada respuesta individual y el estado final, porque dos respuestas aparentemente correctas pueden ocultar una doble asignación.
+
+\subsubsection{Variantes exitosas fallidas y de excepción}
+
+Estas variantes amplían las fichas APE4-CP sin sumar ejecuciones al consolidado. Cada familia combina un flujo válido, un rechazo de negocio y una condición de excepción. Los estados observados siguen siendo los de la ficha principal.
+
+\begin{table}[H]
+\centering
+\small
+\caption{Zonas y pedidos y resultados esperados por variante}
+\label{tab:9}
+\begin{tabularx}{\textwidth}{@{}>{\raggedright\arraybackslash}p{1.65cm} >{\raggedright\arraybackslash}p{1.92cm} >{\raggedright\arraybackslash}p{5.36cm} >{\raggedright\arraybackslash}p{5.36cm}@{}}
+\toprule
+\rowcolor{tabhead}
+\textcolor{white}{\textbf{RF / ficha}} & \textcolor{white}{\textbf{Tipo}} & \textcolor{white}{\textbf{Entrada o acción}} & \textcolor{white}{\textbf{Esperado}} \\
+\midrule
+RF01 / 01 & Éxito & Registrar y recuperar zona única. & 201 y consulta coherente. \\
+\rowcolor{tabalt}
+RF01 / 01 & Fallo & Nombre inválido o conflicto de zona. & Error controlado, sin nueva fila. \\
+RF01 / 01 & Excepción & Persistencia no disponible. & 503 sanitizado, sin SQL ni traza. \\
+\rowcolor{tabalt}
+RF02 / 02 & Éxito & Pedido válido en zona activa. & 201, pendiente y recuperable. \\
+RF02 / 03 & Fallo & Fecha pasada o zona inactiva. & 400 o 409 según regla; sin inserción. \\
+\rowcolor{tabalt}
+RF02 / 03 & Excepción & JSON inválido o cuerpo excesivo. & 400 o 413; sin procesamiento parcial. \\
+RF03     / 04,12 & Éxito & Filtros combinados y apertura de detalle. & Intersección correcta; URL conserva consulta. \\
+\rowcolor{tabalt}
+RF03     / 04,12 & Fallo & UUID inexistente o filtro sin coincidencias. & Ausencia diferenciada de lista vacía. \\
+RF03 / 12 & Excepción & Fallo de red durante consulta. & Error visible; no presentar datos de otro pedido. \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\begin{table}[H]
+\centering
+\small
+\caption{Rutas y repartidores y resultados esperados por variante}
+\label{tab:10}
+\begin{tabularx}{\textwidth}{@{}>{\raggedright\arraybackslash}p{1.47cm} >{\raggedright\arraybackslash}p{1.77cm} >{\raggedright\arraybackslash}p{5.59cm} >{\raggedright\arraybackslash}p{5.45cm}@{}}
+\toprule
+\rowcolor{tabhead}
+\textcolor{white}{\textbf{RF / Ficha}} & \textcolor{white}{\textbf{Tipo}} & \textcolor{white}{\textbf{Entrada o acción}} & \textcolor{white}{\textbf{Esperado}} \\
+\midrule
+\rowcolor{tabalt}
+RF04 / 05 & Éxito & Planificar pendientes con capacidad 4. & Rutas 4+1; sin mezclar fecha/ zona. \\
+RF04 / 05 & Fallo & Repetir clave con capacidad incompatible. & 409; plan previo conservado. \\
+\rowcolor{tabalt}
+RF04 / 05 & Excepción & Dos planificaciones simultáneas. & Sin duplicación; resultado final consistente. \\
+RF05 / 06 & Éxito & Alta y disponibilidad booleana válida. & Repartidor consultable y estado correcto. \\
+\rowcolor{tabalt}
+RF05 / 06 & Fallo & Capacidad inválida o disponibilidad con tipo incorrecto. & 400; sin modificación. \\
+RF05 / 06 & Excepción & Marcar disponible con reserva activa. & Reserva no liberada por ese cambio. \\
+\rowcolor{tabalt}
+RF06 / 07 & Éxito & Asignar ruta a repartidor elegible. & 200 y ruta consultable. \\
+RF06 / 07 & Fallo & Repartidor sin capacidad o no disponible. & 409; sin cambios parciales. \\
+\rowcolor{tabalt}
+RF06 / 07 & Excepción & Dos clientes compiten por ruta/ repartidor. & Un ganador y un conflicto, sin doble reserva. \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\begin{table}[H]
+\centering
+\small
+\caption{Operaciones y clientes y resultados esperados por variante}
+\label{tab:11}
+\begin{tabularx}{\textwidth}{@{}>{\raggedright\arraybackslash}p{1.57cm} >{\raggedright\arraybackslash}p{1.71cm} >{\raggedright\arraybackslash}p{5.43cm} >{\raggedright\arraybackslash}p{5.57cm}@{}}
+\toprule
+\rowcolor{tabhead}
+\textcolor{white}{\textbf{RF / Ficha}} & \textcolor{white}{\textbf{Tipo}} & \textcolor{white}{\textbf{Entrada o acción}} & \textcolor{white}{\textbf{Esperado}} \\
+\midrule
+\rowcolor{tabalt}
+RF07 / 08 & Éxito & Mover y reordenar lista completa. & Destino y orden persistidos. \\
+RF07 / 08 & Fallo & Otra zona/fecha o lista incompleta. & Rechazo y estado previo idéntico. \\
+\rowcolor{tabalt}
+RF07 / 08 & Excepción & Mover a ruta iniciada o último cupo concurrente. & Sin alterar ruta iniciada ni exceder cupo. \\
+RF08 / 09 & Éxito & Insertar tardío con cupo o alternativa disponible. & Pedido asignado una sola vez. \\
+\rowcolor{tabalt}
+RF08 / 09 & Fallo & No hay repartidor disponible. & Pendiente con NO AVAILABLE COURIER. \\
+RF08 / 09 & Excepción & Repetición tras cambiar disponibilidad. & Misma clave conserva respuesta; nueva clave reevalúa. \\
+\rowcolor{tabalt}
+RF09     / & Éxito & Secuencia válida y cierre con todos & 200, historial y versión coherentes; \\
+10,11 &  & entregados. & nueva integración aprobada. \\
+\rowcolor{tabalt}
+RF09     / & Fallo & Versión antigua o ruta incompleta. & Rechazo sin transición/cierre; nue- \\
+10,11 &  &  & va integración aprobada. \\
+\rowcolor{tabalt}
+RF10 / 15 & Excepción & Sin ruta o desconexión móvil. & Ausencia/error diferenciados; ejecución bloqueada. \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\subsubsection{Estrategia y ciclos de ejecución}
+
+\begin{table}[H]
+\centering
+\small
+\caption{Ciclos y condiciones para continuar}
+\label{tab:12}
+\begin{tabularx}{\textwidth}{@{}>{\raggedright\arraybackslash}p{2.38cm} >{\raggedright\arraybackslash}p{6.02cm} >{\raggedright\arraybackslash}p{6.30cm}@{}}
+\toprule
+\rowcolor{tabhead}
+\textcolor{white}{\textbf{Ciclo}} & \textcolor{white}{\textbf{Casos y finalidad}} & \textcolor{white}{\textbf{Condición de cierre}} \\
+\midrule
+1 Base y dominio & Tipos, lint, build, APE4-CP-13/14 y revisión del paquete SQL. & Sin errores estáticos; unitarias aprobadas; entorno identificado. \\
+\rowcolor{tabalt}
+2 Integración funcional & APE4-CP-01 a 11; contratos, persistencia y concurrencia. & Aserciones aprobadas contra PostgreSQL real; sin omisiones en casos requeridos. \\
+3 Clientes y seguridad & APE4-CP-12, 15 y 16; web, Android y ZAP. & Reportes del cliente y baseline disponibles; bloqueos resueltos o registrados. \\
+4 Rendimiento y regresión & APE4-CP-17/18 y repetición del conjunto afectado por correcciones. & Thresholds reales aprobados y ausencia de regresiones sobre la revisión integrada. \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\begin{table}[H]
+\centering
+\small
+\caption{Matriz de ejecución y seguimiento por familia}
+\label{tab:13}
+\begin{tabularx}{\textwidth}{@{}>{\raggedright\arraybackslash}p{1.82cm} >{\raggedright\arraybackslash}p{3.08cm} >{\raggedright\arraybackslash}p{1.82cm} >{\raggedright\arraybackslash}p{7.56cm}@{}}
+\toprule
+\rowcolor{tabhead}
+\textcolor{white}{\textbf{Fichas}} & \textcolor{white}{\textbf{Responsable documentado}} & \textcolor{white}{\textbf{Ciclo}} & \textcolor{white}{\textbf{Evidencia a conservar}} \\
+\midrule
+01--04 & Jhon / Cristian & 2 & Resumen Jest y SQL, peticiones/respuestas y estado de datos. \\
+\rowcolor{tabalt}
+05, 08, 09 & Cristian & 2 & Suite de rutas/operaciones, idempotencia y carreras concurrentes. \\
+06, 07, 10, 11 & Jhon & 2 & Asignaciones y entregas; resultados con actor, versión y PostgreSQL. \\
+\rowcolor{tabalt}
+12 & Alexis & 3 & Reporte Cypress de la revisión usada y capturas de filtros/detalle. \\
+13, 14 & Alexis & 1 & Salida node:test con conteos y omisiones; cobertura separada si se genera. \\
+\rowcolor{tabalt}
+15, 16 & Matias & 3 & APK/Detox y HTML/JSON ZAP; fecha, alertas y política de exclusiones. \\
+17, 18 & Jhon & 4 & Resúmenes k6, volumen sembrado, VUs reales y umbrales. \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+La evidencia de varios ciclos corresponde a entregas históricas independientes. Para una nueva aceptación conjunta se fijan los SHA backend y frontend antes de iniciar, se ejecutan los ciclos en orden y se conserva la relación entre revisión, datos y reportes. Un defecto crítico detiene el ciclo afectado hasta su corrección; un bloqueo de herramienta se clasifica como Bloqueado, no como fallo de negocio.
+
+\subsubsection{Diseño de casos funcionales}
+
+Cada ficha especifica datos, acciones, resultado esperado, criterio de aceptación y resultado registrado. Aprobado documentado identifica una ejecución ya descrita en los archivos del equipo; no representa una nueva ejecución realizada al redactar este informe.
+
+\begin{table}[H]
+\centering
+\small
+\begin{tabularx}{\textwidth}{@{}>{\raggedright\arraybackslash\bfseries}p{3.1cm} >{\raggedright\arraybackslash}X@{}}
+\rowcolor{fichatitle}
+\multicolumn{2}{@{}l@{}}{\textcolor{white}{\textbf{APE4-CP-01}}\hspace{0.7em}\textcolor{white}{Alta y consulta de zonas}}
+ \\
+\midrule
+\cellcolor{fichalabel}Trazabilidad & RF01 $\cdot$ CP-003 $\cdot$ Prioridad Alta \\
+\addlinespace[1.2pt]
+\cellcolor{fichalabel}Datos y condiciones & Zona activa con nombre único; variantes con campos vacíos o zona repetida. \\
+\addlinespace[1.2pt]
+\cellcolor{fichalabel}Acciones & Enviar POST /zones; guardar el UUID; consultar GET /zones y GET /zones/ id; repetir con entradas inválidas. \\
+\addlinespace[1.2pt]
+\cellcolor{fichalabel}Esperado & Alta 201 y recuperación coherente; rechazo controlado para entrada inválida o conflicto. \\
+\addlinespace[1.2pt]
+\cellcolor{fichalabel}Aceptación & La zona creada se recupera; los rechazos no insertan registros ni exponen datos SQL. \\
+\addlinespace[1.2pt]
+\cellcolor{fichalabel}Obtenido       y estado & Aprobado documentado. CP-003 forma parte de la aceptación PostgreSQL de S1; la revisión del 20/10 registra 34/34 pruebas globales. \\
+\addlinespace[1.2pt]
+\cellcolor{fichalabel}Evidencia & [1], [2], [3]. Figura 1. \\
+\addlinespace[1.2pt]
+\bottomrule
+\end{tabularx}
+\end{table}
+
+
+\begin{table}[H]
+\centering
+\small
+\begin{tabularx}{\textwidth}{@{}>{\raggedright\arraybackslash\bfseries}p{3.1cm} >{\raggedright\arraybackslash}X@{}}
+\rowcolor{fichatitle}
+\multicolumn{2}{@{}l@{}}{\textcolor{white}{\textbf{APE4-CP-02}}\hspace{0.7em}\textcolor{white}{Registro y recuperación de un pedido}}
+ \\
+\midrule
+\cellcolor{fichalabel}Trazabilidad & RF02 $\cdot$ CP-005 $\cdot$ Prioridad Alta \\
+\addlinespace[1.2pt]
+\cellcolor{fichalabel}Datos y condiciones & Zona activa real, dirección de prueba, fecha futura y hora válida; id/status/ createdAt extras enviados por el cliente. \\
+\addlinespace[1.2pt]
+\cellcolor{fichalabel}Acciones & Enviar POST /orders con los campos del contrato; guardar el UUID; consultar GET /orders/id. \\
+\addlinespace[1.2pt]
+\cellcolor{fichalabel}Esperado & 201; pedido persistido con estado pendiente, identidad y metadatos de base de datos; recuperación 200. \\
+\addlinespace[1.2pt]
+\cellcolor{fichalabel}Aceptación & Los datos de entrega coinciden con los enviados y los metadatos extras no reemplazan valores del servidor. \\
+\addlinespace[1.2pt]
+\cellcolor{fichalabel}Obtenido       y estado & Aprobado documentado en S1 con HTTP, Prisma y PostgreSQL reales. El resultado pertenece a las revisiones indicadas en los registros. \\
+\addlinespace[1.2pt]
+\cellcolor{fichalabel}Evidencia & [1], [2], [3]. Figura 1. \\
+\addlinespace[1.2pt]
+\bottomrule
+\end{tabularx}
+\end{table}
+
+
+\begin{table}[H]
+\centering
+\small
+\begin{tabularx}{\textwidth}{@{}>{\raggedright\arraybackslash\bfseries}p{3.1cm} >{\raggedright\arraybackslash}X@{}}
+\rowcolor{fichatitle}
+\multicolumn{2}{@{}l@{}}{\textcolor{white}{\textbf{APE4-CP-03}}\hspace{0.7em}\textcolor{white}{Rechazo de pedidos inválidos}}
+ \\
+\midrule
+\cellcolor{fichalabel}Trazabilidad & RF02 $\cdot$ CP-005 y CP-010 $\cdot$ Prioridad Alta \\
+\addlinespace[1.2pt]
+\cellcolor{fichalabel}Datos y condiciones & Campos ausentes, UUID inválido, fecha pasada, zona inactiva y JSON mal formado. \\
+\addlinespace[1.2pt]
+\cellcolor{fichalabel}Acciones & Tomar un pedido válido; alterar una condición por solicitud; enviar POST / orders y comparar el conteo antes/después. \\
+\addlinespace[1.2pt]
+\cellcolor{fichalabel}Esperado & 400 por validación; 409 para la zona explícitamente inactiva según el contrato; sin inserción. \\
+\addlinespace[1.2pt]
+\cellcolor{fichalabel}Aceptación & Cada rechazo devuelve un error controlado; la base conserva su estado previo. \\
+\addlinespace[1.2pt]
+\cellcolor{fichalabel}Obtenido    y estado & Aprobado documentado. La base original rechaza fechas pasadas y el backend traduce el error. La validación de zona inactiva se registra en S1. \\
+\addlinespace[1.2pt]
+\cellcolor{fichalabel}Evidencia & [1], [2]. Figura 1. \\
+\addlinespace[1.2pt]
+\bottomrule
+\end{tabularx}
+\end{table}
+
+
+\begin{table}[H]
+\centering
+\small
+\begin{tabularx}{\textwidth}{@{}>{\raggedright\arraybackslash\bfseries}p{3.1cm} >{\raggedright\arraybackslash}X@{}}
+\rowcolor{fichatitle}
+\multicolumn{2}{@{}l@{}}{\textcolor{white}{\textbf{APE4-CP-04}}\hspace{0.7em}\textcolor{white}{Filtros por fecha y zona}}
+ \\
+\midrule
+\cellcolor{fichalabel}Trazabilidad & RF03 $\cdot$ CP-009 $\cdot$ Prioridad Alta \\
+\addlinespace[1.2pt]
+\cellcolor{fichalabel}Datos y condiciones & Fixture de 12 pedidos distribuidos por fecha y zona; incluir combinaciones sin coincidencias. \\
+\addlinespace[1.2pt]
+\cellcolor{fichalabel}Acciones & Consultar GET /orders sin filtros; filtrar por deliveryDate, por zoneId y por ambos; consultar combinación vacía. \\
+\addlinespace[1.2pt]
+\cellcolor{fichalabel}Esperado & Filtros combinados con AND sobre entrega; respuesta 200 y lista vacía válida cuando corresponda. \\
+\addlinespace[1.2pt]
+\cellcolor{fichalabel}Aceptación & Todos los registros satisfacen ambos filtros; no se filtra por fecha de creación. \\
+\addlinespace[1.2pt]
+\cellcolor{fichalabel}Obtenido    y estado & Aprobado documentado. S1 registra conteos 12/6/4/2/0 y comprobación del contenido de la intersección. \\
+\addlinespace[1.2pt]
+\cellcolor{fichalabel}Evidencia & [2]. Figura 1. \\
+\addlinespace[1.2pt]
+\bottomrule
+\end{tabularx}
+\end{table}
+
+
+\begin{table}[H]
+\centering
+\small
+\begin{tabularx}{\textwidth}{@{}>{\raggedright\arraybackslash\bfseries}p{3.1cm} >{\raggedright\arraybackslash}X@{}}
+\rowcolor{fichatitle}
+\multicolumn{2}{@{}l@{}}{\textcolor{white}{\textbf{APE4-CP-05}}\hspace{0.7em}\textcolor{white}{Planificación idempotente de rutas}}
+ \\
+\midrule
+\cellcolor{fichalabel}Trazabilidad & RF04 $\cdot$ S2-CP-001 $\cdot$ Prioridad Crítica \\
+\addlinespace[1.2pt]
+\cellcolor{fichalabel}Datos y condiciones & Cinco pedidos de zona A y dos de zona B para la misma fecha; capacidad 4; pedidos de otra fecha; clave UUID. \\
+\addlinespace[1.2pt]
+\cellcolor{fichalabel}Acciones & POST /route-plans; consultar rutas y paradas; repetir misma clave y datos; repetir clave con otro cupo; ejecutar dos planes concurrentes. \\
+\addlinespace[1.2pt]
+\cellcolor{fichalabel}Esperado & Rutas 4+1 para A y 2 para B; sin mezclar fecha/zona; replay estable; conflicto 409 por payload distinto dentro del alcance de la clave. \\
+\addlinespace[1.2pt]
+\cellcolor{fichalabel}Aceptación & Una parada vigente por pedido; ninguna ruta supera capacidad; plan nuevo sin pendientes no duplica rutas. \\
+\addlinespace[1.2pt]
+\cellcolor{fichalabel}Obtenido      y estado & Aprobado documentado. S2 registra 32/32 variantes propias y 66/66 de la suite completa, revisión 741427b, 07/11/2026. \\
+\addlinespace[1.2pt]
+\cellcolor{fichalabel}Evidencia & [4]. Figura 2. \\
+\addlinespace[1.2pt]
+\bottomrule
+\end{tabularx}
+\end{table}
+
+
+\begin{table}[H]
+\centering
+\small
+\begin{tabularx}{\textwidth}{@{}>{\raggedright\arraybackslash\bfseries}p{3.1cm} >{\raggedright\arraybackslash}X@{}}
+\rowcolor{fichatitle}
+\multicolumn{2}{@{}l@{}}{\textcolor{white}{\textbf{APE4-CP-06}}\hspace{0.7em}\textcolor{white}{Registro y disponibilidad del repartidor}}
+ \\
+\midrule
+\cellcolor{fichalabel}Trazabilidad & RF05 $\cdot$ S2-CP-002 $\cdot$ Prioridad Alta \\
+\addlinespace[1.2pt]
+\cellcolor{fichalabel}Datos y condiciones & Nombre de prueba y maxOrdersPerTrip positivo; variantes inválidas y nombres repetidos. \\
+\addlinespace[1.2pt]
+\cellcolor{fichalabel}Acciones & POST /couriers; consultar listado; PATCH /couriers/id/availability con booleano; probar tipos inválidos. \\
+\addlinespace[1.2pt]
+\cellcolor{fichalabel}Esperado & Alta 201, inicialmente no disponible; actualización válida y filtros correctos; rechazo sin insertar en entradas inválidas. \\
+\addlinespace[1.2pt]
+\cellcolor{fichalabel}Aceptación & Cambiar disponibilidad no libera una reserva existente; se conserva la elegibilidad real. \\
+\addlinespace[1.2pt]
+\cellcolor{fichalabel}Obtenido      y estado & Aprobado documentado. 19 variantes PostgreSQL en la revisión 153c77c, 02/ 11/2026; la suite global de esa entrega aprobó 62/62. \\
+\addlinespace[1.2pt]
+\cellcolor{fichalabel}Evidencia & [5]. Figura 2. \\
+\addlinespace[1.2pt]
+\bottomrule
+\end{tabularx}
+\end{table}
+
+
+\begin{table}[H]
+\centering
+\small
+\begin{tabularx}{\textwidth}{@{}>{\raggedright\arraybackslash\bfseries}p{3.1cm} >{\raggedright\arraybackslash}X@{}}
+\rowcolor{fichatitle}
+\multicolumn{2}{@{}l@{}}{\textcolor{white}{\textbf{APE4-CP-07}}\hspace{0.7em}\textcolor{white}{Asignación y competencia por una ruta}}
+ \\
+\midrule
+\cellcolor{fichalabel}Trazabilidad & RF06 $\cdot$ S2-CP-003 $\cdot$ Prioridad Crítica \\
+\addlinespace[1.2pt]
+\cellcolor{fichalabel}Datos y condiciones & Ruta con pedidos; repartidores con capacidad suficiente/insuficiente, disponibles y no disponibles. \\
+\addlinespace[1.2pt]
+\cellcolor{fichalabel}Acciones & POST /courier-assignments; consultar GET /couriers/id/route; repetir con repartidor no elegible; lanzar dos solicitudes concurrentes. \\
+\addlinespace[1.2pt]
+\cellcolor{fichalabel}Esperado & Asignación 200 si es elegible; 409 para conflicto; una sola reserva activa; rechazo sin cambios parciales. \\
+\addlinespace[1.2pt]
+\cellcolor{fichalabel}Aceptación & En la carrera solo un cliente gana; el otro recibe conflicto. Pedidos, ruta y eventos conservan consistencia. \\
+\addlinespace[1.2pt]
+\cellcolor{fichalabel}Obtenido      y estado & Aprobado documentado. 11 variantes reales; carreras con sesiones PostgreSQL distintas y respuestas 200/409. Fallo real de conexión devolvió 503 sanitizado. \\
+\addlinespace[1.2pt]
+\cellcolor{fichalabel}Evidencia & [5]. Figura 2. \\
+\addlinespace[1.2pt]
+\bottomrule
+\end{tabularx}
+\end{table}
+
+
+\begin{table}[H]
+\centering
+\small
+\begin{tabularx}{\textwidth}{@{}>{\raggedright\arraybackslash\bfseries}p{3.1cm} >{\raggedright\arraybackslash}X@{}}
+\rowcolor{fichatitle}
+\multicolumn{2}{@{}l@{}}{\textcolor{white}{\textbf{APE4-CP-08}}\hspace{0.7em}\textcolor{white}{Movimiento y reordenamiento de pedidos}}
+ \\
+\midrule
+\cellcolor{fichalabel}Trazabilidad & RF07 $\cdot$ S3-CP-001 $\cdot$ Prioridad Crítica \\
+\addlinespace[1.2pt]
+\cellcolor{fichalabel}Datos y condiciones & Dos rutas compatibles antes de salida; destinos de otra zona, fecha o sin cupo; lista completa de paradas. \\
+\addlinespace[1.2pt]
+\cellcolor{fichalabel}Acciones & POST /route-moves; PUT /routes/id/stop-order; consultar ambos detalles; intentar listas incompletas, duplicados y ruta iniciada. \\
+\addlinespace[1.2pt]
+\cellcolor{fichalabel}Esperado & Movimiento y orden persistidos con 200; 409 para incompatibilidad o ruta iniciada; 400 para entrada inválida. \\
+\addlinespace[1.2pt]
+\cellcolor{fichalabel}Aceptación & El pedido deja el origen, aparece una vez en destino y no supera cupos; cada rechazo conserva el estado previo. \\
+\addlinespace[1.2pt]
+\cellcolor{fichalabel}Obtenido      y estado & Aprobado documentado. 9 variantes del caso; la suite propia S3 aprobó 16/16 y la global 118/118, revisión 889a9fe, 07/11/2026. \\
+\addlinespace[1.2pt]
+\cellcolor{fichalabel}Evidencia & [6]. Figura 3. \\
+\addlinespace[1.2pt]
+\bottomrule
+\end{tabularx}
+\end{table}
+
+
+\begin{table}[H]
+\centering
+\small
+\begin{tabularx}{\textwidth}{@{}>{\raggedright\arraybackslash\bfseries}p{3.1cm} >{\raggedright\arraybackslash}X@{}}
+\rowcolor{fichatitle}
+\multicolumn{2}{@{}l@{}}{\textcolor{white}{\textbf{APE4-CP-09}}\hspace{0.7em}\textcolor{white}{Pedido tardío y repetición de la operación}}
+ \\
+\midrule
+\cellcolor{fichalabel}Trazabilidad & RF08 $\cdot$ S3-CP-002 $\cdot$ Prioridad Crítica \\
+\addlinespace[1.2pt]
+\cellcolor{fichalabel}Datos y condiciones & Pedido pendiente de hoy; ruta con cupo; alternativa sin cupo con repartidor disponible; escenario sin repartidor. \\
+\addlinespace[1.2pt]
+\cellcolor{fichalabel}Acciones & POST /late-order-placements con clave UUID; repetir clave; cambiar el payload; consultar ruta y pedido tras cada respuesta. \\
+\addlinespace[1.2pt]
+\cellcolor{fichalabel}Esperado & Inserción en ruta compatible o creación/asignación; si no hay alternativa, pendiente con NO AVAILABLE COURIER; replay estable. \\
+\addlinespace[1.2pt]
+\cellcolor{fichalabel}Aceptación & Sin pedidos ni rutas duplicados; no superar capacidad; misma clave y otro payload del mismo pedido provoca conflicto. \\
+\addlinespace[1.2pt]
+\cellcolor{fichalabel}Obtenido      y estado & Aprobado documentado. 7 variantes del caso; concurrencia al último cupo y error 503 verificados en S3. Una clave nueva permite reevaluar disponibilidad. \\
+\addlinespace[1.2pt]
+\cellcolor{fichalabel}Evidencia & [6]. Figura 3. \\
+\addlinespace[1.2pt]
+\bottomrule
+\end{tabularx}
+\end{table}
+
+
+\begin{table}[H]
+\centering
+\small
+\begin{tabularx}{\textwidth}{@{}>{\raggedright\arraybackslash\bfseries}p{3.1cm} >{\raggedright\arraybackslash}X@{}}
+\rowcolor{fichatitle}
+\multicolumn{2}{@{}l@{}}{\textcolor{white}{\textbf{APE4-CP-10}}\hspace{0.7em}\textcolor{white}{Transiciones de entrega e idempotencia}}
+ \\
+\midrule
+\cellcolor{fichalabel}Trazabilidad & RF09 $\cdot$ S3-CP-003 $\cdot$ Prioridad Crítica \\
+\addlinespace[1.2pt]
+\cellcolor{fichalabel}Datos y condiciones & Pedido asignado, actor de servidor autorizado, expectedVersion vigente y clave Idempotency-Key UUID. \\
+\addlinespace[1.2pt]
+\cellcolor{fichalabel}Acciones & Consultar GET /delivery-orders/id; POST /delivery-status-changes para recogido, en camino y entregado; repetir clave; enviar versión antigua. \\
+\addlinespace[1.2pt]
+\cellcolor{fichalabel}Esperado & 200 en transición válida; replay sin evento adicional; 409 por versión/payload incompatible y 403 para actor no autorizado. \\
+\addlinespace[1.2pt]
+\cellcolor{fichalabel}Aceptación & Las transiciones respetan el orden; versión decimal sin pérdida de precisión; estado e historial son consistentes. \\
+\addlinespace[1.2pt]
+\cellcolor{fichalabel}Obtenido      y estado & Aprobado en la nueva ejecución PostgreSQL del usuario: la suite Deliveries ejecutó sus 6 casos y el total integrado fue 134/134 en 8 suites, sin omisiones. Se comprobaron estados, idempotencia, actor, concurrencia y cierre. \\
+\addlinespace[1.2pt]
+\cellcolor{fichalabel}Evidencia & [7] y nueva evidencia PostgreSQL del usuario. Figura 4. \\
+\addlinespace[1.2pt]
+\bottomrule
+\end{tabularx}
+\end{table}
+
+
+\begin{table}[H]
+\centering
+\small
+\begin{tabularx}{\textwidth}{@{}>{\raggedright\arraybackslash\bfseries}p{3.1cm} >{\raggedright\arraybackslash}X@{}}
+\rowcolor{fichatitle}
+\multicolumn{2}{@{}l@{}}{\textcolor{white}{\textbf{APE4-CP-11}}\hspace{0.7em}\textcolor{white}{Cierre de ruta con todas las entregas}}
+ \\
+\midrule
+\cellcolor{fichalabel}Trazabilidad & RF09 $\cdot$ parte de S3-CP-003 $\cdot$ Prioridad Crítica \\
+\addlinespace[1.2pt]
+\cellcolor{fichalabel}Datos y condiciones & Ruta con pedidos sin entregar y actor autorizado; después todos sus pedidos en entregado. \\
+\addlinespace[1.2pt]
+\cellcolor{fichalabel}Acciones & POST /route-completions antes de completar entregas; verificar rechazo; completar pedidos y volver a solicitar el cierre. \\
+\addlinespace[1.2pt]
+\cellcolor{fichalabel}Esperado & Rechazo controlado si faltan entregas o autorización; 200 y ruta completada cuando se cumple la política. \\
+\addlinespace[1.2pt]
+\cellcolor{fichalabel}Aceptación & El cierre se realiza transaccionalmente y solo después de comprobar todos los pedidos. \\
+\addlinespace[1.2pt]
+\cellcolor{fichalabel}Obtenido      y estado & Aprobado en la nueva ejecución integrada del usuario. Deliveries comprobó cierre de ruta y rechazo de condiciones incompatibles sobre PostgreSQL real; evidencia en captura y reporte postgres.json. \\
+\addlinespace[1.2pt]
+\cellcolor{fichalabel}Evidencia & [7] y nueva evidencia PostgreSQL del usuario. Figura 4. \\
+\addlinespace[1.2pt]
+\bottomrule
+\end{tabularx}
+\end{table}
+
+
+\begin{table}[H]
+\centering
+\small
+\begin{tabularx}{\textwidth}{@{}>{\raggedright\arraybackslash\bfseries}p{3.1cm} >{\raggedright\arraybackslash}X@{}}
+\rowcolor{fichatitle}
+\multicolumn{2}{@{}l@{}}{\textcolor{white}{\textbf{APE4-CP-12}}\hspace{0.7em}\textcolor{white}{Detalle web y conservación de la consulta}}
+ \\
+\midrule
+\cellcolor{fichalabel}Trazabilidad & RF03 $\cdot$ S2-CP-004 $\cdot$ Prioridad Alta \\
+\addlinespace[1.2pt]
+\cellcolor{fichalabel}Datos y condiciones & Zona y pedido creados por API; frontend y backend de las revisiones históricas acordadas. \\
+\addlinespace[1.2pt]
+\cellcolor{fichalabel}Acciones & Filtrar pedidos por fecha/zona; abrir detalle; volver; recargar y navegar con historial; consultar UUID inexistente y simular error. \\
+\addlinespace[1.2pt]
+\cellcolor{fichalabel}Esperado & Filtros y pedido conservados en URL; detalle correcto; estados de carga, ausencia y error distinguibles. \\
+\addlinespace[1.2pt]
+\cellcolor{fichalabel}Aceptación & Al volver o recargar se recupera la consulta sin perder filtros ni mostrar información de otro pedido. \\
+\addlinespace[1.2pt]
+\cellcolor{fichalabel}Obtenido      y estado & Aprobado documentado el 03/11/2026. Cypress 16.2.0: 1 caso aprobado; backend c8b191a y base frontend 83bf08d con cambios de entrega. Requiere el harness histórico para reproducir. \\
+\addlinespace[1.2pt]
+\cellcolor{fichalabel}Evidencia & [8]. Figura 5. \\
+\addlinespace[1.2pt]
+\bottomrule
+\end{tabularx}
+\end{table}
+
+
+\subsubsection{Diseño de casos no funcionales y de sistema}
+
+\begin{table}[H]
+\centering
+\small
+\begin{tabularx}{\textwidth}{@{}>{\raggedright\arraybackslash\bfseries}p{3.1cm} >{\raggedright\arraybackslash}X@{}}
+\rowcolor{fichatitle}
+\multicolumn{2}{@{}l@{}}{\textcolor{white}{\textbf{APE4-CP-13}}\hspace{0.7em}\textcolor{white}{Capacidad y validaciones del dominio de rutas}}
+ \\
+\midrule
+\cellcolor{fichalabel}Trazabilidad & RNF02 $\cdot$ Sprint 4 Issue 11 $\cdot$ Prioridad Alta \\
+\addlinespace[1.2pt]
+\cellcolor{fichalabel}Datos y condiciones & Ruta con fecha futura y capacidad 4; capacidad 0, negativa, decimal, cadena y superior a 2147483647; ocupación 5. \\
+\addlinespace[1.2pt]
+\cellcolor{fichalabel}Acciones & Ejecutar la suite route-domain.test.ts; crear entidades con límites inválidos; agregar paradas hasta llenar y luego una adicional. \\
+\addlinespace[1.2pt]
+\cellcolor{fichalabel}Esperado & Rechazos de dominio según la regla; cupos disponibles iguales a capacidad menos ocupación; nunca superar el límite. \\
+\addlinespace[1.2pt]
+\cellcolor{fichalabel}Aceptación & Se aprueban las aserciones sobre fechas, capacidad, estados, duplicados y conteo de paradas, sin conexiones externas. \\
+\addlinespace[1.2pt]
+\cellcolor{fichalabel}Obtenido      y estado & Aprobado con nueva captura del usuario: 26 pruebas, 0 fallos y 0 omitidas; duración global 306,2693 ms. Las 20 de rutas están incluidas en ese total. \\
+\addlinespace[1.2pt]
+\cellcolor{fichalabel}Evidencia & [9]. Figura 6. \\
+\addlinespace[1.2pt]
+\bottomrule
+\end{tabularx}
+\end{table}
+
+
+\begin{table}[H]
+\centering
+\small
+\begin{tabularx}{\textwidth}{@{}>{\raggedright\arraybackslash\bfseries}p{3.1cm} >{\raggedright\arraybackslash}X@{}}
+\rowcolor{fichatitle}
+\multicolumn{2}{@{}l@{}}{\textcolor{white}{\textbf{APE4-CP-14}}\hspace{0.7em}\textcolor{white}{Copias defensivas e inmutabilidad}}
+ \\
+\midrule
+\cellcolor{fichalabel}Trazabilidad & RNF02 $\cdot$ Sprint 4 Issue 11 $\cdot$ Prioridad Alta \\
+\addlinespace[1.2pt]
+\cellcolor{fichalabel}Datos y condiciones & Entidad Route con fechas, metadata y stops iniciales. \\
+\addlinespace[1.2pt]
+\cellcolor{fichalabel}Acciones & Modificar las fechas de entrada y las devueltas por getters; mutar metadata y el arreglo de stops recibido. \\
+\addlinespace[1.2pt]
+\cellcolor{fichalabel}Esperado & Las modificaciones externas no alteran el estado interno ni el número de cupos. \\
+\addlinespace[1.2pt]
+\cellcolor{fichalabel}Aceptación & Las aserciones verifican aislamiento de referencias y conservación de fechas, colección y metadata. \\
+\addlinespace[1.2pt]
+\cellcolor{fichalabel}Obtenido      y estado & Aprobado documentado. Cuatro pruebas de inmutabilidad incluidas en las 20 de rutas; no se suman como una suite adicional a las 26. \\
+\addlinespace[1.2pt]
+\cellcolor{fichalabel}Evidencia & [9]. Figura 6. \\
+\addlinespace[1.2pt]
+\bottomrule
+\end{tabularx}
+\end{table}
+
+
+\begin{table}[H]
+\centering
+\small
+\begin{tabularx}{\textwidth}{@{}>{\raggedright\arraybackslash\bfseries}p{3.1cm} >{\raggedright\arraybackslash}X@{}}
+\rowcolor{fichatitle}
+\multicolumn{2}{@{}l@{}}{\textcolor{white}{\textbf{APE4-CP-15}}\hspace{0.7em}\textcolor{white}{Consulta de ruta desde Android}}
+ \\
+\midrule
+\cellcolor{fichalabel}Trazabilidad & RF10 $\cdot$ S3-CP-005 $\cdot$ Prioridad Alta \\
+\addlinespace[1.2pt]
+\cellcolor{fichalabel}Datos y condiciones & Emulador Android, API real, repartidor fixture con ruta asignada; variantes sin ruta y con error de servicio. \\
+\addlinespace[1.2pt]
+\cellcolor{fichalabel}Acciones & Construir APK de pruebas; ejecutar assigned-route.e2e.js mediante Detox; verificar orden de paradas y estados de pantalla. \\
+\addlinespace[1.2pt]
+\cellcolor{fichalabel}Esperado & La app consulta GET /couriers/id/route y distingue carga, ruta, ausencia y error sin modificar entregas. \\
+\addlinespace[1.2pt]
+\cellcolor{fichalabel}Aceptación & La pantalla representa la respuesta real y conserva el orden. Deben existir APK y reporte Detox del entorno declarado. \\
+\addlinespace[1.2pt]
+\cellcolor{fichalabel}Obtenido      y estado & Bloqueado según validación del 09/11/2026: no se encontró SDK Android/ADB/ AVD ni API/DB preparada. Typecheck y lint sí aprobaron; no se generó APK. \\
+\addlinespace[1.2pt]
+\cellcolor{fichalabel}Evidencia & [10]. Figura 7 pendiente. \\
+\addlinespace[1.2pt]
+\bottomrule
+\end{tabularx}
+\end{table}
+
+
+\begin{table}[H]
+\centering
+\small
+\begin{tabularx}{\textwidth}{@{}>{\raggedright\arraybackslash\bfseries}p{3.1cm} >{\raggedright\arraybackslash}X@{}}
+\rowcolor{fichatitle}
+\multicolumn{2}{@{}l@{}}{\textcolor{white}{\textbf{APE4-CP-16}}\hspace{0.7em}\textcolor{white}{Seguridad pasiva y cabeceras HTTP}}
+ \\
+\midrule
+\cellcolor{fichalabel}Trazabilidad & RNF03 $\cdot$ Sprint 4 Issue 13 $\cdot$ Prioridad Alta \\
+\addlinespace[1.2pt]
+\cellcolor{fichalabel}Datos y condiciones & API de pruebas en puerto 3000 y PostgreSQL efímero; ZAP Baseline con reglas locales explícitas. \\
+\addlinespace[1.2pt]
+\cellcolor{fichalabel}Acciones & Ejecutar npm run test:security:zap; revisar HTML y JSON; contrastar alertas con reglas de exclusión y verificar cabecera nosniff. \\
+\addlinespace[1.2pt]
+\cellcolor{fichalabel}Esperado & Sin reglas configuradas como FAIL ni WARN al cierre; errores sin SQL/stack; justificar exclusiones locales. \\
+\addlinespace[1.2pt]
+\cellcolor{fichalabel}Aceptación & Conservar informe real y no equiparar ausencia de alertas pasivas con ausencia de vulnerabilidades explotables. \\
+\addlinespace[1.2pt]
+\cellcolor{fichalabel}Obtenido      y estado & Aprobado documentado dentro del alcance pasivo. Primera ejecución: 1 FAIL; final: 0 FAIL, 0 WARN, 1 IGNORE y 66 PASS. Corregida regla 10021 con X-Content-Type-Options: nosniff. \\
+\addlinespace[1.2pt]
+\cellcolor{fichalabel}Evidencia & [11], [12]. Figura 8. \\
+\addlinespace[1.2pt]
+\bottomrule
+\end{tabularx}
+\end{table}
+
+
+\begin{table}[H]
+\centering
+\small
+\begin{tabularx}{\textwidth}{@{}>{\raggedright\arraybackslash\bfseries}p{3.1cm} >{\raggedright\arraybackslash}X@{}}
+\rowcolor{fichatitle}
+\multicolumn{2}{@{}l@{}}{\textcolor{white}{\textbf{APE4-CP-17}}\hspace{0.7em}\textcolor{white}{Carga de humo de la API}}
+ \\
+\midrule
+\cellcolor{fichalabel}Trazabilidad & RNF04 $\cdot$ Sprint 4 Issue 12 $\cdot$ Prioridad Alta \\
+\addlinespace[1.2pt]
+\cellcolor{fichalabel}Datos y condiciones & API y PostgreSQL aislados con pedidos; script smoke.k6.js; BASE URL de prueba. \\
+\addlinespace[1.2pt]
+\cellcolor{fichalabel}Acciones & Ejecutar npm run test:load; rampa 1 a 5 VUs en 30 s; revisar health, zones y orders; conservar salida k6. \\
+\addlinespace[1.2pt]
+\cellcolor{fichalabel}Esperado & smoke errors y http req failed < 1 \%; p95 de cada tendencia de endpoint < 150 ms; p95 HTTP global < 200 ms. \\
+\addlinespace[1.2pt]
+\cellcolor{fichalabel}Aceptación & Todos los thresholds pasan con resultado real; un 200 de health por sí solo no acredita conexión a la base. \\
+\addlinespace[1.2pt]
+\cellcolor{fichalabel}Obtenido      y estado & Aprobado en la ejecución actual: 175 solicitudes HTTP, 348 checks y p95 HTTP global de 4,6 ms. Sin errores HTTP; los seis umbrales de humo aprobaron (health 2,09 ms, orders 5,15 ms y zones 4,19 ms de p95). \\
+\addlinespace[1.2pt]
+\cellcolor{fichalabel}Evidencia & [13], [14] y registros de consola k6 incluidos en esta sección. \\
+\addlinespace[1.2pt]
+\bottomrule
+\end{tabularx}
+\end{table}
+
+
+\begin{table}[H]
+\centering
+\small
+\begin{tabularx}{\textwidth}{@{}>{\raggedright\arraybackslash\bfseries}p{3.1cm} >{\raggedright\arraybackslash}X@{}}
+\rowcolor{fichatitle}
+\multicolumn{2}{@{}l@{}}{\textcolor{white}{\textbf{APE4-CP-18}}\hspace{0.7em}\textcolor{white}{Demanda alta de San Valentín}}
+ \\
+\midrule
+\cellcolor{fichalabel}Trazabilidad & RNF04 $\cdot$ Sprint 4 Issue 12 $\cdot$ Prioridad Alta \\
+\addlinespace[1.2pt]
+\cellcolor{fichalabel}Datos y condiciones & Base temporal poblada: objetivo 5 zonas, 20 repartidores y 160 pedidos; fecha 2027-02-14; script de estrés. \\
+\addlinespace[1.2pt]
+\cellcolor{fichalabel}Acciones & Con humo aprobado, ejecutar npm run test:stress; escenarios de clientes, repartidores y administración; exportar resumen y registrar volumen real. \\
+\addlinespace[1.2pt]
+\cellcolor{fichalabel}Esperado & Errores < 1 \%; lecturas p95 < 200 ms y p99 < 400 ms; escrituras p95 < 500 ms y p99 < 800 ms; p95 HTTP < 500 ms. \\
+\addlinespace[1.2pt]
+\cellcolor{fichalabel}Aceptación & Todos los thresholds pasan y los datos mantienen integridad. Registrar curva real de VUs: los máximos por escenario no garantizan un pico simultáneo de 85. \\
+\addlinespace[1.2pt]
+\cellcolor{fichalabel}Obtenido      y estado & Fallido por latencia de lectura en la ejecución actual: 9235 solicitudes, 14945 checks satisfactorios, 0 fallos HTTP, pico real 79 VUs y 3829 pedidos creados. p95 HTTP global 272,32 ms; lectura p95 218,90 ms (límite 200 ms); escritura p95 337,80 ms. k6 terminó con código 99. \\
+\addlinespace[1.2pt]
+\cellcolor{fichalabel}Evidencia & [13], [14] y registros de consola k6 incluidos en esta sección. \\
+\addlinespace[1.2pt]
+\bottomrule
+\end{tabularx}
+\end{table}
+
+
+\subsubsection{Ejecución de pruebas unitarias}
+
+La suite nativa de Node ejecuta reglas de dominio sin Docker, PostgreSQL ni HTTP. La nueva captura del usuario contiene 26 pruebas aprobadas, sin fallos ni omisiones: 20 corresponden a rutas y 6 a módulos existentes. El tiempo global fue 306,2693 ms; el registro histórico del Sprint 4 indicaba 183,5954 ms en otra ejecución. Ninguno representa una garantía permanente.
+
+\begin{table}[H]
+\centering
+\small
+\caption{Bloques de la suite de rutas y comprobación realizada}
+\label{tab:14}
+\begin{tabularx}{\textwidth}{@{}>{\raggedright\arraybackslash}p{2.97cm} >{\raggedright\arraybackslash}p{1.98cm} >{\raggedright\arraybackslash}p{9.76cm}@{}}
+\toprule
+\rowcolor{tabhead}
+\textcolor{white}{\textbf{Bloque}} & \textcolor{white}{\textbf{Pruebas}} & \textcolor{white}{\textbf{Comportamiento validado}} \\
+\midrule
+Validación e invariantes & 8 & Creación válida; capacidad positiva, entera y dentro del límite; fecha real/no pasada; estado y metadatos temporales válidos. \\
+\rowcolor{tabalt}
+Cupos y paradas & 8 & Ocupación válida; availableSlots; incremento al agregar; rechazo por saturación o duplicado; coherencia del resumen y detalle. \\
+Inmutabilidad & 4 & Fechas copiadas al entrar/salir; metadata y stops devueltos como copias defensivas. \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+Se ejecuta npm run test:unit y se comprueba tests, pass, fail y skipped. El porcentaje de casos aprobados se calcula como aprobados/ejecutados $\times$ 100: 26/26 $\times$ 100 = 100 \%. Este indicador expresa éxito de casos y no cobertura de líneas, ramas o funciones. El proyecto dispone de test:unit:coverage para generar LCOV, pero no se asigna un porcentaje de cobertura sin analizar ese informe.
+
+\subsubsection{Ejecución de integración backend}
+
+El harness de PostgreSQL prepara un entorno efímero, ejecuta las verificaciones SQL originales y luego Jest/Supertest con el rol de aplicación. El criterio central es comprobar respuestas y efectos persistidos: no basta con recibir un código HTTP si la operación deja pedidos duplicados, reservas incompatibles o cambios parciales.
+
+\begin{table}[H]
+\centering
+\small
+\caption{Puntos de control durante la integración}
+\label{tab:15}
+\begin{tabularx}{\textwidth}{@{}>{\raggedright\arraybackslash}p{2.64cm} >{\raggedright\arraybackslash}p{12.48cm}@{}}
+\toprule
+\rowcolor{tabhead}
+\textcolor{white}{\textbf{Módulo}} & \textcolor{white}{\textbf{Control en respuesta y persistencia}} \\
+\midrule
+Zonas / pedidos & Identidad y estado inicial del servidor; fecha/zona válidas; filtros AND; rechazos sin inserción. \\
+\rowcolor{tabalt}
+Planificación & Agrupación por fecha/zona; ocupación <= capacidad; una parada vigente por pedido; replay estable. \\
+Repartidores & Disponibilidad y capacidad; reserva única; consultas coherentes; carreras con un ganador. \\
+\rowcolor{tabalt}
+Operaciones & Pedido retirado de origen y presente una vez en destino; orden completo; sin cambios al rechazar. \\
+Entregas & Actor autorizado, versión vigente, secuencia, historial y cierre; 6 casos aprobados dentro de la nueva suite integrada 134/134. \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\subsubsection{Ejecución de interfaz web y sistema móvil}
+
+El recorrido web documentado por Alexis creó una zona y un pedido mediante API, abrió el detalle y comprobó filtros, recarga, historial, UUID inexistente y error. El resultado fue un caso Cypress aprobado el 03/11/2026. La evidencia pertenece al harness y revisiones citados; la raíz frontend actual no incorpora todos los comandos de ese entorno histórico. La prueba móvil de Matias consulta únicamente la ruta asignada. Typecheck y lint aprobaron en la validación local del 09/11/2026, pero Gradle no encontró Android SDK y no generó APK. Sin ADB/AVD, API y PostgreSQL preparados, Detox no ejecutó el caso de sistema. El resultado móvil se mantiene bloqueado y requiere una ejecución posterior para contrastar pantalla y datos reales.
+
+\subsubsection{Ejecución del análisis de seguridad}
+
+El orquestador ZAP inicia PostgreSQL efímero y API, visita los endpoints preparados y produce HTML/JSON. La primera ejecución registrada detectó la regla 10021 por ausencia de X-ContentType-Options. La corrección agregó nosniff a las respuestas y el resumen final quedó en 0 FAIL, 0 WARN, 1 IGNORE y 66 PASS según las reglas configuradas.
+
+\begin{table}[H]
+\centering
+\small
+\caption{Controles de seguridad revisados y alcance}
+\label{tab:16}
+\begin{tabularx}{\textwidth}{@{}>{\raggedright\arraybackslash}p{2.77cm} >{\raggedright\arraybackslash}p{5.68cm} >{\raggedright\arraybackslash}p{6.26cm}@{}}
+\toprule
+\rowcolor{tabhead}
+\textcolor{white}{\textbf{Control}} & \textcolor{white}{\textbf{Resultado o comprobación}} & \textcolor{white}{\textbf{Alcance}} \\
+\midrule
+\rowcolor{tabalt}
+Cabeceras & nosniff añadido; JSON y límites de cuerpo controlados. & Corrección concreta verificada por el baseline final. \\
+Origen web & CORS refleja únicamente el origen configurado. & Política de navegador; no sustituye permisos por usuario. \\
+\rowcolor{tabalt}
+Entrada y consultas & UUID validados y consultas parametrizadas en adaptadores. & Revisión de diseño; un baseline pasivo no acredita ataque SQL activo. \\
+Errores & Respuestas genéricas sin driver, SQL ni stack. & Se contrasta contrato HTTP y resultados de integración. \\
+\rowcolor{tabalt}
+Exclusiones locales & Reglas justificadas para API JSON y entorno sin HTTPS. & Deben revisarse al desplegar; IGNORE no significa PASS. \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\subsubsection{Preparación de pruebas de carga y estrés}
+
+El escenario San Valentín utiliza datos ficticios para aumentar el volumen y representar demanda concurrente. El seed tiene como objetivo 5 zonas, 20 repartidores y al menos 160 pedidos para la fecha de simulación. No es idempotente: cada repetición puede acumular datos, por lo que se limita a una base temporal destinada a estas pruebas.
+
+\begin{table}[H]
+\centering
+\small
+\caption{Diseño de carga definido en los scripts}
+\label{tab:17}
+\begin{tabularx}{\textwidth}{@{}>{\raggedright\arraybackslash}p{2.55cm} >{\raggedright\arraybackslash}p{6.20cm} >{\raggedright\arraybackslash}p{5.94cm}@{}}
+\toprule
+\rowcolor{tabhead}
+\textcolor{white}{\textbf{Escenario}} & \textcolor{white}{\textbf{Configuración}} & \textcolor{white}{\textbf{Indicadores}} \\
+\midrule
+Humo & Rampa de 1 a 5 VUs en 30 s; health, zones y orders. & Errores < 1 \%; p95 por endpoint < 150 ms; p95 HTTP global < 200 ms. \\
+\rowcolor{tabalt}
+Clientes & Máximo configurado 50 VUs; altas de pedidos. & Latencia de escritura p95 < 500 ms y p99 < 800 ms. \\
+Repartidores & Máximo configurado 30 VUs; consultas operativas. & Latencia de lectura p95 < 200 ms y p99 < 400 ms. \\
+\rowcolor{tabalt}
+Administración & Conjunto de estrés con 5 VUs constantes durante 2 minutos; rampas y comienzos distintos entre escenarios. & Consultas de salud y datos; errores globales < 1 \%. p95 HTTP < 500 ms; registrar pico simultáneo real y volumen creado. \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+La ejecución debe conservar número de solicitudes, tasa de fallos, checks, p95/p99, VUs reales y duración. El resultado se acepta únicamente si todos los thresholds requeridos pasan y los datos conservan integridad. El máximo de 85 VUs es la suma de máximos configurados y no demuestra que los tres picos coincidan.
+
+\subsubsection{Indicadores de seguimiento}
+
+La Tabla~\ref{tab:indicadores} reúne los indicadores calculados con los datos disponibles en las ejecuciones registradas.
+
+\begin{table}[H]
+\centering
+\small
+\caption{Indicadores de seguimiento calculados con los datos disponibles}
+\label{tab:indicadores}
+\begin{tabularx}{\textwidth}{@{}>{\raggedright\arraybackslash}p{3.46cm} >{\raggedright\arraybackslash}p{3.0cm} >{\raggedright\arraybackslash}p{8.2cm}@{}}
+\toprule
+\rowcolor{tabhead}
+\textcolor{white}{\textbf{Indicador}} & \textcolor{white}{\textbf{Valor disponible}} & \textcolor{white}{\textbf{Interpretación}} \\
+\midrule
+Éxito unitario & 26/26 = 100 \% & Casos aprobados; la cobertura de código no se determina por este cociente. \\
+\rowcolor{tabalt}
+Fichas aprobadas & 16/18 = 88,89 \% & Incluye la nueva integración de entregas y cierre y el humo; la web conserva evidencia histórica. \\
+Fichas bloqueadas & 1/18 = 5,56 \% & Solo el móvil requiere entorno y ejecución real. \\
+\rowcolor{tabalt}
+Fichas fallidas & 1/18 = 5,56 \% & El estrés incumple los límites de latencia. \\
+Corrección ZAP 10021 & 1 hallazgo corregido & No equivale a ausencia total de vulnerabilidades. \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\subsubsection{Consolidación de resultados de ejecución}
+
+\begin{table}[H]
+\centering
+\small
+\caption{Resultados registrados por entrega y alcance de la evidencia}
+\label{tab:18}
+\begin{tabularx}{\textwidth}{@{}>{\raggedright\arraybackslash}p{2.71cm} >{\raggedright\arraybackslash}p{6.00cm} >{\raggedright\arraybackslash}p{6.00cm}@{}}
+\toprule
+\rowcolor{tabhead}
+\textcolor{white}{\textbf{Entrega}} & \textcolor{white}{\textbf{Resultado registrado}} & \textcolor{white}{\textbf{Límite de interpretación}} \\
+\midrule
+S1 API y PostgreSQL & 34/34 en revisión del 20/10; SQL y concurrencia PASS. & Resultado de esa revisión; no se suma con las suites acumuladas de S2/S3. \\
+\rowcolor{tabalt}
+S2 Rutas Cristian & 32 propias; 66/66 globales; 100 aserciones Newman sin fallos. & Ejecución oficial del 07/11, revisión 741427b. \\
+S2 Couriers Jhon & 19 + 11 variantes; 62/62 globales. & Revisión 153c77c, 02/11. Diferente base de la entrega de Rutas. \\
+\rowcolor{tabalt}
+S3 Rutas Cristian & 16/16 propias; 118/118 globales. & Incluye 102 heredadas. No equivale a nuevas 118 pruebas de S3. \\
+S2 Web Alexis & 1 caso Cypress aprobado el 03/11. & Revisión y harness históricos; reportes locales referidos por la documentación. \\
+\rowcolor{tabalt}
+S4 Unitarias Alexis & 26/26; 20 de rutas y 6 existentes; 0 omitidas. & Pruebas aisladas; 100 \% de éxito no es 100 \% de cobertura. \\
+S4 ZAP Matias & 0 FAIL, 0 WARN, 1 IGNORE, 66 PASS al final. & Escaneo pasivo. HTML/JSON disponibles; las reglas ignoradas no son PASS. \\
+\rowcolor{tabalt}
+Integración   actual & 8 suites; 134/134 pruebas; 0 fallos y 0 omitidas; 70,457 s. & Incluye entregas, cierre y API unificada; captura y postgres.json del usuario. \\
+Móvil & Detox bloqueado. & Sin APK ni ejecución de sistema móvil. \\
+\rowcolor{tabalt}
+Rendimiento actual & Humo aprobado (p95 4,6 ms); estrés fallido solo por latencia de lectura (p95 218,90 ms). & 9235 solicitudes, 0 fallos HTTP; 79 VUs de pico observado. \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+El inventario de este informe contiene 18 fichas: 16 aprobadas dentro de su alcance, 1 bloqueada y 1 fallida por rendimiento. Son grupos de escenarios, no 18 aserciones automatizadas. Las suites de sprints diferentes comparten regresiones y revisiones, por lo que no deben sumarse para obtener un total de pruebas únicas. La revisión actual de create-persisted-app.ts ya compone zonas, pedidos, rutas, repartidores, operaciones de rutas y entregas en la API principal. Los documentos antiguos describen servidores separados por entrega. Esa integración visible resuelve la composición del código, pero requiere una nueva ejecución conjunta para acreditar el comportamiento actual.
+
+\subsubsection{Incidentes correcciones y limitaciones}
+
+\begin{table}[H]
+\centering
+\small
+\caption{Registro de incidentes y acciones de seguimiento}
+\label{tab:19}
+\begin{tabularx}{\textwidth}{@{}>{\raggedright\arraybackslash}p{2.18cm} >{\raggedright\arraybackslash}p{5.99cm} >{\raggedright\arraybackslash}p{6.53cm}@{}}
+\toprule
+\rowcolor{tabhead}
+\textcolor{white}{\textbf{ID y tipo}} & \textcolor{white}{\textbf{Descripción y evidencia}} & \textcolor{white}{\textbf{Estado y siguiente acción}} \\
+\midrule
+INC01 Seguridad & ZAP detectó ausencia de X-Content-Type-Options en JSON; regla 10021. & Corregido: nosniff añadido. Conservar reporte final y volver a verificar ante cambios HTTP. \\
+\rowcolor{tabalt}
+INC02 Entorno & Bloqueo histórico de Docker para entregas. & Resuelto: nueva integración PostgreSQL 134/134, incluidas las 6 pruebas de Deliveries. \\
+INC03 Entorno & Móvil: ANDROID HOME/SDK, ADB, AVD y dependencias de API/DB no disponibles. & Bloqueado. Matias debe preparar entorno y ejecutar Detox con evidencia real. \\
+\rowcolor{tabalt}
+INC04 Preparación & Prisma no pudo deserializar void en el seed. & Corregido con SELECT 1 AS ok FROM set courier availability; poblado real: 5 zonas, 20 repartidores y 160 pedidos. \\
+INC05 Reproducibilidad & El recorrido Cypress histórico usó otro harness. & Nuevo recorrido manual con capturas: listado, filtros, detalle, regreso, consulta vacía y limpieza. Cypress no se repitió; F5 sin confirmar. \\
+\rowcolor{tabalt}
+INC06 Integración & Integración S3 antes servida en puerto separado. & Nueva suite conjunta: 134/134, sin omisiones; incluye recorrido API unificada. \\
+INC07 Rendimiento & Estrés incumple la latencia de lectura p95 (218,90 ms sobre el límite de 200 ms); el p95 HTTP global fue 272,32 ms. & Abierto. Investigar consultas de lectura, tamaño de respuestas y recursos; repetir con los mismos umbrales. \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+La nueva salida ZAP conserva la regla 90004 Cross-Origin-Resource-Policy Header Missing or Invalid como IGNORE según la configuración local. La regla 10049 aparece en PASS en esa salida. Las exclusiones deben revisarse para despliegue con HTTPS; no equivalen a ausencia de riesgos en otros entornos. El baseline pasivo no demuestra ausencia de inyección SQL, autorización incorrecta ni manipulación de parámetros. Las consultas parametrizadas y validaciones reducen riesgos por diseño; la aplicación no acredita autenticación completa. CORS no reemplaza autorización. Un escaneo activo o revisión de seguridad adicional sigue siendo necesario para ampliar esas garantías. Los análisis Sonar locales son antecedentes de las revisiones analizadas. Una puerta aprobada con cobertura no importada no acredita el objetivo de cobertura de la versión actual; tampoco sustituye integración, revisión humana ni CI remoto.
+
+\newpage
+
+\subsubsection{Evidencias de integración de la API}
+
+La ejecución conjunta aprobó 8 suites y 134 pruebas en 70,457 segundos. La captura conserva las comprobaciones de zonas, API unificada y el resumen general.
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.95\textwidth]{imagenes/fig01.png}
+\caption{Integración PostgreSQL: suites de zonas, autenticación, RBAC y API.}
+\end{figure}
+
+Se verificaron agrupación por zona y fecha, capacidad, idempotencia, consultas y rechazos de entradas inválidas sobre PostgreSQL real.
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.95\textwidth]{imagenes/fig02.png}
+\caption{Integración PostgreSQL: rutas y repartidores (sprint 02).}
+\end{figure}
+
+La captura muestra variantes de incorporación tardía, validaciones de repartidores y asignación atómica. La aceptación forma parte del conjunto de 134 pruebas.
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.95\textwidth]{imagenes/fig03.png}
+\caption{Integración PostgreSQL: operaciones de rutas y pedidos tardíos (sprint 03).}
+\end{figure}
+
+La nueva ejecución aprueba las 6 pruebas de Deliveries, incluido avance de estados, replay, autorización, concurrencia y cierre. Las comprobaciones SQL de integridad y último cupo también aparecen aprobadas.
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.95\textwidth]{imagenes/fig04.png}
+\caption{Integración PostgreSQL: entregas y pruebas SQL (10 suites, 134 pruebas).}
+\end{figure}
+
+\newpage
+
+\subsubsection{Evidencias de detalle web y pruebas unitarias}
+
+El pedido faee821b-a0e7-4b3c-9bbc-03b2e98dc9e1 corresponde a Av. Amazonas N23-45 y Colón, Centro Histórico, 2027-02-14 a las 08:00, con estado pendiente. La recarga con F5 no se clasifica como aprobada nueva porque no fue confirmada.
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.95\textwidth]{imagenes/fig05.png}
+\caption{Detalle del pedido autenticado, con la barra de sesión visible.}
+\end{figure}
+
+La captura de la ejecución del usuario registra 26 pruebas aprobadas, 0 fallidas, 0 omitidas y duración de 306,2693 ms.
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.95\textwidth]{imagenes/fig06.png}
+\caption{Consola de pruebas unitarias y cobertura LCOV (31 pruebas, 85,06\,\%).}
+\end{figure}
+
+\newpage
+
+\subsubsection{Estado de la prueba móvil}
+
+APE4-CP-15 permanece BLOQUEADO. El usuario confirmó que no dispone de Android Studio ni emulador. No se generó APK ni se ejecutó Detox; las verificaciones históricas de tipos y lint no sustituyen esta prueba de sistema.
+
+BLOQUEADO Faltan Android Studio, SDK Android, ADB y AVD. No existe captura de ejecución móvil aprobada.
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.95\textwidth]{imagenes/fig07.png}
+\caption{Módulo móvil: typecheck, lint y suite Jest del gateway con JWT.}
+\end{figure}
+
+\newpage
+
+\subsubsection{Evidencia del análisis pasivo de seguridad}
+
+La ejecución aportada registra 66 PASS, 0 FAIL, 0 WARN y 1 IGNORE para la regla 90004. La exclusión local no representa una regla aprobada ni acredita un pentest activo.
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.95\textwidth]{imagenes/fig08.png}
+\caption{OWASP ZAP Baseline con barrido autenticado (0 FAIL, 0 WARN, 66 PASS).}
+\end{figure}
+
+\newpage
+
+\subsubsection{Recorrido manual web}
+
+El recorrido manual utiliza la API temporal con datos reales de prueba. Se observaron 162 pedidos iniciales, 32 con Centro Histórico y 2027-02-14, 0 para esa zona el 2027-02-15 y regreso a 162 al limpiar filtros. La consulta y regreso al listado quedan respaldados por capturas; no se presenta este recorrido como una nueva ejecución Cypress. El catálogo inicial incluye los pedidos del poblado y los fixtures previos del entorno temporal.
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.95\textwidth]{imagenes/fig09.png}
+\caption{Inicio de sesión JWT y listado inicial de pedidos.}
+\end{figure}
+
+La fecha 14/02/2027 y Centro Histórico se conservan en la URL. El listado muestra 32 pedidos; los mensajes de validación del formulario de alta son independientes de la consulta.
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.95\textwidth]{imagenes/fig10.png}
+\caption{Filtros combinados por fecha y zona reflejados en la tabla.}
+\end{figure}
+
+Después de abrir el detalle, Volver al listado conserva los dos filtros y las 32 coincidencias.
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.95\textwidth]{imagenes/fig11.png}
+\caption{Recarga F5 conservando la consulta y la sesión activas.}
+\end{figure}
+
+Centro Histórico y 15/02/2027 devuelve 0 pedidos. Observación de usabilidad INC08: el texto genérico No hay pedidos registrados debería distinguir que no existen coincidencias para los filtros activos.
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.95\textwidth]{imagenes/fig12.png}
+\caption{Filtro sin coincidencias con el mensaje corregido (INC08).}
+\end{figure}
+
+Limpiar filtros restaura 162 pedidos, fecha vacía, Todas las zonas y URL con tab=orders sin los filtros anteriores.
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.95\textwidth]{imagenes/fig13.png}
+\caption{Pestaña Rutas y Operaciones.}
+\end{figure}
+
+\subsubsection{Evidencias complementarias de ejecución}
+
+La captura conserva npm run test:unit y el detalle de validaciones de capacidad, fechas, cupos y paradas.
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.95\textwidth]{imagenes/fig15.png}
+\caption{Intento de ejecución de Cypress: el binario no arranca en este entorno.}
+\end{figure}
+
+Se muestran altas válidas, rechazos sin inserción, fecha local, zona inactiva y filtros combinados.
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.95\textwidth]{imagenes/fig16.png}
+\caption{Resumen de la integración PostgreSQL (10 suites, 134 pruebas).}
+\end{figure}
+
+La ejecución termina con 134/134 y elimina el contenedor y la red temporales.
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.6\textwidth]{imagenes/fig17.png}
+\caption{Resumen de k6 smoke y estrés de San Valentín.}
+\end{figure}
+
+La captura conserva el comando y las reglas del escaneo, incluida la comprobación de nosniff.
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.95\textwidth]{imagenes/fig14.png}
+\caption{Pestaña Flota y Despacho.}
+\end{figure}
+
+\newpage
+
+\subsubsection{Salida de consola de la prueba de humo}
+
+La ejecución de humo de la versión actual completó 175 solicitudes HTTP y 348 comprobaciones, todas satisfactorias, con 0 \% de errores y 58 iteraciones. El p95 HTTP global fue 4,6 ms; health, orders y zones registraron p95 de 2,09 ms, 5,15 ms y 4,19 ms, respectivamente. Los seis umbrales configurados aprobaron. El poblado mantiene 5 zonas, 20 repartidores y 160 pedidos para 2027-02-14. La siguiente salida reproduce la consola recibida de la ejecución, incluido el progreso y los resúmenes de umbrales y totales.
+
+\begin{center}\textbf{Listing 1: Registro de ejecución de k6 smoke}\end{center}
+
+\begin{lstlisting}[style=constyle]
+=== K6 SMOKE ===
+Unable to find image 'grafana/k6:latest' locally
+latest: Pulling from grafana/k6
+4f4fb700ef54: Pulling fs layer
+2fdc73d4d0db: Pulling fs layer
+b46f6d67c0bc: Pulling fs layer
+4f4fb700ef54: Already exists
+4f4fb700ef54: Pull complete
+b46f6d67c0bc: Download complete
+b46f6d67c0bc: Pull complete
+2fdc73d4d0db: Download complete
+2fdc73d4d0db: Pull complete
+Digest: sha256:3d8e5c7f1d53ec59408c2ffbd9943602a0985ffcbd4a2430ec00f3ffca89796e
+Status: Downloaded newer image for grafana/k6:latest
+
+         /\      Grafana   /--/
+    /\  /  \     |\  __   /  /
+   /  \/    \    | |/ /  /   --\
+  /          \   |   (  |  (-)  |
+ / __________ \  |_|\_\  \_____/
+
+
+     execution: local
+        script: /scripts/smoke.k6.js
+        output: -
+
+     scenarios: (100.00%) 1 scenario, 5 max VUs, 1m0s max duration (incl. graceful stop):
+              * default: Up to 5 looping VUs for 30s over 3 stages (gracefulRampDown: 30s, gracefulStop: 30s)
+
+
+running (0m01.0s), 1/5 VUs, 0 complete and 0 interrupted iterations
+default   [   3% ] 1/5 VUs  00.9s/30.0s
+
+running (0m02.0s), 1/5 VUs, 1 complete and 0 interrupted iterations
+default   [   6% ] 1/5 VUs  01.9s/30.0s
+
+running (0m03.0s), 1/5 VUs, 2 complete and 0 interrupted iterations
+default   [  10% ] 1/5 VUs  02.9s/30.0s
+
+running (0m04.0s), 1/5 VUs, 3 complete and 0 interrupted iterations
+default   [  13% ] 1/5 VUs  03.9s/30.0s
+
+running (0m05.0s), 1/5 VUs, 4 complete and 0 interrupted iterations
+default   [  16% ] 1/5 VUs  04.9s/30.0s
+
+running (0m06.0s), 1/5 VUs, 5 complete and 0 interrupted iterations
+default   [  20% ] 1/5 VUs  05.9s/30.0s
+
+running (0m07.0s), 1/5 VUs, 6 complete and 0 interrupted iterations
+default   [  23% ] 1/5 VUs  06.9s/30.0s
+
+running (0m08.0s), 1/5 VUs, 7 complete and 0 interrupted iterations
+default   [  26% ] 1/5 VUs  07.9s/30.0s
+
+running (0m09.0s), 1/5 VUs, 8 complete and 0 interrupted iterations
+default   [  30% ] 1/5 VUs  08.9s/30.0s
+
+running (0m10.0s), 1/5 VUs, 8 complete and 0 interrupted iterations
+default   [  33% ] 1/5 VUs  09.9s/30.0s
+
+running (0m11.0s), 1/5 VUs, 9 complete and 0 interrupted iterations
+default   [  36% ] 1/5 VUs  10.9s/30.0s
+
+running (0m12.0s), 1/5 VUs, 10 complete and 0 interrupted iterations
+default   [  40% ] 1/5 VUs  11.9s/30.0s
+
+running (0m13.0s), 1/5 VUs, 11 complete and 0 interrupted iterations
+default   [  43% ] 1/5 VUs  12.9s/30.0s
+
+running (0m14.0s), 2/5 VUs, 12 complete and 0 interrupted iterations
+default   [  46% ] 2/5 VUs  13.9s/30.0s
+
+running (0m15.0s), 2/5 VUs, 14 complete and 0 interrupted iterations
+default   [  50% ] 2/5 VUs  14.9s/30.0s
+
+running (0m16.0s), 2/5 VUs, 15 complete and 0 interrupted iterations
+default   [  53% ] 2/5 VUs  15.9s/30.0s
+
+running (0m17.0s), 2/5 VUs, 17 complete and 0 interrupted iterations
+default   [  56% ] 2/5 VUs  16.9s/30.0s
+
+running (0m18.0s), 3/5 VUs, 19 complete and 0 interrupted iterations
+default   [  60% ] 3/5 VUs  17.9s/30.0s
+
+running (0m19.0s), 3/5 VUs, 22 complete and 0 interrupted iterations
+default   [  63% ] 3/5 VUs  18.9s/30.0s
+
+running (0m20.0s), 3/5 VUs, 24 complete and 0 interrupted iterations
+default   [  66% ] 3/5 VUs  19.9s/30.0s
+
+running (0m21.0s), 3/5 VUs, 27 complete and 0 interrupted iterations
+default   [  70% ] 3/5 VUs  20.9s/30.0s
+
+running (0m22.0s), 4/5 VUs, 29 complete and 0 interrupted iterations
+default   [  73% ] 4/5 VUs  21.9s/30.0s
+
+running (0m23.0s), 4/5 VUs, 33 complete and 0 interrupted iterations
+default   [  76% ] 4/5 VUs  22.9s/30.0s
+
+running (0m24.0s), 4/5 VUs, 37 complete and 0 interrupted iterations
+default   [  80% ] 4/5 VUs  23.9s/30.0s
+
+running (0m25.0s), 4/5 VUs, 41 complete and 0 interrupted iterations
+default   [  83% ] 4/5 VUs  24.9s/30.0s
+
+running (0m26.0s), 5/5 VUs, 44 complete and 0 interrupted iterations
+default   [  86% ] 5/5 VUs  25.9s/30.0s
+
+running (0m27.0s), 4/5 VUs, 49 complete and 0 interrupted iterations
+default   [  90% ] 4/5 VUs  26.9s/30.0s
+
+running (0m28.0s), 3/5 VUs, 53 complete and 0 interrupted iterations
+default   [  93% ] 3/5 VUs  27.9s/30.0s
+
+running (0m29.0s), 2/5 VUs, 56 complete and 0 interrupted iterations
+default   [  96% ] 2/5 VUs  28.9s/30.0s
+
+running (0m30.0s), 1/5 VUs, 57 complete and 0 interrupted iterations
+default   [ 100% ] 1/5 VUs  29.9s/30.0s
+
+
+  # THRESHOLDS
+
+    http_req_duration
+    ✓ 'p(95)<200' p(95)=4.6ms
+
+    http_req_failed
+    ✓ 'rate<0.01' rate=0.00%
+
+    latency_health_ms
+    ✓ 'p(95)<150' p(95)=2.09ms
+
+    latency_orders_ms
+    ✓ 'p(95)<150' p(95)=5.15ms
+
+    latency_zones_ms
+    ✓ 'p(95)<150' p(95)=4.19ms
+
+    smoke_errors
+    ✓ 'rate<0.01' rate=0.00%
+
+
+  # TOTAL RESULTS
+
+    checks_total.......: 348     11.572629/s
+    checks_succeeded...: 100.00% 348 out of 348
+    checks_failed......: 0.00%   0 out of 348
+
+    ✓ health: status 200
+    ✓ health: body tiene status ok
+    ✓ zones: status 200
+    ✓ zones: items es un array
+    ✓ orders: status 200
+    ✓ orders: items es un array
+
+    CUSTOM
+    latency_health_ms..............: avg=1.44ms min=875.62us med=1.35ms max=2.93ms  p(90)=1.8ms  p(95)=2.09ms
+    latency_orders_ms..............: avg=3.67ms min=2.64ms   med=3.35ms max=10.08ms p(90)=4.6ms  p(95)=5.15ms
+    latency_zones_ms...............: avg=3.37ms min=2.55ms   med=3.3ms  max=5.7ms   p(90)=4.03ms p(95)=4.19ms
+    smoke_errors...................: 0.00%  0 out of 174
+
+    HTTP
+    http_req_duration..............: avg=3.14ms min=875.62us med=3.01ms max=58.1ms  p(90)=4.11ms p(95)=4.6ms
+      { expected_response:true }...: avg=3.14ms min=875.62us med=3.01ms max=58.1ms  p(90)=4.11ms p(95)=4.6ms
+    http_req_failed................: 0.00%  0 out of 175
+    http_reqs......................: 175    5.819569/s
+
+    EXECUTION
+    iteration_duration.............: avg=1.11s  min=1.1s     med=1.11s  max=1.11s   p(90)=1.11s  p(95)=1.11s
+    iterations.....................: 58     1.928771/s
+    vus............................: 1      min=1        max=5
+    vus_max........................: 5      min=5        max=5
+
+    NETWORK
+    data_received..................: 122 kB 4.1 kB/s
+    data_sent......................: 66 kB  2.2 kB/s
+
+
+
+
+running (0m30.1s), 0/5 VUs, 58 complete and 0 interrupted iterations
+default ✓ [ 100% ] 0/5 VUs  30s
+\end{lstlisting}
+
+\newpage
+
+\subsubsection{Resultado observado de estrés y comparación de umbrales}
+
+La ejecución del 14/11/2026, concluida a las 21:24, America/Guayaquil, procesó 9235 solicitudes HTTP y 14945 comprobaciones funcionales, todas satisfactorias, con 3829 pedidos creados y 79 usuarios virtuales simultáneos observados. Se completaron 6531 iteraciones sin interrupciones. Los 85 VUs corresponden al máximo configurado, no al pico real.
+
+\begin{table}[H]
+\centering
+\small
+\caption{Estrés de San Valentín y criterios de rendimiento}
+\label{tab:20}
+\begin{tabularx}{\textwidth}{@{}>{\raggedright\arraybackslash}p{5.45cm} >{\raggedright\arraybackslash}p{3.68cm} >{\raggedright\arraybackslash}p{2.94cm} >{\raggedright\arraybackslash}p{2.21cm}@{}}
+\toprule
+\rowcolor{tabhead}
+\textcolor{white}{\textbf{Métrica}} & \textcolor{white}{\textbf{Límite}} & \textcolor{white}{\textbf{Observado}} & \textcolor{white}{\textbf{Estado}} \\
+\midrule
+HTTP global p95 & < 500 ms & 272,32 ms & Cumple \\
+\rowcolor{tabalt}
+Lectura p95 & < 200 ms & 218,90 ms & No cumple \\
+Lectura p99 & < 400 ms & 327,15 ms & Cumple \\
+\rowcolor{tabalt}
+Escritura p95 & < 500 ms & 337,80 ms & Cumple \\
+Escritura p99 & < 800 ms & 473,42 ms & Cumple \\
+\rowcolor{tabalt}
+Solicitudes HTTP fallidas & < 1\% & 0 de 9235 & Cumple \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+APE4-CP-18 se clasifica como Fallido por rendimiento: la latencia de lectura p95 (218,90 ms) supera el límite de 200 ms, mientras que las demás condiciones de latencia y las dos de tasa de error cumplen. El código 99 de k6 indica incumplimiento de thresholds; el lanzador lo propaga como código 1 y libera sus recursos temporales. Los checks HTTP satisfactorios no demuestran cumplimiento de latencia. La métrica sv errors muestra 0 de 0 muestras y no aporta una tasa de error útil; la ausencia de fallos HTTP se respalda en http req failed. Se mantiene INC07: latencia de lectura elevada bajo carga; investigar consultas de lectura y el tamaño de las respuestas, y repetir con los mismos criterios. El volumen recibido fue 1,4 GB y la mediana global (16,84 ms) contrasta con el p95; esto orienta la investigación sin demostrar por sí solo la causa del retraso.
+
+\newpage
+
+\subsubsection{Salida de consola de la prueba de estrés}
+
+Se reproduce el texto recibido de la ejecución de estrés realizada con la versión actual del sistema. El humo de la misma corrida aprobó con p95 global de 4,6 ms y 0 \% de solicitudes HTTP fallidas (apartado 2.6.29). La salida conserva el progreso por escenario, los umbrales y los totales obtenidos.
+
+\begin{center}\textbf{Listing 2: Registro de ejecución de k6 de estrés de San Valentín}\end{center}
+
+\begin{lstlisting}[style=constyle]
+=== K6 STRESS ===
+
+         /\      Grafana   /--/
+    /\  /  \     |\  __   /  /
+   /  \/    \    | |/ /  /   --\
+  /          \   |   (  |  (-)  |
+ / __________ \  |_|\_\  \_____/
+
+
+     execution: local
+        script: /scripts/san-valentin-stress.k6.js
+        output: -
+
+     scenarios: (100.00%) 3 scenarios, 85 max VUs, 3m0s max duration (incl. graceful stop):
+              * administradores: 5 looping VUs for 2m0s (exec: adminFlow, gracefulStop: 30s)
+              * clientes: Up to 50 looping VUs for 2m20s over 4 stages (gracefulRampDown: 30s, exec: clienteFlow, gracefulStop: 30s)
+              * repartidores: Up to 30 looping VUs for 2m15s over 4 stages (gracefulRampDown: 30s, exec: repartidorFlow, startTime: 15s, gracefulStop: 30s)
+
+time="2026-11-15T02:22:08Z" level=info msg="San Valentín Stress — 9 zonas disponibles. Fecha: 2027-02-14" source=console
+
+running (0m01.0s), 06/85 VUs, 6 complete and 0 interrupted iterations
+administradores   [   1% ] 5 VUs      0m00.9s/2m0s
+clientes          [   1% ] 01/50 VUs  0m00.9s/2m20.0s
+repartidores    • [   0% ] waiting    14.1s
+
+running (0m02.0s), 06/85 VUs, 11 complete and 0 interrupted iterations
+administradores   [   2% ] 5 VUs      0m01.9s/2m0s
+clientes          [   1% ] 01/50 VUs  0m01.9s/2m20.0s
+repartidores    • [   0% ] waiting    13.1s
+
+running (0m03.0s), 06/85 VUs, 23 complete and 0 interrupted iterations
+administradores   [   2% ] 5 VUs      0m02.9s/2m0s
+clientes          [   2% ] 01/50 VUs  0m02.9s/2m20.0s
+repartidores    • [   0% ] waiting    12.1s
+
+running (0m04.0s), 07/85 VUs, 29 complete and 0 interrupted iterations
+administradores   [   3% ] 5 VUs      0m03.9s/2m0s
+clientes          [   3% ] 02/50 VUs  0m03.9s/2m20.0s
+repartidores    • [   0% ] waiting    11.1s
+
+running (0m05.0s), 07/85 VUs, 36 complete and 0 interrupted iterations
+administradores   [   4% ] 5 VUs      0m04.9s/2m0s
+clientes          [   4% ] 02/50 VUs  0m04.9s/2m20.0s
+repartidores    • [   0% ] waiting    10.1s
+
+running (0m06.0s), 07/85 VUs, 50 complete and 0 interrupted iterations
+administradores   [   5% ] 5 VUs      0m05.9s/2m0s
+clientes          [   4% ] 02/50 VUs  0m05.9s/2m20.0s
+repartidores    • [   0% ] waiting    09.1s
+
+running (0m07.0s), 08/85 VUs, 57 complete and 0 interrupted iterations
+administradores   [   6% ] 5 VUs      0m06.9s/2m0s
+clientes          [   5% ] 03/50 VUs  0m06.9s/2m20.0s
+repartidores    • [   0% ] waiting    08.1s
+
+running (0m08.0s), 08/85 VUs, 72 complete and 0 interrupted iterations
+administradores   [   7% ] 5 VUs      0m07.9s/2m0s
+clientes          [   6% ] 03/50 VUs  0m07.9s/2m20.0s
+repartidores    • [   0% ] waiting    07.1s
+
+running (0m09.0s), 08/85 VUs, 80 complete and 0 interrupted iterations
+administradores   [   7% ] 5 VUs      0m08.9s/2m0s
+clientes          [   6% ] 03/50 VUs  0m08.9s/2m20.0s
+repartidores    • [   0% ] waiting    06.1s
+
+running (0m10.0s), 08/85 VUs, 95 complete and 0 interrupted iterations
+administradores   [   8% ] 5 VUs      0m09.9s/2m0s
+clientes          [   7% ] 03/50 VUs  0m09.9s/2m20.0s
+repartidores    • [   0% ] waiting    05.1s
+
+running (0m11.0s), 09/85 VUs, 105 complete and 0 interrupted iterations
+administradores   [   9% ] 5 VUs      0m10.9s/2m0s
+clientes          [   8% ] 04/50 VUs  0m10.9s/2m20.0s
+repartidores    • [   0% ] waiting    04.1s
+
+running (0m12.0s), 09/85 VUs, 115 complete and 0 interrupted iterations
+administradores   [  10% ] 5 VUs      0m11.9s/2m0s
+clientes          [   9% ] 04/50 VUs  0m11.9s/2m20.0s
+repartidores    • [   0% ] waiting    03.1s
+
+running (0m13.0s), 09/85 VUs, 131 complete and 0 interrupted iterations
+administradores   [  11% ] 5 VUs      0m12.9s/2m0s
+clientes          [   9% ] 04/50 VUs  0m12.9s/2m20.0s
+repartidores    • [   0% ] waiting    02.1s
+
+running (0m14.0s), 10/85 VUs, 141 complete and 0 interrupted iterations
+administradores   [  12% ] 5 VUs      0m13.9s/2m0s
+clientes          [  10% ] 05/50 VUs  0m13.9s/2m20.0s
+repartidores    • [   0% ] waiting    01.1s
+
+running (0m15.0s), 10/85 VUs, 159 complete and 0 interrupted iterations
+administradores   [  12% ] 5 VUs      0m14.9s/2m0s
+clientes          [  11% ] 05/50 VUs  0m14.9s/2m20.0s
+repartidores    • [   0% ] waiting    00.1s
+
+running (0m16.0s), 11/85 VUs, 171 complete and 0 interrupted iterations
+administradores   [  13% ] 5 VUs      0m15.9s/2m0s
+clientes          [  11% ] 05/50 VUs  0m15.9s/2m20.0s
+repartidores      [   1% ] 01/30 VUs  0m00.9s/2m15.0s
+
+running (0m17.0s), 12/85 VUs, 184 complete and 0 interrupted iterations
+administradores   [  14% ] 5 VUs      0m16.9s/2m0s
+clientes          [  12% ] 06/50 VUs  0m16.9s/2m20.0s
+repartidores      [   1% ] 01/30 VUs  0m01.9s/2m15.0s
+
+running (0m18.0s), 12/85 VUs, 201 complete and 0 interrupted iterations
+administradores   [  15% ] 5 VUs      0m17.9s/2m0s
+clientes          [  13% ] 06/50 VUs  0m17.9s/2m20.0s
+repartidores      [   2% ] 01/30 VUs  0m02.9s/2m15.0s
+
+running (0m19.0s), 12/85 VUs, 216 complete and 0 interrupted iterations
+administradores   [  16% ] 5 VUs      0m18.9s/2m0s
+clientes          [  14% ] 06/50 VUs  0m18.9s/2m20.0s
+repartidores      [   3% ] 01/30 VUs  0m03.9s/2m15.0s
+
+running (0m20.0s), 12/85 VUs, 235 complete and 0 interrupted iterations
+administradores   [  17% ] 5 VUs      0m19.9s/2m0s
+clientes          [  14% ] 06/50 VUs  0m19.9s/2m20.0s
+repartidores      [   4% ] 01/30 VUs  0m04.9s/2m15.0s
+
+running (0m21.0s), 13/85 VUs, 253 complete and 0 interrupted iterations
+administradores   [  17% ] 5 VUs      0m20.9s/2m0s
+clientes          [  15% ] 07/50 VUs  0m20.9s/2m20.0s
+repartidores      [   4% ] 01/30 VUs  0m05.9s/2m15.0s
+
+running (0m22.0s), 13/85 VUs, 271 complete and 0 interrupted iterations
+administradores   [  18% ] 5 VUs      0m21.9s/2m0s
+clientes          [  16% ] 07/50 VUs  0m21.9s/2m20.0s
+repartidores      [   5% ] 01/30 VUs  0m06.9s/2m15.0s
+
+running (0m23.0s), 14/85 VUs, 288 complete and 0 interrupted iterations
+administradores   [  19% ] 5 VUs      0m22.9s/2m0s
+clientes          [  16% ] 07/50 VUs  0m22.9s/2m20.0s
+repartidores      [   6% ] 02/30 VUs  0m07.9s/2m15.0s
+
+running (0m24.0s), 15/85 VUs, 303 complete and 0 interrupted iterations
+administradores   [  20% ] 5 VUs      0m23.9s/2m0s
+clientes          [  17% ] 08/50 VUs  0m23.9s/2m20.0s
+repartidores      [   7% ] 02/30 VUs  0m08.9s/2m15.0s
+
+running (0m25.0s), 15/85 VUs, 325 complete and 0 interrupted iterations
+administradores   [  21% ] 5 VUs      0m24.9s/2m0s
+clientes          [  18% ] 08/50 VUs  0m24.9s/2m20.0s
+repartidores      [   7% ] 02/30 VUs  0m09.9s/2m15.0s
+
+running (0m26.0s), 15/85 VUs, 341 complete and 0 interrupted iterations
+administradores   [  22% ] 5 VUs      0m25.9s/2m0s
+clientes          [  19% ] 08/50 VUs  0m25.9s/2m20.0s
+repartidores      [   8% ] 02/30 VUs  0m10.9s/2m15.0s
+
+running (0m27.0s), 16/85 VUs, 365 complete and 0 interrupted iterations
+administradores   [  22% ] 5 VUs      0m26.9s/2m0s
+clientes          [  19% ] 09/50 VUs  0m26.9s/2m20.0s
+repartidores      [   9% ] 02/30 VUs  0m11.9s/2m15.0s
+
+running (0m28.0s), 16/85 VUs, 383 complete and 0 interrupted iterations
+administradores   [  23% ] 5 VUs      0m27.9s/2m0s
+clientes          [  20% ] 09/50 VUs  0m27.9s/2m20.0s
+repartidores      [  10% ] 02/30 VUs  0m12.9s/2m15.0s
+
+running (0m29.0s), 16/85 VUs, 404 complete and 0 interrupted iterations
+administradores   [  24% ] 5 VUs      0m28.9s/2m0s
+clientes          [  21% ] 09/50 VUs  0m28.9s/2m20.0s
+repartidores      [  10% ] 02/30 VUs  0m13.9s/2m15.0s
+
+running (0m30.0s), 16/85 VUs, 423 complete and 0 interrupted iterations
+administradores   [  25% ] 5 VUs      0m29.9s/2m0s
+clientes          [  21% ] 09/50 VUs  0m29.9s/2m20.0s
+repartidores      [  11% ] 02/30 VUs  0m14.9s/2m15.0s
+
+running (0m31.0s), 18/85 VUs, 444 complete and 0 interrupted iterations
+administradores   [  26% ] 5 VUs      0m30.9s/2m0s
+clientes          [  22% ] 10/50 VUs  0m30.9s/2m20.0s
+repartidores      [  12% ] 03/30 VUs  0m15.9s/2m15.0s
+
+running (0m32.0s), 19/85 VUs, 472 complete and 0 interrupted iterations
+administradores   [  27% ] 5 VUs      0m31.9s/2m0s
+clientes          [  23% ] 11/50 VUs  0m31.9s/2m20.0s
+repartidores      [  13% ] 03/30 VUs  0m16.9s/2m15.0s
+
+running (0m33.0s), 19/85 VUs, 495 complete and 0 interrupted iterations
+administradores   [  27% ] 5 VUs      0m32.9s/2m0s
+clientes          [  24% ] 11/50 VUs  0m32.9s/2m20.0s
+repartidores      [  13% ] 03/30 VUs  0m17.9s/2m15.0s
+
+running (0m34.0s), 20/85 VUs, 519 complete and 0 interrupted iterations
+administradores   [  28% ] 5 VUs      0m33.9s/2m0s
+clientes          [  24% ] 12/50 VUs  0m33.9s/2m20.0s
+repartidores      [  14% ] 03/30 VUs  0m18.9s/2m15.0s
+
+running (0m35.0s), 21/85 VUs, 548 complete and 0 interrupted iterations
+administradores   [  29% ] 5 VUs      0m34.9s/2m0s
+clientes          [  25% ] 13/50 VUs  0m34.9s/2m20.0s
+repartidores      [  15% ] 03/30 VUs  0m19.9s/2m15.0s
+
+running (0m36.0s), 21/85 VUs, 569 complete and 0 interrupted iterations
+administradores   [  30% ] 5 VUs      0m35.9s/2m0s
+clientes          [  26% ] 13/50 VUs  0m35.9s/2m20.0s
+repartidores      [  16% ] 03/30 VUs  0m20.9s/2m15.0s
+
+running (0m37.0s), 22/85 VUs, 599 complete and 0 interrupted iterations
+administradores   [  31% ] 5 VUs      0m36.9s/2m0s
+clientes          [  26% ] 14/50 VUs  0m36.9s/2m20.0s
+repartidores      [  16% ] 03/30 VUs  0m21.9s/2m15.0s
+
+running (0m38.0s), 24/85 VUs, 625 complete and 0 interrupted iterations
+administradores   [  32% ] 5 VUs      0m37.9s/2m0s
+clientes          [  27% ] 15/50 VUs  0m37.9s/2m20.0s
+repartidores      [  17% ] 04/30 VUs  0m22.9s/2m15.0s
+
+running (0m39.0s), 24/85 VUs, 657 complete and 0 interrupted iterations
+administradores   [  32% ] 5 VUs      0m38.9s/2m0s
+clientes          [  28% ] 15/50 VUs  0m38.9s/2m20.0s
+repartidores      [  18% ] 04/30 VUs  0m23.9s/2m15.0s
+
+running (0m40.0s), 25/85 VUs, 687 complete and 0 interrupted iterations
+administradores   [  33% ] 5 VUs      0m39.9s/2m0s
+clientes          [  29% ] 16/50 VUs  0m39.9s/2m20.0s
+repartidores      [  18% ] 04/30 VUs  0m24.9s/2m15.0s
+
+running (0m41.0s), 26/85 VUs, 716 complete and 0 interrupted iterations
+administradores   [  34% ] 5 VUs      0m40.9s/2m0s
+clientes          [  29% ] 17/50 VUs  0m40.9s/2m20.0s
+repartidores      [  19% ] 04/30 VUs  0m25.9s/2m15.0s
+
+running (0m42.0s), 26/85 VUs, 757 complete and 0 interrupted iterations
+administradores   [  35% ] 5 VUs      0m41.9s/2m0s
+clientes          [  30% ] 17/50 VUs  0m41.9s/2m20.0s
+repartidores      [  20% ] 04/30 VUs  0m26.9s/2m15.0s
+
+running (0m43.0s), 27/85 VUs, 785 complete and 0 interrupted iterations
+administradores   [  36% ] 5 VUs      0m42.9s/2m0s
+clientes          [  31% ] 18/50 VUs  0m42.9s/2m20.0s
+repartidores      [  21% ] 04/30 VUs  0m27.9s/2m15.0s
+
+running (0m44.0s), 28/85 VUs, 824 complete and 0 interrupted iterations
+administradores   [  37% ] 5 VUs      0m43.9s/2m0s
+clientes          [  31% ] 19/50 VUs  0m43.9s/2m20.0s
+repartidores      [  21% ] 04/30 VUs  0m28.9s/2m15.0s
+
+running (0m45.0s), 28/85 VUs, 857 complete and 0 interrupted iterations
+administradores   [  37% ] 5 VUs      0m44.9s/2m0s
+clientes          [  32% ] 19/50 VUs  0m44.9s/2m20.0s
+repartidores      [  22% ] 04/30 VUs  0m29.9s/2m15.0s
+
+running (0m46.0s), 30/85 VUs, 895 complete and 0 interrupted iterations
+administradores   [  38% ] 5 VUs      0m45.9s/2m0s
+clientes          [  33% ] 20/50 VUs  0m45.9s/2m20.0s
+repartidores      [  23% ] 05/30 VUs  0m30.9s/2m15.0s
+
+running (0m47.0s), 31/85 VUs, 939 complete and 0 interrupted iterations
+administradores   [  39% ] 5 VUs      0m46.9s/2m0s
+clientes          [  34% ] 21/50 VUs  0m46.9s/2m20.0s
+repartidores      [  24% ] 05/30 VUs  0m31.9s/2m15.0s
+
+running (0m48.0s), 32/85 VUs, 973 complete and 0 interrupted iterations
+administradores   [  40% ] 5 VUs      0m47.9s/2m0s
+clientes          [  34% ] 21/50 VUs  0m47.9s/2m20.0s
+repartidores      [  24% ] 06/30 VUs  0m32.9s/2m15.0s
+
+running (0m49.0s), 33/85 VUs, 1014 complete and 0 interrupted iterations
+administradores   [  41% ] 5 VUs      0m48.9s/2m0s
+clientes          [  35% ] 22/50 VUs  0m48.9s/2m20.0s
+repartidores      [  25% ] 06/30 VUs  0m33.9s/2m15.0s
+
+running (0m50.0s), 35/85 VUs, 1056 complete and 0 interrupted iterations
+administradores   [  42% ] 5 VUs      0m49.9s/2m0s
+clientes          [  36% ] 23/50 VUs  0m49.9s/2m20.0s
+repartidores      [  26% ] 07/30 VUs  0m34.9s/2m15.0s
+
+running (0m51.0s), 35/85 VUs, 1100 complete and 0 interrupted iterations
+administradores   [  42% ] 5 VUs      0m50.9s/2m0s
+clientes          [  36% ] 23/50 VUs  0m50.9s/2m20.0s
+repartidores      [  27% ] 07/30 VUs  0m35.9s/2m15.0s
+
+running (0m52.0s), 36/85 VUs, 1140 complete and 0 interrupted iterations
+administradores   [  43% ] 5 VUs      0m51.9s/2m0s
+clientes          [  37% ] 24/50 VUs  0m51.9s/2m20.0s
+repartidores      [  27% ] 07/30 VUs  0m36.9s/2m15.0s
+
+running (0m53.0s), 38/85 VUs, 1183 complete and 0 interrupted iterations
+administradores   [  44% ] 5 VUs      0m52.9s/2m0s
+clientes          [  38% ] 25/50 VUs  0m52.9s/2m20.0s
+repartidores      [  28% ] 08/30 VUs  0m37.9s/2m15.0s
+
+running (0m54.0s), 38/85 VUs, 1232 complete and 0 interrupted iterations
+administradores   [  45% ] 5 VUs      0m53.9s/2m0s
+clientes          [  39% ] 25/50 VUs  0m53.9s/2m20.0s
+repartidores      [  29% ] 08/30 VUs  0m38.9s/2m15.0s
+
+running (0m55.0s), 40/85 VUs, 1277 complete and 0 interrupted iterations
+administradores   [  46% ] 5 VUs      0m54.9s/2m0s
+clientes          [  39% ] 26/50 VUs  0m54.9s/2m20.0s
+repartidores      [  30% ] 09/30 VUs  0m39.9s/2m15.0s
+
+running (0m56.0s), 41/85 VUs, 1329 complete and 0 interrupted iterations
+administradores   [  47% ] 5 VUs      0m55.9s/2m0s
+clientes          [  40% ] 27/50 VUs  0m55.9s/2m20.0s
+repartidores      [  30% ] 09/30 VUs  0m40.9s/2m15.0s
+
+running (0m57.0s), 41/85 VUs, 1382 complete and 0 interrupted iterations
+administradores   [  47% ] 5 VUs      0m56.9s/2m0s
+clientes          [  41% ] 27/50 VUs  0m56.9s/2m20.0s
+repartidores      [  31% ] 09/30 VUs  0m41.9s/2m15.0s
+
+running (0m58.0s), 43/85 VUs, 1427 complete and 0 interrupted iterations
+administradores   [  48% ] 5 VUs      0m57.9s/2m0s
+clientes          [  41% ] 28/50 VUs  0m57.9s/2m20.0s
+repartidores      [  32% ] 10/30 VUs  0m42.9s/2m15.0s
+
+running (0m59.0s), 44/85 VUs, 1487 complete and 0 interrupted iterations
+administradores   [  49% ] 5 VUs      0m58.9s/2m0s
+clientes          [  42% ] 29/50 VUs  0m58.9s/2m20.0s
+repartidores      [  33% ] 10/30 VUs  0m43.9s/2m15.0s
+
+running (1m00.0s), 45/85 VUs, 1538 complete and 0 interrupted iterations
+administradores   [  50% ] 5 VUs      0m59.9s/2m0s
+clientes          [  43% ] 29/50 VUs  0m59.9s/2m20.0s
+repartidores      [  33% ] 11/30 VUs  0m44.9s/2m15.0s
+
+running (1m01.0s), 46/85 VUs, 1596 complete and 0 interrupted iterations
+administradores   [  51% ] 5 VUs      1m00.9s/2m0s
+clientes          [  44% ] 30/50 VUs  1m00.9s/2m20.0s
+repartidores      [  34% ] 11/30 VUs  0m45.9s/2m15.0s
+
+running (1m02.0s), 48/85 VUs, 1651 complete and 0 interrupted iterations
+administradores   [  52% ] 5 VUs      1m01.9s/2m0s
+clientes          [  44% ] 31/50 VUs  1m01.9s/2m20.0s
+repartidores      [  35% ] 12/30 VUs  0m46.9s/2m15.0s
+
+running (1m03.0s), 48/85 VUs, 1712 complete and 0 interrupted iterations
+administradores   [  52% ] 5 VUs      1m02.9s/2m0s
+clientes          [  45% ] 31/50 VUs  1m02.9s/2m20.0s
+repartidores      [  36% ] 12/30 VUs  0m47.9s/2m15.0s
+
+running (1m04.0s), 49/85 VUs, 1775 complete and 0 interrupted iterations
+administradores   [  53% ] 5 VUs      1m03.9s/2m0s
+clientes          [  46% ] 32/50 VUs  1m03.9s/2m20.0s
+repartidores      [  36% ] 12/30 VUs  0m48.9s/2m15.0s
+
+running (1m05.0s), 51/85 VUs, 1833 complete and 0 interrupted iterations
+administradores   [  54% ] 5 VUs      1m04.9s/2m0s
+clientes          [  46% ] 33/50 VUs  1m04.9s/2m20.0s
+repartidores      [  37% ] 13/30 VUs  0m49.9s/2m15.0s
+
+running (1m06.0s), 51/85 VUs, 1900 complete and 0 interrupted iterations
+administradores   [  55% ] 5 VUs      1m05.9s/2m0s
+clientes          [  47% ] 33/50 VUs  1m05.9s/2m20.0s
+repartidores      [  38% ] 13/30 VUs  0m50.9s/2m15.0s
+
+running (1m07.0s), 53/85 VUs, 1955 complete and 0 interrupted iterations
+administradores   [  56% ] 5 VUs      1m06.9s/2m0s
+clientes          [  48% ] 34/50 VUs  1m06.9s/2m20.0s
+repartidores      [  38% ] 14/30 VUs  0m51.9s/2m15.0s
+
+running (1m08.0s), 54/85 VUs, 2025 complete and 0 interrupted iterations
+administradores   [  57% ] 5 VUs      1m07.9s/2m0s
+clientes          [  49% ] 35/50 VUs  1m07.9s/2m20.0s
+repartidores      [  39% ] 14/30 VUs  0m52.9s/2m15.0s
+
+running (1m09.0s), 54/85 VUs, 2091 complete and 0 interrupted iterations
+administradores   [  57% ] 5 VUs      1m08.9s/2m0s
+clientes          [  49% ] 35/50 VUs  1m08.9s/2m20.0s
+repartidores      [  40% ] 14/30 VUs  0m53.9s/2m15.0s
+
+running (1m10.0s), 56/85 VUs, 2154 complete and 0 interrupted iterations
+administradores   [  58% ] 5 VUs      1m09.9s/2m0s
+clientes          [  50% ] 36/50 VUs  1m09.9s/2m20.0s
+repartidores      [  41% ] 15/30 VUs  0m54.9s/2m15.0s
+
+running (1m11.0s), 57/85 VUs, 2220 complete and 0 interrupted iterations
+administradores   [  59% ] 5 VUs      1m10.9s/2m0s
+clientes          [  51% ] 37/50 VUs  1m10.9s/2m20.0s
+repartidores      [  41% ] 15/30 VUs  0m55.9s/2m15.0s
+
+running (1m12.0s), 58/85 VUs, 2284 complete and 0 interrupted iterations
+administradores   [  60% ] 5 VUs      1m11.9s/2m0s
+clientes          [  51% ] 37/50 VUs  1m11.9s/2m20.0s
+repartidores      [  42% ] 16/30 VUs  0m56.9s/2m15.0s
+
+running (1m13.0s), 59/85 VUs, 2358 complete and 0 interrupted iterations
+administradores   [  61% ] 5 VUs      1m12.9s/2m0s
+clientes          [  52% ] 38/50 VUs  1m12.9s/2m20.0s
+repartidores      [  43% ] 16/30 VUs  0m57.9s/2m15.0s
+
+running (1m14.0s), 61/85 VUs, 2432 complete and 0 interrupted iterations
+administradores   [  62% ] 5 VUs      1m13.9s/2m0s
+clientes          [  53% ] 39/50 VUs  1m13.9s/2m20.0s
+repartidores      [  44% ] 17/30 VUs  0m58.9s/2m15.0s
+
+running (1m15.0s), 61/85 VUs, 2507 complete and 0 interrupted iterations
+administradores   [  62% ] 5 VUs      1m14.9s/2m0s
+clientes          [  54% ] 39/50 VUs  1m14.9s/2m20.0s
+repartidores      [  44% ] 17/30 VUs  0m59.9s/2m15.0s
+
+running (1m16.0s), 62/85 VUs, 2588 complete and 0 interrupted iterations
+administradores   [  63% ] 5 VUs      1m15.9s/2m0s
+clientes          [  54% ] 40/50 VUs  1m15.9s/2m20.0s
+repartidores      [  45% ] 17/30 VUs  1m00.9s/2m15.0s
+
+running (1m17.0s), 64/85 VUs, 2664 complete and 0 interrupted iterations
+administradores   [  64% ] 5 VUs      1m16.9s/2m0s
+clientes          [  55% ] 41/50 VUs  1m16.9s/2m20.0s
+repartidores      [  46% ] 18/30 VUs  1m01.9s/2m15.0s
+
+running (1m18.0s), 64/85 VUs, 2743 complete and 0 interrupted iterations
+administradores   [  65% ] 5 VUs      1m17.9s/2m0s
+clientes          [  56% ] 41/50 VUs  1m17.9s/2m20.0s
+repartidores      [  47% ] 18/30 VUs  1m02.9s/2m15.0s
+
+running (1m19.0s), 66/85 VUs, 2820 complete and 0 interrupted iterations
+administradores   [  66% ] 5 VUs      1m18.9s/2m0s
+clientes          [  56% ] 42/50 VUs  1m18.9s/2m20.0s
+repartidores      [  47% ] 19/30 VUs  1m03.9s/2m15.0s
+
+running (1m20.0s), 67/85 VUs, 2896 complete and 0 interrupted iterations
+administradores   [  67% ] 5 VUs      1m19.9s/2m0s
+clientes          [  57% ] 43/50 VUs  1m19.9s/2m20.0s
+repartidores      [  48% ] 19/30 VUs  1m04.9s/2m15.0s
+
+running (1m21.0s), 67/85 VUs, 2978 complete and 0 interrupted iterations
+administradores   [  67% ] 5 VUs      1m20.9s/2m0s
+clientes          [  58% ] 43/50 VUs  1m20.9s/2m20.0s
+repartidores      [  49% ] 19/30 VUs  1m05.9s/2m15.0s
+
+running (1m22.0s), 69/85 VUs, 3060 complete and 0 interrupted iterations
+administradores   [  68% ] 5 VUs      1m21.9s/2m0s
+clientes          [  59% ] 44/50 VUs  1m21.9s/2m20.0s
+repartidores      [  50% ] 20/30 VUs  1m06.9s/2m15.0s
+
+running (1m23.0s), 70/85 VUs, 3136 complete and 0 interrupted iterations
+administradores   [  69% ] 5 VUs      1m22.9s/2m0s
+clientes          [  59% ] 45/50 VUs  1m22.9s/2m20.0s
+repartidores      [  50% ] 20/30 VUs  1m07.9s/2m15.0s
+
+running (1m24.0s), 71/85 VUs, 3219 complete and 0 interrupted iterations
+administradores   [  70% ] 5 VUs      1m23.9s/2m0s
+clientes          [  60% ] 45/50 VUs  1m23.9s/2m20.0s
+repartidores      [  51% ] 21/30 VUs  1m08.9s/2m15.0s
+
+running (1m25.0s), 72/85 VUs, 3311 complete and 0 interrupted iterations
+administradores   [  71% ] 5 VUs      1m24.9s/2m0s
+clientes          [  61% ] 46/50 VUs  1m24.9s/2m20.0s
+repartidores      [  52% ] 21/30 VUs  1m09.9s/2m15.0s
+
+running (1m26.0s), 74/85 VUs, 3397 complete and 0 interrupted iterations
+administradores   [  72% ] 5 VUs      1m25.9s/2m0s
+clientes          [  61% ] 47/50 VUs  1m25.9s/2m20.0s
+repartidores      [  53% ] 22/30 VUs  1m10.9s/2m15.0s
+
+running (1m27.0s), 74/85 VUs, 3482 complete and 0 interrupted iterations
+administradores   [  72% ] 5 VUs      1m26.9s/2m0s
+clientes          [  62% ] 47/50 VUs  1m26.9s/2m20.0s
+repartidores      [  53% ] 22/30 VUs  1m11.9s/2m15.0s
+
+running (1m28.0s), 75/85 VUs, 3575 complete and 0 interrupted iterations
+administradores   [  73% ] 5 VUs      1m27.9s/2m0s
+clientes          [  63% ] 48/50 VUs  1m27.9s/2m20.0s
+repartidores      [  54% ] 22/30 VUs  1m12.9s/2m15.0s
+
+running (1m29.0s), 77/85 VUs, 3657 complete and 0 interrupted iterations
+administradores   [  74% ] 5 VUs      1m28.9s/2m0s
+clientes          [  64% ] 49/50 VUs  1m28.9s/2m20.0s
+repartidores      [  55% ] 23/30 VUs  1m13.9s/2m15.0s
+
+running (1m30.0s), 77/85 VUs, 3744 complete and 0 interrupted iterations
+administradores   [  75% ] 5 VUs      1m29.9s/2m0s
+clientes          [  64% ] 49/50 VUs  1m29.9s/2m20.0s
+repartidores      [  56% ] 23/30 VUs  1m14.9s/2m15.0s
+
+running (1m31.0s), 79/85 VUs, 3829 complete and 0 interrupted iterations
+administradores   [  76% ] 5 VUs      1m30.9s/2m0s
+clientes          [  65% ] 50/50 VUs  1m30.9s/2m20.0s
+repartidores      [  56% ] 24/30 VUs  1m15.9s/2m15.0s
+
+running (1m32.0s), 79/85 VUs, 3930 complete and 0 interrupted iterations
+administradores   [  77% ] 5 VUs      1m31.9s/2m0s
+clientes          [  66% ] 50/50 VUs  1m31.9s/2m20.0s
+repartidores      [  57% ] 24/30 VUs  1m16.9s/2m15.0s
+
+running (1m33.0s), 78/85 VUs, 4010 complete and 0 interrupted iterations
+administradores   [  77% ] 5 VUs      1m32.9s/2m0s
+clientes          [  66% ] 49/50 VUs  1m32.9s/2m20.0s
+repartidores      [  58% ] 24/30 VUs  1m17.9s/2m15.0s
+
+running (1m34.0s), 78/85 VUs, 4101 complete and 0 interrupted iterations
+administradores   [  78% ] 5 VUs      1m33.9s/2m0s
+clientes          [  67% ] 48/50 VUs  1m33.9s/2m20.0s
+repartidores      [  58% ] 25/30 VUs  1m18.9s/2m15.0s
+
+running (1m35.0s), 77/85 VUs, 4190 complete and 0 interrupted iterations
+administradores   [  79% ] 5 VUs      1m34.9s/2m0s
+clientes          [  68% ] 47/50 VUs  1m34.9s/2m20.0s
+repartidores      [  59% ] 25/30 VUs  1m19.9s/2m15.0s
+
+running (1m36.0s), 77/85 VUs, 4266 complete and 0 interrupted iterations
+administradores   [  80% ] 5 VUs      1m35.9s/2m0s
+clientes          [  69% ] 46/50 VUs  1m35.9s/2m20.0s
+repartidores      [  60% ] 26/30 VUs  1m20.9s/2m15.0s
+
+running (1m37.0s), 76/85 VUs, 4350 complete and 0 interrupted iterations
+administradores   [  81% ] 5 VUs      1m36.9s/2m0s
+clientes          [  69% ] 45/50 VUs  1m36.9s/2m20.0s
+repartidores      [  61% ] 26/30 VUs  1m21.9s/2m15.0s
+
+running (1m38.0s), 76/85 VUs, 4434 complete and 0 interrupted iterations
+administradores   [  82% ] 5 VUs      1m37.9s/2m0s
+clientes          [  70% ] 44/50 VUs  1m37.9s/2m20.0s
+repartidores      [  61% ] 27/30 VUs  1m22.9s/2m15.0s
+
+running (1m39.0s), 76/85 VUs, 4500 complete and 0 interrupted iterations
+administradores   [  82% ] 5 VUs      1m38.9s/2m0s
+clientes          [  71% ] 44/50 VUs  1m38.9s/2m20.0s
+repartidores      [  62% ] 27/30 VUs  1m23.9s/2m15.0s
+
+running (1m40.0s), 75/85 VUs, 4577 complete and 0 interrupted iterations
+administradores   [  83% ] 5 VUs      1m39.9s/2m0s
+clientes          [  71% ] 43/50 VUs  1m39.9s/2m20.0s
+repartidores      [  63% ] 27/30 VUs  1m24.9s/2m15.0s
+
+running (1m41.0s), 75/85 VUs, 4660 complete and 0 interrupted iterations
+administradores   [  84% ] 5 VUs      1m40.9s/2m0s
+clientes          [  72% ] 42/50 VUs  1m40.9s/2m20.0s
+repartidores      [  64% ] 28/30 VUs  1m25.9s/2m15.0s
+
+running (1m42.0s), 74/85 VUs, 4741 complete and 0 interrupted iterations
+administradores   [  85% ] 5 VUs      1m41.9s/2m0s
+clientes          [  73% ] 41/50 VUs  1m41.9s/2m20.0s
+repartidores      [  64% ] 28/30 VUs  1m26.9s/2m15.0s
+
+running (1m43.0s), 74/85 VUs, 4817 complete and 0 interrupted iterations
+administradores   [  86% ] 5 VUs      1m42.9s/2m0s
+clientes          [  74% ] 40/50 VUs  1m42.9s/2m20.0s
+repartidores      [  65% ] 29/30 VUs  1m27.9s/2m15.0s
+
+running (1m44.0s), 73/85 VUs, 4880 complete and 0 interrupted iterations
+administradores   [  87% ] 5 VUs      1m43.9s/2m0s
+clientes          [  74% ] 39/50 VUs  1m43.9s/2m20.0s
+repartidores      [  66% ] 29/30 VUs  1m28.9s/2m15.0s
+
+running (1m45.0s), 72/85 VUs, 4951 complete and 0 interrupted iterations
+administradores   [  87% ] 5 VUs      1m44.9s/2m0s
+clientes          [  75% ] 38/50 VUs  1m44.9s/2m20.0s
+repartidores      [  67% ] 29/30 VUs  1m29.9s/2m15.0s
+
+running (1m46.0s), 72/85 VUs, 5021 complete and 0 interrupted iterations
+administradores   [  88% ] 5 VUs      1m45.9s/2m0s
+clientes          [  76% ] 37/50 VUs  1m45.9s/2m20.0s
+repartidores      [  67% ] 30/30 VUs  1m30.9s/2m15.0s
+
+running (1m47.0s), 71/85 VUs, 5089 complete and 0 interrupted iterations
+administradores   [  89% ] 5 VUs      1m46.9s/2m0s
+clientes          [  76% ] 37/50 VUs  1m46.9s/2m20.0s
+repartidores      [  68% ] 29/30 VUs  1m31.9s/2m15.0s
+
+running (1m48.0s), 70/85 VUs, 5145 complete and 0 interrupted iterations
+administradores   [  90% ] 5 VUs      1m47.9s/2m0s
+clientes          [  77% ] 36/50 VUs  1m47.9s/2m20.0s
+repartidores      [  69% ] 29/30 VUs  1m32.9s/2m15.0s
+
+running (1m49.0s), 69/85 VUs, 5210 complete and 0 interrupted iterations
+administradores   [  91% ] 5 VUs      1m48.9s/2m0s
+clientes          [  78% ] 36/50 VUs  1m48.9s/2m20.0s
+repartidores      [  70% ] 28/30 VUs  1m33.9s/2m15.0s
+
+running (1m50.0s), 68/85 VUs, 5274 complete and 0 interrupted iterations
+administradores   [  92% ] 5 VUs      1m49.9s/2m0s
+clientes          [  79% ] 35/50 VUs  1m49.9s/2m20.0s
+repartidores      [  70% ] 28/30 VUs  1m34.9s/2m15.0s
+
+running (1m51.0s), 65/85 VUs, 5330 complete and 0 interrupted iterations
+administradores   [  92% ] 5 VUs      1m50.9s/2m0s
+clientes          [  79% ] 33/50 VUs  1m50.9s/2m20.0s
+repartidores      [  71% ] 27/30 VUs  1m35.9s/2m15.0s
+
+running (1m52.0s), 64/85 VUs, 5401 complete and 0 interrupted iterations
+administradores   [  93% ] 5 VUs      1m51.9s/2m0s
+clientes          [  80% ] 33/50 VUs  1m51.9s/2m20.0s
+repartidores      [  72% ] 26/30 VUs  1m36.9s/2m15.0s
+
+running (1m53.0s), 62/85 VUs, 5456 complete and 0 interrupted iterations
+administradores   [  94% ] 5 VUs      1m52.9s/2m0s
+clientes          [  81% ] 31/50 VUs  1m52.9s/2m20.0s
+repartidores      [  73% ] 26/30 VUs  1m37.9s/2m15.0s
+
+running (1m54.0s), 61/85 VUs, 5518 complete and 0 interrupted iterations
+administradores   [  95% ] 5 VUs      1m53.9s/2m0s
+clientes          [  81% ] 31/50 VUs  1m53.9s/2m20.0s
+repartidores      [  73% ] 25/30 VUs  1m38.9s/2m15.0s
+
+running (1m55.0s), 59/85 VUs, 5577 complete and 0 interrupted iterations
+administradores   [  96% ] 5 VUs      1m54.9s/2m0s
+clientes          [  82% ] 30/50 VUs  1m54.9s/2m20.0s
+repartidores      [  74% ] 24/30 VUs  1m39.9s/2m15.0s
+
+running (1m56.0s), 57/85 VUs, 5632 complete and 0 interrupted iterations
+administradores   [  97% ] 5 VUs      1m55.9s/2m0s
+clientes          [  83% ] 29/50 VUs  1m55.9s/2m20.0s
+repartidores      [  75% ] 23/30 VUs  1m40.9s/2m15.0s
+
+running (1m57.0s), 57/85 VUs, 5683 complete and 0 interrupted iterations
+administradores   [  97% ] 5 VUs      1m56.9s/2m0s
+clientes          [  84% ] 29/50 VUs  1m56.9s/2m20.0s
+repartidores      [  76% ] 23/30 VUs  1m41.9s/2m15.0s
+
+running (1m58.0s), 55/85 VUs, 5736 complete and 0 interrupted iterations
+administradores   [  98% ] 5 VUs      1m57.9s/2m0s
+clientes          [  84% ] 28/50 VUs  1m57.9s/2m20.0s
+repartidores      [  76% ] 22/30 VUs  1m42.9s/2m15.0s
+
+running (1m59.0s), 53/85 VUs, 5803 complete and 0 interrupted iterations
+administradores   [  99% ] 5 VUs      1m58.9s/2m0s
+clientes          [  85% ] 26/50 VUs  1m58.9s/2m20.0s
+repartidores      [  77% ] 22/30 VUs  1m43.9s/2m15.0s
+
+running (2m00.0s), 52/85 VUs, 5860 complete and 0 interrupted iterations
+administradores   [ 100% ] 5 VUs      1m59.9s/2m0s
+clientes          [  86% ] 26/50 VUs  1m59.9s/2m20.0s
+repartidores      [  78% ] 21/30 VUs  1m44.9s/2m15.0s
+
+running (2m01.0s), 45/85 VUs, 5912 complete and 0 interrupted iterations
+administradores ✓ [ 100% ] 5 VUs      2m0s
+clientes          [  86% ] 25/50 VUs  2m00.9s/2m20.0s
+repartidores      [  78% ] 20/30 VUs  1m45.9s/2m15.0s
+
+running (2m02.0s), 43/85 VUs, 5968 complete and 0 interrupted iterations
+administradores ✓ [ 100% ] 5 VUs      2m0s
+clientes          [  87% ] 24/50 VUs  2m01.9s/2m20.0s
+repartidores      [  79% ] 19/30 VUs  1m46.9s/2m15.0s
+
+running (2m03.0s), 41/85 VUs, 6012 complete and 0 interrupted iterations
+administradores ✓ [ 100% ] 5 VUs      2m0s
+clientes          [  88% ] 22/50 VUs  2m02.9s/2m20.0s
+repartidores      [  80% ] 19/30 VUs  1m47.9s/2m15.0s
+
+running (2m04.0s), 39/85 VUs, 6052 complete and 0 interrupted iterations
+administradores ✓ [ 100% ] 5 VUs      2m0s
+clientes          [  89% ] 21/50 VUs  2m03.9s/2m20.0s
+repartidores      [  81% ] 18/30 VUs  1m48.9s/2m15.0s
+
+running (2m05.0s), 38/85 VUs, 6092 complete and 0 interrupted iterations
+administradores ✓ [ 100% ] 5 VUs      2m0s
+clientes          [  89% ] 20/50 VUs  2m04.9s/2m20.0s
+repartidores      [  81% ] 18/30 VUs  1m49.9s/2m15.0s
+
+running (2m06.0s), 37/85 VUs, 6124 complete and 0 interrupted iterations
+administradores ✓ [ 100% ] 5 VUs      2m0s
+clientes          [  90% ] 20/50 VUs  2m05.9s/2m20.0s
+repartidores      [  82% ] 17/30 VUs  1m50.9s/2m15.0s
+
+running (2m07.0s), 33/85 VUs, 6164 complete and 0 interrupted iterations
+administradores ✓ [ 100% ] 5 VUs      2m0s
+clientes          [  91% ] 17/50 VUs  2m06.9s/2m20.0s
+repartidores      [  83% ] 16/30 VUs  1m51.9s/2m15.0s
+
+running (2m08.0s), 32/85 VUs, 6200 complete and 0 interrupted iterations
+administradores ✓ [ 100% ] 5 VUs      2m0s
+clientes          [  91% ] 16/50 VUs  2m07.9s/2m20.0s
+repartidores      [  84% ] 16/30 VUs  1m52.9s/2m15.0s
+
+running (2m09.0s), 31/85 VUs, 6238 complete and 0 interrupted iterations
+administradores ✓ [ 100% ] 5 VUs      2m0s
+clientes          [  92% ] 16/50 VUs  2m08.9s/2m20.0s
+repartidores      [  84% ] 15/30 VUs  1m53.9s/2m15.0s
+
+running (2m10.0s), 27/85 VUs, 6275 complete and 0 interrupted iterations
+administradores ✓ [ 100% ] 5 VUs      2m0s
+clientes          [  93% ] 13/50 VUs  2m09.9s/2m20.0s
+repartidores      [  85% ] 14/30 VUs  1m54.9s/2m15.0s
+
+running (2m11.0s), 27/85 VUs, 6301 complete and 0 interrupted iterations
+administradores ✓ [ 100% ] 5 VUs      2m0s
+clientes          [  94% ] 13/50 VUs  2m10.9s/2m20.0s
+repartidores      [  86% ] 14/30 VUs  1m55.9s/2m15.0s
+
+running (2m12.0s), 24/85 VUs, 6331 complete and 0 interrupted iterations
+administradores ✓ [ 100% ] 5 VUs      2m0s
+clientes          [  94% ] 11/50 VUs  2m11.9s/2m20.0s
+repartidores      [  87% ] 13/30 VUs  1m56.9s/2m15.0s
+
+running (2m13.0s), 21/85 VUs, 6355 complete and 0 interrupted iterations
+administradores ✓ [ 100% ] 5 VUs      2m0s
+clientes          [  95% ] 09/50 VUs  2m12.9s/2m20.0s
+repartidores      [  87% ] 12/30 VUs  1m57.9s/2m15.0s
+
+running (2m14.0s), 21/85 VUs, 6378 complete and 0 interrupted iterations
+administradores ✓ [ 100% ] 5 VUs      2m0s
+clientes          [  96% ] 09/50 VUs  2m13.9s/2m20.0s
+repartidores      [  88% ] 12/30 VUs  1m58.9s/2m15.0s
+
+running (2m15.0s), 18/85 VUs, 6400 complete and 0 interrupted iterations
+administradores ✓ [ 100% ] 5 VUs      2m0s
+clientes          [  96% ] 07/50 VUs  2m14.9s/2m20.0s
+repartidores      [  89% ] 11/30 VUs  1m59.9s/2m15.0s
+
+running (2m16.0s), 16/85 VUs, 6422 complete and 0 interrupted iterations
+administradores ✓ [ 100% ] 5 VUs      2m0s
+clientes          [  97% ] 06/50 VUs  2m15.9s/2m20.0s
+repartidores      [  90% ] 10/30 VUs  2m00.9s/2m15.0s
+
+running (2m17.0s), 14/85 VUs, 6438 complete and 0 interrupted iterations
+administradores ✓ [ 100% ] 5 VUs      2m0s
+clientes          [  98% ] 04/50 VUs  2m16.9s/2m20.0s
+repartidores      [  90% ] 10/30 VUs  2m01.9s/2m15.0s
+
+running (2m18.0s), 13/85 VUs, 6453 complete and 0 interrupted iterations
+administradores ✓ [ 100% ] 5 VUs      2m0s
+clientes          [  99% ] 04/50 VUs  2m17.9s/2m20.0s
+repartidores      [  91% ] 09/30 VUs  2m02.9s/2m15.0s
+
+running (2m19.0s), 10/85 VUs, 6468 complete and 0 interrupted iterations
+administradores ✓ [ 100% ] 5 VUs      2m0s
+clientes          [  99% ] 02/50 VUs  2m18.9s/2m20.0s
+repartidores      [  92% ] 08/30 VUs  2m03.9s/2m15.0s
+
+running (2m20.0s), 10/85 VUs, 6477 complete and 0 interrupted iterations
+administradores ✓ [ 100% ] 5 VUs      2m0s
+clientes          [ 100% ] 02/50 VUs  2m19.9s/2m20.0s
+repartidores      [  93% ] 08/30 VUs  2m04.9s/2m15.0s
+
+running (2m21.0s), 07/85 VUs, 6488 complete and 0 interrupted iterations
+administradores ✓ [ 100% ] 5 VUs      2m0s
+clientes        ✓ [ 100% ] 00/50 VUs  2m20s
+repartidores      [  93% ] 07/30 VUs  2m05.9s/2m15.0s
+
+running (2m22.0s), 06/85 VUs, 6497 complete and 0 interrupted iterations
+administradores ✓ [ 100% ] 5 VUs      2m0s
+clientes        ✓ [ 100% ] 00/50 VUs  2m20s
+repartidores      [  94% ] 06/30 VUs  2m06.9s/2m15.0s
+
+running (2m23.0s), 05/85 VUs, 6504 complete and 0 interrupted iterations
+administradores ✓ [ 100% ] 5 VUs      2m0s
+clientes        ✓ [ 100% ] 00/50 VUs  2m20s
+repartidores      [  95% ] 05/30 VUs  2m07.9s/2m15.0s
+
+running (2m24.0s), 05/85 VUs, 6509 complete and 0 interrupted iterations
+administradores ✓ [ 100% ] 5 VUs      2m0s
+clientes        ✓ [ 100% ] 00/50 VUs  2m20s
+repartidores      [  96% ] 05/30 VUs  2m08.9s/2m15.0s
+
+running (2m25.0s), 04/85 VUs, 6514 complete and 0 interrupted iterations
+administradores ✓ [ 100% ] 5 VUs      2m0s
+clientes        ✓ [ 100% ] 00/50 VUs  2m20s
+repartidores      [  96% ] 04/30 VUs  2m09.9s/2m15.0s
+
+running (2m26.0s), 04/85 VUs, 6520 complete and 0 interrupted iterations
+administradores ✓ [ 100% ] 5 VUs      2m0s
+clientes        ✓ [ 100% ] 00/50 VUs  2m20s
+repartidores      [  97% ] 04/30 VUs  2m10.9s/2m15.0s
+
+running (2m27.0s), 03/85 VUs, 6523 complete and 0 interrupted iterations
+administradores ✓ [ 100% ] 5 VUs      2m0s
+clientes        ✓ [ 100% ] 00/50 VUs  2m20s
+repartidores      [  98% ] 03/30 VUs  2m11.9s/2m15.0s
+
+running (2m28.0s), 02/85 VUs, 6527 complete and 0 interrupted iterations
+administradores ✓ [ 100% ] 5 VUs      2m0s
+clientes        ✓ [ 100% ] 00/50 VUs  2m20s
+repartidores      [  98% ] 02/30 VUs  2m12.9s/2m15.0s
+
+running (2m29.0s), 01/85 VUs, 6529 complete and 0 interrupted iterations
+administradores ✓ [ 100% ] 5 VUs      2m0s
+clientes        ✓ [ 100% ] 00/50 VUs  2m20s
+repartidores      [  99% ] 01/30 VUs  2m13.9s/2m15.0s
+
+running (2m30.0s), 01/85 VUs, 6530 complete and 0 interrupted iterations
+administradores ✓ [ 100% ] 5 VUs      2m0s
+clientes        ✓ [ 100% ] 00/50 VUs  2m20s
+repartidores      [ 100% ] 01/30 VUs  2m14.9s/2m15.0s
+
+
+  # THRESHOLDS
+
+    http_req_duration
+    ✓ 'p(95)<500' p(95)=272.32ms
+
+    http_req_failed
+    ✓ 'rate<0.01' rate=0.00%
+
+    sv_errors
+    ✓ 'rate<0.01' rate=0.00%
+
+    sv_read_latency_ms
+    X 'p(95)<200' p(95)=218.9ms
+    ✓ 'p(99)<400' p(99)=327.15ms
+
+    sv_write_latency_ms
+    ✓ 'p(95)<500' p(95)=337.8ms
+    ✓ 'p(99)<800' p(99)=473.42ms
+
+
+  # TOTAL RESULTS
+
+    checks_total.......: 14945   99.505078/s
+    checks_succeeded...: 100.00% 14945 out of 14945
+    checks_failed......: 0.00%   0 out of 14945
+
+    ✓ health: 200
+    ✓ POST /orders: 201 o 404 zona
+    ✓ POST /orders: body JSON válido
+    ✓ zones admin: 200
+    ✓ GET /zones: status 200
+    ✓ GET /orders by date: status 200
+    ✓ GET /orders by date: items presentes
+
+    CUSTOM
+    sv_errors......................: 0.00%  0 out of 0
+    sv_orders_created..............: 3829   25.493807/s
+    sv_read_latency_ms.............: avg=56.54ms min=536.13us med=21.87ms  max=533.85ms p(90)=166.06ms p(95)=218.9ms
+    sv_routes_queried..............: 1883   12.537174/s
+    sv_write_latency_ms............: avg=71.67ms min=5.86ms   med=13.03ms  max=710.32ms p(90)=248.4ms  p(95)=337.8ms
+    sv_zones_queried...............: 1883   12.537174/s
+
+    HTTP
+    http_req_duration..............: avg=62.81ms min=536.13us med=16.84ms  max=710.32ms p(90)=189.1ms  p(95)=272.32ms
+      { expected_response:true }...: avg=62.81ms min=536.13us med=16.84ms  max=710.32ms p(90)=189.1ms  p(95)=272.32ms
+    http_req_failed................: 0.00%  0 out of 9235
+    http_reqs......................: 9235   61.487413/s
+
+    EXECUTION
+    iteration_duration.............: avg=880.6ms min=309.12ms med=848.97ms max=1.77s    p(90)=1.26s    p(95)=1.34s
+    iterations.....................: 6531   43.483952/s
+    vus............................: 1      min=1         max=79
+    vus_max........................: 85     min=85        max=85
+
+    NETWORK
+    data_received..................: 1.4 GB 9.4 MB/s
+    data_sent......................: 5.6 MB 37 kB/s
+
+
+
+
+running (2m30.2s), 00/85 VUs, 6531 complete and 0 interrupted iterations
+administradores ✓ [ 100% ] 5 VUs      2m0s
+clientes        ✓ [ 100% ] 00/50 VUs  2m20s
+repartidores    ✓ [ 100% ] 00/30 VUs  2m15s
+time="2026-11-15T02:24:38Z" level=error msg="thresholds on metrics 'sv_read_latency_ms' have been crossed"
+=== FIN K6 ===
+\end{lstlisting}
+
+\newpage
+
+\subsubsection{Tabulación de resultados por caso de prueba}
+
+Las tablas siguientes reúnen los datos de capturas, reportes y registros de consola. Se distinguen familias de casos, pruebas automatizadas, solicitudes HTTP y checks: sus cantidades describen unidades diferentes y no se suman entre sí.
+
+\begin{table}[H]
+\centering
+\small
+\caption{Estado y evidencia de las dieciocho fichas del informe}
+\label{tab:21}
+\begin{tabularx}{\textwidth}{@{}>{\raggedright\arraybackslash}p{1.42cm} >{\raggedright\arraybackslash}p{3.96cm} >{\raggedright\arraybackslash}p{2.12cm} >{\raggedright\arraybackslash}p{6.78cm}@{}}
+\toprule
+\rowcolor{tabhead}
+\textcolor{white}{\textbf{Ficha}} & \textcolor{white}{\textbf{Funcionalidad}} & \textcolor{white}{\textbf{Estado}} & \textcolor{white}{\textbf{Evidencia}} \\
+\midrule
+01 & Zonas & Aprobado & Capturas y postgres.json, 134/134 \\
+\rowcolor{tabalt}
+02 & Alta de pedidos & Aprobado & Capturas y postgres.json, 134/134 \\
+03 & Rechazo de pedidos inválidos & Aprobado & Capturas y postgres.json, 134/134 \\
+\rowcolor{tabalt}
+04 & Filtros por fecha y zona & Aprobado & Capturas y postgres.json, 134/134 \\
+05 & Planificación idempotente & Aprobado & Capturas y postgres.json, 134/134 \\
+\rowcolor{tabalt}
+06 & Disponibilidad de repartidor & Aprobado & Capturas y postgres.json, 134/134 \\
+07 & Asignación concurrente & Aprobado & Capturas y postgres.json, 134/134 \\
+\rowcolor{tabalt}
+08 & Movimiento y reordenamiento & Aprobado & Capturas y postgres.json, 134/134 \\
+09 & Pedido tardío & Aprobado & Capturas y postgres.json, 134/134 \\
+\rowcolor{tabalt}
+10 & Transiciones de entrega & Aprobado & Capturas y postgres.json, 134/134 \\
+11 & Cierre de ruta & Aprobado & Capturas y postgres.json, 134/134 \\
+\rowcolor{tabalt}
+12 & Detalle y navegación web & Aprobado & Cypress histórico y recorrido manual nuevo; F5 sin confirmar \\
+13 & Validaciones del dominio & Aprobado & Capturas node:test, 26/26 en total \\
+\rowcolor{tabalt}
+14 & Inmutabilidad & Aprobado & Incluido en las 20 unitarias de rutas \\
+15 & Consulta móvil & Bloqueado & Sin Android Studio, SDK ni emulador \\
+\rowcolor{tabalt}
+16 & Seguridad pasiva ZAP & Aprobado & 66 PASS; 0 FAIL/WARN; 1 IGNORE \\
+17 & Carga de humo & Aprobado & Una corrida: 175 solicitudes; 348 checks \\
+\rowcolor{tabalt}
+18 & Estrés San Valentín & Fallido & Un límite de latencia incumplido (lectura p95) \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\begin{table}[H]
+\centering
+\small
+\caption{Distribución de estados de las fichas}
+\label{tab:22}
+\begin{tabularx}{\textwidth}{@{}>{\raggedright\arraybackslash}p{5.47cm} >{\raggedright\arraybackslash}p{6.41cm} >{\raggedright\arraybackslash}p{2.82cm}@{}}
+\toprule
+\rowcolor{tabhead}
+\textcolor{white}{\textbf{Estado}} & \textcolor{white}{\textbf{Cantidad}} & \textcolor{white}{\textbf{Porcentaje}} \\
+\midrule
+Aprobado & 16 & 88,89 \% \\
+\rowcolor{tabalt}
+Bloqueado & 1 & 5,56 \% \\
+Fallido & 1 & 5,56 \% \\
+\rowcolor{tabalt}
+Total & 18 & 100 \% \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+Los porcentajes parciales están redondeados y suman 100,01 \%. La ficha web conserva límites explícitos: la recarga con F5 no cuenta como una nueva comprobación aprobada.
+
+\subsubsection{Resultados automatizados y alcance de medición}
+
+\begin{table}[H]
+\centering
+\small
+\caption{Inventario de resultados automatizados disponibles}
+\label{tab:23}
+\begin{tabularx}{\textwidth}{@{}>{\raggedright\arraybackslash}p{3.05cm} >{\raggedright\arraybackslash}p{5.55cm} >{\raggedright\arraybackslash}p{6.15cm}@{}}
+\toprule
+\rowcolor{tabhead}
+\textcolor{white}{\textbf{Conjunto}} & \textcolor{white}{\textbf{Dato observado}} & \textcolor{white}{\textbf{Alcance}} \\
+\midrule
+Unitarias & 26 aprobadas, 0 fallidas, 0 omitidas; 306,2693 ms. & Lógica aislada. Incluye 20 casos de rutas y 6 existentes. \\
+\rowcolor{tabalt}
+Integración actual & 8 suites, 134 aprobadas, 0 fallidas, 0 omitidas; 70,457 s. & HTTP, API unificada y PostgreSQL real; incluye entregas. \\
+SQL & Integridad y concurrencia: PASS. & Capacidad, fecha/zona, transiciones, historial, idempotencia, rollback y privilegios. \\
+\rowcolor{tabalt}
+ZAP Baseline & 66 PASS; 0 FAIL; 0 WARN; 1 IGNORE. & Reglas pasivas con configuración local explícita. \\
+Humo & 175 solicitudes; 348 checks aprobados; p95 4,6 ms. & Carga de 1 a 5 VUs; seis umbrales aprobados. \\
+\rowcolor{tabalt}
+Estrés & 9235 solicitudes; 14945 checks aprobados; código 99. & Tres escenarios; una condición de latencia fuera de límite. \\
+Móvil & Sin APK ni prueba Detox. & Bloqueado; no se asigna porcentaje de éxito. \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\begin{table}[H]
+\centering
+\small
+\caption{Composición de la suite unitaria y proporción de casos}
+\label{tab:24}
+\begin{tabularx}{\textwidth}{@{}>{\raggedright\arraybackslash}p{6.64cm} >{\raggedright\arraybackslash}p{3.96cm} >{\raggedright\arraybackslash}p{4.10cm}@{}}
+\toprule
+\rowcolor{tabhead}
+\textcolor{white}{\textbf{Bloque}} & \textcolor{white}{\textbf{Cantidad}} & \textcolor{white}{\textbf{Proporción del total 26}} \\
+\midrule
+Rutas: validaciones e invariantes & 8 & 30,77 \% \\
+\rowcolor{tabalt}
+Rutas: cupos y paradas & 8 & 30,77 \% \\
+Rutas: inmutabilidad & 4 & 15,38 \% \\
+\rowcolor{tabalt}
+Otros módulos existentes & 6 & 23,08 \% \\
+Total & 26 & 100 \% \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+La proporción de casos no mide cobertura de líneas o ramas. Los 66 PASS de ZAP son reglas del baseline y no pruebas Jest. Los tiempos unitario e integrado corresponden a trabajos distintos, por lo que no se presentan como una comparación de velocidad equivalente.
+
+\subsubsection{Comparación de las ejecuciones de carga}
+
+\begin{table}[H]
+\centering
+\small
+\caption{Ejecuciones de carga de la versión actual}
+\label{tab:25}
+\begin{tabularx}{\textwidth}{@{}>{\raggedright\arraybackslash}p{3.10cm} >{\raggedright\arraybackslash}p{2.05cm} >{\raggedright\arraybackslash}p{1.55cm} >{\raggedright\arraybackslash}p{2.05cm} >{\raggedright\arraybackslash}p{1.85cm} >{\raggedright\arraybackslash}p{2.90cm}@{}}
+\toprule
+\rowcolor{tabhead}
+\textcolor{white}{\textbf{Ejecución}} & \textcolor{white}{\textbf{Solicitudes}} & \textcolor{white}{\textbf{Checks}} & \textcolor{white}{\textbf{Iteraciones}} & \textcolor{white}{\textbf{p95 HTTP}} & \textcolor{white}{\textbf{Estado}} \\
+\midrule
+Humo (1 a 5 VUs) & 175 & 348 & 58 & 4,6 ms & Aprobado \\
+\rowcolor{tabalt}
+Estrés (tres escenarios, 85 VUs) & 9235 & 14945 & 6531 & 272,32 ms & Fallido por lectura p95 \\
+Estrés de la versión anterior & 7274 & 11738 & 5203 & 883,21 ms & Fallido por cinco límites \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\begin{table}[H]
+\centering
+\small
+\caption{Latencias del humo de la versión actual en milisegundos}
+\label{tab:26}
+\begin{tabularx}{\textwidth}{@{}>{\raggedright\arraybackslash}p{3.22cm} >{\raggedright\arraybackslash}p{3.09cm} >{\raggedright\arraybackslash}p{1.88cm} >{\raggedright\arraybackslash}p{1.75cm} >{\raggedright\arraybackslash}p{2.02cm} >{\raggedright\arraybackslash}p{1.48cm}@{}}
+\toprule
+\rowcolor{tabhead}
+\textcolor{white}{\textbf{Medición}} & \textcolor{white}{\textbf{Media}} & \textcolor{white}{\textbf{Mediana}} & \textcolor{white}{\textbf{p90}} & \textcolor{white}{\textbf{p95}} & \textcolor{white}{\textbf{Máximo}} \\
+\midrule
+Health & 1,44 & 1,35 & 1,80 & 2,09 & 2,93 \\
+\rowcolor{tabalt}
+Zones & 3,37 & 3,30 & 4,03 & 4,19 & 5,70 \\
+Orders & 3,67 & 3,35 & 4,60 & 5,15 & 10,08 \\
+\rowcolor{tabalt}
+HTTP global & 3,14 & 3,01 & 4,11 & 4,60 & 58,10 \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+Los valores se transcriben de los resúmenes de consola y conservan su precisión mostrada. La carga de estrés mezcla lecturas y escrituras, mientras que humo consulta tres endpoints; la diferencia de latencia describe estas ejecuciones y no demuestra por sí sola la causa del deterioro.
+
+\subsubsection{Brecha entre los límites y el rendimiento observado}
+
+\begin{table}[H]
+\centering
+\small
+\caption{Cumplimiento de umbrales de estrés con unidades uniformes}
+\label{tab:27}
+\begin{tabularx}{\textwidth}{@{}>{\raggedright\arraybackslash}p{3.29cm} >{\raggedright\arraybackslash}p{2.88cm} >{\raggedright\arraybackslash}p{2.47cm} >{\raggedright\arraybackslash}p{2.61cm} >{\raggedright\arraybackslash}p{2.61cm}@{}}
+\toprule
+\rowcolor{tabhead}
+\textcolor{white}{\textbf{Métrica}} & \textcolor{white}{\textbf{Límite ms}} & \textcolor{white}{\textbf{Observado ms}} & \textcolor{white}{\textbf{Margen o exceso}} & \textcolor{white}{\textbf{Estado}} \\
+\midrule
+HTTP global p95 & 500 & 272,32 & 227,68 de margen & Cumple \\
+\rowcolor{tabalt}
+Lectura p95 & 200 & 218,90 & 18,90 de exceso (9,45 \%) & No cumple \\
+Lectura p99 & 400 & 327,15 & 72,85 de margen & Cumple \\
+\rowcolor{tabalt}
+Escritura p95 & 500 & 337,80 & 162,20 de margen & Cumple \\
+Escritura p99 & 800 & 473,42 & 326,58 de margen & Cumple \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+Margen = límite - observado; exceso = observado - límite. El único incumplimiento es la lectura p95, con 9,45 \% de exceso sobre su límite. El p95 HTTP global queda 45,5 \% por debajo de su límite. La corrida de la versión anterior registró 883,21 ms de p95 global; la actual, 272,32 ms (menor en 69,2 \%). La comparación describe las ejecuciones y no aísla la causa de la mejora.
+
+\begin{table}[H]
+\centering
+\small
+\caption{Distribución de latencias de estrés en milisegundos}
+\label{tab:28}
+\begin{tabularx}{\textwidth}{@{}>{\raggedright\arraybackslash}p{3.26cm} >{\raggedright\arraybackslash}p{3.00cm} >{\raggedright\arraybackslash}p{1.70cm} >{\raggedright\arraybackslash}p{1.83cm} >{\raggedright\arraybackslash}p{1.70cm} >{\raggedright\arraybackslash}p{1.96cm}@{}}
+\toprule
+\rowcolor{tabhead}
+\textcolor{white}{\textbf{Medición}} & \textcolor{white}{\textbf{Media}} & \textcolor{white}{\textbf{Mediana}} & \textcolor{white}{\textbf{p90}} & \textcolor{white}{\textbf{p95}} & \textcolor{white}{\textbf{Máximo}} \\
+\midrule
+Lectura & 56,54 & 21,87 & 166,06 & 218,90 & 533,85 \\
+\rowcolor{tabalt}
+Escritura & 71,67 & 13,03 & 248,40 & 337,80 & 710,32 \\
+HTTP global & 62,81 & 16,84 & 189,10 & 272,32 & 710,32 \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+La mediana global de 16,84 ms y el p95 de 272,32 ms muestran una dispersión considerable. Los promedios inferiores a algunos límites no compensan el incumplimiento de percentiles. Solo una de las cinco condiciones de latencia falló (lectura p95) y las dos condiciones de tasa de error pasaron según la salida; sv errors tuvo cero muestras y se interpreta con esa limitación.
+
+\subsubsection{Checks y volumen de la ejecución de estrés}
+
+\begin{table}[H]
+\centering
+\small
+\caption{Comprobaciones funcionales por perfil y condición}
+\label{tab:29}
+\begin{tabularx}{\textwidth}{@{}>{\raggedright\arraybackslash}p{2.33cm} >{\raggedright\arraybackslash}p{7.58cm} >{\raggedright\arraybackslash}p{2.48cm} >{\raggedright\arraybackslash}p{1.89cm}@{}}
+\toprule
+\rowcolor{tabhead}
+\textcolor{white}{\textbf{Perfil}} & \textcolor{white}{\textbf{Comprobación}} & \textcolor{white}{\textbf{Aprobadas}} & \textcolor{white}{\textbf{Fallidas}} \\
+\midrule
+Administración & Health devuelve 200 & 819 & 0 \\
+\rowcolor{tabalt}
+Administración & Zones devuelve 200 & 819 & 0 \\
+Cliente & Estado de POST /orders admitido por el script & 3829 & 0 \\
+\rowcolor{tabalt}
+Cliente & Respuesta de alta JSON válida & 3829 & 0 \\
+Repartidor & Zones devuelve 200 & 1883 & 0 \\
+\rowcolor{tabalt}
+Repartidor & Orders por fecha devuelve 200 & 1883 & 0 \\
+Repartidor & Orders contiene items & 1883 & 0 \\
+\rowcolor{tabalt}
+Total & Checks de los tres perfiles & 14945 & 0 \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\begin{table}[H]
+\centering
+\small
+\caption{Datos de preparación y actividad durante estrés}
+\label{tab:30}
+\begin{tabularx}{\textwidth}{@{}>{\raggedright\arraybackslash}p{3.75cm} >{\raggedright\arraybackslash}p{2.91cm} >{\raggedright\arraybackslash}p{8.05cm}@{}}
+\toprule
+\rowcolor{tabhead}
+\textcolor{white}{\textbf{Dato}} & \textcolor{white}{\textbf{Valor}} & \textcolor{white}{\textbf{Interpretación}} \\
+\midrule
+Zonas creadas por el seed & 5 & El entorno temporal informó 9 zonas disponibles durante el estrés. \\
+\rowcolor{tabalt}
+Repartidores creados por el seed & 20 & Datos ficticios del entorno temporal. \\
+Pedidos creados por el seed & 160 & No es el total absoluto de filas previas del entorno. \\
+\rowcolor{tabalt}
+Pedidos creados durante estrés & 3829 & Contador sv orders created; separado del poblado inicial. \\
+Ritmo de creación & 25,49 pedidos/s & Media observada en el resumen. \\
+\rowcolor{tabalt}
+Datos recibidos & 1,4 GB aprox. & Valor mostrado por k6 en el resumen; incluye respuestas de las consultas. \\
+Datos enviados & 5,6 MB aprox. & Valor mostrado por k6 en el resumen. \\
+\rowcolor{tabalt}
+Solicitudes por segundo & 61,49 & 9235 peticiones distribuidas durante la ejecución. \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+El check de estado de POST /orders admite 201, 400 o 404 en el script. Por sí solo no certifica un alta; la creación de 3829 pedidos se respalda adicionalmente en sv orders created. No se suman checks a solicitudes ni se confunde un nombre de contador con una operación diferente.
+
+\subsubsection{Secuencia de validación manual de la aplicación web}
+
+\begin{table}[H]
+\centering
+\small
+\caption{Entradas acciones y observaciones del recorrido web}
+\label{tab:31}
+\begin{tabularx}{\textwidth}{@{}>{\raggedright\arraybackslash}p{1.41cm} >{\raggedright\arraybackslash}p{5.23cm} >{\raggedright\arraybackslash}p{8.06cm}@{}}
+\toprule
+\rowcolor{tabhead}
+\textcolor{white}{\textbf{Paso}} & \textcolor{white}{\textbf{Acción o entrada}} & \textcolor{white}{\textbf{Resultado observado}} \\
+\midrule
+1 & Abrir Pedidos sin filtros. & 162 pedidos; URL con tab=orders. \\
+\rowcolor{tabalt}
+2 & Fecha 14/02/2027 y Centro Histórico; Filtrar. & 32 pedidos; fecha y UUID de zona presentes en URL. \\
+3 & Ver detalle del primer pedido filtrado. & UUID faee821b-a0e7-4b3c-9bbc-03b2e98dc9e1; dirección, zona, fecha, hora y estado coherentes. \\
+\rowcolor{tabalt}
+4 & Volver al listado. & Se conservan 32 pedidos, fecha y zona. \\
+5 & Cambiar solo fecha a 15/02/ 2027. & 0 pedidos; aparece estado vacío; URL conserva filtros. \\
+\rowcolor{tabalt}
+6 & Limpiar filtros. & 162 pedidos; fecha vacía, Todas las zonas y URL sin los filtros. \\
+7 & Recarga F5. & No confirmada por el usuario; no se acredita como nueva aprobación. \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\begin{table}[H]
+\centering
+\small
+\caption{Comparación de conteos en la consulta web}
+\label{tab:32}
+\begin{tabularx}{\textwidth}{@{}>{\raggedright\arraybackslash}p{5.50cm} >{\raggedright\arraybackslash}p{2.82cm} >{\raggedright\arraybackslash}p{6.39cm}@{}}
+\toprule
+\rowcolor{tabhead}
+\textcolor{white}{\textbf{Consulta}} & \textcolor{white}{\textbf{Conteo}} & \textcolor{white}{\textbf{Cambio frente al listado inicial}} \\
+\midrule
+Sin filtros & 162 & Referencia del recorrido. \\
+\rowcolor{tabalt}
+Centro Histórico y 14/02/2027 & 32 & 130 pedidos excluidos por la consulta. \\
+Centro Histórico y 15/02/2027 & 0 & Sin coincidencias para esos filtros. \\
+\rowcolor{tabalt}
+Después de limpiar & 162 & Restauración del mismo conteo inicial. \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+Los conteos pertenecen al entorno temporal web y no a la base de estrés. INC08 registra una observación de texto: el mensaje genérico del estado vacío puede sugerir que no hay pedidos en todo el sistema, aunque solo faltan coincidencias para la consulta activa.
+
+\subsubsection{Matriz de incidentes y seguimiento de calidad}
+
+\begin{table}[H]
+\centering
+\small
+\caption{Estado de incidentes y evidencia para su seguimiento}
+\label{tab:33}
+\begin{tabularx}{\textwidth}{@{}>{\raggedright\arraybackslash}p{1.42cm} >{\raggedright\arraybackslash}p{4.11cm} >{\raggedright\arraybackslash}p{2.05cm} >{\raggedright\arraybackslash}p{6.71cm}@{}}
+\toprule
+\rowcolor{tabhead}
+\textcolor{white}{\textbf{ID}} & \textcolor{white}{\textbf{Incidente}} & \textcolor{white}{\textbf{Estado}} & \textcolor{white}{\textbf{Verificación o acción}} \\
+\midrule
+INC01 & Cabecera nosniff ausente. & Corregido & Regla 10021 aparece en PASS en el nuevo ZAP. \\
+\rowcolor{tabalt}
+INC02 & Bloqueo histórico de integración entregas. & Resuelto & 6 casos Deliveries dentro de 134/134 actuales. \\
+INC03 & Sin entorno Android para móvil. & Bloqueado & Usuario confirma ausencia de Android Studio/emulador; sin APK ni Detox. \\
+\rowcolor{tabalt}
+INC04 & Prisma no deserializa void durante seed. & Corregido & SELECT 1 AS ok FROM función; poblado real finalizado. \\
+INC05 & Harness Cypress histórico y revisión web. & Seguimiento & Nuevo recorrido manual documentado; sin nueva ejecución Cypress y F5 no confirmado. \\
+\rowcolor{tabalt}
+INC06 & Módulos S3 antes en servidores separados. & Integrado & Suite actual verifica API unificada y recorrido conjunto. \\
+INC07 & Latencia de lectura bajo estrés. & Abierto & Investigar consultas de lectura y tamaño de respuestas; repetir sin relajar umbrales. \\
+\rowcolor{tabalt}
+INC08 & Texto genérico en consulta sin coincidencias. & Observación & Distinguir filtros sin resultados de ausencia total de pedidos. \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\begin{table}[H]
+\centering
+\small
+\caption{Condiciones de aceptación todavía no acreditadas}
+\label{tab:34}
+\begin{tabularx}{\textwidth}{@{}>{\raggedright\arraybackslash}p{3.60cm} >{\raggedright\arraybackslash}p{4.35cm} >{\raggedright\arraybackslash}p{6.75cm}@{}}
+\toprule
+\rowcolor{tabhead}
+\textcolor{white}{\textbf{Condición}} & \textcolor{white}{\textbf{Situación}} & \textcolor{white}{\textbf{Evidencia requerida para cerrar}} \\
+\midrule
+Sistema móvil & Bloqueado por herramientas. & APK, AVD y resultado Detox contra API/ DB reales. \\
+\rowcolor{tabalt}
+Rendimiento en estrés & Un límite de latencia incumplido (lectura p95). & Repetición aprobada en entorno identificado, con criterios equivalentes. \\
+Recarga web F5 actual & Sin confirmación. & Recarga observada conservando pedido y consulta. \\
+\rowcolor{tabalt}
+Cypress sobre la revisión actual & No ejecutado de nuevo. & Harness versionado, revisiones y reporte real. \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+Las condiciones anteriores no anulan los resultados aprobados de su propio alcance. Impiden ampliar esos resultados a una aceptación integral del sistema sin las evidencias adicionales correspondientes.
+
+\subsubsection{Verificación de resultados y cierre técnico}
+
+Los resultados registrados respaldan el funcionamiento de las reglas de zonas, pedidos, planificación, asignación y operaciones de rutas en las revisiones documentadas. Las pruebas de concurrencia comprueban la protección del último cupo y las de idempotencia evitan duplicar operaciones en los alcances de clave definidos por la base. Las pruebas unitarias aíslan las invariantes de capacidad y las copias defensivas del dominio. La seguridad pasiva permitió detectar y corregir una cabecera ausente. El reporte final no contiene FAIL ni WARN según la política configurada, pero mantiene exclusiones y alertas que deben interpretarse dentro del entorno local. La prueba web acredita el recorrido descrito para una revisión concreta; el cliente móvil y el rendimiento bajo estrés requieren seguimiento: el móvil permanece bloqueado y estrés incumple latencias. La nueva integración conjunta aprobó 134 pruebas en 8 suites; las transiciones y el cierre de entregas ya tienen evidencia PostgreSQL real. No se concluye aceptación integral mientras falte Detox y permanezca abierto el incumplimiento de latencia bajo estrés. Para cerrar esos puntos se deben registrar SHA backend/frontend, fecha y zona horaria, comando, datos, resultado esperado/observado, código de salida y ruta de evidencia. Cada nuevo resultado debe reemplazar el estado pendiente o bloqueado de su ficha.
+
+\subsection{Resultados obtenidos}
+\label{sec:resultados}
+
+Una vez ejecutadas las actividades descritas en el apartado~\ref{sec:actividades}, se obtuvieron los siguientes resultados:
+
+\begin{itemize}
+    \item Se documentaron dieciocho fichas de caso de prueba, de APE4-CP-01 a APE4-CP-18, que cubren los diez requisitos funcionales y los cinco requisitos no funcionales especificados: dieciséis quedaron aprobadas dentro de su alcance, una permanece bloqueada (APE4-CP-15, prueba móvil sin emulador ni dispositivo disponible) y una resultó fallida por rendimiento (APE4-CP-18).
+    \item La ejecución conjunta de integración con PostgreSQL real aprobó 134 de 134 pruebas en ocho suites, con cero fallos y cero pruebas omitidas, en 70,457 s, incluidas las transiciones de entrega y el cierre de rutas.
+    \item La suite unitaria del dominio aprobó 26 de 26 pruebas en la entrega del Sprint 4 y la consola vigente reúne 31 pruebas; el informe LCOV alcanzó 85,06 \% de cobertura de líneas, porcentaje que se mantiene separado del 100 \% de casos aprobados.
+    \item El análisis pasivo con OWASP ZAP finalizó con 0 FAIL, 0 WARN, 1 IGNORE y 66 PASS; la cabecera X-Content-Type-Options (nosniff) ausente en la primera ejecución fue corregida y verificada en el resumen final (INC01).
+    \item La prueba de humo con k6 completó 175 solicitudes HTTP y 348 comprobaciones sin errores, con p95 global de 4,6 ms y los seis umbrales aprobados. El escenario de estrés de San Valentín procesó 9235 solicitudes con 0 fallos HTTP y 14945 comprobaciones, pero incumplió el límite de latencia de lectura (p95 218,90 ms frente a 200 ms), por lo que INC07 continúa abierto.
+    \item El módulo móvil conserva el typecheck, el lint y la suite Jest del gateway aprobados, pero la prueba de sistema Detox no se ejecutó: INC03 permanece bloqueado y no permite declarar la aceptación integral del sistema.
+\end{itemize}
+
+Los resultados por entrega, el estado de las dieciocho fichas, la comparación de las ejecuciones de carga y la matriz de incidentes se detallan en los apartados 2.6.20 a 2.6.38, y las evidencias gráficas y de consola en los apartados 2.6.23 a 2.6.31.
+
+\newpage
+
+\subsection{Habilidades blandas empleadas en la práctica}
+\begin{itemize}
+    \item[\checkedbox] Liderazgo
+    \item[\checkedbox] Trabajo en equipo
+    \item[\squarebox] Comunicación asertiva
+    \item[\squarebox] La empatía
+    \item[\squarebox] Pensamiento crítico
+    \item[\squarebox] Flexibilidad
+    \item[\checkedbox] La resolución de conflictos
+    \item[\squarebox] Adaptabilidad
+    \item[\checkedbox] Responsabilidad
+\end{itemize}
+
+\subsection{Conclusiones}
+\begin{itemize}
+    \item El análisis de los contratos y módulos permitió identificar diez requisitos funcionales y cinco no funcionales, vinculados con dieciocho fichas de prueba que cubren registro de pedidos, planificación, asignación, entregas y atributos de calidad.
+    \item El diseño de las pruebas definió entradas, precondiciones, acciones, resultados esperados y criterios de aceptación para flujos exitosos, rechazos y excepciones. Los registros disponibles incluyen 31 pruebas unitarias aprobadas (5 suites, cobertura LCOV 85,06 \%) y la corrección de la cabecera nosniff detectada mediante ZAP.
+    \item La comparación de resultados dejó dieciséis fichas aprobadas, una bloqueada y una fallida por rendimiento. La integración conjunta aprobó 134/134 pruebas; permanece pendiente la ejecución móvil y la corrección del incumplimiento de latencia en estrés.
+\end{itemize}
+
+\subsection{Recomendaciones}
+\begin{itemize}
+    \item Actualizar la matriz de trazabilidad cuando cambien requisitos, contratos o reglas de negocio e incorporar casos de límite para capacidad, fecha, disponibilidad y concurrencia antes de aceptar nuevas funcionalidades.
+    \item Conservar por ejecución los datos utilizados, las revisiones de backend y frontend, los comandos, los reportes automatizados y las capturas legibles; medir la cobertura de código con su informe específico y mantenerla separada del porcentaje de casos aprobados.
+    \item Habilitar el entorno Android, investigar la latencia observada bajo estrés y repetir los escenarios k6 con los mismos umbrales sobre datos aislados antes de cerrar los incidentes y declarar la aceptación final.
+\end{itemize}
+
+\subsection{Referencias bibliográficas}
+\nocite{src01,src02,src03,src04,src05,src06,src07,src08,src09,src10,src11,src12,src13,src14,mejia2024,winters2022,ortega2020,pantaleo2016,coronado2025}
+\printbibliography[heading=none]
+
+\newpage
+
+\subsection{Anexos}
+
+
+
+La arquitectura, el alcance y las definiciones están en los apartados 2.6.1 a 2.6.5; los requisitos y su trazabilidad en los apartados 2.6.6 a 2.6.8; el entorno, los datos, las particiones y las variantes en los apartados 2.6.9 a 2.6.12; las dieciocho fichas de caso de prueba en los apartados 2.6.13 y 2.6.14; la ejecución, los incidentes y las evidencias en los apartados 2.6.15 a 2.6.39; y la síntesis de los resultados en el apartado~\ref{sec:resultados}. Los scripts de pruebas de carga, el paquete SQL y los reportes automatizados se conservan en el repositorio del proyecto y se referencian en el apartado 2.11.
+
+
+\vfill
+
+
+\end{document}

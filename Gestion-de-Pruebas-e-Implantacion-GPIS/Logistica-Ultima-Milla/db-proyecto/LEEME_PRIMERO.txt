@@ -1,0 +1,134 @@
+GUÍA PARA COMPAÑEROS — LEER DESPUÉS DE DESCOMPRIMIR
+=================================================
+
+1. PREPARAR EL EQUIPO
+
+Necesitas Docker Desktop con contenedores Linux y Docker Compose v2.
+Abre Docker Desktop y espera a que el motor esté funcionando.
+No necesitas instalar PostgreSQL, Node ni Prisma para levantar esta base.
+La primera descarga de la imagen necesita internet.
+
+2. ABRIR LA CARPETA CORRECTA
+
+Descomprime TODO el ZIP en una carpeta de tu equipo; no ejecutes archivos
+abriéndolos directamente desde el ZIP.
+Entra en la carpeta db-proyecto que contiene compose.yaml y database.
+En el Explorador de Windows, escribe powershell en la barra de direcciones
+y pulsa Enter. Todos los comandos siguientes se ejecutan en esa ventana.
+
+Comprueba que estás en la carpeta correcta:
+
+    Get-Location
+    Test-Path .\compose.yaml
+    docker version
+    docker compose version
+    docker info
+
+Test-Path debe mostrar True. docker version debe mostrar Client y Server.
+Si falla la conexión a dockerDesktopLinuxEngine, revisa Docker Desktop antes
+de continuar. Ningún comando debe ejecutarse desde dentro de database.
+
+3. GENERAR TUS CONTRASEÑAS LOCALES
+
+    & .\database\scripts\New-DatabaseEnvironment.ps1
+
+El script crea .env con cuatro contraseñas propias y no las imprime.
+Si .env ya existe, omite este paso y conserva ese archivo.
+No copies .env.example sobre .env: contiene marcadores, no contraseñas válidas.
+No compartas ni subas .env al repositorio.
+Si PowerShell bloquea el script por una política de ejecución, consulta al
+responsable del equipo; no desactives políticas globales.
+
+4. CREAR Y ARRANCAR LA BASE
+
+Ejecuta uno a uno; si alguno falla, resuelve el error antes de seguir:
+
+    docker compose config --quiet
+    docker compose pull postgres
+    docker compose up -d --wait postgres
+    docker compose ps
+
+El primer comando termina sin salida cuando la configuración es válida.
+El último debe mostrar postgres funcionando y healthy.
+Docker crea el contenedor y un volumen persistente en TU computadora.
+El esquema y las cuatro migraciones se aplican automáticamente al primer
+arranque con volumen vacío. No necesitas ejecutar el SQL a mano.
+
+5. COMPROBAR LA INSTALACIÓN
+
+    docker compose exec -T postgres psql -X -U logistica_admin -d logistica -c 'SELECT version, applied_at FROM logistica.schema_migrations ORDER BY version;'
+    docker compose exec -T postgres psql -X -U logistica_admin -d logistica -c '\dt logistica.*'
+    docker compose exec -T postgres psql -X -U logistica_admin -d logistica -c '\dv logistica.*'
+
+Debes encontrar 4 migraciones, 11 tablas contando schema_migrations y 2 vistas.
+Si no coincide, revisa:
+
+    docker compose logs --tail 100 postgres
+
+6. CARGAR DATOS FICTICIOS (OPCIONAL)
+
+    docker compose exec -T postgres psql -X -v ON_ERROR_STOP=1 -U logistica_admin -d logistica -f /workspace/database/seeds/demo.sql
+    docker compose exec -T postgres psql -X -U logistica_admin -d logistica -c 'SELECT count(*) FROM logistica.orders;'
+
+En una instalación nueva con esta semilla se esperan 12 pedidos, 3 zonas,
+3 identidades y 2 repartidores. Los pedidos tienen fechas fijas de octubre
+de 2026. Repetir la semilla no duplica IDs ni reinicia cambios existentes.
+
+7. CONECTAR EL BACKEND O UNA HERRAMIENTA DE CONSULTA
+
+Host: 127.0.0.1
+Puerto: 5432 (o POSTGRES_PORT de tu .env)
+Base: logistica
+Esquema: logistica
+Usuario de la API: logistica_app
+Contraseña de la API: valor APP_PASSWORD de tu .env
+
+Cadena de conexión del backend ejecutado en tu computadora:
+
+    postgresql://logistica_app:<APP_PASSWORD>@127.0.0.1:5432/logistica
+
+Sustituye <APP_PASSWORD> por tu valor local. Configura la conexión donde lo
+requiera el backend; este paquete no configura ni inicia la API.
+Si la API está en la misma red de Compose, el host es postgres y el puerto
+interno es 5432. Otro contenedor necesita acceso a esa red para resolverlo.
+El rol logistica_app escribe mediante funciones de negocio: un INSERT directo
+puede ser rechazado correctamente por permisos.
+Para consulta técnica usa logistica_readonly con READONLY_PASSWORD.
+Reserva logistica_admin con POSTGRES_PASSWORD para administración.
+Frontend y móvil se conectan a la API por HTTP.
+
+8. DETENER Y VOLVER A TRABAJAR
+
+    docker compose stop postgres
+    docker compose start postgres
+    docker compose ps
+
+Tus datos permanecen en el volumen. docker compose down también conserva
+el volumen. NO uses docker compose down --volumes como paso habitual:
+elimina los datos. No borres el volumen para aplicar futuras migraciones.
+
+9. ERRORES FRECUENTES
+
+- No encuentra compose.yaml: vuelve a la carpeta db-proyecto.
+- Puerto 5432 ocupado: antes del arranque cambia POSTGRES_PORT en .env,
+  por ejemplo a 5433; usa ese puerto también en el backend.
+- Segunda copia en la misma PC: cambia también COMPOSE_PROJECT_NAME antes
+  de crearla, para que cada instalación use recursos distintos.
+- Imagen no encontrada o descarga fallida: revisa el error de pull y la
+  versión con el responsable. No cambies de versión sin acordarlo.
+- Password authentication failed: comprueba rol y contraseña del .env con
+  el que se creó el volumen. Cambiar .env no cambia contraseñas ya guardadas
+  en PostgreSQL. No borres datos para corregir una conexión.
+- Inicialización fallida: conserva logs y consulta el manual, sección 18.
+
+10. PRUEBAS, RESPALDOS Y DATOS DEL EQUIPO
+
+README.md contiene los comandos de pruebas aisladas y operación.
+MANUAL_BASE_DATOS.md contiene el procedimiento completo; la sección 14
+explica cómo respaldar y restaurar en una base nueva sin sobrescribir datos.
+Si recibes un .dump del equipo, sigue ese procedimiento: el ZIP por sí solo
+recrea estructura y semilla opcional, no copia datos actuales de otro equipo.
+VALIDACION.md registra lo que se pudo verificar al preparar el paquete;
+no es evidencia de que tu instalación ya haya pasado las pruebas.
+
+Cada integrante conserva sus propias credenciales y su propio volumen.

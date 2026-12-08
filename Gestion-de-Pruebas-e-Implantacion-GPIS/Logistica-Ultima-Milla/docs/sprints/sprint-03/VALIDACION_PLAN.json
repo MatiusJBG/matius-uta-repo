@@ -1,0 +1,16 @@
+{
+  "fecha": "2026-10-29",
+  "tipo": "Verificacion documental; sin ejecucion de pruebas del producto",
+  "tareas": 24,
+  "horas_por_integrante": {
+    "Cristian Ango": 15,
+    "Jhon Jumbo": 15,
+    "Alexis López": 15,
+    "Matías Morales": 15
+  },
+  "casos": 6,
+  "dependencias_S2_existentes_en_backlog": true,
+  "dependencias_nuevas_de_otros_en_S3": 0,
+  "entrada_S2_acreditada": false,
+  "errores": []
+}

@@ -1,0 +1,86 @@
+﻿Tabla,Campo,Tipo_PostgreSQL,Permite_NULL,Clave,Referencia,Default_propuesto,Reglas,Etapa,Responsable
+zones,id,uuid,No,PK,,gen_random_uuid(),Generado servidor/ORM; nunca recibido libremente del cliente,S1,Jhon; revisión Cristian
+zones,name,text,No,,,Sin default,Nombre con al menos un carácter no blanco; nombre no necesariamente único,S1,Jhon
+zones,created_at,timestamptz,No,,,CURRENT_TIMESTAMP (respaldo),Servicio usa reloj confiable inyectable; inmutable tras crear,S1,Jhon
+zones,updated_at,timestamptz,No,,,CURRENT_TIMESTAMP (al insertar),Actualizar explícitamente en repositorio/ORM en cada cambio,S1,Jhon
+zones,is_active,boolean,No,,,true,Desactivación conserva historial; altas concurrentes coordinadas bajo bloqueo de zona,Despacho,Jhon
+orders,id,uuid,No,PK,,gen_random_uuid(),Generado servidor/ORM; nunca recibido libremente del cliente,S1,Cristian
+orders,zone_id,uuid,No,FK,zones.id,Sin default,Zona existente; ON DELETE RESTRICT; zona manual no acredita geografía,S1,Cristian; Jhon prueba
+orders,delivery_address,text,No,,,Sin default,Dirección con al menos un carácter no blanco,S1,Cristian
+orders,delivery_date,date,No,,,Sin default,Día de entrega en America/Guayaquil; pasado se valida en servicio según PO,S1,Cristian
+orders,delivery_time,time(0) without time zone,No,,,Sin default,"Hora aproximada; HH:mm; 00:00 a 23:59, segundos 0; no UTC ni 24:00",S1,Cristian
+orders,status,text,No,,,pendiente,CHECK S1 solo pendiente; ampliar al activar despacho/seguimiento; transición en dominio,S1,Cristian; Jhon revisa
+orders,created_at,timestamptz,No,,,CURRENT_TIMESTAMP (respaldo),Servicio usa reloj confiable inyectable; inmutable tras crear,S1,Cristian
+orders,updated_at,timestamptz,No,,,CURRENT_TIMESTAMP (al insertar),Actualizar explícitamente en repositorio/ORM en cada cambio,S1,Cristian
+orders,version,bigint,No,,,1,Positiva; incrementar en cada mutación relevante; concurrencia optimista,Despacho,Cristian
+orders,delivered_at,timestamptz,Sí,,,NULL,Instante real de entrega confirmada; coherente con estado entregado,Seguimiento,Cristian; Matías consume
+orders,recipient_name,text,Sí,,,NULL,Nombre del destinatario si negocio lo requiere,Condicional: confirmar con PO,Cristian; Alexis consume
+orders,recipient_phone,text,Sí,,,NULL,Texto; conserva prefijos/cero; formato y obligatoriedad pendientes,Condicional: confirmar con PO,Cristian; Alexis consume
+orders,notes,text,Sí,,,NULL,Observaciones opcionales; no almacenar secretos,Condicional: confirmar con PO,Cristian; Alexis consume
+couriers,id,uuid,No,PK,,gen_random_uuid(),Generado servidor/ORM; nunca recibido libremente del cliente,Despacho,Jhon reglas; Cristian persistencia
+couriers,display_name,text,No,,,Sin default,Nombre visible no blanco,Despacho,Jhon; Cristian
+couriers,is_enabled,boolean,No,,,true,Deshabilitación con ruta activa rechazada en política inicial; cambio bajo bloqueo,Despacho,Jhon
+couriers,is_available,boolean,No,,,false,Disponibilidad declarada; ocupación se deriva de rutas activas,Despacho,Jhon
+couriers,max_orders_per_trip,integer,No,,,Sin default,> 0; confirmado; sin 4 fijo; reducción con ruta activa rechazada en política inicial,Despacho,Jhon
+couriers,created_at,timestamptz,No,,,CURRENT_TIMESTAMP (respaldo),Servicio usa reloj confiable inyectable; inmutable tras crear,Despacho,Cristian
+couriers,updated_at,timestamptz,No,,,CURRENT_TIMESTAMP (al insertar),Actualizar explícitamente en repositorio/ORM en cada cambio,Despacho,Cristian
+couriers,user_id,uuid,Sí,FK; UNIQUE,app_users.id,NULL,ON DELETE RESTRICT; a lo sumo una ficha por usuario; rol repartidor se valida en servicio,Identidad condicional,Cristian; Matías consume
+routes,id,uuid,No,PK,,gen_random_uuid(),Generado servidor/ORM; nunca recibido libremente del cliente,Despacho,Cristian; Jhon define invariantes
+routes,zone_id,uuid,No,FK,zones.id,Sin default,Zona común de sus pedidos; ON DELETE RESTRICT,Despacho,Cristian; Jhon
+routes,service_date,date,No,,,Sin default,Día local de despacho; igual a delivery_date de pedidos incluidos,Despacho,Jhon
+routes,capacity_limit,integer,No,,,Sin default,"> 0; límite efectivo por salida; al asignar min(límite de ruta, máximo de repartidor); entregado no libera cupo hasta cerrar",Despacho,Jhon
+routes,courier_id,uuid,Sí,FK; UNIQUE parcial,couriers.id,NULL,RESTRICT; único cuando ruta asignada/en_curso; null en planificada; obligatorio en asignada/en_curso/completada,Despacho,Cristian; Jhon
+routes,status,text,No,,,planificada,CHECK planificada/asignada/en_curso/completada/cancelada; política cancelación pendiente,Despacho,Jhon
+routes,algorithm_version,text,No,,,Sin default,Versión reproducible de algoritmo/política que creó la ruta,Despacho,Jhon
+routes,version,bigint,No,,,1,"Positiva; incrementar al asignar, reordenar o cambiar ruta",Despacho,Cristian
+routes,created_at,timestamptz,No,,,CURRENT_TIMESTAMP (respaldo),Servicio usa reloj confiable inyectable; inmutable tras crear,Despacho,Cristian
+routes,updated_at,timestamptz,No,,,CURRENT_TIMESTAMP (al insertar),Actualizar explícitamente en repositorio/ORM en cada cambio,Despacho,Cristian
+routes,assigned_at,timestamptz,Sí,,,NULL,Última asignación al repartidor; historia permanente en eventos cuando aplique,Despacho,Cristian
+routes,started_at,timestamptz,Sí,,,NULL,Salida real; no confundir con service_date programado,Seguimiento,Cristian; Matías consume
+routes,completed_at,timestamptz,Sí,,,NULL,Cierre real; solo al completar válidamente la ruta,Seguimiento,Cristian
+route_stops,id,uuid,No,PK,,gen_random_uuid(),Generado servidor/ORM; nunca recibido libremente del cliente,Despacho,Cristian; Jhon reglas
+route_stops,route_id,uuid,No,FK; UNIQUE parcial compuesto,routes.id,Sin default,RESTRICT; paradas se modifican mediante comando de ruta,Despacho,Cristian
+route_stops,order_id,uuid,No,FK; UNIQUE parcial,orders.id,Sin default,RESTRICT; único WHERE released_at IS NULL; varias filas históricas posibles,Despacho,Cristian
+route_stops,position,bigint,No,UNIQUE parcial con route_id,,Sin default,> 0; única por ruta vigente; gaps permitidos; reordenar en dos fases bajo bloqueo,Despacho,Jhon; Alexis/Matías consumen
+route_stops,added_at,timestamptz,No,,,CURRENT_TIMESTAMP,Instante confiable de incorporación a ruta,Despacho,Cristian
+route_stops,released_at,timestamptz,Sí,,,NULL,NULL implica asignación vigente; >= added_at si se completa; entregados siguen vigentes hasta cierre,Despacho,Cristian
+route_stops,release_reason,text,Sí,,,NULL,Motivo requerido cuando released_at no es NULL; preservar historial,Despacho,Cristian
+order_events,id,uuid,No,PK,,gen_random_uuid(),Generado servidor/ORM; nunca recibido libremente del cliente,Seguimiento,Cristian
+order_events,order_id,uuid,No,FK; UNIQUE compuesto,orders.id,Sin default,RESTRICT; evento duradero del pedido,Seguimiento,Cristian
+order_events,order_version,bigint,No,UNIQUE con order_id,,Sin default,> 0; una fila por versión confirmada del pedido,Seguimiento,Cristian
+order_events,event_type,text,No,,,Sin default,"Hecho confirmado: creado, estado_cambiado, ruta_cambiada o snapshot_migracion; catálogo por definir",Seguimiento,Cristian
+order_events,from_status,text,Sí,,,NULL,Estado anterior; NULL en creación/snapshot cuando previo desconocido,Seguimiento,Cristian
+order_events,to_status,text,No,,,Sin default,Estado resultante confirmado; igual al anterior posible para reasignación,Seguimiento,Cristian
+order_events,route_id,uuid,Sí,FK,routes.id,NULL,RESTRICT; contexto de ruta si corresponde,Seguimiento,Cristian
+order_events,actor_subject,text,Sí,,,NULL,Identificador estable de actor; sistema/migración identificado por source/metadatos; no inferir usuario,Seguimiento,Cristian
+order_events,source,text,No,,,Sin default,CHECK web/mobile/system/migration; procedencia confiable del servicio,Seguimiento,Cristian; Matías
+order_events,metadata,jsonb,No,,,{},Objeto con cambios/contexto; no reemplaza FK ni contiene tokens,Seguimiento,Cristian
+order_events,occurred_at,timestamptz,No,,,CURRENT_TIMESTAMP,Instante de confirmación; snapshot migrado identificado como tal,Seguimiento,Cristian
+operation_requests,id,uuid,No,PK,,gen_random_uuid(),Generado servidor/ORM; nunca recibido libremente del cliente,Despacho,Cristian; Matías reintentos
+operation_requests,scope,text,No,UNIQUE compuesto,,Sin default,Operación+recurso+ámbito/sujeto autorizado; generado en servidor,Despacho,Cristian
+operation_requests,idempotency_key,uuid,No,UNIQUE con scope,,Sin default,Cliente reusa clave para mismo comando; unicidad por scope,Despacho,Cristian; Matías
+operation_requests,request_hash,text,No,,,Sin default,Hash estable del comando normalizado; igual clave con distinto hash es conflicto,Despacho,Cristian
+operation_requests,status,text,No,,,procesando,CHECK procesando/completada; no confirmar procesando sin recuperación; mismo commit de negocio/respuesta,Despacho,Cristian
+operation_requests,response_code,integer,Sí,,,NULL,Requerido al completar; código de respuesta acordado; 100..599,Despacho,Cristian
+operation_requests,response_body,jsonb,Sí,,,NULL,Resultado canónico al completar; tamaño/datos sensibles limitados,Despacho,Cristian
+operation_requests,created_at,timestamptz,No,,,CURRENT_TIMESTAMP,Instante de recepción confiable,Despacho,Cristian
+operation_requests,expires_at,timestamptz,No,,,Sin default,> created_at; retención según horizonte de reintento aprobado,Despacho,Cristian; Matías operación
+outbox_events,id,uuid,No,PK,,gen_random_uuid(),Generado servidor/ORM; nunca recibido libremente del cliente,Seguimiento,Cristian; Matías publicación
+outbox_events,order_id,uuid,Sí,FK; UNIQUE parcial compuesto,orders.id,NULL,RESTRICT; exactamente una de order_id/route_id no NULL,Seguimiento,Cristian
+outbox_events,route_id,uuid,Sí,FK; UNIQUE parcial compuesto,routes.id,NULL,RESTRICT; exactamente una de order_id/route_id no NULL,Seguimiento,Cristian
+outbox_events,aggregate_version,bigint,No,UNIQUE con entidad por índice parcial,,Sin default,> 0; una notificación por versión/entidad; consumidores reconcilian saltos,Seguimiento,Cristian; Matías
+outbox_events,event_type,text,No,,,Sin default,Tipo estable del sobre de cambios confirmados,Seguimiento,Cristian; Matías
+outbox_events,schema_version,integer,No,,,1,"> 0; versión del formato de payload, distinta de aggregate_version",Seguimiento,Cristian; Matías
+outbox_events,payload,jsonb,No,,,Sin default,Snapshot mínimo versionado o referencia; sin datos personales innecesarios,Seguimiento,Cristian; Matías
+outbox_events,created_at,timestamptz,No,,,CURRENT_TIMESTAMP,Mismo commit que cambio de negocio,Seguimiento,Cristian
+outbox_events,published_at,timestamptz,Sí,,,NULL,"Confirmación de publicación servidor, no recepción/lectura del cliente",Seguimiento,Matías
+outbox_events,attempts,integer,No,,,0,>= 0; contador de intentos con backoff acotado,Seguimiento,Matías
+outbox_events,next_attempt_at,timestamptz,No,,,CURRENT_TIMESTAMP,Reintento pendiente; no usar now() en predicado permanente de índice,Seguimiento,Matías
+outbox_events,locked_until,timestamptz,Sí,,,NULL,Lease de publicación; expira para permitir recuperación,Seguimiento,Matías
+outbox_events,locked_by,uuid,Sí,,,NULL,Token de claim; ack válido solo con el mismo token; coherente con locked_until,Seguimiento,Matías
+app_users,id,uuid,No,PK,,gen_random_uuid(),Generado servidor/ORM; nunca recibido libremente del cliente,Identidad condicional,Cristian
+app_users,auth_subject,text,No,UNIQUE,,Sin default,Identificador de cuenta autenticada; proveedor/mecanismo por elegir; no contraseña,Identidad condicional,Cristian
+app_users,role,text,No,,,Sin default,CHECK personal/repartidor si se confirma alcance; permisos en API,Identidad condicional,Cristian
+app_users,is_active,boolean,No,,,true,Cuenta habilitada para acceso; no borra historial al desactivar,Identidad condicional,Cristian
+app_users,created_at,timestamptz,No,,,CURRENT_TIMESTAMP (respaldo),Servicio usa reloj confiable inyectable; inmutable tras crear,Identidad condicional,Cristian
+app_users,updated_at,timestamptz,No,,,CURRENT_TIMESTAMP (al insertar),Actualizar explícitamente en repositorio/ORM en cada cambio,Identidad condicional,Cristian

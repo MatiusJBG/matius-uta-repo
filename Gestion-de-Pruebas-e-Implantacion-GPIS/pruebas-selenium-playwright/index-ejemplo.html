@@ -1,0 +1,354 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <title>HR Manager - Sistema Ficticio</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background-color: #f4f4f4;
+            margin: 0;
+            padding: 20px;
+        }
+        h1 {
+            text-align: center;
+        }
+        .menu {
+            text-align: center;
+            margin-bottom: 20px;
+        }
+        .menu button {
+            padding: 10px 20px;
+            margin: 5px;
+            font-weight: bold;
+        }
+        .container {
+            max-width: 1000px;
+            margin: auto;
+            background: #fff;
+            padding: 20px;
+            border-radius: 8px;
+            box-shadow: 0 0 10px rgba(0,0,0,0.1);
+        }
+        input, button, select, textarea {
+            padding: 10px;
+            margin: 5px;
+        }
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 20px;
+        }
+        th, td {
+            border: 1px solid #ddd;
+            padding: 8px;
+            text-align: center;
+        }
+        th {
+            background-color: #007BFF;
+            color: white;
+        }
+        .actions button {
+            margin: 0 2px;
+        }
+        .hidden { display: none; }
+        .modal {
+            display: none;
+            position: fixed;
+            top: 0; left: 0;
+            width: 100%; height: 100%;
+            background: rgba(0,0,0,0.5);
+            justify-content: center;
+            align-items: center;
+        }
+        .modal-content {
+            background: #fff;
+            padding: 20px;
+            border-radius: 10px;
+            width: 500px;
+        }
+    </style>
+</head>
+<body>
+    <div class="menu">
+        <button onclick="showSection('employees')">Gestión de Empleados</button>
+        <button onclick="showSection('vacations')">Solicitar Vacaciones</button>
+        <button onclick="showSection('requests')">Aprobar Solicitudes</button>
+    </div>
+
+    <div id="employees" class="container hidden">
+        <h1>Gestión de Empleados</h1>
+        <div>
+            <input type="hidden" id="empId">
+            <input type="text" id="cedula" placeholder="Cédula">
+            <input type="text" id="name" placeholder="Nombre">
+            <input type="text" id="lastname" placeholder="Apellido">
+            <select id="position">
+                <option value="">Seleccione Cargo</option>
+                <option value="Bodeguero">Bodeguero</option>
+                <option value="Supervisor">Supervisor</option>
+                <option value="Vendedor">Vendedor</option>
+            </select>
+            <input type="number" id="salary" placeholder="Salario">
+            <button onclick="saveEmployee()">Guardar</button>
+            <button onclick="clearForm()">Limpiar</button>
+        </div>
+        <table>
+            <thead>
+                <tr>
+                    <th>ID</th>
+                    <th>Cédula</th>
+                    <th>Nombre</th>
+                    <th>Apellido</th>
+                    <th>Cargo</th>
+                    <th>Salario</th>
+                    <th>Acciones</th>
+                </tr>
+            </thead>
+            <tbody id="employeeTable"></tbody>
+        </table>
+    </div>
+
+    <div id="vacations" class="container hidden">
+        <h1>Solicitud de Vacaciones</h1>
+        <div>
+            <select id="vacEmp">
+                <option value="">Seleccione Empleado</option>
+            </select>
+            <input type="date" id="startDate">
+            <input type="date" id="endDate">
+            <textarea id="reason" placeholder="Motivo / Observaciones" rows="3" cols="50"></textarea>
+            <button onclick="requestVacation()">Solicitar</button>
+        </div>
+    </div>
+
+    <div id="requests" class="container hidden">
+        <h1>Gestión de Solicitudes</h1>
+        <table>
+            <thead>
+                <tr>
+                    <th>ID</th>
+                    <th>Empleado</th>
+                    <th>Inicio</th>
+                    <th>Fin</th>
+                    <th>Estado</th>
+                    <th>Acciones</th>
+                </tr>
+            </thead>
+            <tbody id="requestsTable"></tbody>
+        </table>
+    </div>
+
+    <div id="modal" class="modal">
+        <div class="modal-content">
+            <h3>Detalle de Solicitud</h3>
+            <div id="modalBody"></div>
+            <button onclick="approveSelected()">Aprobar</button>
+            <button onclick="rejectSelected()">Rechazar</button>
+            <button onclick="closeModal()">Cerrar</button>
+        </div>
+    </div>
+
+    <script>
+        let employees = JSON.parse(localStorage.getItem('employees')) || [];
+        let vacations = JSON.parse(localStorage.getItem('vacations')) || [];
+        let selectedRequest = null;
+
+        function showSection(section) {
+            document.getElementById('employees').classList.add('hidden');
+            document.getElementById('vacations').classList.add('hidden');
+            document.getElementById('requests').classList.add('hidden');
+            document.getElementById(section).classList.remove('hidden');
+            if(section === 'vacations') fillEmployeeDropdown();
+            if(section === 'requests') renderRequests();
+            if(section === 'employees') renderTable();
+        }
+
+        function renderTable() {
+            const tbody = document.getElementById('employeeTable');
+            tbody.innerHTML = '';
+            employees.forEach((emp, index) => {
+                const tr = document.createElement('tr');
+                tr.innerHTML = `
+                    <td>${index + 1}</td>
+                    <td>${emp.cedula}</td>
+                    <td>${emp.name}</td>
+                    <td>${emp.lastname}</td>
+                    <td>${emp.position}</td>
+                    <td>${emp.salary}</td>
+                    <td class="actions">
+                        <button onclick="editEmployee(${index})">Editar</button>
+                        <button onclick="deleteEmployee(${index})">Eliminar</button>
+                    </td>
+                `;
+                tbody.appendChild(tr);
+            });
+        }
+
+        function saveEmployee() {
+            const id = document.getElementById('empId').value;
+            const cedula = document.getElementById('cedula').value;
+            const name = document.getElementById('name').value;
+            const lastname = document.getElementById('lastname').value;
+            const position = document.getElementById('position').value;
+            const salary = document.getElementById('salary').value;
+
+            if (cedula === '' || name === '' || lastname === '' || position === '' || salary === '') {
+                alert('Por favor completa todos los campos.');
+                return;
+            }
+
+            const employee = { cedula, name, lastname, position, salary };
+
+            if (id === '') {
+                employees.push(employee);
+            } else {
+                employees[id] = employee;
+            }
+
+            localStorage.setItem('employees', JSON.stringify(employees));
+            renderTable();
+            clearForm();
+        }
+
+        function editEmployee(index) {
+            const emp = employees[index];
+            document.getElementById('empId').value = index;
+            document.getElementById('cedula').value = emp.cedula;
+            document.getElementById('name').value = emp.name;
+            document.getElementById('lastname').value = emp.lastname;
+            document.getElementById('position').value = emp.position;
+            document.getElementById('salary').value = emp.salary;
+        }
+
+        function deleteEmployee(index) {
+            if (confirm('¿Seguro que deseas eliminar este registro?')) {
+                employees.splice(index, 1);
+                localStorage.setItem('employees', JSON.stringify(employees));
+                renderTable();
+            }
+        }
+
+        function clearForm() {
+            document.getElementById('empId').value = '';
+            document.getElementById('cedula').value = '';
+            document.getElementById('name').value = '';
+            document.getElementById('lastname').value = '';
+            document.getElementById('position').value = '';
+            document.getElementById('salary').value = '';
+        }
+
+        function fillEmployeeDropdown() {
+            const select = document.getElementById('vacEmp');
+            select.innerHTML = '<option value="">Seleccione Empleado</option>';
+            employees.forEach((emp, index) => {
+                const option = document.createElement('option');
+                option.value = index;
+                option.text = `${emp.cedula} - ${emp.name} ${emp.lastname}`;
+                select.add(option);
+            });
+        }
+
+        function requestVacation() {
+            const empIndex = document.getElementById('vacEmp').value;
+            const start = document.getElementById('startDate').value;
+            const end = document.getElementById('endDate').value;
+            const reason = document.getElementById('reason').value;
+
+            if (empIndex === '' || start === '' || end === '' || reason.trim() === '') {
+                alert('Por favor complete todos los campos.');
+                return;
+            }
+
+            const startDateObj = new Date(start);
+            const endDateObj = new Date(end);
+
+            if (startDateObj > endDateObj) {
+                alert('La fecha de inicio debe ser anterior a la fecha de fin.');
+                return;
+            }
+
+            const request = {
+                empIndex: parseInt(empIndex),
+                start,
+                end,
+                reason,
+                status: 'Pendiente'
+            };
+
+            vacations.push(request);
+            localStorage.setItem('vacations', JSON.stringify(vacations));
+            alert('Solicitud registrada');
+            document.getElementById('vacEmp').value = '';
+            document.getElementById('startDate').value = '';
+            document.getElementById('endDate').value = '';
+            document.getElementById('reason').value = '';
+        }
+
+        function renderRequests() {
+            const tbody = document.getElementById('requestsTable');
+            tbody.innerHTML = '';
+            vacations.forEach((req, index) => {
+                const emp = employees[req.empIndex];
+                const tr = document.createElement('tr');
+                tr.innerHTML = `
+                    <td>${index + 1}</td>
+                    <td>${emp ? emp.name + ' ' + emp.lastname : 'Empleado eliminado'}</td>
+                    <td>${req.start}</td>
+                    <td>${req.end}</td>
+                    <td>${req.status}</td>
+                    <td class="actions">
+                        <button onclick="viewRequest(${index})">Ver</button>
+                    </td>
+                `;
+                tbody.appendChild(tr);
+            });
+        }
+
+        function viewRequest(index) {
+            selectedRequest = index;
+            const req = vacations[index];
+            const emp = employees[req.empIndex];
+            const modalBody = document.getElementById('modalBody');
+
+            const startDate = new Date(req.start);
+            const endDate = new Date(req.end);
+            const days = Math.ceil((endDate - startDate) / (1000 * 60 * 60 * 24)) + 1;
+
+            modalBody.innerHTML = `
+                <p><b>Cédula:</b> ${emp?.cedula}</p>
+                <p><b>Nombre:</b> ${emp?.name} ${emp?.lastname}</p>
+                <p><b>Cargo:</b> ${emp?.position}</p>
+                <p><b>Salario:</b> ${emp?.salary}</p>
+                <p><b>Desde:</b> ${req.start}</p>
+                <p><b>Hasta:</b> ${req.end}</p>
+                <p><b>Días solicitados:</b> ${days}</p>
+                <p><b>Motivo:</b> ${req.reason}</p>
+                <p><b>Estado:</b> ${req.status}</p>
+            `;
+            document.getElementById('modal').style.display = 'flex';
+        }
+
+        function approveSelected() {
+            vacations[selectedRequest].status = 'Aprobado';
+            localStorage.setItem('vacations', JSON.stringify(vacations));
+            closeModal();
+            renderRequests();
+        }
+
+        function rejectSelected() {
+            vacations[selectedRequest].status = 'Rechazado';
+            localStorage.setItem('vacations', JSON.stringify(vacations));
+            closeModal();
+            renderRequests();
+        }
+
+        function closeModal() {
+            document.getElementById('modal').style.display = 'none';
+        }
+
+        renderTable();
+        showSection('employees');
+    </script>
+</body>
+</html>

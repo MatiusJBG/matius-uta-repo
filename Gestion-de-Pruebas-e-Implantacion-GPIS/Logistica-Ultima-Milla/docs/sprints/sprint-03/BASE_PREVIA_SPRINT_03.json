@@ -1,0 +1,9 @@
+{
+  "estado": "Pendiente de recibir/verificar Sprint 2; no se inventan revisiones",
+  "backend_routes_s2_commit": null,
+  "backend_couriers_s2_commit": null,
+  "frontend_s2_commit": null,
+  "datos_y_reporte_rendimiento_s2_revision": null,
+  "paquete_db_sha256_recibido": null,
+  "regla": "Cada integrante registra los artefactos ya terminados que consume; no es una nueva tarea bloqueante de otro compañero en S3"
+}

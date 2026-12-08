@@ -1,0 +1,25 @@
+﻿ID,Responsable,Horas,Dia,Tarea,Dependencia_previa_S2,Dependencia_nueva_de_otro_en_S3,Estado
+S3-C01,Cristian Ango,1,D1,Revisar la entrega Routes S2 y definir contrato aditivo de operación,S2-C02/C03/C04/C05,Ninguna,Por hacer
+S3-C02,Cristian Ango,3,D1–D2,Implementar casos/adaptadores de movimiento y reordenación,S2-C02/C03,Ninguna,Por hacer
+S3-C03,Cristian Ango,3,D2–D3,Implementar incorporación tardía con respuesta de espera e idempotencia,S2-C03/C04,Ninguna,Por hacer
+S3-C04,Cristian Ango,3,D3,Conectar HTTP y composición propia sin cambiar endpoints S2,S2-C04,Ninguna,Por hacer
+S3-C05,Cristian Ango,4,D4,Ejecutar S3-CP-001/002 contra HTTP y PostgreSQL reales,S2-C05,Ninguna,Por hacer
+S3-C06,Cristian Ango,1,D5,Corregir hallazgos y entregar análisis S3-CP-006 y reproducción,S2-C06,Ninguna,Por hacer
+S3-J01,Jhon Jumbo,1,D1,Revisar Couriers S2 y definir contrato/contexto confiable de actor,S2-J02/J03/J04/J05,Ninguna,Por hacer
+S3-J02,Jhon Jumbo,3,D1–D2,Implementar consulta y políticas de estados/versiones/autorización,S2-J02/J03,Ninguna,Por hacer
+S3-J03,Jhon Jumbo,3,D2–D3,Implementar adaptadores transaccionales de estado idempotente y cierre,S2-J03,Ninguna,Por hacer
+S3-J04,Jhon Jumbo,3,D3,Crear HTTP y composición autónoma de Deliveries,S2-J04,Ninguna,Por hacer
+S3-J05,Jhon Jumbo,4,D4,"Ejecutar S3-CP-003 con actores, versiones y PostgreSQL reales",S2-J05,Ninguna,Por hacer
+S3-J06,Jhon Jumbo,1,D5,Corregir hallazgos y entregar análisis S3-CP-006 y reproducción,S2-J06,Ninguna,Por hacer
+S3-A01,Alexis López,1,D1,"Recibir y fijar contratos/revisiones S2 de web, Routes y Couriers",S2-A02/A03/A04/A05; S2-C03/C04/C05; S2-J02/J03/J04/J05,Ninguna,Por hacer
+S3-A02,Alexis López,3,D1–D2,Crear puertos/casos/gateways Dispatch consumiendo solo APIs S2,S2-C04; S2-J04,Ninguna,Por hacer
+S3-A03,Alexis López,4,D2–D3,Implementar planificación/listado/detalle web de rutas sin romper pedidos,S2-A03/A04; S2-C04,Ninguna,Por hacer
+S3-A04,Alexis López,2,D3,Implementar asignación y refresco de elegibilidad con API recibida,S2-J03/J04,Ninguna,Por hacer
+S3-A05,Alexis López,4,D4,Ejecutar S3-CP-004 con Cypress y APIs/DB S2 reales,S2-A05; S2-C05; S2-J05,Ninguna,Por hacer
+S3-A06,Alexis López,1,D5,Corregir regresiones y entregar análisis S3-CP-006 y reproducción,S2-A06,Ninguna,Por hacer
+S3-M01,Matías Morales,1,D1,Verificar contrato Couriers y registrar versiones/entorno Android compatibles,S2-J04/J05; S2-M06,Ninguna,Por hacer
+S3-M02,Matías Morales,3,D1–D2,Inicializar app nativa aislada en frontend/mobile y su ámbito propio de calidad,S2-J04; S2-M02,Ninguna,Por hacer
+S3-M03,Matías Morales,2,D2,Implementar modelo/puerto/caso y adaptador de consulta de ruta S2,S2-J03/J04,Ninguna,Por hacer
+S3-M04,Matías Morales,4,D2–D3,Implementar selección demo y pantalla de ruta/paradas con carga/vacío/error,S2-J04,Ninguna,Por hacer
+S3-M05,Matías Morales,4,D4,Ejecutar S3-CP-005 con Detox Android y backend/DB S2 reales,S2-J05; S2-M02,Ninguna,Por hacer
+S3-M06,Matías Morales,1,D5,Corregir hallazgos y entregar análisis S3-CP-006 y guía móvil,S2-M06,Ninguna,Por hacer

@@ -1,0 +1,351 @@
+\documentclass{article}
+
+% =====================================================================
+% PRUEBAS DE SISTEMA CON SELENIUM - GESTIÓN DE PRUEBAS E IMPLANTACIÓN
+% DE SOFTWARE (GPIS). Sistema bajo prueba: index1.html (gestión bancaria).
+% Documento basado en la base _PLANTILLA_GPIS.
+%
+% No es una guía práctica (APE): sin Objetivos, Modalidad, Tiempo,
+% Instrucciones, Equipos/TAC, Habilidades blandas, Recomendaciones ni Anexos.
+% Tampoco lleva Introducción ni las tablas de alcance y de bloques (a pedido).
+% =====================================================================
+
+% Codificación e idioma
+\usepackage{booktabs}
+\usepackage[spanish,es-tabla,es-noshorthands]{babel}
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+
+% Diseño de página
+\usepackage[letterpaper,top=2cm,bottom=5cm,left=3cm,right=3cm,marginparwidth=1.75cm]{geometry}
+
+% Paquetes
+\usepackage{longtable}
+\usepackage{array}
+\usepackage{tabularx}
+\usepackage{amsmath, amssymb}
+\usepackage{graphicx}
+\usepackage[table]{xcolor}
+\usepackage{float}
+\usepackage[colorlinks=true, allcolors=blue]{hyperref}
+\usepackage{fancyhdr}
+\usepackage{multicol}
+\usepackage{pifont}
+\usepackage{enumitem}
+\usepackage{listings}
+\usepackage[backend=biber,style=ieee]{biblatex}
+\addbibresource{referencias.bib}
+
+% Colores de las tablas (cabecera y filas alternas)
+\definecolor{tabhead}{RGB}{31,78,121}
+\definecolor{tabalt}{RGB}{221,230,241}
+
+% Listados de código: se lee pruebas.py directamente del archivo, con los
+% mapeos de acentos que necesita listings para UTF-8.
+\renewcommand{\lstlistingname}{Listado}
+\lstdefinestyle{pystyle}{
+    language=Python,
+    basicstyle=\ttfamily\scriptsize,
+    breaklines=true,
+    breakatwhitespace=false,
+    columns=fullflexible,
+    keepspaces=true,
+    frame=single,
+    framesep=3pt,
+    numbers=left,
+    numberstyle=\tiny\color{gray},
+    numbersep=7pt,
+    keywordstyle=\bfseries\color{blue!70!black},
+    commentstyle=\itshape\color{green!45!black},
+    stringstyle=\color{red!60!black},
+    showstringspaces=false,
+    captionpos=b,
+    xleftmargin=2.2em,
+    extendedchars=true,
+    inputencoding=utf8,
+    literate={á}{{\'a}}1 {é}{{\'e}}1 {í}{{\'i}}1 {ó}{{\'o}}1 {ú}{{\'u}}1
+             {Á}{{\'A}}1 {É}{{\'E}}1 {Í}{{\'I}}1 {Ó}{{\'O}}1 {Ú}{{\'U}}1
+             {ñ}{{\~n}}1 {Ñ}{{\~N}}1 {¿}{{?`}}1 {¡}{{!`}}1
+}
+\lstset{style=pystyle}
+
+% Espaciado entre párrafos (parskip.sty no está instalado: AGENTS.md §7.4)
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{0.6em plus 0.1em minus 0.1em}
+\emergencystretch=3em
+
+% Listas con guion
+\setlist[itemize]{label=--}
+
+% Sub-apartado con subtítulo en línea propia
+\newcommand{\subapartado}[1]{%
+    \par\addvspace{0.8em}%
+    \noindent{\bfseries #1}%
+    \par\nobreak\vspace{0.1em}%
+}
+
+% Definición de símbolos personalizados (se conservan de la plantilla)
+\newcommand{\checkedbox}{\ding{51}}
+\newcommand{\squarebox}{\ding{113}}
+
+% Encabezado
+\pagestyle{fancy}
+\fancyhf{}
+\setlength{\headheight}{70pt}
+
+\fancyhead[C]{%
+    \begin{minipage}[c]{2.0cm}
+        \centering
+        \includegraphics[width=2.0cm]{imagenes/uta.png}
+    \end{minipage}%
+    \hfill
+    \begin{minipage}[c]{8cm}
+        \centering
+        \small {\textbf{UNIVERSIDAD TÉCNICA DE AMBATO}} \\[0.1cm]
+        \scriptsize \textit{FACULTAD DE INGENIERÍA EN SISTEMAS ELECTRÓNICA E INDUSTRIAL} \\[0.1cm]
+        \scriptsize \textbf{CARRERA SOFTWARE - GESTIÓN DE PRUEBAS E IMPLANTACIÓN DE SOFTWARE} \\[0.1cm]
+        \scriptsize \textbf{CICLO ACADÉMICO: ENERO 2026 - JULIO 2026}
+    \end{minipage}%
+    \hfill
+    \begin{minipage}[c]{2.0cm}
+        \centering
+        \includegraphics[width=2.0cm]{imagenes/fisei.png}
+    \end{minipage}%
+}
+
+\begin{document}
+
+% =====================================================================
+% TÍTULO DEL DOCUMENTO
+% =====================================================================
+
+\begin{center}
+    {\large \textbf{\underline{TRABAJO EN CASA}}}\\[0.25cm]
+    {\normalsize \textbf{Pruebas de sistema con Selenium sobre el sistema de gestión bancaria}}
+\end{center}
+
+\section{PORTADA}
+\begin{flushleft}
+\begin{tabularx}{\textwidth}{@{} l X @{}}
+    \textbf{Tema:} & Pruebas de Sistema con Selenium\\
+    \textbf{Unidad de Organización Curricular:} & Unidad Profesional\\
+    \textbf{Nivel y Paralelo:} & Sexto\\
+    \textbf{Alumnos participantes:} & Morales Aigaje Matias Benjamin\\
+    \textbf{Asignatura:} & Gestión de Pruebas e Implantación de Software\\
+    \textbf{Docente:} & Ing. Leonardo David Torres Valverde\\
+\end{tabularx}
+\end{flushleft}
+
+\section{CÓDIGO DE LA PRUEBA}
+
+\subsection{Organización del script}
+
+El script \texttt{pruebas.py}, desarrollado con Selenium WebDriver sobre Google
+Chrome \cite{selenium2026}, se ejecuta contra el sistema de gestión bancaria
+\texttt{index1.html} y se organiza de forma secuencial en siete bloques. En el
+bloque inicial se abre el navegador, se maximiza la ventana, se navega al archivo
+local y se localizan los componentes del menú y del formulario de clientes, que se
+reutilizan durante toda la prueba. Los bloques siguientes corresponden a cada
+acción exigida y terminan con una o varias aserciones.
+
+El script contiene dieciséis aserciones en total: quince sobre la interfaz y una
+sobre el estado interno del sistema al finalizar. Esta última es la que aporta la
+comprobación de integridad global, al exigir de forma simultánea dos clientes,
+tres cuentas, un depósito y un depósito eliminado.
+
+\subsection{Listado completo}
+
+\lstinputlisting[style=pystyle, caption={Código completo del script \texttt{pruebas.py}}, label={lst:codigo}]{pruebas.py}
+
+\section{RESULTADOS OBTENIDOS}
+
+La ejecución del script finalizó sin errores: las dieciséis aserciones se
+cumplieron y el navegador se cerró con \texttt{driver.quit()}. A continuación se
+presentan las ocho capturas del proceso en funcionamiento, ordenadas por módulo y
+acompañadas de una descripción breve de lo que evidencia cada una.
+
+\subsection{Gestión de clientes}
+
+\subsubsection{Agregar cliente}
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.92\textwidth]{imagenes/fig01.png}
+\caption{Alta del primer cliente en la vista Clientes.}
+\label{fig:agregar1}
+\end{figure}
+
+Se completaron los campos de cédula, nombre, apellido, correo y teléfono y se
+pulsó el botón \textbf{Agregar Cliente}. El sistema incorpora la tarjeta del
+cliente Matias Morales con cédula 1500973183, correo y teléfono, junto con los
+botones \textbf{Editar} y \textbf{Eliminar}; además, el formulario queda limpio
+para una nueva entrada.
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.92\textwidth]{imagenes/fig02.png}
+\caption{Tres clientes agregados en la lista.}
+\label{fig:agregar3}
+\end{figure}
+
+Se repitió el alta hasta completar tres clientes: Matias Morales (1500973183),
+Jose Mera (1500973185) y Pedro Pico (1500973190). La comprobación
+\texttt{assert len(lista\_clientes) == 3} confirma que la lista contiene
+exactamente las tres tarjetas esperadas.
+
+\subsubsection{Editar cliente}
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.92\textwidth]{imagenes/fig03.png}
+\caption{Edición del segundo cliente: Jose Mera pasa a Jhon Mera.}
+\label{fig:editar}
+\end{figure}
+
+Al pulsar \textbf{Editar} en la tarjeta de Jose Mera, el formulario se cargó con
+sus datos; la aserción verificó que la cédula precargada era 1500973185. Se
+cambió únicamente el nombre a Jhon y se guardó: la tarjeta muestra ahora
+\textbf{Jhon Mera} conservando la cédula, el correo y el teléfono originales, por
+lo que la edición actualiza el registro existente en lugar de crear uno nuevo.
+
+\subsubsection{Eliminar cliente}
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.92\textwidth]{imagenes/fig04.png}
+\caption{Eliminación del tercer cliente: la lista queda con dos registros.}
+\label{fig:eliminar}
+\end{figure}
+
+Se pulsó \textbf{Eliminar} en la tarjeta de Pedro Pico. La lista queda con los dos
+clientes restantes y las aserciones confirman que el número de tarjetas es dos y
+que la tarjeta eliminada ya no contiene el nombre ``Pedro'', es decir, que se
+borró el registro correcto y no otro.
+
+\subsection{Gestión de cuentas}
+
+\subsubsection{Agregar y desactivar cuentas}
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.92\textwidth]{imagenes/fig05.png}
+\caption{Tres cuentas agregadas y la tercera en estado Desactivada.}
+\label{fig:cuentas}
+\end{figure}
+
+Se registraron tres cuentas: Ahorro de Matias Morales, Corriente de Jhon Mera y
+Ahorro de Jhon Mera. Sobre la tercera se pulsó \textbf{Desactivar}: su tarjeta se
+muestra en gris con el estado ``Desactivada'' y el botón cambia a
+\textbf{Activar}, mientras las dos primeras permanecen en estado ``Activa''. La
+aserción sobre la tercera tarjeta confirma el cambio de estado.
+
+\subsection{Gestión de depósitos}
+
+\subsubsection{Depósitos en cuentas diferentes}
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.92\textwidth]{imagenes/fig06.png}
+\caption{Dos depósitos registrados en cuentas distintas.}
+\label{fig:depositos}
+\end{figure}
+
+Antes de depositar se comprobó que el selector de cuentas ofrece únicamente las
+cuentas activas (``Matias Morales - Ahorro'' y ``Jhon Mera - Corriente''), con lo
+que la cuenta desactivada queda fuera del alcance de los depósitos. Se
+registraron dos depósitos con fecha 2026-10-16: \textbf{\$500} en la cuenta de
+ahorro de Matias Morales y \textbf{\$1250} en la cuenta corriente de Jhon Mera.
+Las aserciones confirman que existen dos depósitos y que cada uno corresponde al
+cliente esperado.
+
+\subsubsection{Eliminar depósito}
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.92\textwidth]{imagenes/fig07.png}
+\caption{Eliminación del depósito de \$500: permanece un solo depósito.}
+\label{fig:eliminar_dep}
+\end{figure}
+
+Se pulsó \textbf{Eliminar} en el depósito de \$500 de Matias Morales. La vista
+conserva un único depósito, el de \$1250 en la cuenta corriente de Jhon Mera, y la
+aserción verifica que la lista quedó con un solo registro.
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.92\textwidth]{imagenes/fig08.png}
+\caption{Registro del depósito eliminado en la vista Depósitos Eliminados.}
+\label{fig:eliminados}
+\end{figure}
+
+El depósito eliminado pasa a la vista \textbf{Depósitos Eliminados} con su
+cliente, tipo de cuenta, monto, fecha original del depósito y la marca de tiempo
+de la eliminación (16/10/2026, 5:39:27 p.\,m.). La prueba comprueba que existe un
+único registro en la bitácora, que corresponde a Matias Morales y que incluye la
+etiqueta ``Eliminado el:''.
+
+\subsection{Estado final del sistema}
+
+Al terminar las acciones, la comprobación de integridad sobre el objeto
+\texttt{cache} devolvió los valores de la Tabla~\ref{tab:estado}: los dos clientes
+que sobrevivieron a la eliminación, las tres cuentas creadas, el depósito que no
+se eliminó y el depósito registrado en la bitácora. Con ello se verifica que las
+vistas y el estado interno del sistema coinciden.
+
+\begin{table}[H]
+\centering
+\caption{Estado final del sistema reportado por la prueba}
+\label{tab:estado}
+\begin{tabular}{@{}>{\raggedright\arraybackslash}p{8.6cm} >{\raggedright\arraybackslash}p{5.6cm}@{}}
+\toprule
+\rowcolor{tabhead}
+\textcolor{white}{\textbf{Colección interna}} & \textcolor{white}{\textbf{Valor final esperado y obtenido}} \\
+\midrule
+\rowcolor{tabalt}
+\texttt{cache.clientes} & 2 clientes \\
+\texttt{cache.cuentas} & 3 cuentas \\
+\rowcolor{tabalt}
+\texttt{cache.depositos} & 1 depósito \\
+\texttt{cache.eliminados} & 1 depósito eliminado \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\section{CONCLUSIONES}
+
+La automatización con Selenium permitió ejecutar y verificar los cuatro flujos
+exigidos en el trabajo: la gestión de clientes (agregar, editar y eliminar), la
+gestión de cuentas (agregar y desactivar), la realización de depósitos en cuentas
+diferentes y la eliminación de depósitos. El script completó la secuencia sin
+errores y las dieciséis aserciones se cumplieron, de modo que cada acción quedó
+respaldada por una comprobación objetiva y no solo por una captura de pantalla.
+
+El valor de la prueba no está en los clics, sino en las aserciones: comprobar el
+número de tarjetas después de cada alta, la cédula precargada al editar, la
+ausencia del registro eliminado o los contadores internos del sistema son las
+condiciones que convierten la secuencia en una prueba repetible y con criterio de
+éxito definido. La comprobación final sobre \texttt{cache} resultó especialmente
+útil, porque detecta de manera simultánea cualquier inconsistencia entre lo que
+muestra la interfaz y el estado real del sistema.
+
+También se verificó una regla de negocio relevante del sistema: el selector de
+depósitos excluye las cuentas desactivadas, por lo que la desactivación no es solo
+un cambio visual, sino que restringe una operación. La prueba confirmó así la
+coherencia entre la vista de Cuentas y la vista de Depósitos.
+
+Como limitaciones, conviene señalar que la aplicación almacena el estado
+únicamente en memoria, por lo que la prueba cubre un solo ciclo de ejecución y no
+valida la persistencia entre sesiones. Tampoco se ejercitaron rutas de error
+distintas de la cuenta desactivada, como datos obligatorios vacíos, montos
+negativos o formatos inválidos de cédula y correo, que serían el siguiente paso
+natural para ampliar la cobertura. Finalmente, la evidencia gráfica corresponde a
+los ocho momentos documentados del proceso; el estado inicial vacío del sistema no
+se incluyó como captura.
+
+\section{REFERENCIAS BIBLIOGRÁFICAS}
+
+\nocite{*}
+\printbibliography[heading=none]
+
+\end{document}

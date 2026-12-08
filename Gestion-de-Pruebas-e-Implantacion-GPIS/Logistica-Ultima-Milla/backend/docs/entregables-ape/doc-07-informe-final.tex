@@ -1,0 +1,245 @@
+\documentclass{article}
+\newcommand{\TituloDoc}{Informe Final}
+\newcommand{\TemaDoc}{Informe Final y Recomendación de Implantación --- Sistema de Pedidos Millast}
+\input{preambulo.tex}
+\hypersetup{pdftitle={Informe Final y Recomendacion de Implantacion - Sistema de Pedidos Millast}}
+\begin{document}
+
+% ===================== TÍTULO =====================
+\begin{center}
+    {\large \textbf{\TituloDoc}}\\[0.35cm]
+\end{center}
+
+% ===================== PORTADA =====================
+\section{Portada}
+\begin{flushleft}
+\begin{tabular}{@{}l L{8.9cm}@{}}
+    \textbf{Tema:} & \TemaDoc \\
+    \textbf{Unidad de Organización Curricular:} & PROFESIONAL \\
+    \textbf{Nivel y Paralelo:} & 6 -- ``A'' \\
+    \textbf{Alumnos participantes:} & Morales Aigaje Matias Benjamin \\
+                                   & Ojeda Castillo Jonathan Fabricio \\
+    \textbf{Asignatura:} & Gestión de Pruebas e Implantación de Software \\
+    \textbf{Docente:} & Ing. Mg. Leonardo Torres \\
+    \textbf{Fecha:} & 04/12/2026 \\
+\end{tabular}
+\end{flushleft}
+
+% ===================== RESULTADOS OBTENIDOS =====================
+\section{Resultados obtenidos}
+
+El presente informe consolida la evaluación integral de las pruebas no funcionales ejecutadas sobre el sistema de pedidos \textbf{Millast} según el plan PPNF-MILLAST-001, compara cada resultado con su umbral de aceptación y emite la recomendación de implantación. El entorno de ejecución fue el propio entorno local con Docker: PostgreSQL 18.6, API REST en \texttt{localhost:3000} y aplicación web en \texttt{localhost:5173}; la fecha de ejecución fue el 04-12-2026. Todas las mediciones se realizaron sin afectar entornos de producción ni servicios de terceros, y las evidencias completas (datos, tablas, capturas y reportes) se recogen en los documentos \textit{Evidencias} de los entregables 01 a 06.
+
+\subsection{Resumen ejecutivo}
+
+\begin{itemize}
+    \item \textbf{Rendimiento.} La carga nominal cumple holgadamente: p95 de 22 ms, 0,00\,\% de error y 18,1 peticiones/s (CA-01 y CA-02 cumplen). El volumen de 2.000 pedidos se procesa a 353 pedidos/s sin errores y el listado mantiene p95 de 764 ms (CA-06 y CA-07 cumplen). Bajo estrés extremo (200 usuarios sin pausa) el servicio no cae (0,31\,\% de error y \texttt{/health} = 200), pero el p95 alcanza 3.346 ms por saturación del \textit{pool} de PostgreSQL (P-01; CA-05 no cumple).
+    \item \textbf{Compatibilidad.} 40 de 48 combinaciones (83\,\%) y 40 de 40 vistas internas (100\,\%) se ejecutan sin errores ni desbordamiento en Chrome, Edge, Firefox y WebKit, en escritorio y móvil. Las 8 fallas se concentran en el inicio de sesión por la restricción de origen de Google OAuth en \texttt{localhost} (P-03) y se registra una observación visual menor en móvil (P-04).
+    \item \textbf{Seguridad (OWASP ZAP).} No se detectaron alertas de riesgo alto en API ni Web (126 comprobaciones superadas, sin inyección SQL, XSS ni fuga de PII). Los 7 hallazgos analizados corresponden a cabeceras HTTP (A05:2021) e integridad de recursos externos (A08:2021), con mitigación directa (P-06 a P-09).
+    \item \textbf{Accesibilidad (WCAG 2.1 AA).} Las 5 pantallas auditadas obtienen 96/100 en el inicio de sesión y 100/100 en las cuatro vistas internas con Lighthouse, y 0 violaciones críticas en axe-core (P-10 y P-11).
+    \item \textbf{Balance general.} 7 de 10 criterios de aceptación cumplidos, 0 problemas críticos y 3 desvíos acotados y explicados (CA-03, CA-05 y CA-08). La decisión resultante es \textbf{implantar con condiciones}.
+\end{itemize}
+
+\begin{table}[H]
+\centering
+\caption{Resultados clave por dimensión y estado frente a los umbrales.}
+\tabfont
+\begin{tabular}{@{}L{2.6cm}L{7.3cm}L{2.6cm}L{2.1cm}@{}}
+\toprule
+\textbf{Dimensión} & \textbf{Resultado principal} & \textbf{Umbral} & \textbf{Estado} \\
+\midrule
+Rendimiento (carga) & p95 = 22 ms; 0,00\,\% de error; 18,1 pet/s & p95 $\leq$ 500 ms y error $<$ 1\,\% & Parcial (CA-03) \\
+Rendimiento (estrés) & 0,31\,\% de error; \texttt{/health} = 200; p95 = 3.346 ms & error $<$ 5\,\% y p95 $\leq$ 2.000 ms & Parcial (CA-05) \\
+Rendimiento (volumen) & 2.000 altas sin error; p95 = 764 ms & error $<$ 1\,\% y p95 $\leq$ 1.000 ms & \estadoOK \\
+Compatibilidad & 40/48 global; 40/40 vistas internas & 48/48 sin error ni desbordamiento & Parcial (CA-08) \\
+Seguridad & 0 alto; 3 medio y 6 bajo analizados & 0 alto y medias justificadas & \estadoOK \\
+Accesibilidad & 96--100/100; 0 críticas en axe & $\geq$ 90 y 0 críticas & \estadoOK \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection{Comparación de resultados frente a umbrales}
+
+\begin{table}[H]
+\centering
+\caption{Comparación de cada resultado con su umbral de aceptación.}
+\tabfont
+\begin{tabular}{@{}l L{2.0cm} L{3.9cm} L{2.5cm} L{2.7cm} L{1.9cm}@{}}
+\toprule
+\textbf{ID} & \textbf{Dimensión} & \textbf{Métrica evaluada} & \textbf{Umbral} & \textbf{Resultado obtenido} & \textbf{Estado} \\
+\midrule
+CA-01 & Carga & Tiempo de respuesta p95 & $\leq$ 500 ms & 22 ms & \estadoOK \\
+CA-02 & Carga & Tasa de error & $<$ 1\,\% & 0,00\,\% & \estadoOK \\
+CA-03 & Carga & Rendimiento (throughput) & $\geq$ 20 pet/s & 18,1 pet/s & \estadoNO\ (P-05) \\
+CA-04 & Estrés & Error y disponibilidad & $<$ 5\,\% y 200 & 0,31\,\% y 200 & \estadoOK \\
+CA-05 & Estrés & p95 con 200 usuarios & $\leq$ 2.000 ms & 3.346 ms & \estadoNO\ (P-01) \\
+CA-06 & Volumen & Tasa de error (2.000 altas) & $<$ 1\,\% & 0,00\,\% & \estadoOK \\
+CA-07 & Volumen & p95 de \texttt{GET /orders} (pág. 100) & $\leq$ 1.000 ms & 764 ms & \estadoOK\ (P-02) \\
+CA-08 & Compatibilidad & 48 combinaciones sin error ni desbordamiento & 100\,\% & 83\,\% (100\,\% internas) & \estadoNO\ (P-03, P-04) \\
+CA-09 & Seguridad & Alertas altas y análisis de medias & 0 alto; medias analizadas & 0 alto; 3 medio, 6 bajo & \estadoOK \\
+CA-10 & Accesibilidad & Lighthouse $\geq$ 90 y 0 críticas en axe & 5/5 pantallas & 96--100/100; 0 críticas & \estadoOK \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+Los tres criterios no cumplidos tienen una causa identificada y acotada: CA-03 es un defecto de formulación del umbral respecto de la pausa modelada (P-05), no una limitación de capacidad; CA-05 aparece únicamente al multiplicar por ocho la carga nominal y sin pausas, sin caída del servicio (P-01); y CA-08 falla solo por la configuración del origen de Google OAuth en el entorno local, mientras las 40 vistas internas se ejecutan sin errores (P-03).
+
+\subsection{Análisis de resultados por dimensión}
+
+\subsubsection{Rendimiento}
+
+Las pruebas de carga y volumen confirman que la operación normal del sistema es robusta: la carga de 25 usuarios mantuvo un p95 de 22 ms, muy por debajo del umbral de 500 ms, y el alta masiva de 2.000 pedidos se completó sin errores a 353 pedidos/s. La Figura~\ref{fig:if-estres} muestra, en cambio, que el estrés progresivo identifica con claridad el límite operativo: a partir de aproximadamente 100 usuarios sin pausa la latencia se degrada y aparecen los primeros errores, hasta alcanzar un p95 de 3.346 ms con 200 usuarios, explicado por la saturación del \texttt{pool} de conexiones de PostgreSQL (58 respuestas \texttt{503 PERSISTENCE\_UNAVAILABLE} en \texttt{POST /orders} y 34 \textit{timeouts} mayores a 15 s).
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=\textwidth]{imagenes/fig-rendimiento-estres.jpg}
+\caption{Escalones de estrés (50$\rightarrow$200 usuarios) y degradación de latencia, throughput y errores (ESC-02).}
+\label{fig:if-estres}
+\end{figure}
+
+El volumen de datos también deja una lección operativa: con 2.000 pedidos adicionales el listado \texttt{GET /orders} pasó de 9 ms a 441 ms de media (aproximadamente 49 veces más lento), aunque se mantuvo dentro del umbral (p95 = 764 ms). La Figura~\ref{fig:if-volumen} ilustra ese impacto y confirma que la consulta requiere optimización antes de que el volumen crezca un orden de magnitud (P-02). El umbral CA-03, en cambio, quedó mal formulado respecto de la carga de 25 usuarios con pausa de aproximadamente 1 s, por lo que se corrige como lección aprendida (P-05) y no como defecto del sistema.
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=\textwidth]{imagenes/fig-rendimiento-volumen.jpg}
+\caption{Fase 1 (alta de 2.000 pedidos) e impacto del volumen en las consultas de pedidos (ESC-03).}
+\label{fig:if-volumen}
+\end{figure}
+
+\subsubsection{Compatibilidad}
+
+La matriz de 4 navegadores, 2 tamaños de pantalla y 6 pantallas (48 combinaciones) arroja 40 combinaciones correctas. El resultado es contundente al separar el efecto del entorno: las 40 vistas internas (100\,\%) funcionan sin pantalla en blanco, sin errores de consola y sin desbordamiento horizontal en Chrome, Edge, Firefox y WebKit, en escritorio y móvil. Las únicas 8 fallas se producen en el inicio de sesión y comparten una única causa: el Client ID de Google OAuth solo autoriza el dominio de producción, por lo que el botón ``Continuar con Google'' devuelve 403 en \texttt{localhost:5173} (P-03); el acceso con correo y contraseña no presenta problemas. Adicionalmente, en móvil la barra de pestañas del administrador se recorta en el borde derecho sin un indicador visual de desplazamiento (P-04), observación estética de severidad baja. Ambos hallazgos se corrigen mediante configuración y un ajuste de interfaz, sin cambios arquitectónicos.
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=\textwidth]{imagenes/fig-compatibilidad-escritorio.jpg}
+\caption{Capturas de las vistas internas en escritorio (1366$\times$768) en los cuatro navegadores, sin errores ni desbordamiento.}
+\label{fig:if-compat}
+\end{figure}
+
+\subsubsection{Seguridad}
+
+Los dos escaneos de OWASP ZAP Baseline (API local con 33 URL y Web local con 7 URL) superaron 126 comprobaciones sin ninguna alerta de riesgo alto; no se detectaron inyección SQL, XSS reflejado, fuga de PII ni librerías JavaScript vulnerables, y las rutas protegidas respondieron 401 sin JWT. Los 7 hallazgos analizados son de endurecimiento y se agrupan en dos familias: cabeceras HTTP ausentes o incompletas (CSP, X-Frame-Options, COOP, COEP, CORP, Permissions-Policy y versión del servidor) y falta de Subresource Integrity en recursos externos. Todos se mitigan con configuración de cabeceras en nginx/Express y el empaquetado de fuentes y scripts (P-06 a P-09), lo que convierte este frente en un riesgo bajo y controlable para la implantación.
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=\textwidth]{imagenes/fig-zap-reportes.png}
+\caption{Reportes oficiales de OWASP ZAP: API local (0 alto, 0 medio y 1 bajo) y Web local (0 alto, 3 medio y 5 bajo).}
+\label{fig:if-zap}
+\end{figure}
+
+\subsubsection{Accesibilidad}
+
+Las 5 pantallas auditadas cumplen el umbral: el inicio de sesión obtuvo 96/100 y las cuatro vistas internas 100/100 en Lighthouse (Accessibility), con 0 violaciones críticas en axe-core. Los tres hallazgos detectados son puntuales: contraste insuficiente en el texto decorativo del inicio de sesión (A-01), uso de \texttt{role} de panel de pestañas sobre un formulario (A-02) y desajuste entre el texto visible y el \texttt{aria-label} de algunos botones (A-03). Las mejoras propuestas (P-10 y P-11) son de bajo costo y no afectan la arquitectura.
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=\textwidth]{imagenes/fig-lighthouse.png}
+\caption{Reportes de Google Lighthouse: Inicio de sesión (96/100) y Admin--Zonas (100/100).}
+\label{fig:if-lh}
+\end{figure}
+
+\subsection{Problemas abiertos y lecciones aprendidas}
+
+El registro consolidado contiene 11 problemas: 1 de severidad alta, 6 medias y 4 bajas, sin ningún problema crítico. Diez permanecen abiertos con mejora propuesta y uno se cierra como lección aprendida. Los problemas de severidad alta y media se concentran en el rendimiento bajo estrés (P-01), la consulta de pedidos con volumen (P-02), la configuración de OAuth en local (P-03) y las cabeceras de seguridad y accesibilidad (P-06 a P-10); todos tienen una mitigación directa y verificable.
+
+\begin{table}[H]
+\centering
+\caption{Problemas abiertos y su tratamiento previsto.}
+\tabfont
+\begin{tabular}{@{}l L{5.4cm} L{1.6cm} L{5.5cm}@{}}
+\toprule
+\textbf{ID} & \textbf{Problema} & \textbf{Severidad} & \textbf{Tratamiento previsto} \\
+\midrule
+P-01 & Degradación bajo estrés extremo por saturación del \textit{pool} de PostgreSQL & Alta & Ajustar \texttt{DB\_POOL\_MAX}, caché corta y 429 con \textit{Retry-After}; repetir ESC-02. \\
+P-02 & Listado de pedidos aproximadamente 49$\times$ más lento con 2.000 pedidos & Media & Índice compuesto, paginación por cursor y \texttt{pageSize} $\leq$ 50. \\
+P-03 & Google OAuth devuelve 403 en \texttt{localhost:5173} & Media & Autorizar el origen local o usar un Client ID de desarrollo. \\
+P-04 & Barra de pestañas recortada en móvil sin indicador de desplazamiento & Baja & Indicador de desplazamiento o menú compacto en anchos menores a 480 px. \\
+P-05 & Umbral CA-03 mal formulado respecto de la pausa de la carga & Baja & Recalcular el umbral a partir de la carga diseñada (lección aprendida). \\
+P-06 & Ausencia de Content-Security-Policy en la Web & Media & CSP restrictiva en \texttt{nginx.conf} y producción. \\
+P-07 & Ausencia de X-Frame-Options y \texttt{frame-ancestors} & Media & \texttt{X-Frame-Options: DENY} y \texttt{frame-ancestors 'none'}. \\
+P-08 & Recursos externos sin Subresource Integrity & Media & Empaquetar fuentes y restringir Google GSI mediante CSP. \\
+P-09 & Exposición de versión de nginx y cabeceras de aislamiento ausentes & Baja & \texttt{server\_tokens off;}, Permissions-Policy y COOP/CORP. \\
+P-10 & Contraste y semántica ARIA del inicio de sesión & Media & Oscurecer el color y mover el rol de panel a un contenedor. \\
+P-11 & Desajuste entre texto visible y \texttt{aria-label} en botones & Baja & Alinear las etiquetas accesibles con el texto visible. \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\textbf{Lecciones aprendidas.} La experiencia deja tres aprendizajes aplicables a futuras campañas: (i) los umbrales de throughput deben derivarse de la carga modelada, incluida su pausa, para no medir un límite artificial (P-05); (ii) las pruebas locales son válidas para comparar tendencias, pero el hardware de una sola estación no representa la capacidad de producción, por lo que los resultados deben interpretarse de forma relativa (R6); y (iii) las restricciones de seguridad del propio sistema, como el límite de 20 inicios de sesión por minuto, deben modelarse en el diseño de la prueba para no distorsionar la carga (R8).
+
+\subsection{Recomendación de implantación}
+
+\textbf{Decisión: IMPLANTAR CON CONDICIONES (GO CONDICIONADO).} La recomendación se sustenta en tres argumentos verificables:
+
+\begin{itemize}
+    \item \textbf{Sin bloqueantes críticos.} Se cumplen los 7 criterios esenciales de operación normal, disponibilidad bajo estrés, integridad con volumen, seguridad base (0 alertas altas) y accesibilidad (0 violaciones críticas); no existe ningún problema de severidad crítica.
+    \item \textbf{Desvíos acotados y explicados.} CA-05 solo aparece al multiplicar por ocho la carga nominal sin pausas y sin caída del servicio; CA-08 falla únicamente por la configuración del origen de Google OAuth en el entorno local; CA-03 obedece a la formulación del umbral respecto de la pausa diseñada.
+    \item \textbf{Mitigación directa.} Los hallazgos de seguridad (P-06 a P-09) y accesibilidad (P-10 y P-11) se resuelven con configuración de cabeceras y ajustes puntuales de interfaz; el rendimiento bajo picos (P-01 y P-02) se atiende con parámetros del \textit{pool}, caché e índices, sin cambios arquitectónicos.
+\end{itemize}
+
+\begin{table}[H]
+\centering
+\caption{Condiciones obligatorias de implantación.}
+\tabfont
+\begin{tabular}{@{}c L{7.6cm} L{2.6cm} L{3.0cm}@{}}
+\toprule
+\textbf{Prioridad} & \textbf{Condición requerida} & \textbf{Problemas} & \textbf{Momento} \\
+\midrule
+1 & Configurar cabeceras de seguridad (CSP, X-Frame-Options: DENY, Permissions-Policy, COOP/CORP y \texttt{server\_tokens off;}) y auto-hospedar las fuentes. & P-06 a P-09 & Antes de producción \\
+2 & Validar los orígenes autorizados de Google OAuth en producción y en el entorno local. & P-03 & Antes de producción \\
+3 & Ajustar \texttt{DB\_POOL\_MAX}, añadir caché corta (30--60 s) a \texttt{/zones} y \texttt{/store/categories}, y re-ejecutar ESC-02 hasta p95 $\leq$ 2.000 ms. & P-01 & Antes de campañas pico \\
+4 & Crear el índice compuesto \texttt{orders(delivery\_date, created\_at)}, usar paginación por cursor y limitar \texttt{pageSize} $\leq$ 50. & P-02 & Primer parche operativo \\
+5 & Corregir el contraste en \texttt{.mlg-eyebrow}, mover el rol de panel a un \texttt{<div>}, alinear los \texttt{aria-label} y añadir el indicador de desplazamiento móvil. & P-10, P-11, P-04 & Primer parche de UX \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{table}[H]
+\centering
+\caption{Plan de verificación posterior a la mitigación.}
+\tabfont
+\begin{tabular}{@{}L{4.6cm} L{5.3cm} L{5.0cm}@{}}
+\toprule
+\textbf{Condición} & \textbf{Verificación} & \textbf{Evidencia esperada} \\
+\midrule
+Cabeceras de seguridad (P-06 a P-09) & Nuevo escaneo OWASP ZAP sobre API y Web & 0 alertas altas y medias mitigadas o justificadas \\
+Orígenes de Google OAuth (P-03) & Repetir la matriz de compatibilidad en el inicio de sesión & 48/48 combinaciones sin errores \\
+Capacidad bajo estrés (P-01) & Re-ejecutar ESC-02 hasta 200 usuarios & p95 $\leq$ 2.000 ms y \texttt{/health} = 200 \\
+Consulta de pedidos (P-02) & Re-ejecutar ESC-03 con 2.000 pedidos & p95 $\leq$ 1.000 ms (sin regresión) \\
+Accesibilidad y móvil (P-10, P-11 y P-04) & Re-auditar con Lighthouse y axe; revisión visual móvil & $\geq$ 90/100, 0 críticas y sin recortes \\
+Umbral de throughput (P-05) & Actualizar el plan de pruebas & CA-03 recalculado y trazable \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\textbf{Riesgo residual.} Tras aplicar las condiciones, el riesgo residual se limita a dos frentes controlados: el comportamiento bajo campañas pico, que debe vigilarse con métricas y \textit{alertas}, y la dependencia del proveedor de autenticación, que exige validar los orígenes autorizados ante cada cambio de dominio o entorno.
+
+\subsection{Conclusión}
+
+El sistema de pedidos Millast supera la evaluación no funcional en su operación normal: es rápido y estable en carga, procesa volumen sin errores, es compatible en los cuatro motores evaluados y en dos tamaños de pantalla, no presenta vulnerabilidades de riesgo alto y es accesible en las cinco pantallas auditadas. Los desvíos detectados son acotados, están explicados y cuentan con mitigaciones directas. Por ello, la recomendación es \textbf{implantar con condiciones}, aplicando las cinco condiciones obligatorias antes de la puesta en producción y verificando su cumplimiento con el plan de re-evaluación propuesto. El balance final es de 7 de 10 criterios de aceptación cumplidos, 0 problemas críticos y un plan de mejora trazable para los 3 desvíos restantes.
+
+\subsection{Trazabilidad con los entregables del trabajo supletorio}
+
+\begin{table}[H]
+\centering
+\caption{Cumplimiento de los entregables solicitados en el trabajo supletorio.}
+\tabfont
+\begin{tabular}{@{}c L{6.2cm} L{4.4cm} L{2.3cm}@{}}
+\toprule
+\textbf{Entregable} & \textbf{Requisito verificado} & \textbf{Evidencia} & \textbf{Estado} \\
+\midrule
+01 & Plan de pruebas no funcionales (ISO/IEC/IEEE 29119-3), riesgos y criterios medibles & \textit{Evidencias del Entregable 01}: 8 riesgos y 10 criterios & Cumple \\
+02 & Rendimiento con JMeter: carga, estrés y volumen, indicando las cargas aplicadas & \textit{Evidencias del Entregable 02}: 3 escenarios y cargas & Cumple \\
+03 & Compatibilidad: 3 navegadores y 2 tamaños como mínimo & \textit{Evidencias del Entregable 03}: 4 navegadores y 2 tamaños (48 combinaciones) & Cumple (excede) \\
+04 & Seguridad con OWASP ZAP: 1 escaneo y 5 hallazgos analizados o justificados & \textit{Evidencias del Entregable 04}: 2 escaneos y 7 hallazgos & Cumple (excede) \\
+05 & Accesibilidad con Lighthouse o axe (WCAG) en 5 pantallas & \textit{Evidencias del Entregable 05}: 5 pantallas y 3 hallazgos & Cumple \\
+06 & Registro de problemas con severidad, evidencia y mejora propuesta & \textit{Evidencias del Entregable 06}: registro P-01 a P-11 & Cumple \\
+07 & Informe final con comparación de cada resultado con su umbral y decisión justificada & Este documento: CA-01 a CA-10 y recomendación & Cumple \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+El video demostrativo de máximo 15 minutos constituye una entrega audiovisual independiente de este compendio de PDFs y debe presentarse junto con los documentos. Todas las pruebas de rendimiento y seguridad se ejecutaron únicamente en el entorno propio local, en cumplimiento de la restricción de la consigna.
+
+\end{document}

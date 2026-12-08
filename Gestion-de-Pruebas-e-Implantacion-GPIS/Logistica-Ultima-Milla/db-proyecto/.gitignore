@@ -1,0 +1,6 @@
+.env
+database/backups/*
+!database/backups/.gitkeep
+database/test-results/*
+!database/test-results/.gitkeep
+tmp/

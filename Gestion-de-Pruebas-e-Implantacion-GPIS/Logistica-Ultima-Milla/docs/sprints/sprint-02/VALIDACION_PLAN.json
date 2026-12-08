@@ -1,0 +1,14 @@
+{
+  "fecha": "2026-10-27",
+  "tipo": "Comprobacion documental; no ejecucion de pruebas de aplicacion",
+  "tareas": 24,
+  "horas_por_integrante": {
+    "Cristian Ango": 15,
+    "Jhon Jumbo": 15,
+    "Alexis López": 15,
+    "Matías Morales": 15
+  },
+  "casos_planificados": 8,
+  "dependencias_nuevas_de_otros_integrantes": 0,
+  "errores_documentales": []
+}

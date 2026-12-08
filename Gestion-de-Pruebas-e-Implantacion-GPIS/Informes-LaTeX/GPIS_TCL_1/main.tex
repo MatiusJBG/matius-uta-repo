@@ -1,0 +1,301 @@
+\documentclass{article}
+
+% =====================================================================
+% TRABAJO EN CLASE - GESTIÓN DE PRUEBAS E IMPLANTACIÓN DE SOFTWARE (GPIS)
+% Documentación del script tareaClase.py (Playwright) y capturas de su
+% ejecución sobre index.html (Vivero Hoja Verde - Catálogo).
+%
+% ESTRUCTURA:
+%   1. PORTADA
+%   2-9. Cuerpo: cada parte con su fragmento de código y sus capturas
+%   Anexo A: copia completa del código en limpio
+%
+% MAQUETACIÓN: título de parte + su listado van en la misma caja
+% (minipage) para que nada se parta entre páginas; las figuras usan [H].
+% =====================================================================
+
+% Codificación e idioma
+\usepackage[spanish,es-tabla,es-noshorthands]{babel}
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+
+% Diseño de página
+\usepackage[letterpaper,top=3.5cm,bottom=2.5cm,left=2.5cm,right=2.5cm]{geometry}
+
+% Paquetes
+\usepackage{graphicx}
+\usepackage{xcolor}
+\usepackage{array}
+\usepackage{tabularx}
+\usepackage{float}
+\usepackage[colorlinks=true, allcolors=blue]{hyperref}
+\usepackage{fancyhdr}
+\usepackage{enumitem}
+\usepackage{listings}
+
+% Espaciado entre párrafos (parskip.sty no está instalado: AGENTS.md §7.4)
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{0.55em plus 0.1em minus 0.1em}
+\emergencystretch=3em
+\raggedbottom
+
+% Listados de código: se lee el script por rangos de líneas, con los mapeos
+% de acentos que necesita listings (UTF-8).
+\renewcommand{\lstlistingname}{Código}
+\lstdefinestyle{pystyle}{
+    language=Python,
+    basicstyle=\ttfamily\scriptsize,
+    breaklines=true,
+    breakatwhitespace=false,
+    columns=fullflexible,
+    keepspaces=true,
+    frame=single,
+    framesep=3pt,
+    numbers=left,
+    numberstyle=\tiny\color{gray},
+    numbersep=7pt,
+    keywordstyle=\bfseries\color{blue!70!black},
+    commentstyle=\itshape\color{green!45!black},
+    stringstyle=\color{red!60!black},
+    showstringspaces=false,
+    captionpos=b,
+    xleftmargin=2.2em,
+    extendedchars=true,
+    inputencoding=utf8,
+    literate={á}{{\'a}}1 {é}{{\'e}}1 {í}{{\'i}}1 {ó}{{\'o}}1 {ú}{{\'u}}1
+             {Á}{{\'A}}1 {É}{{\'E}}1 {Í}{{\'I}}1 {Ó}{{\'O}}1 {Ú}{{\'U}}1
+             {ñ}{{\~n}}1 {Ñ}{{\~N}}1 {¿}{{?`}}1 {¡}{{!`}}1
+}
+\lstset{style=pystyle}
+
+% Encabezado institucional
+\pagestyle{fancy}
+\fancyhf{}
+\setlength{\headheight}{70pt}
+
+\fancyhead[C]{%
+    \begin{minipage}[c]{2.0cm}
+        \centering
+        \includegraphics[width=2.0cm]{imagenes/uta.png}
+    \end{minipage}%
+    \hfill
+    \begin{minipage}[c]{8cm}
+        \centering
+        \small {\textbf{UNIVERSIDAD TÉCNICA DE AMBATO}} \\[0.1cm]
+        \scriptsize \textit{FACULTAD DE INGENIERÍA EN SISTEMAS ELECTRÓNICA E INDUSTRIAL} \\[0.1cm]
+        \scriptsize \textbf{CARRERA SOFTWARE - GESTIÓN DE PRUEBAS E IMPLANTACIÓN DE SOFTWARE} \\[0.1cm]
+        \scriptsize \textbf{CICLO ACADÉMICO: ENERO 2026 - JULIO 2026}
+    \end{minipage}%
+    \hfill
+    \begin{minipage}[c]{2.0cm}
+        \centering
+        \includegraphics[width=2.0cm]{imagenes/fisei.png}
+    \end{minipage}%
+}
+
+\begin{document}
+
+\begin{center}
+    {\large \textbf{\underline{TRABAJO EN CLASE}}}\\[0.2cm]
+
+\end{center}
+
+% =====================================================================
+\section{PORTADA}
+% =====================================================================
+\begin{flushleft}
+\begin{tabularx}{\textwidth}{@{} l X @{}}
+    \textbf{Tema:} & Pruebas de sistema con Playwright: catálogo de productos y gestión de pedidos\\
+    \textbf{Unidad de Organización Curricular:} & Unidad Profesional\\
+    \textbf{Nivel y Paralelo:} & Sexto\\
+    \textbf{Alumnos participantes:} & Morales Aigaje Matias Benjamin\\
+    \textbf{Asignatura:} & Gestión de Pruebas e Implantación de Software\\
+    \textbf{Docente:} & Ing. Leonardo David Torres Valverde\\
+\end{tabularx}
+\end{flushleft}
+
+\clearpage
+
+% =====================================================================
+% PARTE 1
+% =====================================================================
+\noindent\begin{minipage}{\linewidth}
+\section{Preparación del entorno de prueba}
+\lstinputlisting[linerange={1-14}, firstnumber=auto, caption={Importación, apertura del navegador y manejador de diálogos}, label={cod:prep}]{tareaClase_listado.py}
+\end{minipage}
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.70\textwidth]{imagenes/fig01.png}
+\caption{Catálogo inicial: ocho productos, Rosa roja en estado Oculto.}
+\end{figure}
+
+% =====================================================================
+% PARTE 2
+% =====================================================================
+\noindent\begin{minipage}{\linewidth}
+\section{Buscador, categoría y estado}
+\lstinputlisting[linerange={16-29}, firstnumber=auto, caption={Filtros de búsqueda, categoría y estado}, label={cod:filtros}]{tareaClase_listado.py}
+\end{minipage}
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.70\textwidth]{imagenes/fig02.png}
+\caption{Buscador con el texto «lav»: un único producto coincide.}
+\end{figure}
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.70\textwidth]{imagenes/fig03.png}
+\caption{Filtro por categoría Flores: quedan tres productos.}
+\end{figure}
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.70\textwidth]{imagenes/fig04.png}
+\caption{Filtro por estado Oculto: solo se muestra Rosa roja.}
+\end{figure}
+
+% =====================================================================
+% PARTE 3
+% =====================================================================
+\noindent\begin{minipage}{\linewidth}
+\section{Crear un producto}
+\lstinputlisting[linerange={31-43}, firstnumber=auto, caption={Alta de un producto desde el modal}, label={cod:crear}]{tareaClase_listado.py}
+\end{minipage}
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.70\textwidth]{imagenes/fig05.png}
+\caption{Formulario Nuevo producto completado con los datos del helecho.}
+\end{figure}
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.70\textwidth]{imagenes/fig06.png}
+\caption{El catálogo pasa a nueve productos con Helecho Boston agregado.}
+\end{figure}
+
+% =====================================================================
+% PARTE 4
+% =====================================================================
+\noindent\begin{minipage}{\linewidth}
+\section{Editar el producto creado}
+\lstinputlisting[linerange={45-53}, firstnumber=auto, caption={Edición del producto por texto de fila}, label={cod:editar}]{tareaClase_listado.py}
+\end{minipage}
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.70\textwidth]{imagenes/fig07.png}
+\caption{Modal Editar producto con nombre, precio y stock modificados.}
+\end{figure}
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.70\textwidth]{imagenes/fig08.png}
+\caption{La fila muestra Helecho de Boston a \$22.50 y stock 9.}
+\end{figure}
+
+% =====================================================================
+% PARTE 5
+% =====================================================================
+\noindent\begin{minipage}{\linewidth}
+\section{Ocultar, mostrar y eliminar el producto}
+\lstinputlisting[linerange={55-62}, firstnumber=auto, caption={Ocultar, mostrar y eliminar el producto}, label={cod:estados}]{tareaClase_listado.py}
+\end{minipage}
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.70\textwidth]{imagenes/fig09.png}
+\caption{El producto queda oculto: la fila se atenúa y el estado cambia.}
+\end{figure}
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.70\textwidth]{imagenes/fig10.png}
+\caption{Tras Mostrar, el producto vuelve a la vista con estado Activo.}
+\end{figure}
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.70\textwidth]{imagenes/fig11.png}
+\caption{Tras Eliminar, el catálogo regresa a ocho productos.}
+\end{figure}
+
+% =====================================================================
+% PARTE 6
+% =====================================================================
+\noindent\begin{minipage}{\linewidth}
+\section{Pedido: cliente, producto, cantidad y entrega}
+\lstinputlisting[linerange={64-76}, firstnumber=auto, caption={Construcción y confirmación de un pedido}, label={cod:pedido}]{tareaClase_listado.py}
+\end{minipage}
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.70\textwidth]{imagenes/fig12.png}
+\caption{Pedido de dos lavandas con envío a domicilio y total de \$20.50.}
+\end{figure}
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.70\textwidth]{imagenes/fig13.png}
+\caption{Pedido N° 1001 registrado en el historial en estado Pendiente.}
+\end{figure}
+
+% =====================================================================
+% PARTE 7
+% =====================================================================
+\noindent\begin{minipage}{\linewidth}
+\section{Historial: detalle y entrega del pedido}
+\lstinputlisting[linerange={78-85}, firstnumber=auto, caption={Consulta del detalle y marcado del pedido como entregado}, label={cod:historial}]{tareaClase_listado.py}
+\end{minipage}
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.70\textwidth]{imagenes/fig14.png}
+\caption{Detalle del pedido: cliente, entrega, productos, envío y total.}
+\end{figure}
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.70\textwidth]{imagenes/fig15.png}
+\caption{El pedido N° 1001 cambia a estado Entregado.}
+\end{figure}
+
+% =====================================================================
+% PARTE 8
+% =====================================================================
+\noindent\begin{minipage}{\linewidth}
+\section{Anular un pedido y restablecer los datos}
+\lstinputlisting[linerange={87-103}, firstnumber=auto, caption={Anulación con motivo y restablecimiento de los datos}, label={cod:anular}]{tareaClase_listado.py}
+\end{minipage}
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.70\textwidth]{imagenes/fig16.png}
+\caption{Segundo pedido anulado en el historial con estado Anulado.}
+\end{figure}
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.70\textwidth]{imagenes/fig17.png}
+\caption{Detalle del pedido anulado, con el motivo registrado.}
+\end{figure}
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.70\textwidth]{imagenes/fig18.png}
+\caption{Datos restablecidos: ocho productos y Monstera con stock 12.}
+\end{figure}
+
+% =====================================================================
+% ANEXO A: COPIA COMPLETA DEL CÓDIGO
+% =====================================================================
+\clearpage
+\appendix
+\section{Copia completa del código}
+
+\lstinputlisting[firstnumber=1, caption={Script \texttt{tareaClase.py} completo}, label={cod:completo}]{tareaClase_listado.py}
+
+\end{document}

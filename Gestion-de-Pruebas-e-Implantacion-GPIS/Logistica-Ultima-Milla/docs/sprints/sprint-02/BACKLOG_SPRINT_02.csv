@@ -1,0 +1,25 @@
+﻿ID,Responsable,Horas,Dia,Tarea,Dependencia_nueva_de_otro_integrante,Estado
+S2-C01,Cristian Ango,1,D1,Definir fragmento OpenAPI de Routes y ejemplos conforme al contrato de esta guía,Ninguna,Por hacer
+S2-C02,Cristian Ango,2,D1–D2,"Implementar dominio, puertos y casos de planificación/listado/detalle",Ninguna,Por hacer
+S2-C03,Cristian Ango,4,D2–D3,Implementar adaptador Prisma sobre generate_routes y vistas existentes; errores e idempotencia,Ninguna,Por hacer
+S2-C04,Cristian Ango,3,D3,Crear HTTP y composición autónoma de Routes en los archivos exclusivos,Ninguna,Por hacer
+S2-C05,Cristian Ango,4,D3–D4,Ejecutar S2-CP-001 con HTTP/PostgreSQL reales y fixtures de planificación propias,Ninguna,Por hacer
+S2-C06,Cristian Ango,1,D5,Corregir hallazgos y entregar guía y evidencia estática S2-CP-008 de Routes,Ninguna,Por hacer
+S2-J01,Jhon Jumbo,1,D1,Definir fragmento OpenAPI de repartidores/asignación conforme a esta guía,Ninguna,Por hacer
+S2-J02,Jhon Jumbo,3,D1–D2,Implementar dominio/casos/puertos y adaptador de alta/listado/disponibilidad,Ninguna,Por hacer
+S2-J03,Jhon Jumbo,3,D2–D3,Implementar asignación atómica y consulta de ruta sin importar Routes,Ninguna,Por hacer
+S2-J04,Jhon Jumbo,3,D3,Crear HTTP y composición autónoma de Couriers en los archivos exclusivos,Ninguna,Por hacer
+S2-J05,Jhon Jumbo,4,D3–D4,Ejecutar S2-CP-002/003 con fixtures SQL propias y carrera real de asignación,Ninguna,Por hacer
+S2-J06,Jhon Jumbo,1,D5,Corregir hallazgos y entregar guía y evidencia estática S2-CP-008 de Couriers,Ninguna,Por hacer
+S2-A01,Alexis López,1,D1,Precisar detalle/navegación con GET /orders/{id} y filtros ya disponibles,Ninguna,Por hacer
+S2-A02,Alexis López,3,D1–D2,Añadir getById y caso de consulta al cliente y componerlos sin cambiar backend,Ninguna,Por hacer
+S2-A03,Alexis López,4,D2–D3,Implementar detalle accesible con carga/ausencia/error y vuelta al listado,Ninguna,Por hacer
+S2-A04,Alexis López,2,D3,Conservar filtros/pedido seleccionado en URL y restaurar tras recarga o navegación,Ninguna,Por hacer
+S2-A05,Alexis López,4,D4,Ejecutar S2-CP-004 con Cypress/API/PostgreSQL reales sobre backend S1 fijado,Ninguna,Por hacer
+S2-A06,Alexis López,1,D5,Corregir regresiones y entregar guía y análisis S2-CP-008 de tus cambios,Ninguna,Por hacer
+S2-M01,Matías Morales,1,D1,"Definir perfiles, límites seguros y entorno propio de rendimiento sobre API S1",Ninguna,Por hacer
+S2-M02,Matías Morales,4,D1–D2,Construir generador/verificador de datos significativos con SQL y harness existentes,Ninguna,Por hacer
+S2-M03,Matías Morales,3,D3,Ejecutar S2-CP-005 de volumen en tres perfiles con concurrencia baja constante,Ninguna,Por hacer
+S2-M04,Matías Morales,2,D3–D4,Ejecutar S2-CP-006 de carga sobre datos poblados y mezcla HTTP registrada,Ninguna,Por hacer
+S2-M05,Matías Morales,3,D4,"Ejecutar S2-CP-007 de estrés acotado, recuperación e integridad",Ninguna,Por hacer
+S2-M06,Matías Morales,2,D5,Entregar informe de resultados/mejoras y análisis S2-CP-008 de tus scripts,Ninguna,Por hacer

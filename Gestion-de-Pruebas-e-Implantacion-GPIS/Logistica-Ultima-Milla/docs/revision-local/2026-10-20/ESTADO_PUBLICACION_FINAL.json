@@ -1,0 +1,15 @@
+{
+  "recordedAt": "2026-10-21T03:08:59.193419+00:00",
+  "results": [
+    {
+      "repository": "GPIS-proyecto-final-ultima-milla-backend",
+      "exitCode": 0,
+      "message": "remote: \nremote: Create a pull request for 'fix/sprint-01-review' on GitHub by visiting:        \nremote:      https://github.com/MatiusJBG/GPIS-proyecto-final-ultima-milla-backend/pull/new/fix/sprint-01-review        \nremote: \nTo https://github.com/MatiusJBG/GPIS-proyecto-final-ultima-milla-backend.git\n * [new branch]      fix/sprint-01-review -> fix/sprint-01-review\n"
+    },
+    {
+      "repository": "GPIS-proyecto-final-ultima-milla-frontend",
+      "exitCode": 0,
+      "message": "remote: \nremote: Create a pull request for 'fix/sprint-01-review' on GitHub by visiting:        \nremote:      https://github.com/MatiusJBG/GPIS-proyecto-final-ultima-milla-frontend/pull/new/fix/sprint-01-review        \nremote: \nTo https://github.com/MatiusJBG/GPIS-proyecto-final-ultima-milla-frontend.git\n * [new branch]      fix/sprint-01-review -> fix/sprint-01-review\n"
+    }
+  ]
+}

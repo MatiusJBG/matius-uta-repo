@@ -1,0 +1,25 @@
+ID,Responsable,Horas,Dia,Tarea,Dependencia_previa_S3,Dependencia_nueva_de_otro_en_S4,Estado
+S4-C01,Cristian Ango,1,D1,Verificar contratos y revisiones S3 de Routes y Deliveries,S3-C02/C03/C04/C05;S3-J02/J03/J04/J05,Ninguna,Por hacer
+S4-C02,Cristian Ango,3,D1-D2,Implementar caso de uso y puerto de consulta operativa de ruta,S3-C02/S3-J02,Ninguna,Por hacer
+S4-C03,Cristian Ango,3,D2-D3,Implementar adaptador transaccional de lectura y reglas de resumen,S3-C03/S3-J03,Ninguna,Por hacer
+S4-C04,Cristian Ango,3,D3,Exponer endpoint aditivo y composición propia,S3-C04/S3-J04,Ninguna,Por hacer
+S4-C05,Cristian Ango,4,D4,Ejecutar S4-CP-001 con HTTP y PostgreSQL reales,S3-C05/S3-J05,Ninguna,Por hacer
+S4-C06,Cristian Ango,1,D5,Corregir hallazgos y entregar análisis estático/reproducción,S3-C06/S3-J06,Ninguna,Por hacer
+S4-J01,Jhon Jumbo,1,D1,Verificar contrato S3 de Deliveries y definir excepción aditiva,S3-J02/J03/J04/J05,Ninguna,Por hacer
+S4-J02,Jhon Jumbo,3,D1-D2,Implementar caso de uso y políticas de excepción/reintento,S3-J02/S3-J03,Ninguna,Por hacer
+S4-J03,Jhon Jumbo,3,D2-D3,Implementar adaptador persistente e idempotencia de excepción,S3-J03,Ninguna,Por hacer
+S4-J04,Jhon Jumbo,3,D3,Exponer HTTP y composición autónoma de Deliveries,S3-J04,Ninguna,Por hacer
+S4-J05,Jhon Jumbo,4,D4,Ejecutar S4-CP-002 con HTTP y PostgreSQL reales,S3-J05,Ninguna,Por hacer
+S4-J06,Jhon Jumbo,1,D5,Corregir hallazgos y entregar análisis estático/reproducción,S3-J06,Ninguna,Por hacer
+S4-A01,Alexis López,1,D1,Fijar contratos/revisiones S3 consumidos por el tablero,S3-A02/A03/A04/A05;S3-C04;S3-J04,Ninguna,Por hacer
+S4-A02,Alexis López,3,D1-D2,Implementar puertos/casos/gateways web de consulta operativa,S3-A02;S3-C04;S3-J04,Ninguna,Por hacer
+S4-A03,Alexis López,4,D2-D3,Implementar tablero web de ruta y estados con carga/vacío/error,S3-A03;S3-C04;S3-J04,Ninguna,Por hacer
+S4-A04,Alexis López,2,D3,Implementar consulta de excepciones usando contrato S3 congelado,S3-A04;S3-J04,Ninguna,Por hacer
+S4-A05,Alexis López,4,D4,Ejecutar S4-CP-003 con Cypress y APIs/DB S3 reales,S3-A05;S3-C05;S3-J05,Ninguna,Por hacer
+S4-A06,Alexis López,1,D5,Corregir regresiones y entregar análisis estático/reproducción,S3-A06,Ninguna,Por hacer
+S4-M01,Matías Morales,1,D1,Fijar contrato Deliveries S3 y entorno Android recibido,S3-M02/M03/M04/M05;S3-J04/J05,Ninguna,Por hacer
+S4-M02,Matías Morales,3,D1-D2,Implementar puerto/caso/adaptador móvil de consulta y confirmación,S3-M03;S3-J04,Ninguna,Por hacer
+S4-M03,Matías Morales,4,D2-D3,Implementar flujo móvil de entrega y estados de carga/error,S3-M04;S3-J04,Ninguna,Por hacer
+S4-M04,Matías Morales,2,D3,Implementar manejo explícito de conflicto y repetición segura,S3-M04;S3-J04,Ninguna,Por hacer
+S4-M05,Matías Morales,4,D4,Ejecutar S4-CP-004 con Detox y API/DB S3 reales,S3-M05;S3-J05,Ninguna,Por hacer
+S4-M06,Matías Morales,1,D5,Corregir hallazgos y entregar análisis estático/guía móvil,S3-M06,Ninguna,Por hacer

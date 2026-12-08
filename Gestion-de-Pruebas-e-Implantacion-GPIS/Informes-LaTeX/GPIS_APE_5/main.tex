@@ -1,0 +1,425 @@
+\documentclass{article}
+
+% =====================================================================
+% APE GPIS 5 - GESTIÓN DE PRUEBAS E IMPLANTACIÓN DE SOFTWARE
+% Investigación sobre la Implantación de Software
+% Guía: APE5 (1).pdf  ·  Contenido: contenido-ape-5.md
+% Cabecera y portada tomadas de la guía (ciclo JULIO 2026 - DICIEMBRE 2026).
+% =====================================================================
+
+% Codificación e idioma
+\usepackage{booktabs}
+\usepackage[spanish,es-tabla,es-noshorthands]{babel}
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+
+% Diseño de página
+\usepackage[letterpaper,top=2cm,bottom=5cm,left=3cm,right=3cm,marginparwidth=1.75cm]{geometry}
+
+% Paquetes
+\usepackage{longtable}
+\usepackage{array}
+\usepackage{tabularx}
+\usepackage{amsmath, amssymb}
+\usepackage{graphicx}
+\usepackage[table]{xcolor}
+\usepackage{float}
+\usepackage[colorlinks=true, allcolors=blue]{hyperref}
+\usepackage{fancyhdr}
+\usepackage{multicol}
+\usepackage{pifont} % Para símbolos
+\usepackage{enumitem} % Mejoras en listas
+\usepackage{listings}
+\usepackage[backend=biber,style=ieee]{biblatex} % Referencias en norma IEEE
+\addbibresource{referencias.bib}
+
+% Colores de las tablas (cabecera y filas alternas)
+\definecolor{tabhead}{RGB}{31,78,121}
+\definecolor{tabalt}{RGB}{221,230,241}
+
+% Estilo de los listados de comandos del anexo
+\renewcommand{\lstlistingname}{Listado}
+\lstdefinestyle{shellstyle}{
+    language=bash,
+    basicstyle=\ttfamily\small,
+    breaklines=true,
+    columns=fullflexible,
+    keepspaces=true,
+    frame=single,
+    framesep=4pt,
+    numbers=left,
+    numberstyle=\tiny\color{gray},
+    numbersep=8pt,
+    keywordstyle=\bfseries\color{blue!70!black},
+    commentstyle=\itshape\color{green!45!black},
+    showstringspaces=false,
+    captionpos=b,
+    xleftmargin=2.2em,
+    extendedchars=true,
+    inputencoding=utf8,
+    literate={á}{{\'a}}1 {é}{{\'e}}1 {í}{{\'i}}1 {ó}{{\'o}}1 {ú}{{\'u}}1
+             {Á}{{\'A}}1 {É}{{\'E}}1 {Í}{{\'I}}1 {Ó}{{\'O}}1 {Ú}{{\'U}}1
+             {ñ}{{\~n}}1 {Ñ}{{\~N}}1 {á}{{\'a}}1
+}
+\lstset{style=shellstyle}
+
+% Espaciado entre párrafos (parskip.sty no está instalado: AGENTS.md §7.4)
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{0.6em plus 0.1em minus 0.1em}
+\emergencystretch=3em
+
+% Listas con guion, según el estilo del documento original
+\setlist[itemize]{label=--}
+
+% Sub-apartado dentro de una sección (subtítulo en línea propia)
+\newcommand{\subapartado}[1]{%
+    \par\addvspace{0.8em}%
+    \noindent{\bfseries #1}%
+    \par\nobreak\vspace{0.1em}%
+}
+
+% Definición de símbolos personalizados
+\newcommand{\checkedbox}{\ding{51}} % símbolo de check
+\newcommand{\squarebox}{\ding{113}} % símbolo de cuadrado vacío
+
+% Encabezado (ciclo según la guía del docente)
+\pagestyle{fancy}
+\fancyhf{}
+\setlength{\headheight}{70pt}
+
+\fancyhead[C]{%
+    \begin{minipage}[c]{2.0cm}
+        \centering
+        \includegraphics[width=2.0cm]{imagenes/uta.png}
+    \end{minipage}%
+    \hfill
+    \begin{minipage}[c]{8cm}
+        \centering
+        \small {\textbf{UNIVERSIDAD TÉCNICA DE AMBATO}} \\[0.1cm]
+        \scriptsize \textit{FACULTAD DE INGENIERÍA EN SISTEMAS ELECTRÓNICA E INDUSTRIAL} \\[0.1cm]
+        \scriptsize \textbf{CARRERA SOFTWARE - GESTIÓN DE PRUEBAS E IMPLANTACIÓN DE SOFTWARE} \\[0.1cm]
+        \scriptsize \textbf{CICLO ACADÉMICO: JULIO 2026 - DICIEMBRE 2026}
+    \end{minipage}%
+    \hfill
+    \begin{minipage}[c]{2.0cm}
+        \centering
+        \includegraphics[width=2.0cm]{imagenes/fisei.png}
+    \end{minipage}%
+}
+
+\begin{document}
+
+\begin{center}
+    {\large \textbf{\underline{INFORME DE GUÍA PRÁCTICA}}}\\
+\end{center}
+
+\section{PORTADA}
+\begin{flushleft}
+\begin{tabularx}{\textwidth}{@{} l X @{}}
+    \textbf{Tema:} & APE GPIS 5: Investigación sobre la Implantación de Software\\
+    \textbf{Unidad de Organización Curricular:} & Unidad Profesional\\
+    \textbf{Nivel y Paralelo:} & Sexto\\
+    \textbf{Alumnos participantes:} & Morales Aigaje Matias Benjamin\\
+    \textbf{Asignatura:} & Gestión de Pruebas e Implantación de Software\\
+    \textbf{Docente:} & Ing. Leonardo David Torres Valverde\\
+\end{tabularx}
+\end{flushleft}
+
+\section{INFORME DE GUÍA PRÁCTICA}
+
+\subsection{Objetivos}
+\subsubsection{General}
+Investigar las mejores prácticas y herramientas para la implantación de software.
+
+\subsubsection{Específicos}
+\begin{itemize}
+    \item Comparar los servidores de aplicaciones locales (Apache Tomcat, WildFly, GlassFish e IBM WebSphere Liberty), identificando su configuración y el procedimiento de despliegue de artefactos \texttt{.war} y \texttt{.ear}.
+    \item Analizar las plataformas en la nube (AWS Elastic Beanstalk, Microsoft Azure App Service y Google App Engine) en cuanto a configuración, despliegue, seguridad y escalabilidad.
+    \item Elaborar una comparación entre la implantación en servidores locales y en la nube según costo, mantenimiento, escalabilidad y seguridad.
+\end{itemize}
+
+\subsection{Modalidad}
+Presencial.
+
+\subsection{Tiempo de duración}
+\textbf{Presenciales: } 4 horas
+
+\textbf{No presenciales: } 0 horas
+
+\subsection{Instrucciones}
+\begin{itemize}
+    \item Investigar sobre servidores de aplicaciones populares (por ejemplo, Apache Tomcat, WildFly, GlassFish) y cómo configurar y desplegar aplicaciones web y móviles en estos servidores.
+    \item Investigar sobre plataformas en la nube (por ejemplo, AWS, Microsoft Azure, Google Cloud) y cómo se gestiona la implantación de aplicaciones web y móviles en entornos de nube, considerando configuración, despliegue, seguridad y escalabilidad.
+    \item Comparar las ventajas y desventajas de la implantación en servidores locales frente a la nube, tomando en cuenta costo, mantenimiento, escalabilidad y seguridad.
+    \item Elaborar un documento que describa cada enfoque de implantación, incluyendo pasos detallados de configuración y despliegue según el stack tecnológico seleccionado.
+    \item Entregar el documento en formato PDF.
+\end{itemize}
+
+\subsection{Listado de equipos, materiales y recursos}
+\textbf{Listado de equipos y materiales generales empleados en la guía práctica:}
+\begin{itemize}
+    \item Computador.
+    \item Internet.
+    \item Apuntes de clase.
+    \item Herramientas de investigación online.
+\end{itemize}
+
+\textbf{TAC (Tecnologías para el Aprendizaje y Conocimiento) empleados en la guía práctica:}
+\begin{itemize}
+    \item[\squarebox] Plataformas educativas
+    \item[\squarebox] Simuladores y laboratorios virtuales
+    \item[\squarebox] Aplicaciones educativas
+    \item[\squarebox] Recursos audiovisuales
+    \item[\squarebox] Gamificación
+    \item[\checkedbox] Inteligencia Artificial
+    \item Otros (Especifique): \underline{TAC, apuntes de clase y herramientas de investigación online}
+\end{itemize}
+
+\subsection{Actividades por desarrollar}
+
+
+La implantación constituye la fase del ciclo de vida en la que el software deja de ser un artefacto verificado para convertirse en un servicio operativo para el usuario final \cite{coronado2025}. Mientras las pruebas certifican el comportamiento del sistema en un entorno controlado, la implantación define el entorno real donde ese comportamiento debe sostenerse en el tiempo: el sistema operativo, el servidor de aplicaciones, el almacenamiento, la red y los mecanismos de seguridad. Un despliegue mal planificado puede anular el valor de un producto correctamente probado.
+
+Existen dos grandes enfoques para materializar esta fase. En la \textbf{implantación local} la organización asume el control directo del hardware, del sistema operativo y del \textit{middleware}, lo que exige administrar capacidades, parcheo y disponibilidad. En la \textbf{implantación en la nube} el proveedor abstrae esa capa física y ofrece modelos de servicio (\textit{IaaS} y \textit{PaaS}) que trasladan el esfuerzo hacia la configuración declarativa y la automatización. La Figura~\ref{fig:implantacion} sintetiza ambos caminos y los elementos comunes que hoy los atraviesan: el pipeline de integración y entrega continua (CI/CD) y el empaquetado en contenedores.
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.98\textwidth]{imagenes/fig_implantacion_local_vs_nube.png}
+\caption{Enfoques de implantación de software: servidores locales frente a plataformas en la nube.}
+\label{fig:implantacion}
+\end{figure}
+
+% ---------------------------------------------------------------------
+\subsubsection{Implantación en servidores locales}
+% ---------------------------------------------------------------------
+
+El despliegue en infraestructuras locales exige la gestión directa del hardware, el sistema operativo y el software intermedio (\textit{middleware}). Los servidores de aplicaciones actúan como contenedores que proporcionan servicios de red, gestión de memoria y concurrencia, de modo que la aplicación se concentre en la lógica de negocio \cite{coronado2025}.
+
+\subapartado{Apache Tomcat}
+
+Es un contenedor de servlets y JavaServer Pages (JSP) ligero, ideal para aplicaciones web que no requieren el \textit{stack} completo de Jakarta EE.
+
+\textbf{Configuración.} Se fundamenta en la edición del archivo \texttt{conf/server.xml} \cite{tomcat2026}. Allí se definen los conectores (puertos HTTP/HTTPS), los parámetros de hilos máximos para gestionar conexiones concurrentes y los certificados SSL/TLS. Las credenciales de administración se configuran en \texttt{tomcat-users.xml}.
+
+\textbf{Despliegue.}
+\begin{enumerate}[leftmargin=1.4em,itemsep=0.15em]
+    \item Compilar el código fuente para generar un archivo con extensión \texttt{.war}.
+    \item Detener el servicio del servidor (recomendado para evitar bloqueos de memoria).
+    \item Copiar el archivo \texttt{.war} en el directorio \texttt{webapps/}.
+    \item Iniciar Tomcat; el motor desempaquetará el archivo automáticamente y montará el contexto de la aplicación.
+    \item Como alternativa, utilizar el Tomcat Web Application Manager para cargar el artefacto mediante interfaz gráfica.
+\end{enumerate}
+
+\subapartado{WildFly}
+
+Anteriormente conocido como JBoss, es un servidor de aplicaciones completo, modular y de alto rendimiento que soporta las especificaciones completas de Jakarta EE.
+
+\textbf{Configuración.} Depende del modo de ejecución. Para un servidor único se utiliza \path{standalone/configuration/standalone.xml} \cite{wildfly2026}, donde se configuran subsistemas como el \textit{pool} de conexiones a bases de datos (\textit{Datasources}), los mecanismos de autenticación y los puertos de enlace.
+
+\textbf{Despliegue.}
+\begin{enumerate}[leftmargin=1.4em,itemsep=0.15em]
+    \item Autenticarse en la consola de administración en el puerto 9990.
+    \item Dirigirse a la sección \textit{Deployments}.
+    \item Subir el artefacto compilado (\texttt{.war} o \texttt{.ear}) y habilitarlo.
+    \item Mediante línea de comandos (CLI), ejecutar el script \texttt{jboss-cli.sh}, conectar a la instancia y ejecutar el comando de despliegue del artefacto.
+\end{enumerate}
+
+\subapartado{GlassFish}
+
+Servidor de aplicaciones robusto, utilizado históricamente como la implementación de referencia para Java EE.
+
+\textbf{Configuración.} Se basa en una arquitectura de dominios. Cada dominio posee su propia configuración aislada, gestionada a través del archivo \texttt{domain.xml}. La administración se realiza predominantemente mediante la herramienta de terminal \texttt{asadmin}.
+
+\textbf{Despliegue.}
+\begin{enumerate}[leftmargin=1.4em,itemsep=0.15em]
+    \item Iniciar el dominio principal con \texttt{asadmin start-domain domain1}.
+    \item Ejecutar el comando de despliegue indicando la ruta del binario (\texttt{asadmin deploy}).
+    \item Verificar el mapeo del contexto en la salida del terminal o mediante la consola de administración web en el puerto 4848.
+\end{enumerate}
+
+\subapartado{IBM WebSphere}
+
+Servidor de aplicaciones de grado empresarial, optimizado para entornos corporativos transaccionales y de misión crítica que requieren un soporte exhaustivo de la especificación de Java.
+
+\textbf{Configuración.} En su arquitectura tradicional se basa en perfiles y células, gestionados desde una Consola de Soluciones Integradas. En su versión moderna (WebSphere Liberty) la configuración se centraliza en el archivo \texttt{server.xml}, altamente componible, que permite cargar en memoria exclusivamente las características que el aplicativo demanda \cite{websphere2026}.
+
+\textbf{Despliegue.}
+\begin{enumerate}[leftmargin=1.4em,itemsep=0.15em]
+    \item Ingresar a la consola de administración web.
+    \item Navegar hacia la sección de \textit{Aplicaciones de empresa} y seleccionar la instalación de un nuevo archivo (\texttt{.ear} o \texttt{.war}).
+    \item Asignar los mapeos de recursos JNDI definidos en el código hacia los orígenes de datos configurados en el servidor.
+    \item Guardar la configuración en el repositorio de control maestro e iniciar el módulo de la aplicación.
+\end{enumerate}
+
+% ---------------------------------------------------------------------
+\subsubsection{Implantación en plataformas en la nube}
+% ---------------------------------------------------------------------
+
+Los entornos \textit{cloud} abstraen la gestión del hardware físico y ofrecen servicios bajo modelos de Infraestructura como Servicio (IaaS) o Plataforma como Servicio (PaaS). Esto facilita las integraciones con flujos de integración y despliegue continuo (CI/CD) \cite{coronado2025}.
+
+\subapartado{Amazon Web Services (AWS)}
+
+AWS ofrece múltiples vías de despliegue. Para aplicaciones web y \textit{backends} móviles, \textbf{AWS Elastic Beanstalk} es el servicio PaaS más directo.
+
+\textbf{Configuración y despliegue.} A través de la consola de AWS se crea un entorno especificando la plataforma base (por ejemplo, Java o Node.js) \cite{aws2026}. Se carga el código fuente empaquetado o se conecta a un repositorio. Beanstalk aprovisiona automáticamente las instancias EC2, configura el proxy inverso (Nginx/Apache) y despliega el código.
+
+\textbf{Seguridad.} Se gestiona mediante IAM (\textit{Identity and Access Management}) para definir qué servicios pueden interactuar entre sí. El aislamiento de red se logra mediante VPC (\textit{Virtual Private Cloud}) y los \textit{Security Groups} actúan como cortafuegos a nivel de instancia.
+
+\textbf{Escalabilidad.} Se configura a través de políticas de Auto Scaling: se establecen umbrales (por ejemplo, si el uso de CPU supera el 75\,\% durante 5 minutos) para que AWS instancie nuevos servidores automáticamente y los registre en el balanceador de carga (ELB).
+
+\subapartado{Microsoft Azure}
+
+El servicio \textbf{Azure App Service} permite alojar aplicaciones web y APIs REST sin gestionar la infraestructura subyacente.
+
+\textbf{Configuración y despliegue.} Se aprovisiona un \textit{App Service Plan} que define la región y el poder de cómputo \cite{azure2026}. El despliegue se automatiza conectando App Service a repositorios como GitHub o Azure Repos: cada \textit{push} a la rama principal desencadena un \textit{pipeline} que compila y actualiza la aplicación en caliente utilizando \textit{Deployment Slots} para evitar tiempos de inactividad (\textit{Zero Downtime Deployment}).
+
+\textbf{Seguridad.} Integración nativa con Microsoft Entra ID (antes Azure AD) para control de acceso y autenticación, y manejo de secretos mediante Azure Key Vault.
+
+\textbf{Escalabilidad.} Soporta escalabilidad vertical (migración a un plan con mayor RAM/CPU con un clic) y horizontal (aumento automático de instancias basado en métricas de tráfico HTTP).
+
+\subapartado{Google Cloud Platform (GCP)}
+
+\textbf{Google App Engine} es un entorno sin servidor (\textit{serverless}) altamente optimizado para el escalado rápido.
+
+\textbf{Configuración y despliegue.} La configuración reside en un archivo \texttt{app.yaml} dentro del código fuente, donde se especifica el entorno de ejecución (por ejemplo, \texttt{runtime: java17}) \cite{gcp2026}. El despliegue se realiza mediante el SDK de Google instalado como CLI local: GCP empaqueta la aplicación en un contenedor y la distribuye.
+
+\textbf{Seguridad.} Las políticas de acceso se definen mediante Cloud IAM. La plataforma ofrece certificados SSL administrados de forma gratuita, enrutando todo el tráfico a través de HTTPS de manera predeterminada.
+
+\textbf{Escalabilidad.} App Engine Standard escala a cero: si no hay tráfico, no hay instancias ejecutándose, lo que reduce costos. Ante una ráfaga de peticiones concurrentes, aprovisiona instancias en milisegundos.
+
+% ---------------------------------------------------------------------
+\subsubsection{Comparación de enfoques: local vs. nube}
+% ---------------------------------------------------------------------
+
+La Tabla~\ref{tab:comparacion} contrasta los dos enfoques sobre los cuatro criterios solicitados por la guía. Ninguno resulta superior en todos los aspectos: la decisión depende del contexto regulatorio, del presupuesto, del equipo disponible y del perfil de demanda del sistema.
+
+\begin{table}[H]
+\centering
+\small
+\caption{Comparación entre servidores locales y plataformas en la nube}
+\label{tab:comparacion}
+\begin{tabularx}{\textwidth}{@{}>{\bfseries}l >{\raggedright\arraybackslash}X >{\raggedright\arraybackslash}X@{}}
+\toprule
+\rowcolor{tabhead}
+\textcolor{white}{\textbf{Criterio}} & \textcolor{white}{\textbf{Servidores locales (On-Premises)}} & \textcolor{white}{\textbf{Plataformas en la nube (Cloud)}} \\
+\midrule
+\rowcolor{tabalt}
+Costo & Modelo CapEx (gasto de capital): alta inversión inicial en servidores físicos, licencias y adecuación del centro de datos. El costo es fijo independientemente del uso. & Modelo OpEx (gasto operativo): pago por consumo real. Elimina la inversión inicial, pero requiere monitoreo financiero constante para evitar sobrecostos por picos de uso. \\
+Mantenimiento & Control absoluto. El equipo interno es responsable del reemplazo de piezas, refrigeración, energía, actualizaciones del sistema operativo y parcheo de seguridad. & Responsabilidad delegada. El proveedor gestiona el hardware, los hipervisores y (en PaaS) el sistema operativo; el equipo de desarrollo se enfoca en el código. \\
+\rowcolor{tabalt}
+Escalabilidad & Limitada por el hardware físico existente. Escalar exige procesos de adquisición, instalación y configuración manual que pueden tardar semanas. & Elástica y bajo demanda. Permite multiplicar los recursos de forma automatizada en minutos y contraerse cuando la demanda baja. \\
+Seguridad & Retención total de los datos. Ideal para organizaciones con regulaciones estrictas que exigen que la información no salga de sus instalaciones. & Modelo de responsabilidad compartida. El proveedor asegura la infraestructura física y de red; el cliente asegura los datos y las configuraciones de acceso. \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\newpage
+
+\subsection{Resultados obtenidos}
+
+La investigación permitió caracterizar ocho tecnologías de implantación y sintetizar sus mecanismos de configuración, despliegue y escalabilidad. La Tabla~\ref{tab:resumen} resume el resultado del análisis técnico por plataforma, mientras que la Figura~\ref{fig:implantacion} presenta la visión general de los dos enfoques.
+
+\begin{table}[H]
+\centering
+\small
+\caption{Resumen técnico por plataforma de implantación}
+\label{tab:resumen}
+\begin{tabularx}{\textwidth}{@{}>{\raggedright\arraybackslash}p{2.9cm} >{\raggedright\arraybackslash}p{3.3cm} >{\raggedright\arraybackslash}p{3.9cm} >{\raggedright\arraybackslash}X@{}}
+\toprule
+\rowcolor{tabhead}
+\textcolor{white}{\textbf{Plataforma}} & \textcolor{white}{\textbf{Configuración}} & \textcolor{white}{\textbf{Despliegue}} & \textcolor{white}{\textbf{Seguridad y escalabilidad}} \\
+\midrule
+\rowcolor{tabalt}
+Apache Tomcat & \texttt{conf/server.xml} y \texttt{tomcat-users.xml} & Copia del \texttt{.war} en \texttt{webapps/} o Web Application Manager & SSL/TLS por conector; hilos máximos configurables \\
+WildFly & \texttt{standalone.xml} (datasources, puertos) & Consola en el puerto 9990 o CLI (\texttt{jboss-cli.sh}) & Autenticación de administración; escalado manual \\
+\rowcolor{tabalt}
+GlassFish & \texttt{domain.xml} por dominio & \texttt{asadmin deploy} y consola en el puerto 4848 & Aislamiento por dominio; escalado manual \\
+IBM WebSphere Liberty & \texttt{server.xml} componible & Consola web o despliegue de \texttt{.ear}/\texttt{.war} & Mapeos JNDI y repositorio maestro; escalado manual \\
+\rowcolor{tabalt}
+AWS Elastic Beanstalk & Entorno PaaS con plataforma base & Consola, código empaquetado o repositorio & IAM, VPC y Security Groups; Auto Scaling con ELB \\
+Azure App Service & \textit{App Service Plan} por región & Integración con GitHub/Azure Repos y \textit{Deployment Slots} & Entra ID y Key Vault; escalado vertical y horizontal \\
+\rowcolor{tabalt}
+Google App Engine & \texttt{app.yaml} (\texttt{runtime}) & SDK de Google desde la CLI local & Cloud IAM y SSL administrado; escalado a cero \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+Hallazgos principales de la investigación:
+\begin{itemize}
+    \item La implantación local concentra el control y la responsabilidad en el equipo interno: ofrece retención total de los datos, pero exige administrar capacidad, refrigeración, parcheo y disponibilidad sin apoyo externo.
+    \item La implantación en la nube traslada el mantenimiento del hardware al proveedor y convierte el costo fijo en costo variable; su ventaja diferencial es la elasticidad, entendida como la capacidad de crecer y decrecer en minutos.
+    \item En ambos enfoques el artefacto de despliegue es el mismo: un paquete \texttt{.war} o \texttt{.ear} para Java empresarial. La diferencia está en el canal de publicación, no en el formato del binario.
+    \item La seguridad no desaparece al migrar a la nube: cambia de dueño. En local el equipo protege toda la pila; en la nube rige un modelo de responsabilidad compartida donde el cliente conserva la custodia de los datos y de las identidades.
+    \item La automatización (CI/CD y contenedores) es transversal a los dos enfoques y constituye el factor que más reduce el error humano durante la implantación.
+\end{itemize}
+
+\newpage
+
+\subsection{Habilidades blandas empleadas en la práctica}
+\begin{itemize}
+    \item[\squarebox] Liderazgo
+    \item[\squarebox] Trabajo en equipo
+    \item[\squarebox] Comunicación asertiva
+    \item[\squarebox] La empatía
+    \item[\checkedbox] Pensamiento crítico
+    \item[\squarebox] Flexibilidad
+    \item[\squarebox] La resolución de conflictos
+    \item[\squarebox] Adaptabilidad
+    \item[\checkedbox] Responsabilidad
+\end{itemize}
+
+\subsection{Conclusiones}
+
+Se concluye que la elección entre servidores locales y plataformas en la nube no depende de una superioridad técnica absoluta, sino del contexto del proyecto: la implantación local exige una administración de infraestructura compleja y resulta viable cuando el control físico de los datos es un mandato regulatorio, mientras que la nube estandariza y acelera el tiempo de comercialización delegando el mantenimiento del hardware al proveedor.
+
+Se determina que la diferencia esencial entre ambos enfoques no está en el artefacto desplegado, sino en el modelo de responsabilidad y de costo: el enfoque local se rige por un modelo CapEx en el que la organización asume el mantenimiento completo de la pila, y el enfoque cloud por un modelo OpEx de pago por consumo donde esa responsabilidad se comparte con el proveedor.
+
+Se confirma que la escalabilidad constituye el criterio con mayor asimetría entre ambos caminos: el escalado local está limitado por el hardware existente y por procesos de adquisición que pueden tardar semanas, en tanto que las plataformas PaaS aprovisionan recursos en minutos e incluso escalan a cero cuando no existe tráfico, lo que convierte a la nube en la opción predominante para ecosistemas de software modernos y dinámicos.
+
+\subsection{Recomendaciones}
+
+Implementar pipelines de integración y despliegue continuo (CI/CD) independientemente del entorno elegido, local o cloud, para minimizar el error humano durante la implantación y garantizar que el procedimiento de despliegue sea reproducible.
+
+En el caso de optar por infraestructuras en la nube, establecer alertas de facturación y presupuestos (\textit{budgets}) desde el inicio, dado que el escalado automático puede derivar en sobrecostos operativos si no se monitorea el consumo real.
+
+Utilizar contenedores (Docker) como estándar de empaquetado, ya que eliminan las discrepancias entre los entornos de desarrollo, pruebas y producción y facilitan una migración transparente entre servidores locales y proveedores cloud en arquitecturas híbridas.
+
+Documentar la configuración del servidor o del servicio PaaS como código versionado (\texttt{server.xml}, \texttt{standalone.xml}, \texttt{app.yaml}), de modo que la implantación pueda auditarse, revertirse y replicarse sin depender del conocimiento tácito del equipo.
+
+\subsection{Referencias bibliográficas}
+\printbibliography
+
+\subsection{Anexos}
+
+\subsubsection{Despliegue en servidores locales}
+
+\begin{lstlisting}[caption={Comandos de despliegue en servidores de aplicaciones locales}, label={lst:local}]
+# GlassFish - inicio del dominio y despliegue del artefacto
+asadmin start-domain domain1
+asadmin deploy /ruta/al/archivo/app.war
+asadmin list-applications
+
+# WildFly - despliegue mediante la CLI
+jboss-cli.sh --connect --command="deploy /ruta/al/archivo/app.war"
+\end{lstlisting}
+
+\subsubsection{Despliegue en la nube}
+
+\begin{lstlisting}[caption={Comandos de despliegue en Google App Engine}, label={lst:nube}]
+# GCP - despliegue declarativo con app.yaml
+gcloud app deploy app.yaml
+gcloud app browse
+\end{lstlisting}
+
+\subsubsection{Empaquetado y ejecución con contenedores}
+
+\begin{lstlisting}[caption={Empaquetado y ejecución de la aplicación en contenedores}, label={lst:docker}]
+docker build -t app-despliegue .
+docker run -d -p 8080:8080 --name app app-despliegue
+docker ps
+\end{lstlisting}
+
+\vfill
+
+\end{document}

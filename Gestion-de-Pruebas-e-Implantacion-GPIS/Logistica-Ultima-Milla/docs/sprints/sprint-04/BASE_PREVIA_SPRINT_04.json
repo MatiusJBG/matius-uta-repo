@@ -1,0 +1,10 @@
+{
+  "estado": "Pendiente de recibir y verificar Sprint 3; no se inventan revisiones",
+  "backend_routes_s3_commit": null,
+  "backend_deliveries_s3_commit": null,
+  "frontend_web_s3_commit": null,
+  "frontend_mobile_s3_commit": null,
+  "paquete_db_sha256_recibido": null,
+  "evidencias_s3_revision": null,
+  "regla": "Cada integrante registra las entregas S3 terminadas que consume; ningún trabajo nuevo de otro integrante en S4 desbloquea una tarea"
+}

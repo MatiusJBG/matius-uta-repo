@@ -1,0 +1,949 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Vivero Hoja Verde - Catálogo</title>
+    <style>
+        :root {
+            --verde: #2f7d4f;
+            --verde-oscuro: #1f5a37;
+            --verde-claro: #e8f4ec;
+            --crema: #faf8f3;
+            --texto: #1f2a24;
+            --gris: #6b7570;
+            --borde: #e6e9e4;
+            --rojo: #c0392b;
+            --sombra: 0 4px 18px rgba(31, 42, 36, 0.08);
+        }
+        * { box-sizing: border-box; }
+        body {
+            margin: 0;
+            font-family: "Segoe UI", system-ui, -apple-system, Arial, sans-serif;
+            background: var(--crema);
+            color: var(--texto);
+        }
+
+        /* ---------- Encabezado ---------- */
+        header {
+            background: linear-gradient(120deg, var(--verde-oscuro), var(--verde));
+            color: #fff;
+            padding: 28px 16px 70px;
+        }
+        .header-inner {
+            max-width: 1100px;
+            margin: auto;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 16px;
+            flex-wrap: wrap;
+        }
+        .brand { display: flex; align-items: center; gap: 14px; }
+        .brand .logo {
+            width: 52px; height: 52px;
+            border-radius: 14px;
+            background: rgba(255,255,255,0.18);
+            display: grid; place-items: center;
+            font-size: 28px;
+        }
+        .brand h1 { margin: 0; font-size: 26px; }
+        .brand p { margin: 2px 0 0; opacity: 0.85; font-size: 14px; }
+
+        main {
+            max-width: 1100px;
+            margin: -46px auto 40px;
+            padding: 0 16px;
+        }
+
+        /* ---------- Botones ---------- */
+        .btn {
+            border: none;
+            border-radius: 10px;
+            padding: 10px 18px;
+            font-size: 14px;
+            font-weight: 600;
+            cursor: pointer;
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            transition: background 0.15s, transform 0.1s;
+        }
+        .btn:active { transform: scale(0.97); }
+        .btn-primary { background: #fff; color: var(--verde-oscuro); }
+        .btn-primary:hover { background: var(--verde-claro); }
+        .btn-success { background: var(--verde); color: #fff; }
+        .btn-success:hover { background: var(--verde-oscuro); }
+        .btn-light { background: #f0f2ef; color: var(--texto); }
+        .btn-light:hover { background: #e3e7e2; }
+        .btn-ghost { background: transparent; color: #fff; border: 1px solid rgba(255,255,255,0.5); }
+        .btn-ghost:hover { background: rgba(255,255,255,0.12); }
+
+        /* ---------- Barra de filtros ---------- */
+        .toolbar {
+            background: #fff;
+            border-radius: 16px;
+            box-shadow: var(--sombra);
+            padding: 16px;
+            display: flex;
+            gap: 12px;
+            flex-wrap: wrap;
+        }
+        .search-box { flex: 1 1 280px; position: relative; }
+        .search-box svg {
+            position: absolute; left: 12px; top: 50%;
+            transform: translateY(-50%);
+            color: var(--gris);
+        }
+        input, select, textarea {
+            font: inherit;
+            font-size: 14px;
+            padding: 10px 12px;
+            border: 1px solid var(--borde);
+            border-radius: 10px;
+            background: #fff;
+            color: var(--texto);
+            width: 100%;
+        }
+        input:focus, select:focus, textarea:focus {
+            outline: none;
+            border-color: var(--verde);
+            box-shadow: 0 0 0 3px rgba(47,125,79,0.15);
+        }
+        .search-box input { padding-left: 38px; }
+        .toolbar select { flex: 0 1 190px; width: auto; }
+
+        .count { margin: 18px 4px 10px; color: var(--gris); font-size: 14px; }
+
+        /* ---------- Tabla ---------- */
+        .table-card {
+            background: #fff;
+            border-radius: 16px;
+            box-shadow: var(--sombra);
+            overflow-x: auto;
+        }
+        table { width: 100%; border-collapse: collapse; min-width: 760px; }
+        thead th {
+            background: var(--verde-claro);
+            color: var(--verde-oscuro);
+            text-align: left;
+            font-size: 13px;
+            text-transform: uppercase;
+            letter-spacing: 0.04em;
+            padding: 14px 16px;
+        }
+        thead th.right, td.cell-price { text-align: right; }
+        tbody td {
+            padding: 14px 16px;
+            border-top: 1px solid var(--borde);
+            vertical-align: middle;
+        }
+        tbody tr:hover { background: #fbfcfa; }
+        tbody tr.is-hidden td:not(.cell-actions) { opacity: 0.45; }
+
+        .product { display: flex; align-items: center; gap: 14px; }
+        .thumb {
+            width: 46px; height: 46px;
+            border-radius: 12px;
+            background: var(--verde-claro);
+            display: grid; place-items: center;
+            font-size: 24px;
+            flex-shrink: 0;
+        }
+        .product-name { font-weight: 700; }
+        .product-stock { font-size: 12px; color: var(--gris); }
+        td.cell-price { font-weight: 600; font-variant-numeric: tabular-nums; }
+
+        .chip {
+            display: inline-block;
+            background: #f1ede4;
+            color: #6b5a33;
+            border-radius: 999px;
+            padding: 3px 10px;
+            font-size: 12px;
+            margin: 2px 4px 2px 0;
+        }
+        .badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            border-radius: 999px;
+            padding: 4px 12px;
+            font-size: 13px;
+            font-weight: 600;
+        }
+        .badge::before {
+            content: "";
+            width: 7px; height: 7px;
+            border-radius: 50%;
+            background: currentColor;
+        }
+        .badge.activo { background: #e3f5e9; color: #1e7a43; }
+        .badge.oculto { background: #eceeed; color: #6b7570; }
+
+        .cell-actions { white-space: nowrap; }
+        .icon-btn {
+            width: 40px; height: 40px;
+            border-radius: 10px;
+            border: 1px solid var(--borde);
+            background: #fff;
+            color: var(--texto);
+            cursor: pointer;
+            display: inline-grid;
+            place-items: center;
+            margin-right: 6px;
+            transition: background 0.15s, color 0.15s, border-color 0.15s;
+        }
+        .icon-btn:hover { background: var(--verde-claro); color: var(--verde-oscuro); border-color: #cfe5d7; }
+        .icon-btn.btn-delete:hover, .icon-btn.btn-cancel:hover:not(:disabled) { background: #fdecea; color: var(--rojo); border-color: #f5c6c0; }
+
+        .empty { text-align: center; color: var(--gris); padding: 40px 16px; }
+
+        /* ---------- Modal ---------- */
+        .modal {
+            display: none;
+            position: fixed;
+            inset: 0;
+            background: rgba(20, 30, 25, 0.55);
+            justify-content: center;
+            align-items: center;
+            padding: 16px;
+            z-index: 10;
+        }
+        .modal.open { display: flex; }
+        .modal-content {
+            background: #fff;
+            border-radius: 18px;
+            width: 100%;
+            max-width: 520px;
+            max-height: 92vh;
+            overflow-y: auto;
+            padding: 24px;
+            box-shadow: 0 20px 50px rgba(0,0,0,0.25);
+        }
+        .modal-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 16px; }
+        .modal-header h2 { margin: 0; font-size: 20px; }
+        .close-x {
+            background: none; border: none; font-size: 26px; line-height: 1;
+            cursor: pointer; color: var(--gris);
+        }
+        .form-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+        .form-grid .full { grid-column: 1 / -1; }
+        label.field { display: block; font-size: 13px; font-weight: 600; margin-bottom: 6px; }
+        .checks { display: flex; flex-wrap: wrap; gap: 8px; }
+        .checks label {
+            display: inline-flex; align-items: center; gap: 6px;
+            border: 1px solid var(--borde);
+            border-radius: 999px;
+            padding: 6px 12px;
+            font-size: 13px;
+            cursor: pointer;
+        }
+        .checks input { width: auto; margin: 0; accent-color: var(--verde); }
+        .modal-footer { display: flex; justify-content: flex-end; gap: 10px; margin-top: 22px; }
+
+        /* ---------- Pestañas ---------- */
+        .tabs {
+            max-width: 1100px;
+            margin: 22px auto 0;
+            display: flex;
+            gap: 6px;
+        }
+        .tab {
+            background: rgba(255,255,255,0.12);
+            color: #fff;
+            border: none;
+            border-radius: 999px;
+            padding: 8px 18px;
+            font: inherit;
+            font-size: 14px;
+            font-weight: 600;
+            cursor: pointer;
+        }
+        .tab:hover { background: rgba(255,255,255,0.22); }
+        .tab.active { background: #fff; color: var(--verde-oscuro); }
+        .section.hidden { display: none; }
+
+        /* ---------- Pedidos ---------- */
+        .orders-layout {
+            display: grid;
+            grid-template-columns: 380px 1fr;
+            gap: 20px;
+            align-items: start;
+        }
+        .orders-layout > * { min-width: 0; }
+        #ordersSection .table-card table { min-width: 580px; }
+        .card {
+            background: #fff;
+            border-radius: 16px;
+            box-shadow: var(--sombra);
+            padding: 20px;
+        }
+        .card h2 { margin: 0 0 16px; font-size: 18px; }
+        .card .row { margin-bottom: 14px; }
+        .inline { display: flex; gap: 10px; }
+        .inline input { width: 90px; flex-shrink: 0; }
+        .inline .btn { flex: 1; justify-content: center; }
+        .cart {
+            border: 1px dashed var(--borde);
+            border-radius: 12px;
+            padding: 6px 12px;
+            margin-bottom: 14px;
+        }
+        .cart table { min-width: 0; }
+        .cart td { padding: 8px 4px; border-top: 1px solid var(--borde); font-size: 14px; }
+        .cart tr:first-child td { border-top: none; }
+        .cart .empty { padding: 18px 4px; font-size: 13px; }
+        .cart .icon-btn { width: 30px; height: 30px; margin: 0; }
+        .radios { display: flex; flex-direction: column; gap: 8px; }
+        .radios label { display: flex; align-items: center; gap: 8px; font-size: 14px; cursor: pointer; }
+        .radios input { width: auto; margin: 0; accent-color: var(--verde); }
+        .totals { border-top: 1px solid var(--borde); padding-top: 12px; margin-bottom: 14px; font-size: 14px; }
+        .totals div { display: flex; justify-content: space-between; margin-bottom: 4px; }
+        .totals .grand { font-size: 18px; font-weight: 700; color: var(--verde-oscuro); }
+        .btn-block { width: 100%; justify-content: center; padding: 12px; }
+        .badge.pendiente { background: #fff4dc; color: #a0670b; }
+        .badge.entregado { background: #e3f5e9; color: #1e7a43; }
+        .badge.anulado { background: #fdecea; color: var(--rojo); }
+        .icon-btn:disabled { opacity: 0.35; cursor: not-allowed; background: #fff; color: var(--texto); border-color: var(--borde); }
+        .detail-row { display: flex; justify-content: space-between; padding: 6px 0; border-bottom: 1px solid var(--borde); font-size: 14px; }
+        .detail-row span:first-child { color: var(--gris); }
+
+        @media (max-width: 900px) {
+            .orders-layout { grid-template-columns: 1fr; }
+        }
+        @media (max-width: 560px) {
+            .form-grid { grid-template-columns: 1fr; }
+            .toolbar select { flex: 1 1 100%; }
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <div class="header-inner">
+            <div class="brand">
+                <div class="logo">🌿</div>
+                <div>
+                    <h1>Vivero Hoja Verde</h1>
+                    <p>Administración del catálogo de plantas</p>
+                </div>
+            </div>
+            <div>
+                <button id="btnReset" class="btn btn-ghost" onclick="resetData()">Restablecer datos</button>
+                <button id="btnNew" class="btn btn-primary" onclick="openNewModal()">+ Nuevo producto</button>
+            </div>
+        </div>
+        <nav class="tabs">
+            <button id="tabCatalog" class="tab active" onclick="showTab('catalog')">Catálogo</button>
+            <button id="tabOrders" class="tab" onclick="showTab('orders')">Pedidos</button>
+        </nav>
+    </header>
+
+    <main>
+      <section id="catalogSection" class="section">
+        <div class="toolbar">
+            <div class="search-box">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+                <input type="text" id="search" placeholder="Buscar planta por nombre..." oninput="renderTable()">
+            </div>
+            <select id="filterCategory" onchange="renderTable()">
+                <option value="">Todas las categorías</option>
+                <option value="Interior">Interior</option>
+                <option value="Exterior">Exterior</option>
+                <option value="Suculentas">Suculentas</option>
+                <option value="Flores">Flores</option>
+                <option value="Aromáticas">Aromáticas</option>
+            </select>
+            <select id="filterStatus" onchange="renderTable()">
+                <option value="">Todos los estados</option>
+                <option value="Activo">Activos</option>
+                <option value="Oculto">Ocultos</option>
+            </select>
+        </div>
+
+        <p id="count" class="count"></p>
+
+        <div class="table-card">
+            <table>
+                <thead>
+                    <tr>
+                        <th>Producto</th>
+                        <th class="right">Precio</th>
+                        <th>Categorías</th>
+                        <th>Estado</th>
+                        <th>Acciones</th>
+                    </tr>
+                </thead>
+                <tbody id="productTable"></tbody>
+            </table>
+        </div>
+      </section>
+
+      <section id="ordersSection" class="section hidden">
+        <div class="orders-layout">
+            <div class="card">
+                <h2>Nuevo pedido</h2>
+                <div class="row">
+                    <label class="field" for="customer">Cliente</label>
+                    <input type="text" id="customer" placeholder="Nombre del cliente">
+                </div>
+                <div class="row">
+                    <label class="field" for="orderProduct">Producto</label>
+                    <select id="orderProduct"></select>
+                </div>
+                <div class="row">
+                    <label class="field" for="quantity">Cantidad</label>
+                    <div class="inline">
+                        <input type="number" id="quantity" value="1" min="1">
+                        <button id="btnAddItem" class="btn btn-light" onclick="addToCart()">Agregar al pedido</button>
+                    </div>
+                </div>
+
+                <div class="cart">
+                    <table>
+                        <tbody id="cartTable"></tbody>
+                    </table>
+                </div>
+
+                <div class="row">
+                    <span class="field" style="display:block;font-size:13px;font-weight:600;margin-bottom:6px;">Entrega</span>
+                    <div class="radios">
+                        <label><input type="radio" name="delivery" id="deliveryPickup" value="Retiro en local" checked onchange="renderCart()"> Retiro en local (gratis)</label>
+                        <label><input type="radio" name="delivery" id="deliveryHome" value="A domicilio" onchange="renderCart()"> A domicilio (+ $3.00)</label>
+                    </div>
+                </div>
+
+                <div class="totals">
+                    <div><span>Subtotal</span><span id="orderSubtotal">$0.00</span></div>
+                    <div><span>Envío</span><span id="orderShipping">$0.00</span></div>
+                    <div class="grand"><span>Total</span><span id="orderTotal">$0.00</span></div>
+                </div>
+
+                <button id="btnConfirmOrder" class="btn btn-success btn-block" onclick="confirmOrder()">Confirmar pedido</button>
+            </div>
+
+            <div class="card">
+                <h2 style="margin-bottom:4px;">Historial de pedidos</h2>
+                <p id="ordersCount" class="count" style="margin:0 0 14px;"></p>
+                <div class="table-card" style="box-shadow:none;border:1px solid var(--borde);">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>N°</th>
+                                <th>Cliente</th>
+                                <th class="right">Total</th>
+                                <th>Entrega</th>
+                                <th>Estado</th>
+                                <th>Acciones</th>
+                            </tr>
+                        </thead>
+                        <tbody id="ordersTable"></tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+      </section>
+    </main>
+
+    <div id="orderModal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2 id="orderModalTitle">Pedido</h2>
+                <button id="btnCloseOrder" class="close-x" onclick="closeOrderModal()" aria-label="Cerrar detalle">&times;</button>
+            </div>
+            <div id="orderDetail"></div>
+        </div>
+    </div>
+
+    <div id="modal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2 id="modalTitle">Nuevo producto</h2>
+                <button id="btnClose" class="close-x" onclick="closeModal()" aria-label="Cerrar">&times;</button>
+            </div>
+            <input type="hidden" id="prodId">
+            <div class="form-grid">
+                <div class="full">
+                    <label class="field" for="name">Nombre</label>
+                    <input type="text" id="name" placeholder="Ej. Helecho Boston">
+                </div>
+                <div>
+                    <label class="field" for="price">Precio ($)</label>
+                    <input type="number" id="price" placeholder="0.00" step="0.01">
+                </div>
+                <div>
+                    <label class="field" for="stock">Stock</label>
+                    <input type="number" id="stock" placeholder="0">
+                </div>
+                <div class="full">
+                    <label class="field" for="icon">Imagen</label>
+                    <select id="icon">
+                        <option value="">Seleccione una imagen</option>
+                        <option value="🌿">Follaje</option>
+                        <option value="🌵">Cactus</option>
+                        <option value="🌸">Flor</option>
+                        <option value="🌻">Girasol</option>
+                        <option value="🌹">Rosa</option>
+                        <option value="🪴">Maceta</option>
+                        <option value="🌱">Brote</option>
+                        <option value="🪻">Lavanda</option>
+                    </select>
+                </div>
+                <div class="full">
+                    <span class="field" style="display:block;font-size:13px;font-weight:600;margin-bottom:6px;">Categorías</span>
+                    <div class="checks">
+                        <label><input type="checkbox" id="catInterior" value="Interior"> Interior</label>
+                        <label><input type="checkbox" id="catExterior" value="Exterior"> Exterior</label>
+                        <label><input type="checkbox" id="catSuculentas" value="Suculentas"> Suculentas</label>
+                        <label><input type="checkbox" id="catFlores" value="Flores"> Flores</label>
+                        <label><input type="checkbox" id="catAromaticas" value="Aromáticas"> Aromáticas</label>
+                    </div>
+                </div>
+                <div class="full">
+                    <label class="field" for="description">Descripción</label>
+                    <textarea id="description" rows="3" placeholder="Cuidados, tamaño, luz..."></textarea>
+                </div>
+            </div>
+            <div class="modal-footer">
+                <button id="btnCancel" class="btn btn-light" onclick="closeModal()">Cancelar</button>
+                <button id="btnSave" class="btn btn-success" onclick="saveProduct()">Guardar</button>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        const ICONS = {
+            hide: '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M3 3l18 18"/><path d="M10.6 5.1A9.7 9.7 0 0 1 12 5c6 0 10 7 10 7a17 17 0 0 1-3.2 3.9M6.6 6.6C3.8 8.4 2 12 2 12s4 7 10 7c1.7 0 3.2-.5 4.5-1.2"/><path d="M9.9 9.9a3 3 0 0 0 4.2 4.2"/></svg>',
+            show: '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M2 12s4-7 10-7 10 7 10 7-4 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></svg>',
+            edit: '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M17 3l4 4L8 20H4v-4L17 3z"/></svg>',
+            trash: '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7h16M10 11v6M14 11v6M6 7l1 13h10l1-13M9 7V4h6v3"/></svg>',
+            detail: '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 3H6v18h12V7l-4-4z"/><path d="M14 3v4h4M9 12h6M9 16h6"/></svg>',
+            check: '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12l5 5L20 7"/></svg>',
+            cancel: '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M5.7 5.7l12.6 12.6"/></svg>',
+            remove: '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg>'
+        };
+        const SHIPPING_COST = 3;
+
+        const SEED = [
+            { id: 1, name: 'Monstera Deliciosa', price: 25.00, stock: 12, icon: '🌿', categories: ['Interior'], description: 'Luz indirecta, riego semanal.', status: 'Activo' },
+            { id: 2, name: 'Cactus San Pedro', price: 12.50, stock: 30, icon: '🌵', categories: ['Suculentas', 'Exterior'], description: 'Pleno sol, poco riego.', status: 'Activo' },
+            { id: 3, name: 'Orquídea Phalaenopsis', price: 38.00, stock: 6, icon: '🌸', categories: ['Interior', 'Flores'], description: 'Ambiente húmedo y luz filtrada.', status: 'Activo' },
+            { id: 4, name: 'Lavanda', price: 8.75, stock: 25, icon: '🪻', categories: ['Aromáticas', 'Exterior'], description: 'Aroma relajante, sol directo.', status: 'Activo' },
+            { id: 5, name: 'Girasol enano', price: 6.50, stock: 40, icon: '🌻', categories: ['Flores', 'Exterior'], description: 'Ideal para macetas pequeñas.', status: 'Activo' },
+            { id: 6, name: 'Aloe Vera', price: 10.00, stock: 18, icon: '🪴', categories: ['Suculentas', 'Interior'], description: 'Medicinal, riego cada 15 días.', status: 'Activo' },
+            { id: 7, name: 'Rosa roja', price: 15.00, stock: 0, icon: '🌹', categories: ['Flores'], description: 'Temporada agotada.', status: 'Oculto' },
+            { id: 8, name: 'Albahaca', price: 4.25, stock: 50, icon: '🌱', categories: ['Aromáticas'], description: 'Hierba de cocina.', status: 'Activo' }
+        ];
+        const CATEGORY_IDS = ['catInterior', 'catExterior', 'catSuculentas', 'catFlores', 'catAromaticas'];
+
+        let products = JSON.parse(localStorage.getItem('vivero_products')) || structuredClone(SEED);
+        let nextId = Number(localStorage.getItem('vivero_nextId')) || 9;
+        let orders = JSON.parse(localStorage.getItem('vivero_orders')) || [];
+        let nextOrder = Number(localStorage.getItem('vivero_nextOrder')) || 1001;
+        let cart = [];
+
+        function persist() {
+            localStorage.setItem('vivero_products', JSON.stringify(products));
+            localStorage.setItem('vivero_nextId', String(nextId));
+            localStorage.setItem('vivero_orders', JSON.stringify(orders));
+            localStorage.setItem('vivero_nextOrder', String(nextOrder));
+        }
+
+        function money(value) {
+            return '$' + Number(value).toFixed(2);
+        }
+
+        // ---------- Pestañas ----------
+        function showTab(tab) {
+            const isCatalog = tab === 'catalog';
+            document.getElementById('catalogSection').classList.toggle('hidden', !isCatalog);
+            document.getElementById('ordersSection').classList.toggle('hidden', isCatalog);
+            document.getElementById('tabCatalog').classList.toggle('active', isCatalog);
+            document.getElementById('tabOrders').classList.toggle('active', !isCatalog);
+            document.getElementById('btnNew').style.display = isCatalog ? '' : 'none';
+            if (isCatalog) {
+                renderTable();
+            } else {
+                fillProductSelect();
+                renderCart();
+                renderOrders();
+            }
+        }
+
+        function escapeHtml(text) {
+            const div = document.createElement('div');
+            div.textContent = text;
+            return div.innerHTML;
+        }
+
+        function findProduct(id) {
+            return products.find(p => p.id === id);
+        }
+
+        // ---------- Listado ----------
+        function renderTable() {
+            const search = document.getElementById('search').value.trim().toLowerCase();
+            const category = document.getElementById('filterCategory').value;
+            const status = document.getElementById('filterStatus').value;
+
+            const list = products.filter(p =>
+                p.name.toLowerCase().includes(search) &&
+                (category === '' || p.categories.includes(category)) &&
+                (status === '' || p.status === status)
+            );
+
+            document.getElementById('count').textContent =
+                list.length === 1 ? '1 producto' : `${list.length} productos`;
+
+            const tbody = document.getElementById('productTable');
+            tbody.innerHTML = '';
+
+            if (list.length === 0) {
+                tbody.innerHTML = '<tr><td colspan="5" class="empty">No se encontraron productos</td></tr>';
+                return;
+            }
+
+            list.forEach(p => {
+                const hidden = p.status === 'Oculto';
+                const toggleLabel = hidden ? 'Mostrar' : 'Ocultar';
+                const tr = document.createElement('tr');
+                tr.dataset.id = p.id;
+                if (hidden) tr.classList.add('is-hidden');
+                tr.innerHTML = `
+                    <td class="cell-name">
+                        <div class="product">
+                            <div class="thumb">${p.icon}</div>
+                            <div>
+                                <div class="product-name">${escapeHtml(p.name)}</div>
+                                <div class="product-stock">Stock: ${p.stock}</div>
+                            </div>
+                        </div>
+                    </td>
+                    <td class="cell-price">$${Number(p.price).toFixed(2)}</td>
+                    <td class="cell-cats">${p.categories.map(c => `<span class="chip">${c}</span>`).join('')}</td>
+                    <td class="cell-status"><span class="badge ${hidden ? 'oculto' : 'activo'}">${p.status}</span></td>
+                    <td class="cell-actions">
+                        <button class="icon-btn btn-toggle" title="${toggleLabel}" aria-label="${toggleLabel}" onclick="toggleProduct(${p.id})">${hidden ? ICONS.show : ICONS.hide}</button>
+                        <button class="icon-btn btn-edit" title="Editar" aria-label="Editar" onclick="editProduct(${p.id})">${ICONS.edit}</button>
+                        <button class="icon-btn btn-delete" title="Eliminar" aria-label="Eliminar" onclick="deleteProduct(${p.id})">${ICONS.trash}</button>
+                    </td>
+                `;
+                tbody.appendChild(tr);
+            });
+        }
+
+        // ---------- Ocultar / Mostrar ----------
+        function toggleProduct(id) {
+            const p = findProduct(id);
+            if (p.status === 'Activo') {
+                if (!confirm(`¿Desea ocultar "${p.name}" de la tienda?`)) return;
+                p.status = 'Oculto';
+            } else {
+                alert(`El producto "${p.name}" será visible nuevamente en la tienda.`);
+                p.status = 'Activo';
+            }
+            persist();
+            renderTable();
+        }
+
+        // ---------- Eliminar ----------
+        function deleteProduct(id) {
+            const p = findProduct(id);
+            if (confirm(`¿Seguro que desea eliminar "${p.name}"? Esta acción no se puede deshacer.`)) {
+                products = products.filter(x => x.id !== id);
+                persist();
+                renderTable();
+            }
+        }
+
+        // ---------- Crear / Editar ----------
+        function openNewModal() {
+            clearForm();
+            document.getElementById('modalTitle').textContent = 'Nuevo producto';
+            document.getElementById('modal').classList.add('open');
+            document.getElementById('name').focus();
+        }
+
+        function editProduct(id) {
+            const p = findProduct(id);
+            clearForm();
+            document.getElementById('modalTitle').textContent = 'Editar producto';
+            document.getElementById('prodId').value = p.id;
+            document.getElementById('name').value = p.name;
+            document.getElementById('price').value = p.price;
+            document.getElementById('stock').value = p.stock;
+            document.getElementById('icon').value = p.icon;
+            document.getElementById('description').value = p.description;
+            CATEGORY_IDS.forEach(cid => {
+                const chk = document.getElementById(cid);
+                chk.checked = p.categories.includes(chk.value);
+            });
+            document.getElementById('modal').classList.add('open');
+        }
+
+        function saveProduct() {
+            const id = document.getElementById('prodId').value;
+            const name = document.getElementById('name').value.trim();
+            const price = document.getElementById('price').value;
+            const stock = document.getElementById('stock').value;
+            const icon = document.getElementById('icon').value;
+            const description = document.getElementById('description').value.trim();
+            const categories = CATEGORY_IDS
+                .map(cid => document.getElementById(cid))
+                .filter(chk => chk.checked)
+                .map(chk => chk.value);
+
+            if (name === '' || price === '' || stock === '' || icon === '' || categories.length === 0) {
+                alert('Por favor complete todos los campos y seleccione al menos una categoría.');
+                return;
+            }
+            if (Number(price) <= 0) {
+                alert('El precio debe ser mayor a 0.');
+                return;
+            }
+
+            const data = { name, price: Number(price), stock: Number(stock), icon, categories, description };
+
+            if (id === '') {
+                products.push({ id: nextId++, status: 'Activo', ...data });
+            } else {
+                Object.assign(findProduct(Number(id)), data);
+            }
+
+            persist();
+            closeModal();
+            renderTable();
+            alert('Producto guardado correctamente.');
+        }
+
+        function clearForm() {
+            ['prodId', 'name', 'price', 'stock', 'icon', 'description'].forEach(fid => {
+                document.getElementById(fid).value = '';
+            });
+            CATEGORY_IDS.forEach(cid => document.getElementById(cid).checked = false);
+        }
+
+        function closeModal() {
+            document.getElementById('modal').classList.remove('open');
+        }
+
+        function resetData() {
+            if (confirm('¿Desea restablecer el catálogo y los pedidos a los datos iniciales?')) {
+                products = structuredClone(SEED);
+                nextId = 9;
+                orders = [];
+                nextOrder = 1001;
+                cart = [];
+                persist();
+                renderTable();
+                fillProductSelect();
+                renderCart();
+                renderOrders();
+            }
+        }
+
+        // ---------- Nuevo pedido ----------
+        function fillProductSelect() {
+            const select = document.getElementById('orderProduct');
+            select.innerHTML = '<option value="">Seleccione un producto</option>';
+            products
+                .filter(p => p.status === 'Activo' && p.stock > 0)
+                .forEach(p => {
+                    const option = document.createElement('option');
+                    option.value = p.id;
+                    option.text = `${p.name} - ${money(p.price)}`;
+                    select.add(option);
+                });
+        }
+
+        function addToCart() {
+            const productId = document.getElementById('orderProduct').value;
+            const qty = parseInt(document.getElementById('quantity').value);
+
+            if (productId === '') {
+                alert('Seleccione un producto.');
+                return;
+            }
+            if (!(qty >= 1)) {
+                alert('La cantidad debe ser mayor a 0.');
+                return;
+            }
+
+            const p = findProduct(Number(productId));
+            const item = cart.find(i => i.productId === p.id);
+            const inCart = item ? item.qty : 0;
+            if (inCart + qty > p.stock) {
+                alert(`Stock insuficiente. Disponible: ${p.stock - inCart}`);
+                return;
+            }
+
+            if (item) {
+                item.qty += qty;
+            } else {
+                cart.push({ productId: p.id, name: p.name, price: p.price, qty });
+            }
+            document.getElementById('orderProduct').value = '';
+            document.getElementById('quantity').value = 1;
+            renderCart();
+        }
+
+        function removeFromCart(productId) {
+            cart = cart.filter(i => i.productId !== productId);
+            renderCart();
+        }
+
+        function cartTotals() {
+            const subtotal = cart.reduce((sum, i) => sum + i.price * i.qty, 0);
+            const shipping = document.getElementById('deliveryHome').checked && cart.length > 0 ? SHIPPING_COST : 0;
+            return { subtotal, shipping, total: subtotal + shipping };
+        }
+
+        function renderCart() {
+            const tbody = document.getElementById('cartTable');
+            tbody.innerHTML = '';
+            if (cart.length === 0) {
+                tbody.innerHTML = '<tr><td class="empty">El pedido está vacío</td></tr>';
+            }
+            cart.forEach(i => {
+                const tr = document.createElement('tr');
+                tr.innerHTML = `
+                    <td class="cell-item">${escapeHtml(i.name)}</td>
+                    <td class="cell-qty">x${i.qty}</td>
+                    <td class="cell-subtotal" style="text-align:right">${money(i.price * i.qty)}</td>
+                    <td style="text-align:right"><button class="icon-btn btn-remove" title="Quitar" aria-label="Quitar" onclick="removeFromCart(${i.productId})">${ICONS.remove}</button></td>
+                `;
+                tbody.appendChild(tr);
+            });
+            const t = cartTotals();
+            document.getElementById('orderSubtotal').textContent = money(t.subtotal);
+            document.getElementById('orderShipping').textContent = money(t.shipping);
+            document.getElementById('orderTotal').textContent = money(t.total);
+        }
+
+        function confirmOrder() {
+            const customer = document.getElementById('customer').value.trim();
+            if (customer === '') {
+                alert('Ingrese el nombre del cliente.');
+                return;
+            }
+            if (cart.length === 0) {
+                alert('Agregue al menos un producto al pedido.');
+                return;
+            }
+
+            const t = cartTotals();
+            if (!confirm(`¿Confirmar el pedido de ${customer} por ${money(t.total)}?`)) return;
+
+            const delivery = document.querySelector('input[name="delivery"]:checked').value;
+            const order = {
+                number: nextOrder++,
+                customer,
+                items: cart,
+                delivery,
+                subtotal: t.subtotal,
+                shipping: t.shipping,
+                total: t.total,
+                status: 'Pendiente',
+                date: new Date().toLocaleString('es-EC'),
+                cancelReason: ''
+            };
+            cart.forEach(i => { findProduct(i.productId).stock -= i.qty; });
+            orders.push(order);
+            persist();
+
+            cart = [];
+            document.getElementById('customer').value = '';
+            document.getElementById('deliveryPickup').checked = true;
+            fillProductSelect();
+            renderCart();
+            renderOrders();
+            alert(`Pedido N° ${order.number} registrado correctamente.`);
+        }
+
+        // ---------- Historial de pedidos ----------
+        function findOrder(number) {
+            return orders.find(o => o.number === number);
+        }
+
+        function renderOrders() {
+            document.getElementById('ordersCount').textContent =
+                orders.length === 1 ? '1 pedido' : `${orders.length} pedidos`;
+
+            const tbody = document.getElementById('ordersTable');
+            tbody.innerHTML = '';
+            if (orders.length === 0) {
+                tbody.innerHTML = '<tr><td colspan="6" class="empty">Aún no hay pedidos registrados</td></tr>';
+                return;
+            }
+
+            orders.forEach(o => {
+                const pending = o.status === 'Pendiente';
+                const tr = document.createElement('tr');
+                tr.dataset.number = o.number;
+                tr.innerHTML = `
+                    <td class="cell-number"><b>${o.number}</b></td>
+                    <td class="cell-customer">${escapeHtml(o.customer)}</td>
+                    <td class="cell-total" style="text-align:right;font-weight:600">${money(o.total)}</td>
+                    <td class="cell-delivery">${o.delivery}</td>
+                    <td class="cell-status"><span class="badge ${o.status.toLowerCase()}">${o.status}</span></td>
+                    <td class="cell-actions">
+                        <button class="icon-btn btn-detail" title="Ver detalle" aria-label="Ver detalle" onclick="viewOrder(${o.number})">${ICONS.detail}</button>
+                        <button class="icon-btn btn-deliver" title="Entregar" aria-label="Entregar" onclick="deliverOrder(${o.number})" ${pending ? '' : 'disabled'}>${ICONS.check}</button>
+                        <button class="icon-btn btn-cancel" title="Anular" aria-label="Anular" onclick="cancelOrder(${o.number})" ${pending ? '' : 'disabled'}>${ICONS.cancel}</button>
+                    </td>
+                `;
+                tbody.appendChild(tr);
+            });
+        }
+
+        function deliverOrder(number) {
+            const o = findOrder(number);
+            if (!confirm(`¿Marcar el pedido N° ${number} como entregado?`)) return;
+            o.status = 'Entregado';
+            persist();
+            renderOrders();
+        }
+
+        function cancelOrder(number) {
+            const o = findOrder(number);
+            const reason = prompt(`Ingrese el motivo de anulación del pedido N° ${number}:`);
+            if (reason === null) return;
+            if (reason.trim() === '') {
+                alert('Debe ingresar un motivo para anular el pedido.');
+                return;
+            }
+            o.status = 'Anulado';
+            o.cancelReason = reason.trim();
+            // Devuelve el stock de los productos que aún existen
+            o.items.forEach(i => {
+                const p = findProduct(i.productId);
+                if (p) p.stock += i.qty;
+            });
+            persist();
+            fillProductSelect();
+            renderOrders();
+        }
+
+        function viewOrder(number) {
+            const o = findOrder(number);
+            const row = (label, value) => `<div class="detail-row"><span>${label}</span><span>${value}</span></div>`;
+            let html = row('Cliente', escapeHtml(o.customer)) + row('Fecha', o.date) + row('Entrega', o.delivery) + row('Estado', o.status);
+            html += '<h3 style="font-size:15px;margin:16px 0 6px;">Productos</h3>';
+            o.items.forEach(i => { html += row(`${escapeHtml(i.name)} x${i.qty}`, money(i.price * i.qty)); });
+            html += row('Envío', money(o.shipping));
+            html += `<div class="detail-row" style="font-weight:700;font-size:16px"><span>Total</span><span id="detailTotal">${money(o.total)}</span></div>`;
+            if (o.cancelReason) html += row('Motivo de anulación', escapeHtml(o.cancelReason));
+
+            document.getElementById('orderModalTitle').textContent = `Pedido N° ${o.number}`;
+            document.getElementById('orderDetail').innerHTML = html;
+            document.getElementById('orderModal').classList.add('open');
+        }
+
+        function closeOrderModal() {
+            document.getElementById('orderModal').classList.remove('open');
+        }
+
+        renderTable();
+    </script>
+</body>
+</html>

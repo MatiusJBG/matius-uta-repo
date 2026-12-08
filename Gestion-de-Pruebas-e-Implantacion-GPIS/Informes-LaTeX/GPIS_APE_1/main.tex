@@ -1,0 +1,324 @@
+\documentclass{article}
+
+% Codificación e idioma
+\usepackage{booktabs}
+\usepackage[spanish,es-tabla,es-noshorthands]{babel}
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+
+% Diseño de página
+\usepackage[letterpaper,top=2cm,bottom=5cm,left=3cm,right=3cm,marginparwidth=1.75cm]{geometry}
+
+% Paquetes
+\usepackage{longtable}
+\usepackage{array}
+\usepackage{tabularx}
+\usepackage{amsmath, amssymb}
+\usepackage{graphicx}
+\usepackage{xcolor}
+\usepackage{float}
+\usepackage[colorlinks=true, allcolors=blue]{hyperref}
+\usepackage{fancyhdr}
+\usepackage{lipsum}
+\usepackage{multicol}
+\usepackage{pifont} % Para símbolos
+\usepackage{enumitem} % Mejoras en listas
+\usepackage[backend=biber,style=ieee]{biblatex} % Formato IEEE
+\addbibresource{referencias.bib}
+
+% Espaciado entre párrafos (equivalente al paquete parskip)
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{0.6em plus 0.1em minus 0.1em}
+\emergencystretch=3em
+
+% Listas con guion, según el estilo del documento original
+\setlist[itemize]{label=--}
+
+% Sub-apartado dentro de las actividades (subtítulo en línea propia)
+\newcommand{\subapartado}[1]{%
+    \par\addvspace{0.8em}%
+    \noindent{\bfseries #1}%
+    \par\nobreak\vspace{0.1em}%
+}
+
+% Definición de símbolos personalizados
+\newcommand{\checkedbox}{\ding{51}} % símbolo de check
+\newcommand{\squarebox}{\ding{113}} % símbolo de cuadrado vacío
+
+% Encabezado
+\pagestyle{fancy}
+\fancyhf{}
+\setlength{\headheight}{70pt}
+
+\fancyhead[C]{%
+    \begin{minipage}[c]{2.0cm}
+        \centering
+        \includegraphics[width=2.0cm]{imagenes/uta.png}
+    \end{minipage}%
+    \hfill
+    \begin{minipage}[c]{8cm}
+        \centering
+        \small {\textbf{UNIVERSIDAD TÉCNICA DE AMBATO}} \\[0.1cm]
+        \scriptsize \textit{FACULTAD DE INGENIERÍA EN SISTEMAS ELECTRÓNICA E INDUSTRIAL} \\[0.1cm]
+        \scriptsize \textbf{CARRERA SOFTWARE - GESTIÓN DE PRUEBAS E IMPLANTACIÓN DE SOFTWARE} \\[0.1cm]
+        \scriptsize \textbf{CICLO ACADÉMICO: ENERO 2026 - JULIO 2026}
+    \end{minipage}%
+    \hfill
+    \begin{minipage}[c]{2.0cm}
+        \centering
+        \includegraphics[width=2.0cm]{imagenes/fisei.png}
+    \end{minipage}%
+}
+
+\begin{document}
+
+% =====================================================================
+% INFORME DE GUÍA PRÁCTICA (APE) - GESTIÓN DE PRUEBAS E IMPLANTACIÓN DE SOFTWARE
+% APE GPIS 1: Tipos de pruebas
+% =====================================================================
+
+\begin{center}
+    {\large \textbf{\underline{INFORME DE GUÍA PRÁCTICA}}}\\
+\end{center}
+
+\section{PORTADA}
+\begin{flushleft}
+\begin{tabularx}{\textwidth}{@{} l X @{}}
+    \textbf{Tema:} & APE GPIS 1: Tipos de pruebas\\
+    \textbf{Unidad de Organización Curricular:} & Unidad Profesional\\
+    \textbf{Nivel y Paralelo:} & Sexto\\
+    \textbf{Alumnos participantes:} & Morales Aigaje Matias Benjamin\\
+    \textbf{Asignatura:} & Gestión de Pruebas e Implantación de Software\\
+    \textbf{Docente:} & Ing. Leonardo David Torres Valverde \\
+\end{tabularx}
+\end{flushleft}
+
+\section{INFORME DE GUÍA PRÁCTICA}
+
+\subsection{Objetivos}
+\subsubsection{General}
+Investigar los diferentes tipos de pruebas funcionales, no funcionales y el análisis de código estático, para identificar sus características y aplicaciones en el ciclo de vida del software.
+
+\subsubsection{Específicos}
+\begin{itemize}
+    \item Analizar las pruebas funcionales (humo, unitarias, integración, sistema y aceptación) determinando su propósito, alcance y momento de aplicación dentro del ciclo de vida del software.
+    \item Examinar las pruebas no funcionales (rendimiento, carga, estrés y seguridad) y su relación con los atributos de calidad y los acuerdos de nivel de servicio del sistema.
+    \item Caracterizar el análisis de código estático en cuanto a su propósito, características técnicas y herramientas, y elaborar una tabla comparativa que integre objetivo, participantes, fase, método, frecuencia, criterios de éxito y casos de uso.
+\end{itemize}
+
+\subsection{Modalidad}
+Presencial.
+
+\subsection{Tiempo de duración}
+\textbf{Presenciales: } 4 horas\\
+
+\textbf{No presenciales: } 0 horas
+
+\subsection{Instrucciones}
+\begin{itemize}
+    \item Realizar una investigación sobre los diferentes tipos de pruebas de software, tanto funcionales como no funcionales, así como el análisis de código estático.
+    \item Investigar, entre las pruebas funcionales y no funcionales, las pruebas unitarias, de integración, de sistema, de aceptación, de rendimiento, de carga, de estrés, de seguridad y de humo.
+    \item Investigar el análisis de código estático, incluyendo su propósito, características y herramientas utilizadas.
+    \item Elaborar una tabla comparativa que resuma cada tipo de prueba considerando los siguientes aspectos: objetivo, características, tipo (funcional, no funcional, análisis estático), participantes, fase de aplicación, método de prueba y herramientas utilizadas.
+    \item Entregar la tarea en formato PDF, incluyendo además los aspectos de frecuencia de ejecución, criterios de éxito y casos de uso para enriquecer el análisis.
+\end{itemize}
+
+\subsection{Listado de equipos, materiales y recursos}
+\textbf{Listado de equipos y materiales generales empleados en la guía práctica:}
+\begin{itemize}
+    \item Computador.
+    \item Internet.
+    \item Apuntes de clase.
+    \item Herramientas de investigación online.
+\end{itemize}
+
+\textbf{TAC (Tecnologías para el Aprendizaje y Conocimiento) empleados en la guía práctica:}
+\begin{itemize}
+    \item[\squarebox] Plataformas educativas
+    \item[\squarebox] Simuladores y laboratorios virtuales
+    \item[\squarebox] Aplicaciones educativas
+    \item[\squarebox] Recursos audiovisuales
+    \item[\squarebox] Gamificación
+    \item[\checkedbox] Inteligencia Artificial
+    \item Otros (Especifique): \underline{TAC, apuntes de clase y herramientas de investigación online}
+\end{itemize}
+
+\subsection{Actividades por desarrollar}
+
+% ---------------------------------------------------------------------
+% Investigación desarrollada
+% ---------------------------------------------------------------------
+
+\subsubsection{Introducción}
+
+El aseguramiento de la calidad en la ingeniería de software moderna no constituye un evento aislado o posterior a la implementación, sino una disciplina continua y transversal a lo largo de todo el ciclo de vida del desarrollo de software (SDLC) \cite{pantaleo2016}. Las fallas introducidas en las etapas tempranas de diseño y codificación multiplican su costo de mitigación exponencialmente si logran alcanzar entornos productivos \cite{mejia2024}. Por ello, las estrategias contemporáneas de verificación y validación exigen la adopción armónica de pruebas funcionales, pruebas no funcionales y el análisis de código estático \cite{winters2022}.
+
+El presente trabajo de investigación analiza de manera exhaustiva las características fundamentales, roles participantes, metodologías y herramientas aplicables a los principales tipos de pruebas de software, estructurando una base comparativa técnica orientada a robustecer los criterios de diseño, despliegue y mantenimiento de sistemas computacionales.
+
+\subsubsection{Pruebas Funcionales}
+
+Las pruebas funcionales evalúan el comportamiento externo de un sistema de software frente a los requerimientos de negocio y especificaciones técnicas preestablecidas, respondiendo formalmente a la pregunta sobre qué hace el aplicativo \cite{pantaleo2016}. Se sustentan mayoritariamente en técnicas de caja negra y caja gris, prescindiendo del conocimiento de la estructura interna del código para centrarse en la correspondencia entre entradas suministradas y salidas esperadas.
+
+\subapartado{Pruebas de Humo (Smoke Testing)}
+Las pruebas de humo constituyen un conjunto superficial y rápido de pruebas de verificación ejecutadas de manera inmediata tras la generación de una nueva compilación (\textit{build}) \cite{coronado2025}. Su propósito primario no radica en la detección exhaustiva de defectos minúsculos, sino en la validación de la estabilidad básica de las funciones críticas del sistema. Si el aplicativo no es capaz de inicializarse o colapsa ante la invocación de su ruta crítica, se rechaza la entrega de inmediato, ahorrando esfuerzos al equipo de aseguramiento de la calidad (QA).
+
+\subapartado{Pruebas Unitarias}
+Las pruebas unitarias examinan de forma aislada las unidades mínimas de código fuente testeable, tales como funciones, métodos, clases o módulos independientes \cite{winters2022}. Mediante la sustitución de dependencias externas por objetos simulados (\textit{mocks}, \textit{stubs} o \textit{fakes}), el desarrollador valida que la lógica algorítmica interna responda con precisión matemática y coherencia funcional ante diversos escenarios de entrada, incluyendo casos de borde y manejo de excepciones.
+
+\subapartado{Pruebas de Integración}
+Una vez verificada la corrección de las unidades individuales, las pruebas de integración se enfocan en evaluar las interfaces y el flujo de comunicación entre dos o más módulos acoplados \cite{pantaleo2016}. Su objetivo es identificar inconsistencias estructurales, discrepancias de contratos en interfaces de programación de aplicaciones (APIs), conflictos en esquemas de serialización de datos y desajustes de protocolos de red o transacciones sobre bases de datos.
+
+\subapartado{Pruebas de Sistema}
+Las pruebas de sistema sitúan el producto de software en una instancia de integración completa y cerrada, evaluando el sistema de extremo a extremo (\textit{end-to-end}) dentro de un entorno semejante al de producción \cite{mejia2024}. A través de este nivel de prueba se evalúa el cumplimiento integral de los requerimientos funcionales globales, verificando la trazabilidad de los casos de uso y la adecuada interacción entre componentes de presentación, capas intermedias y almacenes persistentes.
+
+\subapartado{Pruebas de Aceptación}
+Constituyen el último nivel de validación funcional previa a la puesta en marcha definitiva o implantación en producción \cite{coronado2025}. Generalmente conducidas por el cliente, dueños del producto (\textit{product owners}) o usuarios finales, las pruebas de aceptación determinan si el comportamiento global del sistema satisface los criterios de aceptación del negocio, garantizando que los flujos operativos reales se resuelvan conforme a las expectativas operativas y normativas de la organización.
+
+\subsubsection{Pruebas No Funcionales}
+
+A diferencia de las pruebas funcionales, las evaluaciones no funcionales se orientan a medir y certificar los atributos de calidad operativa de la solución, respondiendo a la interrogante sobre cómo se comporta el sistema bajo diversas condiciones operativas, de infraestructura y de carga \cite{mejia2024}.
+
+\subapartado{Pruebas de Rendimiento (Performance Testing)}
+Las pruebas de rendimiento determinan la velocidad de procesamiento, el tiempo de latencia, el rendimiento transaccional (\textit{throughput}) y la tasa de consumo de recursos (CPU, memoria, ancho de banda) de una arquitectura de software bajo un volumen de trabajo preestablecido \cite{pantaleo2016}. Estas pruebas permiten contrastar las métricas observadas frente a los acuerdos de nivel de servicio (SLA) exigidos por la institución.
+
+\subapartado{Pruebas de Carga (Load Testing)}
+Las pruebas de carga constituyen una variante del análisis de rendimiento donde se somete gradualmente al sistema a la demanda máxima de usuarios o transacciones concurrentes esperadas durante su operación nominal \cite{winters2022}. Su propósito central es identificar cuellos de botella en la capa de persistencia, saturación en piscinas de conexiones (\textit{connection pools}) o bloqueos de concurrencia antes de que impacten a los usuarios en producción.
+
+\subapartado{Pruebas de Estrés (Stress Testing)}
+Las pruebas de estrés empujan deliberadamente la infraestructura computacional más allá de sus límites operativos y de capacidad especificada, con el propósito de inducir la saturación de los recursos \cite{mejia2024}. Su análisis busca examinar el comportamiento del software en condiciones de fallo extremo, evaluando la degradación agraciada (\textit{graceful degradation}), la integridad transaccional de los datos persistidos y la capacidad de recuperación automática del servicio (\textit{recoverability}).
+
+\subapartado{Pruebas de Seguridad}
+Las pruebas de seguridad identifican brechas, vectores de ataque y vulnerabilidades que comprometan la confidencialidad, integridad y disponibilidad del sistema \cite{ortega2020}. Implican la ejecución de análisis dinámicos y pruebas de penetración (\textit{pentesting}) destinadas a frustrar la inyección de sentencias maliciosas, ataques de denegación de servicio, suplantación de identidad o elevación indebida de privilegios en los canales de comunicación.
+
+\subsubsection{Análisis de Código Estático}
+
+El análisis de código estático (SAST, \textit{Static Application Security Testing}) comprende el examen sistemático del código fuente, modelos o configuraciones de un software sin requerir la compilación ni la ejecución física del binario resultante \cite{ortega2020}.
+
+\subapartado{Propósito Fundamental}
+Su meta principal radica en la detección profiláctica y temprana de defectos estructurales, vulnerabilidades de seguridad conocidas (tales como las tipificadas en el estándar OWASP Top 10), violaciones a convenciones de codificación, código duplicado, variables no inicializadas y presencia de patrones arquitectónicos deficientes (\textit{code smells}) \cite{winters2022}.
+
+\subapartado{Características Técnicas}
+\begin{itemize}
+    \item \textbf{Automatización y Ubicuidad:} Se integra sin fisuras en los entornos de desarrollo integrado (IDEs) y en los canales de integración y entrega continua (CI/CD) \cite{coronado2025}.
+    \item \textbf{Cobertura Exhaustiva:} Al analizar árboles sintácticos abstractos (AST), es capaz de inspeccionar ramas de ejecución teóricas y rutas de código poco transitadas que difícilmente serían alcanzadas mediante pruebas dinámicas convencionales \cite{ortega2020}.
+    \item \textbf{Mitigación del Retrabajo:} Al operar en la fase de codificación directa, reduce el costo financiero y temporal asociado al diagnóstico y depuración de defectos \cite{mejia2024}.
+\end{itemize}
+
+\subapartado{Herramientas Utilizadas}
+En la industria actual destacan plataformas empresariales como SonarQube, Checkstyle, PMD, SpotBugs, ESLint y los analizadores estáticos nativos embebidos en compiladores modernos (Roslyn en .NET, Clang Static Analyzer o linters de Rust y Go) \cite{ortega2020}.
+
+\subsubsection{Tabla Comparativa de Tipos de Pruebas}
+
+A continuación, se estructuran dos matrices comparativas que integran las dimensiones solicitadas por la guía de experimentación técnica, correlacionando aspectos funcionales, operativos y de aseguramiento.
+
+\begin{table}[H]
+\centering
+\small
+\caption{Matriz Comparativa: Fundamentos, Participantes y Métodos}
+\label{tab:comparativa1}
+\begin{tabularx}{\textwidth}{>{\raggedright\arraybackslash\bfseries}p{2.3cm} >{\raggedright\arraybackslash}p{2.2cm} >{\raggedright\arraybackslash}X >{\raggedright\arraybackslash}p{2.3cm} >{\raggedright\arraybackslash}p{2.9cm}}
+\toprule
+Tipo de Prueba & Clasificación & Objetivo Principal & Participantes & Fase y Herramientas \\
+\midrule
+Unitarias & Funcional & Validar unidades lógicas aisladas de software. & Desarrolladores & Codificación. JUnit 5, NUnit, xUnit, Jest. \\
+\addlinespace
+Integración & Funcional & Verificar interfaces y comunicación intermodular. & Desarrolladores, QA técnico & Post-codificación. Postman, SoapUI, WireMock. \\
+\addlinespace
+Sistema & Funcional & Validar el producto de software integralmente. & Ingenieros de QA & Pruebas formales. Selenium, Cypress, Playwright. \\
+\addlinespace
+Aceptación & Funcional & Validar cumplimiento de requisitos de negocio. & Clientes, Usuarios, Product Owner & Pre-implantación. Cucumber, Behave, Manual. \\
+\addlinespace
+Humo & Funcional & Verificar la estabilidad básica de la compilación. & QA, Desarrolladores, DevOps & Tras compilación. Jenkins, GitHub Actions, cURL. \\
+\addlinespace
+Rendimiento & No Funcional & Medir tiempos de respuesta, latencia y uso de recursos. & Especialistas de Performance & Pre-despliegue. JMeter, Gatling, k6. \\
+\addlinespace
+Carga & No Funcional & Evaluar el comportamiento bajo demanda nominal pico. & Ingenieros de Rendimiento & Pre-despliegue. Apache JMeter, Locust. \\
+\addlinespace
+Estrés & No Funcional & Hallar el punto de quiebre y validar la recuperación. & Arquitectos, Ingenieros de QA & Pre-despliegue. LoadRunner, JMeter, ChaosToolkit. \\
+\addlinespace
+Seguridad & No Funcional & Identificar vulnerabilidades y vectores de ataque. & Auditores de Ciberseguridad & Todo el ciclo / Staging. OWASP ZAP, Burp Suite. \\
+\addlinespace
+Análisis Estático & Análisis Estático & Detectar defectos y fallas sin ejecutar el código. & Desarrolladores, Arquitectos & Codificación y CI/CD. SonarQube, ESLint, Checkstyle. \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\begin{table}[H]
+\centering
+\small
+\caption{Matriz Comparativa: Operatividad, Criterios de Éxito y Casos de Uso}
+\label{tab:comparativa2}
+\begin{tabularx}{\textwidth}{>{\raggedright\arraybackslash\bfseries}p{2.4cm} >{\raggedright\arraybackslash}p{3.0cm} >{\raggedright\arraybackslash}X >{\raggedright\arraybackslash}X}
+\toprule
+Tipo de Prueba & Frecuencia de Ejecución & Criterios de Éxito & Caso de Uso Representativo \\
+\midrule
+Unitarias & Continua (en cada confirmación de código). & 100\% de asertos exitosos y umbral de cobertura ($>80\%$). & Probar la lógica de cálculo financiero en un servicio de backend. \\
+\addlinespace
+Integración & Diaria o por cada fusión (\textit{pull request}). & Intercambio de datos correcto y respuestas HTTP conformes. & Validar la sincronización entre un microservicio y la base de datos SQL. \\
+\addlinespace
+Sistema & Por cada candidato de entrega (\textit{release candidate}). & Trazabilidad completa y cero discrepancias de interfaz. & Flujo completo de registro, pago y facturación en un comercio web. \\
+\addlinespace
+Aceptación & Al término de cada iteración o ciclo de entrega. & Aprobación formal (\textit{sign-off}) de los involucrados. & El usuario valida la emisión de reportes contables requeridos. \\
+\addlinespace
+Humo & Tras cada nueva compilación o despliegue en pruebas. & Carga del servicio sin excepciones críticas en el arranque. & Despliegue de un contenedor Docker que responde al ping de salud. \\
+\addlinespace
+Rendimiento & En hitos de versión mayores. & Tiempos de respuesta inferiores al umbral máximo acordado. & Medir la latencia de una consulta sobre un volumen masivo de registros. \\
+\addlinespace
+Carga & Periódica o previo a temporadas de alta concurrencia. & Mantenimiento de la tasa transaccional sin degradación. & Concurrencia de 5000 estudiantes en matriculación universitaria. \\
+\addlinespace
+Estrés & Ocasional, en auditorías de infraestructura. & Degradación controlada y restauración sin corrupción. & Saturación extrema de peticiones HTTP para probar balanceadores. \\
+\addlinespace
+Seguridad & Periódica o ante cambios estructurales mayores. & Cero vulnerabilidades críticas o altas reportadas. & Detección y bloqueo de inyecciones SQL en formularios web. \\
+\addlinespace
+Análisis Estático & Continua (en el editor local y en el pipeline CI). & Aprobación de las puertas de calidad (\textit{Quality Gates}). & Detección de llaves de API hardcodeadas o fugas de memoria. \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\subsection{Resultados obtenidos}
+Se elaboraron dos matrices comparativas que resumen las características clave de los tipos de pruebas investigados (Tabla~\ref{tab:comparativa1} y Tabla~\ref{tab:comparativa2}):
+
+\begin{itemize}
+    \item \textbf{Fundamentos, participantes y métodos:} la primera matriz contrasta los diez tipos de prueba según su clasificación (funcional, no funcional y análisis estático), objetivo principal, participantes involucrados, fase de aplicación y herramientas representativas.
+    \item \textbf{Operatividad, criterios de éxito y casos de uso:} la segunda matriz complementa el análisis con la frecuencia de ejecución, los criterios de éxito verificables y un caso de uso representativo para cada tipo de prueba.
+    \item \textbf{Análisis integrado:} se identificó que las pruebas funcionales verifican qué hace el sistema, las no funcionales certifican cómo se comporta bajo condiciones operativas y de carga, y el análisis estático previene defectos antes de la ejecución del código.
+\end{itemize}
+
+\subsection{Habilidades blandas empleadas en la práctica}
+\begin{itemize}
+    \item[\squarebox] Liderazgo
+    \item[\squarebox] Trabajo en equipo
+    \item[\squarebox] Comunicación asertiva
+    \item[\squarebox] La empatía
+    \item[\checkedbox] Pensamiento crítico
+    \item[\squarebox] Flexibilidad
+    \item[\squarebox] La resolución de conflictos
+    \item[\squarebox] Adaptabilidad
+    \item[\checkedbox] Responsabilidad
+\end{itemize}
+
+\subsection{Conclusiones}
+    Se concluye que las pruebas funcionales y no funcionales constituyen pilares complementarios en la ingeniería de software: mientras las primeras aseguran que la aplicación resuelva con exactitud los casos de negocio solicitados por el usuario, las segundas garantizan que la operación del sistema sea eficiente, elástica, segura y resiliente frente a condiciones adversas de carga y red.\\
+    
+    Se determina que el análisis de código estático actúa como una estrategia preventiva de primer orden, permitiendo detectar vulnerabilidades de seguridad, defectos sintácticos y deuda técnica en las fases preliminares del desarrollo, lo cual minimiza el costo financiero de remediación y acelera los ciclos de entrega de valor en pipelines de despliegue continuo.\\
+    
+    La diversificación de los tipos de prueba demuestra que ningún enfoque individual es autosuficiente para certificar la fiabilidad de un sistema complejo; la integración coordinada de la pirámide de pruebas (unitarias, integración y extremo a extremo) junto con auditorías de seguridad y desempeño es la única vía para garantizar la madurez operativa del software moderno.
+
+\subsection{Recomendaciones}
+    Contrastar de manera continua los conceptos teóricos abordados en los apuntes de clase con literatura científica y técnica actualizada en el campo del aseguramiento de la calidad, garantizando un criterio riguroso durante la selección de marcos metodológicos de prueba.\\
+    
+    Implementar proyectos piloto y entornos de prueba automatizados sobre tecnologías de contenedorización y pipelines de integración continua, lo cual permite observar de forma empírica el impacto del análisis estático y las pruebas de regresión en sistemas de desarrollo ágil.\\
+    
+    Establecer puertas de calidad (\textit{quality gates}) formales y parametrizadas dentro de los repositorios de código, exigiendo umbrales mínimos de cobertura de pruebas unitarias y niveles aceptables de deuda técnica antes de autorizar cualquier paso hacia ramas de despliegue productivo.\\
+
+\subsection{Referencias bibliográficas}
+\printbibliography
+
+\subsection{Anexos}
+
+
+\vfill
+
+
+\end{document}

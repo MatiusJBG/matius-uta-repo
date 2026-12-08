@@ -1,0 +1,139 @@
+\documentclass{article}
+\newcommand{\TituloDoc}{Evidencias}
+\newcommand{\TemaDoc}{Evidencias del Entregable 01 --- Plan de Pruebas No Funcionales (ISO/IEC/IEEE 29119-3) del Sistema de Pedidos Millast}
+\input{preambulo.tex}
+\hypersetup{pdftitle={Evidencias - Entregable 01 - Plan de Pruebas No Funcionales - Sistema de Pedidos Millast}}
+\begin{document}
+
+% ===================== TÍTULO =====================
+\begin{center}
+    {\large \textbf{\TituloDoc}}\\[0.35cm]
+\end{center}
+
+% ===================== PORTADA =====================
+\section{Portada}
+\begin{flushleft}
+\begin{tabular}{@{}l L{8.9cm}@{}}
+    \textbf{Tema:} & \TemaDoc \\
+    \textbf{Unidad de Organización Curricular:} & PROFESIONAL \\
+    \textbf{Nivel y Paralelo:} & 6 -- ``A'' \\
+    \textbf{Alumnos participantes:} & Morales Aigaje Matias Benjamin \\
+                                   & Ojeda Castillo Jonathan Fabricio \\
+    \textbf{Asignatura:} & Gestión de Pruebas e Implantación de Software \\
+    \textbf{Docente:} & Ing. Mg. Leonardo Torres \\
+    \textbf{Fecha:} & 04/12/2026 \\
+\end{tabular}
+\end{flushleft}
+
+% ===================== RESULTADOS OBTENIDOS =====================
+\section{Resultados obtenidos}
+
+El plan se elaboró bajo la estructura de la norma ISO/IEC/IEEE 29119-3:2021 para evaluar la calidad no funcional del sistema de pedidos Millast. Define el alcance, los riesgos, los escenarios de prueba, las métricas con sus umbrales y los criterios de aceptación medibles que se verifican en el resto de este documento.
+
+\subsection{Contexto y alcance}
+
+El sistema evaluado comprende tres componentes desplegados localmente mediante Docker (\texttt{deploy/local/compose.yaml} en Windows 11): la API REST (Node.js 24, Express y TypeScript) en \texttt{http://localhost:3000}; la aplicación web (React + Vite servida por nginx) en \texttt{http://localhost:5173}; y PostgreSQL 18.6 con las migraciones 001--020. Las pruebas se ejecutaron el 04-12-2026 sobre un equipo Intel Core i5-12450HX con 16 GB de RAM y Windows 11, a partir del plan de pruebas no funcionales PPNF-MILLAST-001 fechado el 01-12-2026.
+
+\begin{table}[H]
+\centering
+\caption{Características de calidad evaluadas, tipo de prueba y herramienta.}
+\tabfont
+\begin{tabular}{@{}L{4.5cm}L{6.9cm}L{3.3cm}@{}}
+\toprule
+\textbf{Característica (ISO/IEC 25010)} & \textbf{Tipo de prueba} & \textbf{Herramienta} \\
+\midrule
+Eficiencia de desempeño & Carga, estrés y volumen (3 escenarios) & Apache JMeter 5.6.3 \\
+Compatibilidad & 4 navegadores $\times$ 2 tamaños $\times$ 6 pantallas (48 combinaciones) & Playwright \\
+Seguridad & Escaneo DAST y mapeo OWASP Top 10:2021 & OWASP ZAP Baseline 2.17.0 \\
+Usabilidad (accesibilidad) & Auditoría WCAG 2.1 nivel AA (5 pantallas) & Google Lighthouse 12.6 + axe-core 4.10 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{itemize}
+    \item \textbf{Fuera de alcance:} pruebas funcionales (cubiertas previamente), aplicación móvil Flutter, entorno de producción y servicios externos (Google OAuth y Brevo).
+    \item \textbf{Restricción obligatoria:} las pruebas de rendimiento y seguridad se ejecutan únicamente en el entorno propio local (\texttt{localhost}), nunca contra producción ni sitios de terceros.
+\end{itemize}
+
+\subsection{Registro de riesgos}
+
+Escala de probabilidad (P) e impacto (I) de 1 (bajo) a 3 (alto); la exposición se calcula como $P \times I$.
+
+\begin{table}[H]
+\centering
+\caption{Registro de riesgos del plan de pruebas no funcionales.}
+\tabfont
+\begin{tabular}{@{}l L{4.3cm} L{1.5cm} c c c L{4.6cm}@{}}
+\toprule
+\textbf{ID} & \textbf{Riesgo} & \textbf{Tipo} & \textbf{P} & \textbf{I} & \textbf{Exp.} & \textbf{Mitigación / prueba asociada} \\
+\midrule
+R1 & Degradación o errores en la API ante alta concurrencia de clientes & Producto & 2 & 3 & 6 & Pruebas de carga y estrés en JMeter (ESC-01, ESC-02) con umbrales de p95 y error. \\
+R2 & Lentitud del listado de pedidos al crecer la base de datos & Producto & 2 & 3 & 6 & Prueba de volumen con 2.000 pedidos nuevos (ESC-03). \\
+R3 & Fallos visuales o errores JS en distintos navegadores o pantallas móviles & Producto & 2 & 2 & 4 & Matriz de compatibilidad en 4 navegadores y 2 tamaños. \\
+R4 & Vulnerabilidades OWASP Top 10 (cabeceras, inyección, acceso o fugas) & Producto & 2 & 3 & 6 & Escaneo DAST con OWASP ZAP sobre API y Web, más análisis propio. \\
+R5 & Barreras de accesibilidad (contraste, semántica ARIA, teclado) & Producto & 2 & 2 & 4 & Auditoría Lighthouse y axe-core WCAG 2.1 AA en 5 pantallas. \\
+R6 & Mediciones locales en una sola PC que no reflejan el hardware de producción & Proyecto & 3 & 2 & 6 & Documentar el equipo, ejecutar escenarios aislados y evaluar tendencias relativas. \\
+R7 & Tiempo ajustado para ejecutar y consolidar evidencias antes de la entrega & Proyecto & 2 & 3 & 6 & Automatizar la ejecución con scripts reproducibles y priorizar los mínimos exigidos. \\
+R8 & El límite de 20 inicios de sesión por minuto por IP bloquea la prueba de carga & Proyecto & 3 & 1 & 3 & Autenticar una sola vez en un \textit{setUp Thread Group} y reutilizar el JWT. \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection{Escenarios y estrategia de pruebas}
+
+La mezcla de uso para carga y estrés emplea endpoints autenticados con JWT: 30\,\% \texttt{GET /store/products}, 15\,\% \texttt{GET /store/categories}, 15\,\% \texttt{GET /zones}, 20\,\% \texttt{GET /orders} y 20\,\% \texttt{POST /orders} con una \texttt{Idempotency-Key} única por petición.
+
+\begin{table}[H]
+\centering
+\caption{Escenarios de rendimiento y cargas aplicadas.}
+\tabfont
+\begin{tabular}{@{}l L{1.8cm} L{4.7cm} L{1.9cm} L{3.9cm}@{}}
+\toprule
+\textbf{ID} & \textbf{Escenario} & \textbf{Carga aplicada} & \textbf{Duración} & \textbf{Objetivo} \\
+\midrule
+ESC-01 & Carga & 25 usuarios concurrentes, subida de 30 s, pausa de 0,5--1,5 s & 3 min & Validar el comportamiento bajo uso normal alto. \\
+ESC-02 & Estrés & Escalones de +50 usuarios cada 60 s hasta 200, sin pausa & 4 min & Identificar la degradación y verificar que la API no caiga. \\
+ESC-03 & Volumen & Fase 1: 10 usuarios crean 2.000 pedidos. Fase 2: 20 usuarios listan (pág. 100) & $\approx$1 min + 2 min & Medir el impacto del crecimiento de datos en las consultas. \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+La estrategia para el resto de características se resume a continuación:
+\begin{itemize}
+    \item \textbf{Compatibilidad:} Google Chrome, Microsoft Edge, Mozilla Firefox y WebKit en escritorio (1366$\times$768) y móvil (390$\times$844) sobre 6 pantallas (Inicio de sesión, Admin--Zonas, Admin--Pedidos, Admin--Tienda, Cliente--Tienda y Cliente--Mis pedidos), para un total de 48 combinaciones.
+    \item \textbf{Seguridad:} escaneo pasivo/baseline con OWASP ZAP sobre \texttt{localhost:3000} (API) y \texttt{localhost:5173} (Web), analizando al menos 5 hallazgos frente a OWASP Top 10:2021.
+    \item \textbf{Accesibilidad:} auditoría WCAG 2.1 AA con Google Lighthouse y axe-core sobre 5 pantallas principales (Inicio de sesión, Admin--Zonas, Admin--Pedidos, Cliente--Tienda y Cliente--Mis pedidos).
+\end{itemize}
+
+\subsection{Métricas, umbrales y criterios de aceptación}
+
+\begin{table}[H]
+\centering
+\caption{Métricas, umbrales de aceptación y escenario asociado.}
+\tabfont
+\begin{tabular}{@{}l L{3.3cm} L{7.5cm} L{2.2cm}@{}}
+\toprule
+\textbf{ID} & \textbf{Métrica} & \textbf{Umbral de aceptación} & \textbf{Escenario} \\
+\midrule
+CA-01 & Tiempo de respuesta p95 en carga & $\leq$ 500 ms & ESC-01 \\
+CA-02 & Tasa de error en carga & $<$ 1\,\% & ESC-01 \\
+CA-03 & Rendimiento (throughput) en carga & $\geq$ 20 peticiones/s & ESC-01 \\
+CA-04 & Tasa de error y disponibilidad en estrés & $<$ 5\,\% y \texttt{/health} responde 200 al finalizar & ESC-02 \\
+CA-05 & Tiempo de respuesta p95 en estrés (200 usuarios) & $\leq$ 2.000 ms & ESC-02 \\
+CA-06 & Tasa de error en volumen & $<$ 1\,\% & ESC-03 \\
+CA-07 & p95 del listado de pedidos con volumen (pág. 100) & $\leq$ 1.000 ms & ESC-03 \\
+CA-08 & Compatibilidad multiplataforma & 100\,\% sin pantalla en blanco, sin errores JS ni desbordamiento horizontal & Sección 2.3 \\
+CA-09 & Seguridad (OWASP ZAP) & 0 alertas de riesgo alto; medias analizadas y mitigadas o justificadas & ZAP \\
+CA-10 & Accesibilidad (WCAG 2.1 AA) & Lighthouse $\geq$ 90 en las 5 pantallas y 0 violaciones críticas en axe-core & 5 pantallas \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection{Suspensión, reanudación y criterios de salida}
+
+\begin{itemize}
+    \item \textbf{Suspensión / reanudación:} detener la ejecución si \texttt{/health} deja de responder 200; reiniciar el \textit{stack} Docker local y repetir el escenario completo.
+    \item \textbf{Salida:} todos los escenarios ejecutados, las evidencias guardadas y cada métrica comparada con su umbral en el Informe Final.
+\end{itemize}
+
+\end{document}

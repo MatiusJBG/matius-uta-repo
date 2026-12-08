@@ -1,0 +1,178 @@
+\documentclass{article}
+\newcommand{\TituloDoc}{Evidencias}
+\newcommand{\TemaDoc}{Evidencias del Entregable 03 --- Compatibilidad de Navegadores y Tamaños de Pantalla (incluye matriz detallada de las 48 combinaciones)}
+\input{preambulo.tex}
+\hypersetup{pdftitle={Evidencias - Entregable 03 - Compatibilidad de Navegadores - Sistema de Pedidos Millast}}
+\begin{document}
+
+% ===================== TÍTULO =====================
+\begin{center}
+    {\large \textbf{\TituloDoc}}\\[0.35cm]
+\end{center}
+
+% ===================== PORTADA =====================
+\section{Portada}
+\begin{flushleft}
+\begin{tabular}{@{}l L{8.9cm}@{}}
+    \textbf{Tema:} & \TemaDoc \\
+    \textbf{Unidad de Organización Curricular:} & PROFESIONAL \\
+    \textbf{Nivel y Paralelo:} & 6 -- ``A'' \\
+    \textbf{Alumnos participantes:} & Morales Aigaje Matias Benjamin \\
+                                   & Ojeda Castillo Jonathan Fabricio \\
+    \textbf{Asignatura:} & Gestión de Pruebas e Implantación de Software \\
+    \textbf{Docente:} & Ing. Mg. Leonardo Torres \\
+    \textbf{Fecha:} & 04/12/2026 \\
+\end{tabular}
+\end{flushleft}
+
+% ===================== RESULTADOS OBTENIDOS =====================
+\section{Resultados obtenidos}
+
+La ejecución automatizada con Playwright se realizó sobre la aplicación web local \texttt{http://localhost:5173} el 04-12-2026, verificando en cada combinación: carga sin pantalla en blanco, cero errores de JavaScript/consola y cero desbordamiento horizontal (\texttt{scrollWidth} $\leq$ ancho de ventana).
+
+\subsection{Matriz evaluada (48 combinaciones)}
+
+\begin{table}[H]
+\centering
+\caption{Dimensiones de la matriz de compatibilidad evaluada.}
+\tabfont
+\begin{tabular}{@{}L{3.4cm}L{11.0cm}@{}}
+\toprule
+\textbf{Dimensión} & \textbf{Valores evaluados} \\
+\midrule
+Navegadores (4) & Google Chrome 158.0.8127.108 (Blink), Microsoft Edge 158.0.4370.45 (Blink), Mozilla Firefox 159.0 (Gecko) y WebKit 27.2 (motor de Safari). \\
+Tamaños (2) & Escritorio (1366$\times$768) y móvil (390$\times$844). \\
+Pantallas (6) & Inicio de sesión, Admin--Zonas, Admin--Pedidos, Admin--Tienda, Cliente--Tienda y Cliente--Mis pedidos. \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection{Resultados por navegador}
+
+\begin{table}[H]
+\centering
+\caption{Resumen de resultados de compatibilidad por navegador.}
+\tabfont
+\begin{tabular}{@{}L{3.4cm}ccrr L{1.9cm}@{}}
+\toprule
+\textbf{Navegador} & \textbf{Escritorio} & \textbf{Móvil} & \textbf{Carga media} & \textbf{Carga máx.} & \textbf{Desb.} \\
+\midrule
+Google Chrome & 5/6 \estadoOK & 5/6 \estadoOK & 1.449 ms & 2.687 ms & Ninguno \\
+Microsoft Edge & 5/6 \estadoOK & 5/6 \estadoOK & 1.401 ms & 2.306 ms & Ninguno \\
+Mozilla Firefox & 5/6 \estadoOK & 5/6 \estadoOK & 1.876 ms & 2.354 ms & Ninguno \\
+WebKit (Safari) & 5/6 \estadoOK & 5/6 \estadoOK & 1.943 ms & 3.769 ms & Ninguno \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\textbf{Resultado global:} 40 de 48 combinaciones correctas (83\,\%) y 40/40 (100\,\%) en todas las pantallas internas. No se registró ninguna pantalla en blanco ni desbordamiento horizontal.
+
+\subsection{Análisis de hallazgos y evidencias}
+
+\begin{itemize}
+    \item \textbf{Causa única de las 8 fallas (P-03):} en Inicio de sesión, los 4 navegadores y los 2 tamaños registran en consola \texttt{403} y \texttt{[GSI\_LOGGER]: The given origin is not allowed for the given client ID}, porque el Client ID de Google OAuth solo autoriza el dominio de producción y no \texttt{http://localhost:5173}. El acceso con correo y contraseña funciona con normalidad.
+    \item \textbf{Observación visual en móvil (P-04):} en 390$\times$844 la barra de pestañas del administrador se corta en el borde derecho sin un indicador visual de desplazamiento horizontal. WebKit mostró el mayor tiempo de carga (3.769 ms en el inicio de sesión).
+    \item \textbf{Evidencias adjuntas:} 48 capturas en \texttt{evidencias/<navegador>\_<tamaño>\_<pantalla>.png}, la tabla completa en \texttt{resultados-compatibilidad.pdf} y \texttt{resultados-compatibilidad.json}.
+\end{itemize}
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=\textwidth]{imagenes/fig-compatibilidad-escritorio.jpg}
+\caption{Capturas en escritorio (1366$\times$768) en Chrome, Edge, Firefox y WebKit, sin pantallas en blanco ni desbordamiento.}
+\label{fig:compat-escritorio}
+\end{figure}
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=\textwidth]{imagenes/fig-compatibilidad-movil.jpg}
+\caption{Capturas en móvil (390$\times$844): barra de pestañas recortada en Admin (P-04) y vistas de cliente sin desbordamiento.}
+\label{fig:compat-movil}
+\end{figure}
+
+\subsection{Matriz detallada de las 48 combinaciones}
+
+Las capturas asociadas a cada fila se encuentran en \texttt{evidencias/} con el patrón \texttt{\detokenize{<navegador>_<tamaño>_<NN>-<pantalla>.png}}.
+
+{\tabfont
+\begin{longtable}{@{}L{1.7cm}L{1.6cm}L{4.2cm}r c c L{1.3cm}@{}}
+\caption{Matriz detallada de resultados de compatibilidad (48 combinaciones).}\\
+\toprule
+\textbf{Navegador} & \textbf{Tamaño} & \textbf{Pantalla} & \textbf{Carga (ms)} & \textbf{Desb.} & \textbf{Err.} & \textbf{Estado} \\
+\midrule
+\endfirsthead
+\multicolumn{7}{@{}l}{\small\itshape Tabla \thetable{} (continuación)}\\
+\toprule
+\textbf{Navegador} & \textbf{Tamaño} & \textbf{Pantalla} & \textbf{Carga (ms)} & \textbf{Desb.} & \textbf{Err.} & \textbf{Estado} \\
+\midrule
+\endhead
+\bottomrule
+\endlastfoot
+Chrome 158 & 1366$\times$768 & Inicio de sesión & 2.687 & No & 2 & FALLA \\
+Chrome 158 & 1366$\times$768 & Admin -- Zonas & 1.674 & No & 0 & OK \\
+Chrome 158 & 1366$\times$768 & Admin -- Pedidos & 1.392 & No & 0 & OK \\
+Chrome 158 & 1366$\times$768 & Admin -- Tienda & 1.179 & No & 0 & OK \\
+Chrome 158 & 1366$\times$768 & Cliente -- Tienda & 1.226 & No & 0 & OK \\
+Chrome 158 & 1366$\times$768 & Cliente -- Mis pedidos & 1.174 & No & 0 & OK \\
+Chrome 158 & 390$\times$844 & Inicio de sesión & 2.127 & No & 2 & FALLA \\
+Chrome 158 & 390$\times$844 & Admin -- Zonas & 1.207 & No & 0 & OK \\
+Chrome 158 & 390$\times$844 & Admin -- Pedidos & 1.284 & No & 0 & OK \\
+Chrome 158 & 390$\times$844 & Admin -- Tienda & 1.126 & No & 0 & OK \\
+Chrome 158 & 390$\times$844 & Cliente -- Tienda & 1.172 & No & 0 & OK \\
+Chrome 158 & 390$\times$844 & Cliente -- Mis pedidos & 1.134 & No & 0 & OK \\
+Edge 158 & 1366$\times$768 & Inicio de sesión & 2.306 & No & 2 & FALLA \\
+Edge 158 & 1366$\times$768 & Admin -- Zonas & 1.617 & No & 0 & OK \\
+Edge 158 & 1366$\times$768 & Admin -- Pedidos & 1.248 & No & 0 & OK \\
+Edge 158 & 1366$\times$768 & Admin -- Tienda & 1.141 & No & 0 & OK \\
+Edge 158 & 1366$\times$768 & Cliente -- Tienda & 1.142 & No & 0 & OK \\
+Edge 158 & 1366$\times$768 & Cliente -- Mis pedidos & 1.143 & No & 0 & OK \\
+Edge 158 & 390$\times$844 & Inicio de sesión & 2.260 & No & 2 & FALLA \\
+Edge 158 & 390$\times$844 & Admin -- Zonas & 1.255 & No & 0 & OK \\
+Edge 158 & 390$\times$844 & Admin -- Pedidos & 1.274 & No & 0 & OK \\
+Edge 158 & 390$\times$844 & Admin -- Tienda & 1.123 & No & 0 & OK \\
+Edge 158 & 390$\times$844 & Cliente -- Tienda & 1.145 & No & 0 & OK \\
+Edge 158 & 390$\times$844 & Cliente -- Mis pedidos & 1.161 & No & 0 & OK \\
+Firefox 159 & 1366$\times$768 & Inicio de sesión & 2.354 & No & 1 & FALLA \\
+Firefox 159 & 1366$\times$768 & Admin -- Zonas & 1.989 & No & 0 & OK \\
+Firefox 159 & 1366$\times$768 & Admin -- Pedidos & 2.062 & No & 0 & OK \\
+Firefox 159 & 1366$\times$768 & Admin -- Tienda & 1.547 & No & 0 & OK \\
+Firefox 159 & 1366$\times$768 & Cliente -- Tienda & 1.920 & No & 0 & OK \\
+Firefox 159 & 1366$\times$768 & Cliente -- Mis pedidos & 1.726 & No & 0 & OK \\
+Firefox 159 & 390$\times$844 & Inicio de sesión & 1.969 & No & 1 & FALLA \\
+Firefox 159 & 390$\times$844 & Admin -- Zonas & 1.698 & No & 0 & OK \\
+Firefox 159 & 390$\times$844 & Admin -- Pedidos & 1.871 & No & 0 & OK \\
+Firefox 159 & 390$\times$844 & Admin -- Tienda & 1.713 & No & 0 & OK \\
+Firefox 159 & 390$\times$844 & Cliente -- Tienda & 1.780 & No & 0 & OK \\
+Firefox 159 & 390$\times$844 & Cliente -- Mis pedidos & 1.885 & No & 0 & OK \\
+WebKit 27.2 & 1366$\times$768 & Inicio de sesión & 3.769 & No & 2 & FALLA \\
+WebKit 27.2 & 1366$\times$768 & Admin -- Zonas & 1.675 & No & 0 & OK \\
+WebKit 27.2 & 1366$\times$768 & Admin -- Pedidos & 1.727 & No & 0 & OK \\
+WebKit 27.2 & 1366$\times$768 & Admin -- Tienda & 1.778 & No & 0 & OK \\
+WebKit 27.2 & 1366$\times$768 & Cliente -- Tienda & 1.660 & No & 0 & OK \\
+WebKit 27.2 & 1366$\times$768 & Cliente -- Mis pedidos & 1.654 & No & 0 & OK \\
+WebKit 27.2 & 390$\times$844 & Inicio de sesión & 2.493 & No & 2 & FALLA \\
+WebKit 27.2 & 390$\times$844 & Admin -- Zonas & 1.706 & No & 0 & OK \\
+WebKit 27.2 & 390$\times$844 & Admin -- Pedidos & 1.679 & No & 0 & OK \\
+WebKit 27.2 & 390$\times$844 & Admin -- Tienda & 1.801 & No & 0 & OK \\
+WebKit 27.2 & 390$\times$844 & Cliente -- Tienda & 1.743 & No & 0 & OK \\
+WebKit 27.2 & 390$\times$844 & Cliente -- Mis pedidos & 1.627 & No & 0 & OK \\
+\end{longtable}
+}
+
+Las 8 fallas corresponden exclusivamente a Inicio de sesión por \texttt{[GSI\_LOGGER]: The given origin is not allowed for the given client ID} (HTTP 403 de Google OAuth al ejecutarse desde \texttt{localhost:5173}).
+
+\subsection{Comparación con el umbral}
+
+\begin{table}[H]
+\centering
+\caption{Comparación del resultado de compatibilidad con el umbral del plan.}
+\tabfont
+\begin{tabular}{@{}l L{3.6cm} L{2.8cm} L{5.2cm} L{1.9cm}@{}}
+\toprule
+\textbf{ID} & \textbf{Criterio} & \textbf{Umbral} & \textbf{Resultado obtenido} & \textbf{Estado} \\
+\midrule
+CA-08 & Combinaciones sin pantalla en blanco, sin errores JS ni desbordamiento & 100\,\% (48/48) & 83\,\% global (40/48); 100\,\% (40/40) en vistas internas. Las 8 fallas provienen de Google OAuth en localhost (P-03). & \estadoNO\ en local \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\end{document}

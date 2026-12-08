@@ -1,0 +1,218 @@
+\documentclass{article}
+\newcommand{\TituloDoc}{Evidencias}
+\newcommand{\TemaDoc}{Evidencias del Entregable 04 --- Pruebas Básicas de Seguridad con OWASP ZAP (incluye reportes de la API y de la Web)}
+\input{preambulo.tex}
+\hypersetup{pdftitle={Evidencias - Entregable 04 - Seguridad con OWASP ZAP - Sistema de Pedidos Millast}}
+\begin{document}
+
+% ===================== TÍTULO =====================
+\begin{center}
+    {\large \textbf{\TituloDoc}}\\[0.35cm]
+\end{center}
+
+% ===================== PORTADA =====================
+\section{Portada}
+\begin{flushleft}
+\begin{tabular}{@{}l L{8.9cm}@{}}
+    \textbf{Tema:} & \TemaDoc \\
+    \textbf{Unidad de Organización Curricular:} & PROFESIONAL \\
+    \textbf{Nivel y Paralelo:} & 6 -- ``A'' \\
+    \textbf{Alumnos participantes:} & Morales Aigaje Matias Benjamin \\
+                                   & Ojeda Castillo Jonathan Fabricio \\
+    \textbf{Asignatura:} & Gestión de Pruebas e Implantación de Software \\
+    \textbf{Docente:} & Ing. Mg. Leonardo Torres \\
+    \textbf{Fecha:} & 04/12/2026 \\
+\end{tabular}
+\end{flushleft}
+
+% ===================== RESULTADOS OBTENIDOS =====================
+\section{Resultados obtenidos}
+
+El escaneo se ejecutó el 04-12-2026 con OWASP ZAP Baseline (Docker) exclusivamente sobre el entorno local: la API REST \texttt{http://localhost:3000} (33 URL anónimas y con JWT) y la Web \texttt{http://localhost:5173} (7 URL). Los reportes completos de cada escaneo se presentan en los anexos de este entregable y se conservan en el repositorio del proyecto.
+
+\subsection{Resumen cuantitativo del escaneo}
+
+\begin{table}[H]
+\centering
+\caption{Resumen de alertas del escaneo OWASP ZAP por objetivo.}
+\tabfont
+\begin{tabular}{@{}L{3.6cm}rrrrrrr@{}}
+\toprule
+\textbf{Objetivo} & \textbf{URLs} & \textbf{Reglas PASS} & \textbf{Alto} & \textbf{Medio} & \textbf{Bajo} & \textbf{Informativo} \\
+\midrule
+API local (:3000) & 33 & 66 & 0 & 0 & 1 & 2 \\
+Web local (:5173) & 7 & 60 & 0 & 3 & 5 & 2 \\
+\textbf{Total consolidado} & \textbf{40} & \textbf{126} & \textbf{0} & \textbf{3} & \textbf{6} & \textbf{4} \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+No se detectaron vulnerabilidades críticas (Inyección SQL 40018, XSS reflejado 40012, fuga de PII 10062 ni librerías JavaScript vulnerables 10003). Las rutas protegidas devolvieron 401 sin JWT.
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=\textwidth]{imagenes/fig-zap-reportes.png}
+\caption{Reportes oficiales de OWASP ZAP Baseline sobre la API local (:3000) y la Web local (:5173).}
+\label{fig:zap}
+\end{figure}
+
+\subsection{Análisis de hallazgos (OWASP Top 10:2021)}
+
+\noindent\textbf{Hallazgo 1 --- Ausencia de cabecera Content-Security-Policy (CSP) en la Web.}
+\begin{itemize}
+    \item \textbf{Identificación:} plugin 10038, CWE-693, riesgo medio, OWASP A05:2021 (Security Misconfiguration).
+    \item \textbf{Evidencia:} \texttt{http://localhost:5173/}, \texttt{/robots.txt} y \texttt{/sitemap.xml} (3 ocurrencias en \texttt{zap-web-report.html}).
+    \item \textbf{Análisis:} \texttt{nginx.conf} sirve la SPA React sin CSP; ante cualquier inyección XSS el navegador permitiría ejecutar scripts externos y exponer el JWT almacenado en \texttt{localStorage}.
+    \item \textbf{Mejora propuesta (P-06):} definir una Content-Security-Policy restrictiva en \texttt{nginx.conf} y en producción (\texttt{default-src 'self'}, orígenes explícitos para API, OSM, OSRM y Google GSI, y \texttt{frame-ancestors 'none'}).
+\end{itemize}
+
+\noindent\textbf{Hallazgo 2 --- Ausencia de cabecera anti-clickjacking (X-Frame-Options).}
+\begin{itemize}
+    \item \textbf{Identificación:} plugin 10020, CWE-1021, riesgo medio, OWASP A05:2021 (Security Misconfiguration).
+    \item \textbf{Evidencia:} 3 ocurrencias en \texttt{http://localhost:5173/} (\texttt{zap-web-report.html}).
+    \item \textbf{Análisis:} al omitirse X-Frame-Options y \texttt{frame-ancestors}, un sitio externo podría incrustar la interfaz en un \texttt{<iframe>} oculto para inducir acciones no deseadas (UI Redressing).
+    \item \textbf{Mejora propuesta (P-07):} añadir \texttt{add\_header X-Frame-Options "DENY" always;} y \texttt{frame-ancestors 'none'} en \texttt{nginx.conf} y \texttt{render.yaml}.
+\end{itemize}
+
+\noindent\textbf{Hallazgo 3 --- Ausencia de Subresource Integrity (SRI) en recursos externos.}
+\begin{itemize}
+    \item \textbf{Identificación:} plugin 90003, CWE-345, riesgo medio, OWASP A08:2021 (Software and Data Integrity Failures).
+    \item \textbf{Evidencia:} 3 ocurrencias en \texttt{index.html} (\texttt{zap-web-report.html}; Google Fonts y script Google GSI).
+    \item \textbf{Análisis:} los recursos cargados desde CDN sin el atributo \texttt{integrity} no validan su hash criptográfico, exponiendo al cliente ante una alteración en el origen externo.
+    \item \textbf{Mejora propuesta (P-08):} empaquetar las tipografías dentro del \textit{build} de Vite y restringir el script dinámico de Google GSI mediante una CSP estricta.
+\end{itemize}
+
+\noindent\textbf{Hallazgo 4 --- Exposición de la versión del servidor (Server: nginx).}
+\begin{itemize}
+    \item \textbf{Identificación:} plugin 10036, CWE-497, riesgo bajo, OWASP A05:2021 (Security Misconfiguration).
+    \item \textbf{Evidencia:} 5 respuestas en \texttt{http://localhost:5173} (\texttt{zap-web-report.html}).
+    \item \textbf{Análisis:} divulgar la versión exacta de nginx facilita el reconocimiento de CVE específicos (la API Express ya oculta X-Powered-By).
+    \item \textbf{Mejora propuesta (P-09):} agregar \texttt{server\_tokens off;} en \texttt{deploy/local/nginx.conf}.
+\end{itemize}
+
+\noindent\textbf{Hallazgo 5 --- Ausencia de cabeceras de aislamiento (COOP, COEP, CORP).}
+\begin{itemize}
+    \item \textbf{Identificación:} plugin 90004, CWE-693, riesgo bajo, OWASP A05:2021 (Security Misconfiguration).
+    \item \textbf{Evidencia:} 5 endpoints en la API (\texttt{zap-api-report.html}) y 3 ocurrencias por cabecera en la Web (\texttt{zap-web-report.html}).
+    \item \textbf{Análisis:} sin aislamiento de origen cruzado no se activan por completo las defensas del navegador frente a ataques de canal lateral (Spectre).
+    \item \textbf{Mejora propuesta (P-09):} configurar la cabecera \texttt{Cross-Origin-Opener-Policy} con el valor \texttt{same-origin-allow-popups}, y \texttt{Cross-Origin-Resource-Policy} con \texttt{same-site}.
+\end{itemize}
+
+\noindent\textbf{Hallazgo 6 --- Ausencia de cabecera Permissions-Policy en la Web.}
+\begin{itemize}
+    \item \textbf{Identificación:} plugin 10063, CWE-693, riesgo bajo, OWASP A05:2021 (Security Misconfiguration).
+    \item \textbf{Evidencia:} 5 ocurrencias en \texttt{http://localhost:5173} (\texttt{zap-web-report.html}).
+    \item \textbf{Análisis:} no se bloquean APIs del navegador que la aplicación no requiere (cámara, micrófono, pagos), debiendo conservarse únicamente la geolocalización para los mapas.
+    \item \textbf{Mejora propuesta (P-09):} añadir \texttt{Permissions-Policy "geolocation=(self), camera=(), microphone=(), payment=()"} en \texttt{nginx.conf}.
+\end{itemize}
+
+\noindent\textbf{Hallazgo 7 --- Directivas de caché (Storable / Non-Storable Content).}
+\begin{itemize}
+    \item \textbf{Identificación:} plugin 10049, CWE-524, riesgo informativo, OWASP A05:2021 (Security Misconfiguration).
+    \item \textbf{Evidencia:} 4 ocurrencias en la Web y 3 en la API.
+    \item \textbf{Análisis:} el cacheo de activos con hash de Vite es correcto y, en la API, las respuestas autenticadas ya evitan el almacenamiento (Non-Storable).
+    \item \textbf{Mejora propuesta:} mantener \texttt{Cache-Control: no-store} en los endpoints autenticados de la API y configurar \texttt{Cache-Control: no-cache} únicamente en \texttt{index.html}.
+\end{itemize}
+
+\subsection{Anexo: Reporte OWASP ZAP de la API local (:3000)}
+
+Resumen estructurado del escaneo OWASP ZAP Baseline sobre la API local \texttt{http://host.docker.internal:3000} (\texttt{zap-api-report.html} y \texttt{zap-api-report.json}), ejecutado el 04-12-2026 exclusivamente en el entorno local.
+
+\subsubsection{Resumen de alertas e indicadores}
+
+\begin{table}[H]
+\centering
+\caption{Indicadores del reporte ZAP de la API local (:3000).}
+\tabfont
+\begin{tabular}{@{}L{3.2cm}r L{5.2cm}L{4.6cm}@{}}
+\toprule
+\textbf{Nivel de riesgo} & \textbf{Cantidad} & \textbf{Indicador del escaneo} & \textbf{Valor} \\
+\midrule
+Alto (High) & 0 & Total de endpoints descubiertos & 39 \\
+Medio (Medium) & 0 & Respuestas \texttt{application/json} & 100\,\% \\
+Bajo (Low) & 1 & Métodos GET / POST & 82\,\% / 17\,\% \\
+Informativo & 2 & Respuestas 2xx / 4xx & 11\,\% / 88\,\% \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsubsection{Detalle de alertas detectadas}
+
+\begin{table}[H]
+\centering
+\caption{Detalle de alertas detectadas en la API local (:3000).}
+\tabfont
+\setlength{\tabcolsep}{2.5pt}
+\begin{tabular}{@{}L{1.1cm}L{3.7cm}L{1.7cm}L{1.2cm}L{3.1cm}L{3.4cm}@{}}
+\toprule
+\textbf{Plugin} & \textbf{Alerta} & \textbf{Riesgo} & \textbf{CWE / WASC} & \textbf{Instancias / rutas} & \textbf{Mitigación recomendada} \\
+\midrule
+90004 & Cross-Origin-Resource-Policy Header Missing or Invalid & Bajo & 693 / 14 & 5 (\texttt{/health}, \texttt{/orders}, \texttt{/store/orders}, \texttt{/store/products}, \texttt{/zones}) & \texttt{CORP: same-site} (o same-origin) en las respuestas JSON de Express (P-09). \\
+10111 & Authentication Request Identified & Informativo & --- & 1 (\texttt{POST /auth/login}) & Sin acción requerida; confirma la detección normal del endpoint de autenticación. \\
+10049 & Non-Storable Content & Informativo & 524 / 13 & 3 (sistémico en rutas autenticadas) & Comportamiento esperado para datos sensibles; mantener \texttt{Cache-Control: no-store}. \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection{Anexo: Reporte OWASP ZAP de la Web local (:5173)}
+
+Resumen estructurado del escaneo OWASP ZAP Baseline sobre la Web local \texttt{http://host.docker.internal:5173} (\texttt{zap-web-report.html} y \texttt{zap-web-report.json}), ejecutado el 04-12-2026 exclusivamente en el entorno local.
+
+\subsubsection{Resumen de alertas e indicadores}
+
+\begin{table}[H]
+\centering
+\caption{Indicadores del reporte ZAP de la Web local (:5173).}
+\tabfont
+\begin{tabular}{@{}L{3.2cm}r L{5.2cm}L{4.6cm}@{}}
+\toprule
+\textbf{Nivel de riesgo} & \textbf{Cantidad} & \textbf{Indicador del escaneo} & \textbf{Valor} \\
+\midrule
+Alto (High) & 0 & Total de endpoints descubiertos & 5 \\
+Medio (Medium) & 3 & Respuestas 2xx & 100\,\% \\
+Bajo (Low) & 5 & Método GET & 100\,\% \\
+Informativo & 2 & Tipos HTML / JS / CSS & 40\,\% / 40\,\% / 20\,\% \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsubsection{Detalle de alertas detectadas}
+
+\begin{table}[H]
+\centering
+\caption{Detalle de alertas detectadas en la Web local (:5173).}
+\tabfont
+\begin{tabular}{@{}L{1.1cm}L{4.2cm}L{1.7cm}L{1.4cm}c L{4.3cm}@{}}
+\toprule
+\textbf{Plugin} & \textbf{Alerta} & \textbf{Riesgo} & \textbf{CWE / WASC} & \textbf{Inst.} & \textbf{Mitigación recomendada} \\
+\midrule
+10038 & Content Security Policy (CSP) Header Not Set & Medio & 693 / 15 & 3 & CSP restrictiva en \texttt{nginx.conf} y producción (P-06). \\
+10020 & Missing Anti-clickjacking Header & Medio & 1021 / 15 & 3 & \texttt{X-Frame-Options: DENY} y \texttt{frame-ancestors 'none'} (P-07). \\
+90003 & Sub Resource Integrity Attribute Missing & Medio & 345 / 15 & 3 & Auto-hospedar fuentes en Vite y restringir Google GSI vía CSP (P-08). \\
+90004 & Cross-Origin-Embedder-Policy Missing & Bajo & 693 / 14 & 3 & Cabeceras de aislamiento compatibles con mapas/OAuth (P-09). \\
+90004 & Cross-Origin-Opener-Policy Missing & Bajo & 693 / 14 & 3 & \texttt{COOP: same-origin-allow-popups} (P-09). \\
+90004 & Cross-Origin-Resource-Policy Missing & Bajo & 693 / 14 & 3 & \texttt{CORP: same-site} en \texttt{nginx.conf} (P-09). \\
+10063 & Permissions Policy Header Not Set & Bajo & 693 / 15 & 5 & \texttt{Permissions-Policy} restrictiva (P-09). \\
+10036 & Server Leaks Version via Server Header & Bajo & 497 / 13 & 5 & \texttt{server\_tokens off;} (P-09). \\
+10109 & Modern Web Application & Informativo & --- & 3 & Informativo; identifica la SPA moderna (React). \\
+10049 & Storable and Cacheable Content & Informativo & 524 / 13 & 4 & Mantener caché en activos con hash y \texttt{no-cache} en \texttt{index.html}. \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection{Comparación con el umbral}
+
+\begin{table}[H]
+\centering
+\caption{Comparación del resultado de seguridad con el umbral del plan.}
+\tabfont
+\begin{tabular}{@{}l L{3.4cm} L{3.2cm} L{5.0cm} L{1.8cm}@{}}
+\toprule
+\textbf{ID} & \textbf{Criterio} & \textbf{Umbral} & \textbf{Resultado obtenido} & \textbf{Estado} \\
+\midrule
+CA-09 & Seguridad (OWASP ZAP en local) & 0 alto; medias analizadas y mitigadas o justificadas & 0 alto (API y Web); 3 medio y 6 bajo analizados con mapeo OWASP Top 10:2021 (P-06--P-09) & \estadoOK \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\end{document}

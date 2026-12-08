@@ -1,0 +1,80 @@
+
+% ===================== FORMATO APE (UTA - FISEI) =====================
+% Lenguaje y codificación
+\usepackage{booktabs}
+\usepackage[spanish,es-tabla]{babel}
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage{textcomp}
+
+% Disposición de página
+\usepackage[letterpaper,top=2cm,bottom=5cm,left=3cm,right=3cm,marginparwidth=1.75cm]{geometry}
+
+% Paquetes
+\usepackage{longtable}
+\usepackage{amsmath, amssymb}
+\usepackage{graphicx}
+\usepackage[colorlinks=true, allcolors=blue]{hyperref}
+\usepackage{fancyhdr}
+\usepackage{multicol}
+\usepackage{enumitem}
+\usepackage{array}
+\usepackage{tabularx}
+\usepackage{float}
+\usepackage{caption}
+\usepackage{lastpage}
+\usepackage{microtype}
+
+% Encabezado institucional
+\pagestyle{fancy}
+\fancyhf{}
+\setlength{\headheight}{70pt}
+
+\fancyhead[C]{%
+    \begin{minipage}[c]{2.0cm}
+        \centering
+        \includegraphics[width=2.0cm]{imagenes/uta.png}
+    \end{minipage}%
+    \hfill
+    \begin{minipage}[c]{11.3cm}
+        \centering
+        \small {\textbf{UNIVERSIDAD TÉCNICA DE AMBATO}} \\[0.1cm]
+        \scriptsize \textit{FACULTAD DE INGENIERÍA EN SISTEMAS, ELECTRÓNICA E INDUSTRIAL} \\[0.1cm]
+        \scriptsize \textbf{CARRERA SOFTWARE} \\[0.05cm]
+        \scriptsize \textbf{GESTIÓN DE PRUEBAS E IMPLANTACIÓN DE SOFTWARE} \\[0.1cm]
+        \scriptsize \textbf{PERÍODO ACADÉMICO: JULIO -- DICIEMBRE 2026}
+    \end{minipage}%
+    \hfill
+    \begin{minipage}[c]{2.0cm}
+        \centering
+        \includegraphics[width=2.0cm]{imagenes/fisei.png}
+    \end{minipage}%
+}
+\fancyfoot[C]{\small Página \thepage\ de \pageref{LastPage}}
+
+% Estilo
+\captionsetup{font=small,labelfont=bf,labelsep=period}
+\setlength{\parskip}{0.15cm}
+\setlength{\emergencystretch}{3em}
+\tolerance=1500
+\hbadness=10000
+\renewcommand{\arraystretch}{1.12}
+\setlength{\tabcolsep}{3.5pt}
+\newcommand{\tabfont}{\footnotesize}
+\newcommand{\estadoOK}{\checkmark\ Cumple}
+\newcommand{\estadoNO}{$\times$ No cumple}
+\newcolumntype{L}[1]{>{\raggedright\arraybackslash}p{#1}}
+\newcolumntype{C}[1]{>{\centering\arraybackslash}p{#1}}
+\setlist[itemize]{itemsep=1pt,topsep=3pt,parsep=0pt}
+\setlist[enumerate]{itemsep=1pt,topsep=3pt,parsep=0pt}
+
+% ===================== PARÁMETROS DEL DOCUMENTO =====================
+\providecommand{\TituloDoc}{Evidencias}
+\providecommand{\TemaDoc}{Evidencias de pruebas no funcionales --- Sistema de Pedidos Millast}
+\hypersetup{
+  pdftitle={Evidencias - Sistema de Pedidos Millast},
+  pdfauthor={Morales Aigaje Matias Benjamin; Ojeda Castillo Jonathan Fabricio},
+  pdfsubject={Trabajo supletorio - Gestion de Pruebas e Implantacion de Software},
+  pdfkeywords={pruebas no funcionales, ISO/IEC/IEEE 29119-3, JMeter, OWASP ZAP, WCAG 2.1 AA, compatibilidad}
+}
