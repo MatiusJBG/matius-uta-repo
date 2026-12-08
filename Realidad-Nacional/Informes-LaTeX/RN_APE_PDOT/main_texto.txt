@@ -1,0 +1,487 @@
+                            UNIVERSIDAD TÉCNICA DE AMBATO
+                               FACULTAD DE INGENIERÍA EN SISTEMAS
+                                   ELECTRÓNICA E INDUSTRIAL
+                           CARRERA SOFTWARE - REALIDAD NACIONAL
+                         CICLO ACADÉMICO: JULIO 2026 - DICIEMBRE 2026
+
+
+
+
+                           INFORME DE GUÍA PRÁCTICA
+
+
+PORTADA
+Tema:                                        Análisis comparativo del PDOT y los planes de trabajo
+                                             electorales
+Unidad de Organización Curricular:           Unidad Profesional
+Nivel y Paralelo:                            Sexto - A
+Alumnos participantes:                       Lagua Henry
+                                             Morales Matías
+                                             Rojas Maia
+                                             Supe Pedro
+Asignatura:                                  Realidad Nacional
+Docente:                                     Eco. María Cazorla
+
+
+1.      Introducción y objetivo
+El presente informe analiza la correspondencia entre las prioridades socioeconómicas establecidas en
+el Plan de Desarrollo y Ordenamiento Territorial (PDOT) del cantón Ambato y las propuestas de los
+planes de trabajo de tres candidaturas a la Alcaldía de Ambato inscritas ante el Consejo Nacional
+Electoral (CNE) para las elecciones seccionales del 29 de noviembre de 2026 (denominadas por el
+CNE «Elecciones Seccionales y CPCCS 2027», porque el período de gestión es 2027-2031). El objeti-
+vo es identificar la pertinencia de esas propuestas frente a las necesidades del territorio, sin evaluar
+preferencias ni afinidades políticas.
+Metodología. (1) Se revisó el documento oficial del GAD Municipalidad de Ambato que sistematiza
+el modelo territorial actual, el modelo deseado, los objetivos estratégicos y los planes y programas del
+PDOT Ambato 2050; (2) se seleccionaron tres problemas socioeconómicos prioritarios del diagnóstico;
+(3) se descargaron los planes de trabajo de la plataforma oficial «Voto Informado» del CNE; (4)
+se contrastó cada propuesta con el objetivo y los programas del PDOT mediante cuatro niveles de
+correspondencia:
+
+
+                    Tabla 1: Niveles de correspondencia aplicados en el contraste.
+Nivel               Criterio aplicado
+Alta                La propuesta atiende directamente el problema del PDOT, coincide con sus
+                    objetivos o programas y es concreta (proyectos, metas, indicadores o cronograma).
+Media               La propuesta toca el problema, pero de forma general, parcial (solo una parte del
+                    problema) o sin metas verificables.
+Baja                La propuesta se relaciona de manera indirecta o tangencial con el problema.
+Inexistente         El plan de trabajo no contiene ninguna propuesta relacionada con el problema.
+                                       Fuente: Elaboración propia.
+                             UNIVERSIDAD TÉCNICA DE AMBATO
+                                 FACULTAD DE INGENIERÍA EN SISTEMAS
+                                     ELECTRÓNICA E INDUSTRIAL
+                            CARRERA SOFTWARE - REALIDAD NACIONAL
+                          CICLO ACADÉMICO: JULIO 2026 - DICIEMBRE 2026
+
+
+
+
+2.       Identificación del territorio y del PDOT consultado
+
+2.1.       Territorio: cantón Ambato, provincia de Tungurahua
+
+Ambato es la capital de la provincia de Tungurahua, en la Sierra centro del Ecuador. Según el diagnós-
+tico del PDOT (con base en el Censo 2010), el cantón tenía 329.856 habitantes, con una distribución
+casi igual entre el área urbana (50,08 %) y la rural (49,92 %); tiene una superficie aproximada de
+1.018 km2 y se divide en 9 parroquias urbanas y 18 parroquias rurales. Su economía es fuertemente
+comercial y manufacturera: 32.697 personas trabajan en el comercio al por mayor y menor, 31.132 en
+la industria manufacturera y 28.647 en la agricultura, silvicultura, caza y pesca [7, pp. 6–11]. Se eligió
+este cantón por su relación con los integrantes del grupo y por ser la sede de la Universidad Técnica
+de Ambato.
+
+
+2.2.       PDOT consultado
+
+
+                                 Tabla 2: Datos del PDOT consultado.
+Elemento               Detalle
+Instrumento            Plan de Desarrollo y Ordenamiento Territorial «PDOT Ambato 2050», articulado al Plan de
+                       Uso y Gestión del Suelo «PUGS 2033».
+Entidad                Gobierno Autónomo Descentralizado Municipalidad de Ambato (GADMA), Dirección de
+                       Planificación – Jefatura de Desarrollo y Ordenamiento Territorial.
+Documento revisado     «01 Componente Estructurante» del PUGS (junio de 2021), que en su sección 1.1 sistematiza
+                       el modelo territorial actual y el propuesto en el PDOT Ambato 2050, y en la sección 1.2 los
+                       objetivos estratégicos de desarrollo y la Tabla 4 de planes y programas por componente [12].
+Vigencia               El PDOT 2050 y el PUGS 2033 fueron actualizados mediante ordenanza municipal [9]
+                       (registrada en el portal de regulaciones de gob.ec) y en 2026 se tramitó una ordenanza
+                       reformatoria para alinearlos al Plan Nacional de Desarrollo 2025-2029 [8]. Es, por tanto, la
+                       planificación territorial vigente al momento de la inscripción de candidaturas de 2026.
+Enlace                 https://gobiernoabierto.ambato.gob.ec/wp-content/uploads/2023/10/01_
+                       Componente-Estructurante.pdf
+                 Fuente: Elaboración propia con base en el PDOT Ambato 2050 y el PUGS 2033.
+
+
+
+2.3.       Problemas socioeconómicos prioritarios identificados en el PDOT
+
+Del diagnóstico por componentes se seleccionaron tres problemas de carácter socioeconómico, por su
+magnitud, por afectar principalmente a la población rural y de menores recursos [7, p. 15] y por
+corresponder a competencias municipales.
+Problema 1. Brecha urbano-rural en servicios básicos y servicios sociales. Diagnóstico. El
+81,7 % de la población recibe agua potable por red pública, pero Cunchibamba, Santa Rosa y Augusto
+N. Martínez tienen menos del 50 % de cobertura y se abastecen de ríos, acequias o vertientes. El al-
+cantarillado cubre el 95,05 % de la ciudad, mientras que en Augusto N. Martínez llega solo al 8,18 %;
+la recolección de basura es del 96,48 % en Ambato y del 9,84 % en Pasa. Además, «el sistema de salud
+y educación se encuentra totalmente centralizado en la ciudad», con diferencias de cobertura entre
+parroquias rurales y urbanas [7, pp. 12–14]. Objetivos del PDOT. «Garantizar la elevación de la
+calidad de vida de la población, al implementar políticas públicas, servicios básicos y sociales. . . » y
+«universalizar los servicios básicos y el equipamiento social de calidad» [7, p. 22]. Acciones y pro-
+yectos. Programa de acceso y cobertura a servicios básicos y telecomunicaciones; Plan de Educación
+y Salud (Programa Integral de Educación y Programa Integral de Salud); Programa de implantación
+                            UNIVERSIDAD TÉCNICA DE AMBATO
+                                FACULTAD DE INGENIERÍA EN SISTEMAS
+                                    ELECTRÓNICA E INDUSTRIAL
+                           CARRERA SOFTWARE - REALIDAD NACIONAL
+                         CICLO ACADÉMICO: JULIO 2026 - DICIEMBRE 2026
+
+
+
+
+de equipamientos estratégicos en la ciudad y parroquias rurales; Plan de vivienda digna y adecuada
+[7, pp. 23–24].
+Problema 2. Economía local dependiente del comercio, con desempleo variable y pro-
+ducción rural débil. Diagnóstico. La economía cantonal se concentra en comercio, manufactura y
+agricultura. La tasa de desempleo pasó de 3,20 % (2010) a 7,10 % (2016), la segunda más alta del país,
+y bajó a 4,05 % en 2019. La ganadería se desarrolla «sin mayor incidencia económica» y la producción
+rural requiere apoyo para crecer; en el área urbana el comercio necesita fortalecerse, y el PDOT plantea
+enlazar el comercio rural con los mercados urbanos [7, pp. 11–14]. Objetivos del PDOT. «Fortalecer
+y ampliar las capacidades y potencialidades económico-productivas del territorio cantonal» y «forta-
+lecer, desarrollar y diversificar la producción agropecuaria, artesanal, manufacturera, agroindustrial e
+industrial del cantón, desarrollar un sistema de comercialización abierto» y especializar la infraestruc-
+tura turística [7, p. 22]. Acciones y proyectos. Plan Cantonal de Fomento Económico y Productivo
+(programas de tecnologías para el desarrollo económico, de fortalecimiento de la comercialización, de
+centros de formación y de fomento productivo agrícola); Plan de fortalecimiento de la red de plazas y
+mercados (mercados en parroquias rurales, ferias locales y sistema alimentario sostenible); Programa
+Cantonal de Turismo [7, p. 23].
+Problema 3. Movilidad y conectividad deficientes entre la ciudad y las parroquias rurales.
+Diagnóstico. «El sistema de movilidad no es óptimo entre la ciudad y las parroquias existiendo
+deficiencia con las que se encuentran más lejanas». Esto limita el acceso de la población rural a los
+servicios concentrados en la ciudad y a los mercados urbanos. La conectividad digital también es baja:
+el internet en los hogares rurales varía entre 0,74 % y 13,09 % [7, pp. 13–14]. Objetivos del PDOT.
+«Diseñar e impulsar el sistema de transporte multimodal seguro y público (municipal) integrado»,
+«contar con la estructura vial completa y jerarquizada» que articule la ciudad con las parroquias
+rurales y «recuperar y ampliar el espacio público, para privilegiar la circulación peatonal» [7, p. 22].
+Acciones y proyectos. Plan de Tránsito, Transporte y Movilidad Urbano y Conectividad: Programa
+Integral de Movilidad Urbana y Conectividad y Programa de Peatonalización, Semipeatonalización y
+Ciclovías [7, p. 24].
+
+
+3.    Identificación de los candidatos y sus planes de trabajo
+En la plataforma «Voto Informado» del CNE (proceso Elecciones Seccionales y CPCCS 2027, dignidad
+Alcalde, provincia Tungurahua, cantón Ambato) constan ocho organizaciones políticas [6], [11]. Se
+seleccionaron tres candidaturas de organizaciones distintas [1], [5], [10] cuyos planes de trabajo están
+completos y legibles, y que difieren en extensión y estructura, lo que permite comparar distintos niveles
+de detalle:
+                               UNIVERSIDAD TÉCNICA DE AMBATO
+                                   FACULTAD DE INGENIERÍA EN SISTEMAS
+                                       ELECTRÓNICA E INDUSTRIAL
+                              CARRERA SOFTWARE - REALIDAD NACIONAL
+                            CICLO ACADÉMICO: JULIO 2026 - DICIEMBRE 2026
+
+
+
+
+                  Tabla 3: Candidaturas seleccionadas y datos de sus planes de trabajo.
+Aspecto               Candidato 1                    Candidato 2                      Candidato 3
+Nombre                Javier Francisco Altamirano    Diana Guadalupe Caiza            Lisette Naranjo Herdoiza
+                      Sánchez                        Telenchana
+Organización          Alianza Fuerza Democrática     Movimiento de Unidad             Movimiento Acción
+                      Solidaria, Lista 1-6-63        Plurinacional Pachakutik,        Democrática Nacional
+                                                     Lista 18                         (ADN), Lista 7
+Plan de trabajo       «Plan de Trabajo Alcaldía de   «Plan de Trabajo 2027-2031       «Plan de Trabajo» Alcaldesa,
+                      Ambato 2027-2031. Plan         Alcaldía del cantón Ambato»      cantón Ambato, período
+                      Estratégico para la            (21 págs.) [5]                   2027-2031 (7 págs.) [10]
+                      Transformación de Ambato»
+                      (28 págs.) [1]
+Estructura            Diagnóstico en 5 ámbitos; 5    Marco normativo;                 Diagnóstico breve; 5 objetivos
+                      ejes (Saludable, Productivo,   diagnóstico; 4 objetivos         específicos; 3 ejes
+                      Conectado, Seguro, Verde y     específicos; matriz plurianual   (Ambateñidad, Desarrollo,
+                      Resiliente); portafolio        con metas, actividades,          Nitidez); 4 proyectos
+                      plurianual de programas y      indicadores y cronograma por     emblemáticos; sin metas ni
+                      proyectos con cronograma       año.                             indicadores.
+                      2027-2031.
+Enlace oficial        https://backend-apps.cne.      https://backend-apps.cne.        https://backend-apps.cne.
+(CNE)                 gob.ec/vi/api/Catalogos/       gob.ec/vi/api/Catalogos/         gob.ec/vi/api/Catalogos/
+                      PlanTrabajo/140/11197/5926     PlanTrabajo/140/6690/668         PlanTrabajo/140/7747/366
+                  Fuente: Elaboración propia con base en la plataforma «Voto Informado» del CNE.
+
+
+
+
+4.      Matriz comparativa
+Correspondencia entre las prioridades socioeconómicas del PDOT Ambato 2050 y las propuestas de
+los planes de trabajo inscritos en el CNE. Entre paréntesis se indica la página del plan de trabajo.
+                              UNIVERSIDAD TÉCNICA DE AMBATO
+                                   FACULTAD DE INGENIERÍA EN SISTEMAS
+                                       ELECTRÓNICA E INDUSTRIAL
+                             CARRERA SOFTWARE - REALIDAD NACIONAL
+                            CICLO ACADÉMICO: JULIO 2026 - DICIEMBRE 2026
+
+
+
+
+                 Tabla 4: Matriz comparativa entre las prioridades socioeconómicas del PDOT
+                 Ambato 2050 y las propuestas de los planes de trabajo de las tres candidaturas.
+
+Prioridad                    Candidato 1: Javier             Candidato 2: Diana           Candidato 3: Lisette
+socioeconómica del           Altamirano (Lista               Caiza (Lista 18)             Naranjo (Lista 7)
+PDOT                         1-6-63)
+Problema 1. Brecha           Propuesta: Red de               Propuesta: «Ampliar y        Propuesta: «Mejorar la
+urbano-rural en servicios    Clínicas Móviles                mejorar la cobertura de      calidad, cobertura y
+básicos (agua,               Itinerantes para las 18         servicios básicos en los     agilidad de los servicios
+alcantarillado, desechos)    parroquias rurales; Nuevo       sectores urbanos y           públicos municipales
+y en servicios sociales      Hospital Municipal; Casa        rurales», con meta de        —agua potable,
+(salud y educación           de Acogida para la Mujer;       incrementar al menos 20 %    alcantarillado,
+centralizados en la          «Mi Casa Joven» con             la cobertura y calidad,      limpieza. . . »; circuitos
+ciudad).                     suelo urbanizado y              indicador de porcentaje de   urbanos y rurales con
+Objetivo PDOT:               servicios básicos (pp.          cobertura (años 2 y 3);      puntos de atención
+universalizar servicios      11-14, 20-21).                  programas de atención        desconcentrados (pp. 2-3).
+básicos y equipamiento       Correspondencia: MEDIA.         integral a grupos            Correspondencia: MEDIA.
+social.                      Atiende la centralización       prioritarios. Su             Menciona la cobertura de
+                             de la salud que señala el       diagnóstico reconoce que     agua y alcantarillado y la
+                             PDOT y llega a las              «no existe acceso a agua     descentralización hacia
+                             parroquias rurales, pero        potable en la zona rural»    parroquias, pero de forma
+                             no propone ampliar agua         (pp. 12, 16-17).             enunciativa: no identifica
+                             potable ni alcantarillado       Correspondencia: ALTA.       las parroquias deficitarias,
+                             rural, que es la brecha más     Coincide de forma directa    no tiene metas ni
+                             grave del diagnóstico (p.       con el objetivo de           indicadores y no aborda la
+                             ej., 8,18 % de                  universalizar servicios      centralización de salud y
+                             alcantarillado en Augusto       básicos y con el enfoque     educación.
+                             N. Martínez).                   urbano-rural del PDOT, y
+                                                             tiene meta e indicador.
+                                                             Debilidad: no prioriza las
+                                                             parroquias con menor
+                                                             cobertura.
+Problema 2. Economía         Propuesta: «Trámites            Propuesta: «Fortalecer la    Propuesta: ampliación y
+local dependiente del        Cero» (patentes y LUAE          infraestructura y espacios   modernización del parque
+comercio, desempleo          en línea); fondo                para la comercialización»    industrial; modernización
+variable (3,2 % → 7,1 %      concursable «Ambato             y programas de apoyo y       de mercados; ferias
+→ 4,05 %) y producción       Emprende e Innova» y            capacitación a               barriales y parroquiales;
+rural con poco apoyo.        empleo joven; Programa          emprendedores y a la         mercados de
+Objetivo PDOT:               de Tecnificación                economía popular y           emprendedores;
+fortalecer y diversificar    Productiva Rural                solidaria; meta de           capacitación a la economía
+la producción y crear un     (asistencia técnica, riego      aumentar al menos 10 % el    popular y solidaria;
+sistema de                   eficiente, circuitos cortos);   desarrollo económico local   turismo parroquial, Fiesta
+comercialización abierto.    Modernización de                (p. 18).                     de la Fruta y de las Flores;
+                             Mercados Municipales;           Correspondencia: MEDIA.      centro de convenciones y
+                             cronograma 2027-2031            Se alinea con el programa    marca ciudad (pp. 3-5).
+                             (pp. 6, 13-14, 20-21).          de comercialización y de     Correspondencia: ALTA.
+                             Correspondencia: ALTA.          formación del PDOT, pero     Coincide con el objetivo
+                             Responde a casi todos los       no concreta proyectos (qué   de desarrollar la
+                             programas del Plan              mercados o espacios) ni      producción manufacturera
+                             Cantonal de Fomento             incluye el fomento           e industrial, el sistema de
+                             Económico (tecnología,          agropecuario, aunque su      comercialización
+                             comercialización,               diagnóstico menciona la      (mercados y ferias) y el
+                             formación, fomento              industrialización de         turismo. Debilidades: no
+                             agrícola) y al Plan de red      productos agrícolas (p.      incluye apoyo a la
+                             de mercados, cubriendo          13).                         producción agropecuaria y
+                             tanto la zona urbana como                                    no tiene metas ni
+                             la rural.                                                    indicadores.
+                                   UNIVERSIDAD TÉCNICA DE AMBATO
+                                       FACULTAD DE INGENIERÍA EN SISTEMAS
+                                           ELECTRÓNICA E INDUSTRIAL
+                                  CARRERA SOFTWARE - REALIDAD NACIONAL
+                                 CICLO ACADÉMICO: JULIO 2026 - DICIEMBRE 2026
+
+
+
+
+     Prioridad                    Candidato 1: Javier           Candidato 2: Diana            Candidato 3: Lisette
+     socioeconómica del           Altamirano (Lista             Caiza (Lista 18)              Naranjo (Lista 7)
+     PDOT                         1-6-63)
+     Problema 3. Movilidad y      Propuesta:                    Propuesta: «Ejecutar          Propuesta: reorganización
+     conectividad deficientes     implementación del Plan       proyectos de mejoramiento     vial, conectividad
+     entre la ciudad y las        de Movilidad Urbana           y mantenimiento de la         parroquial, movilidad
+     parroquias rurales.          Sostenible (PMUS) con el      infraestructura vial urbana   peatonal, ciclovías y
+     Objetivo PDOT:               transporte público como       y rural» (indicador: km de    mejora del transporte con
+     transporte público           eje; Plan Emergente de        vías) e «implementar          base en estudios técnicos;
+     multimodal integrado,        Recapeo y Plan Integral       acciones para optimizar la    soluciones viales en «El
+     red vial jerarquizada y      de Conservación Vial en la    movilidad y seguridad         Socavón» y «Manzana de
+     espacio público peatonal.    red urbana y en los ejes de   vial» (pp. 16-17).            Oro» (pp. 3, 5).
+                                  conexión con parroquias       Correspondencia: MEDIA.       Correspondencia: MEDIA.
+                                  rurales; intervención en el   Atiende la conectividad       Nombra la conectividad
+                                  Redondel de la Policía;       vial urbana-rural, pero no    parroquial y la movilidad
+                                  corredores urbanos con        menciona el transporte        peatonal, en línea con el
+                                  bulevares, ciclovías y        público ni la movilidad       PDOT, pero los proyectos
+                                  aceras accesibles;            peatonal, que son             concretos son obras para
+                                  semaforización inteligente    objetivos centrales del       el flujo vehicular en puntos
+                                  (pp. 7-8, 14-15, 21-22).      PDOT; las acciones son        críticos y no se define un
+                                  Correspondencia: ALTA.        genéricas.                    sistema de transporte
+                                  Responde a los tres                                         público ni metas.
+                                  objetivos del PDOT
+                                  (transporte público
+                                  integrado, red vial que
+                                  articula ciudad y
+                                  parroquias,
+                                  peatonalización y
+                                  ciclovías) con proyectos y
+                                  cronograma.
+     Síntesis                     Media – Alta – Alta.          Alta – Media – Media.         Media – Alta – Media.
+                                  Mayor correspondencia
+                                  global.
+
+
+
+Fuente: Elaboración propia con base en el PDOT Ambato 2050 y en los planes de trabajo de las tres candidaturas
+inscritas en el CNE.
+
+
+
+5.       Análisis crítico
+a. ¿Cuál de los tres candidatos presenta mayor correspondencia con las prioridades del
+PDOT?
+El plan de Javier Altamirano (Lista 1-6-63) presenta la mayor correspondencia: obtiene nivel alto en
+dos de los tres problemas (economía local y movilidad) y medio en el tercero. Sus propuestas reproducen
+la lógica de los planes del PDOT: el Programa de Tecnificación Productiva Rural, la modernización de
+mercados y «Trámites Cero» responden al Plan Cantonal de Fomento Económico y Productivo y al Plan
+de red de plazas y mercados; la implementación del PMUS, la conservación vial hacia las parroquias
+y los corredores con ciclovías responden al Plan de Tránsito, Transporte y Movilidad. Además, es el
+único plan que organiza sus proyectos en un portafolio plurianual con cronograma 2027-2031.
+El plan de Diana Caiza (Lista 18) ocupa el segundo lugar: es el que mejor atiende la brecha de servicios
+básicos (alta) y el único que expresa metas cuantitativas e indicadores para cada objetivo, lo que lo
+hace más evaluable; sin embargo, sus actividades son generales. El plan de Lisette Naranjo (Lista 7)
+tiene alta correspondencia en el ámbito económico, pero es el más breve (7 páginas), no incluye metas
+                             UNIVERSIDAD TÉCNICA DE AMBATO
+                                FACULTAD DE INGENIERÍA EN SISTEMAS
+                                    ELECTRÓNICA E INDUSTRIAL
+                            CARRERA SOFTWARE - REALIDAD NACIONAL
+                          CICLO ACADÉMICO: JULIO 2026 - DICIEMBRE 2026
+
+
+
+
+ni indicadores y condiciona casi todas sus propuestas a estudios posteriores, lo que limita la verificación
+de su correspondencia real con el PDOT.
+
+b. ¿Qué problemas relevantes del territorio no fueron considerados?
+Al contrastar los tres planes con el diagnóstico completo del PDOT, se identifican problemas que
+quedaron fuera o fueron tratados de manera marginal:
+
+   – Asentamientos en zonas de riesgo. El PDOT registra 372 construcciones en riesgo en la red
+     hídrica urbana y viviendas de familias de bajos recursos en quebradas y laderas inestables, en
+     una ciudad de alto riesgo sísmico. Ningún plan propone reubicación o un programa de gestión de
+     riesgos para esos asentamientos; Altamirano solo los menciona en su diagnóstico (p. 7) y propone
+     recuperar el río Ambato y sus quebradas desde el enfoque ambiental.
+
+   – Rezago educativo rural. El PDOT identifica concentraciones de analfabetismo en Quisapincha
+     (1.881 personas), Santa Rosa (1.821) y Pilahuín (1.798). Ningún plan incluye propuestas de
+     educación o alfabetización, aunque el PDOT contempla un Programa Integral de Educación.
+   – Brecha de conectividad digital rural. El acceso a internet en los hogares rurales va de 0,74 % a
+     13,09 %. Los planes hablan de digitalizar trámites municipales, pero ninguno propone ampliar
+     la conectividad en las parroquias, lo que podría dejar sin acceso a esos servicios digitales a la
+     población rural.
+   – Banco de tierras y vivienda de interés social. El PDOT prevé un Plan Banco de Tierras y
+     programas de vivienda de interés social. Solo Altamirano plantea «Mi Casa Joven»; Caiza y
+     Naranjo no proponen nada sobre vivienda.
+   – Ambiente en el plan de Naranjo. El avance de la frontera agrícola sobre el páramo (pérdida del
+     83,6 % de bosque nativo entre 1986 y 2015) y la contaminación del río Ambato son problemas
+     centrales del PDOT. Altamirano y Caiza los abordan, pero el plan de Naranjo no contiene
+     propuestas ambientales.
+
+c. ¿Las propuestas son viables y corresponden a las competencias del GAD?
+La mayoría de las propuestas corresponden a competencias exclusivas del GAD municipal establecidas
+en el artículo 55 del COOTAD [2]: servicios de agua potable, alcantarillado y desechos sólidos (literal
+d), vialidad urbana (c), tránsito y transporte terrestre (f), espacios públicos (g) y control del uso del
+suelo (b); así como funciones del artículo 54: desarrollo económico local y economía popular y solidaria
+(h), vivienda de interés social (i), plazas de mercado (l) y consejos de seguridad ciudadana (n). Sin
+embargo, se observan tres límites:
+
+   – Competencias de otros niveles de gobierno. La salud es rectoría del Ministerio de Salud Públi-
+     ca; el GAD solo puede construir equipamientos de salud mediante convenio (art. 55, literal g,
+     COOTAD). El Nuevo Hospital Municipal de Altamirano es, por tanto, una competencia concu-
+     rrente, como el propio plan reconoce (p. 12). La vialidad rural, el riego y el fomento agropecuario
+     son competencias del GAD provincial (art. 42 COOTAD), por lo que las propuestas de vías
+     rurales (Caiza, Altamirano) y de tecnificación con riego (Altamirano) requieren convenios con
+     la Prefectura de Tungurahua y las juntas de riego. La seguridad ciudadana corresponde a la
+     Policía Nacional; el municipio solo puede actuar en prevención, control del espacio público y
+     videovigilancia, como señalan Altamirano y Naranjo.
+                             UNIVERSIDAD TÉCNICA DE AMBATO
+                                FACULTAD DE INGENIERÍA EN SISTEMAS
+                                    ELECTRÓNICA E INDUSTRIAL
+                            CARRERA SOFTWARE - REALIDAD NACIONAL
+                          CICLO ACADÉMICO: JULIO 2026 - DICIEMBRE 2026
+
+
+
+
+     – Viabilidad financiera. Ninguno de los tres planes estima costos ni fuentes de financiamiento.
+       Proyectos de gran inversión como el Nuevo Hospital Municipal, el Teatro de la Ciudad, el centro
+       de convenciones o los pasos viales de El Socavón y Manzana de Oro dependen de crédito o de
+       cooperación, y Naranjo condiciona expresamente sus obras a «la obtención de financiamiento y
+       a la disponibilidad presupuestaria institucional» (p. 5).
+     – Verificabilidad. El plan de Caiza fija metas (+25 % indicadores ambientales, +20 % cobertura
+       de servicios, +10 % desarrollo económico) e indicadores por actividad; el de Altamirano define
+       metas cualitativas y cronograma anual; el de Naranjo no tiene metas. Sin metas cuantitativas con
+       línea base, la ciudadanía no puede exigir cuentas, que es precisamente el fin del plan de trabajo
+       según el artículo 97 del Código de la Democracia [4].
+
+d. ¿Qué importancia tiene que los planes de trabajo se articulen con la planificación
+territorial?
+La articulación es indispensable por razones legales, técnicas y democráticas. En lo legal, el Código
+Orgánico de Planificación y Finanzas Públicas establece que los PDOT contienen las directrices de
+las decisiones estratégicas de desarrollo de los GAD (art. 41) [3] y el COOTAD obliga al municipio
+a elaborar y ejecutar el plan cantonal de desarrollo y ordenamiento territorial (art. 54, literal e) [2].
+Un alcalde que ejecute un plan de trabajo desconectado del PDOT tendría que reformar el PDOT o
+ejecutar obras sin respaldo en la planificación, el presupuesto y el uso del suelo.
+En lo técnico, el PDOT se basa en un diagnóstico de todo el territorio y en procesos de participación;
+los planes de trabajo, en cambio, suelen priorizar obras visibles de la zona urbana. Este análisis lo
+evidencia: los tres candidatos destacan obras viales en puntos urbanos de congestión, mientras que
+problemas del PDOT como el rezago educativo rural o los asentamientos en riesgo quedan fuera. En
+lo democrático, la articulación permite que el votante compare ofertas sobre una base común y que,
+después de la elección, la rendición de cuentas mida avances sobre metas del territorio y no solo sobre
+promesas de campaña. Cabe destacar que solo el plan de Naranjo menciona expresamente el PDOT y
+el PUGS como instrumentos de articulación (pp. 1 y 6), aunque es el que menos detalla cómo lo hará.
+
+
+6.      Conclusiones
+Primera conclusión. Los tres planes de trabajo responden, al menos de forma media, a las tres
+prioridades socioeconómicas del PDOT Ambato 2050, pero con niveles de concreción muy distintos.
+El plan de Javier Altamirano tiene la mayor correspondencia (alta en economía local y movilidad)
+porque traduce los programas del PDOT en proyectos con cronograma; el de Diana Caiza es el más
+medible, con metas e indicadores, y el que mejor atiende la brecha de servicios básicos; el de Lisette
+Naranjo coincide en el eje económico, pero carece de metas verificables. Por lo tanto, la correspondencia
+temática no basta: la pertinencia de un plan depende también de que sus propuestas sean concretas,
+medibles y financiables.
+Segunda conclusión. Los planes se concentran en la ciudad y en obras visibles (vías, hospital, parque
+industrial, teatros), mientras que las necesidades que el PDOT ubica sobre todo en las parroquias
+rurales —acceso a agua y alcantarillado, analfabetismo, conectividad digital y viviendas en zonas de
+riesgo— reciben poca o ninguna atención. Además, varias propuestas dependen de competencias del
+Gobierno Nacional o de la Prefectura y ninguna presenta costos. Esto confirma la necesidad de que
+los planes de trabajo partan del diagnóstico del PDOT y de que el CNE y la ciudadanía exijan metas,
+presupuestos y la identificación de la competencia que respalda cada propuesta.
+                            UNIVERSIDAD TÉCNICA DE AMBATO
+                                FACULTAD DE INGENIERÍA EN SISTEMAS
+                                    ELECTRÓNICA E INDUSTRIAL
+                           CARRERA SOFTWARE - REALIDAD NACIONAL
+                         CICLO ACADÉMICO: JULIO 2026 - DICIEMBRE 2026
+
+
+
+
+7.     Referencias bibliográficas y enlaces
+ [1]   J. F. Altamirano Sánchez, Plan de trabajo Alcaldía de Ambato 2027-2031: Plan estratégico para
+       la transformación de Ambato, Alianza Fuerza Democrática Solidaria, Lista 1-6-63. Consejo
+       Nacional Electoral, plataforma Voto Informado, 2026. Disponible en:
+       https://backend-apps.cne.gob.ec/vi/api/Catalogos/PlanTrabajo/140/11197/5926
+ [2]   Asamblea Nacional del Ecuador, Código Orgánico de Organización Territorial, Autonomía y
+       Descentralización (COOTAD), Registro Oficial Suplemento 303, 19 de octubre de 2010, 2010.
+ [3]   Asamblea Nacional del Ecuador, Código Orgánico de Planificación y Finanzas Públicas
+       (COPFP), Registro Oficial Suplemento 306, 22 de octubre de 2010, 2010.
+ [4]   Asamblea Nacional del Ecuador, Ley Orgánica Electoral y de Organizaciones Políticas de la
+       República del Ecuador, Código de la Democracia, Registro Oficial Suplemento 578, 27 de abril
+       de 2009, 2009.
+ [5]   D. G. Caiza Telenchana, Plan de trabajo 2027-2031 Alcaldía del cantón Ambato, Movimiento de
+       Unidad Plurinacional Pachakutik, Lista 18. Consejo Nacional Electoral, plataforma Voto
+       Informado, 2026. Disponible en:
+       https://backend-apps.cne.gob.ec/vi/api/Catalogos/PlanTrabajo/140/6690/668
+ [6]   Consejo Nacional Electoral, Portal Voto Informado: Elecciones Seccionales y CPCCS 2027 –
+       Alcalde, Tungurahua, Ambato, Consejo Nacional Electoral, 2026. Disponible en:
+       https://votoinformado.cne.gob.ec/voto-informado/
+ [7]   Gobierno Autónomo Descentralizado Municipalidad de Ambato, Plan de Uso y Gestión de
+       Suelo: 01 Componente estructurante, Dirección de Planificación, 2021. Disponible en:
+       https://gobiernoabierto.ambato.gob.ec/wp-content/uploads/2023/10/01_Componente-
+       Estructurante.pdf
+ [8]   Gobierno Autónomo Descentralizado Municipalidad de Ambato, Ordenanza reformatoria a la
+       Ordenanza que actualiza el Plan de Desarrollo y Ordenamiento Territorial 2050 y el Plan de
+       Uso y Gestión del Suelo 2033 del cantón Ambato, Gobierno Autónomo Descentralizado
+       Municipalidad de Ambato, 2026. Disponible en:
+       https://www.gob.ec/sites/default/files/regulations/2026-07/Documento_Ordenanza-
+       reformatoria-ordenanza-que-actualiza-plan-desarrollo-ordenamiento-territorial-
+       2050-plan-uso-de-gesti%C3%B3n-suelo-2033-Ambato.pdf
+ [9]   Gobierno Autónomo Descentralizado Municipalidad de Ambato, Ordenanza que actualiza el
+       PDOT 2050 y PUGS 2033 del cantón Ambato – Anexo 4, Portal de regulaciones de gob.ec,
+       2024. Disponible en: https://www.gob.ec/regulaciones/ordenanza-actualiza-pdot-
+       2050-pugs-2033-canton-ambato-anexo-4
+[10]   L. Naranjo Herdoiza, Plan de trabajo: Alcaldesa, cantón Ambato, período 2027-2031,
+       Movimiento Acción Democrática Nacional (ADN), Lista 7. Consejo Nacional Electoral,
+       plataforma Voto Informado, 2026. Disponible en:
+       https://backend-apps.cne.gob.ec/vi/api/Catalogos/PlanTrabajo/140/7747/366
+[11]   Primicias, Quiénes compiten por la Alcaldía de Ambato: perfiles de los ocho candidatos,
+       Primicias, 3 de nov. de 2026. Disponible en:
+       https://www.primicias.ec/politica/elecciones/seccionales-adelantadas-
+       2027/candidatos-alcaldia-ambato-perfiles-trayectoria-titulos-135731/
+[12]   Equipo Técnico GADMA, Modelo territorial actual y propuesto, objetivos estratégicos de
+       desarrollo y planes y programas del PDOT Ambato 2050, Gobierno Autónomo Descentralizado
+       Municipalidad de Ambato, Dirección de Planificación, 2020.
+

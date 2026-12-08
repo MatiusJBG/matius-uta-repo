@@ -1,0 +1,553 @@
+\documentclass{article}
+
+% =====================================================================
+% INFORME DE GUÍA PRÁCTICA N.º 6 — REALIDAD NACIONAL (RN)
+% "Ensayo Campo laboral Ingeniería en Software"
+% Contenido reconstruido fielmente desde el .docx fuente.
+% =====================================================================
+
+% Codificación e idioma
+\usepackage{booktabs}
+\usepackage[spanish,es-tabla,es-noshorthands]{babel}
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+
+% Diseño de página
+\usepackage[letterpaper,top=2cm,bottom=5cm,left=3cm,right=3cm,marginparwidth=1.75cm]{geometry}
+
+% Paquetes
+\usepackage{longtable}
+\usepackage{array}
+\usepackage{tabularx}
+\usepackage{amsmath, amssymb}
+\usepackage{graphicx}
+\usepackage[table]{xcolor}
+\usepackage{float}
+\usepackage[colorlinks=true, allcolors=blue]{hyperref}
+\usepackage{fancyhdr}
+\usepackage{multicol}
+\usepackage{pifont} % Para símbolos
+\usepackage{enumitem} % Mejoras en listas
+\usepackage[backend=biber,style=ieee]{biblatex} % Referencias en norma IEEE
+\addbibresource{referencias.bib}
+
+% Neutraliza las versalitas que pide biblatex (generación de fuentes PK
+% bloqueada en esta máquina: AGENTS.md §7.3).
+\renewcommand*{\mkbibacro}[1]{#1}
+\let\scshape\relax
+\renewcommand*{\bibfont}{\raggedright}
+
+% Etiquetas en español de la norma IEEE (fecha de consulta y URL)
+\DefineBibliographyStrings{spanish}{%
+  urlseen = {Accedido el},
+  url     = {Disponible en},
+}
+
+% Separación entre el caption (arriba) y la tabla
+\setlength{\belowcaptionskip}{4pt}
+
+% Facilita que la URL salte a la línea siguiente en lugar de cortarse
+% justo después de "https:"
+\DeclareFieldFormat{url}{\bibstring{url}\addcolon\space\penalty-100\url{#1}\nopunct}
+
+% Espaciado entre párrafos (parskip.sty no está instalado: AGENTS.md §7.4)
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{0.6em plus 0.1em minus 0.1em}
+\emergencystretch=3em
+
+% Profundidad de numeración: \subsubsection = 2.7.1
+\setcounter{secnumdepth}{3}
+
+% Colores para tablas
+\definecolor{cabecera}{HTML}{DCE6F1}
+\definecolor{filapar}{HTML}{F2F2F2}
+
+% Listas con guion, según el estilo del documento original
+\setlist[itemize]{label=--}
+
+% Sub-apartado dentro de una sección (subtítulo en línea propia)
+\newcommand{\subapartado}[1]{%
+    \par\addvspace{0.8em}%
+    \noindent{\bfseries #1}%
+    \par\nobreak\vspace{0.1em}%
+}
+
+% Definición de símbolos personalizados
+\newcommand{\checkedbox}{\ding{51}} % símbolo de check
+\newcommand{\squarebox}{\ding{113}} % símbolo de cuadrado vacío
+
+% Encabezado
+\pagestyle{fancy}
+\fancyhf{}
+\setlength{\headheight}{70pt}
+
+\fancyhead[C]{%
+    \begin{minipage}[c]{2.0cm}
+        \centering
+        \includegraphics[width=2.0cm]{imagenes/uta.png}
+    \end{minipage}%
+    \hfill
+    \begin{minipage}[c]{8cm}
+        \centering
+        \small {\textbf{UNIVERSIDAD TÉCNICA DE AMBATO}} \\[0.1cm]
+        \scriptsize \textit{FACULTAD DE INGENIERÍA EN SISTEMAS ELECTRÓNICA E INDUSTRIAL} \\[0.1cm]
+        \scriptsize \textbf{CARRERA SOFTWARE - REALIDAD NACIONAL} \\[0.1cm]
+        \scriptsize \textbf{CICLO ACADÉMICO: JULIO 2026 - DICIEMBRE 2026}
+    \end{minipage}%
+    \hfill
+    \begin{minipage}[c]{2.0cm}
+        \centering
+        \includegraphics[width=2.0cm]{imagenes/fisei.png}
+    \end{minipage}%
+}
+
+\begin{document}
+
+\begin{center}
+    {\large \textbf{\underline{INFORME DE GUÍA PRÁCTICA}}}\\
+\end{center}
+
+\section{PORTADA}
+\begin{flushleft}
+\begin{tabularx}{\textwidth}{@{} l X @{}}
+    \textbf{Tema:} & Ensayo Campo laboral Ingeniería en Software\\
+    \textbf{Unidad de Organización Curricular:} & Unidad Profesional\\
+    \textbf{Nivel y Paralelo:} & Sexto - A\\
+    \textbf{Alumnos participantes:} & Lagua Henry\\
+     & Morales Matías\\
+     & Rojas Maia\\
+     & Supe Pedro\\
+    \textbf{Asignatura:} & Realidad Nacional\\
+    \textbf{Docente:} & Eco. María Cazorla\\
+\end{tabularx}
+\end{flushleft}
+
+\section{INFORME DE GUÍA PRÁCTICA}
+
+\subsection{Objetivos}
+\subsubsection{General}
+Conocer los campos laborales de la Ingeniería en Software y las especialidades que se necesitarán a futuro, en Ecuador y en el contexto internacional, y entregar un perfil preliminar de trabajo de titulación.
+
+\subsubsection{Específicos}
+\begin{itemize}
+    \item Analizar los campos de aplicación, las áreas con mayor proyección, las oportunidades de empleo y las competencias que exigen las empresas a los ingenieros de software, a partir de fuentes académicas, institucionales y profesionales verificables.
+    \item Contrastar la investigación documental con la experiencia de un ingeniero de software en ejercicio, mediante una entrevista estructurada y el análisis de sus hallazgos.
+    \item Formular un perfil preliminar de trabajo de titulación que responda a una problemática real del entorno ecuatoriano.
+\end{itemize}
+
+\subsection{Modalidad}
+Presencial.
+
+\subsection{Tiempo de duración}
+\textbf{Presenciales:} 8 horas.
+
+\textbf{No presenciales:} 0 horas.
+
+\subsection{Instrucciones}
+Consultar el ámbito de trabajo de la Ingeniería en Software y sus especialidades en Ecuador y en otros países, entrevistar a un profesional en ejercicio y presentar un perfil del trabajo de titulación profesional, según la Guía APE N.º 6.
+
+\subsection{Listado de equipos, materiales y recursos}
+\textbf{Listado de equipos y materiales generales empleados en la guía práctica:}
+\begin{itemize}
+    \item Computador portátil con conexión a internet.
+    \item Teléfono celular para el registro de la entrevista (fotografía y notas).
+    \item Bases de datos y repositorios académicos e institucionales (IEEE Computer Society, BLS, WEF, SEPS, repositorios universitarios).
+    \item Procesador de textos y herramientas de generación de gráficos.
+\end{itemize}
+
+\textbf{TAC (Tecnologías para el Aprendizaje y Conocimiento) empleados en la guía práctica:}
+\begin{itemize}
+    \item[\checkedbox] Plataformas educativas
+    \item[\squarebox] Simuladores y laboratorios virtuales
+    \item[\squarebox] Aplicaciones educativas
+    \item[\checkedbox] Recursos audiovisuales
+    \item[\squarebox] Gamificación
+    \item[\checkedbox] Inteligencia Artificial
+    \item[\phantom{\squarebox}] Otros (Especifique): Buscadores académicos y bases de datos en línea
+\end{itemize}
+
+\subsection{Actividades por desarrollar}
+1) Investigación del campo laboral de la Ingeniería en Software; 2) estudio de especializaciones y formación profesional con tabla comparativa; 3) ensayo sobre las perspectivas profesionales; 4) entrevista a un profesional y análisis de hallazgos; y 5) perfil preliminar del trabajo de titulación.
+
+\subsection{Resultados obtenidos}
+A continuación se presentan los resultados de las cinco actividades de la guía: la investigación del campo laboral, el estudio de especializaciones, el ensayo académico, la entrevista a un profesional con su análisis y el perfil preliminar del trabajo de titulación.
+
+\subsubsection{Investigación del campo laboral de la Ingeniería en Software}
+
+\subapartado{a) Principales campos de aplicación}
+La Ingeniería en Software es la aplicación de un enfoque sistemático, disciplinado y cuantificable al desarrollo, la operación y el mantenimiento del software \cite{washi2024swebok}. La versión 4.0 del SWEBOK, publicada por la IEEE Computer Society en 2024, organiza la disciplina en 18 áreas de conocimiento e incorpora tres nuevas ---arquitectura de software, operaciones de ingeniería de software y seguridad del software---, lo que refleja que hoy el profesional no solo programa, sino que diseña, despliega, opera y protege sistemas a lo largo de todo su ciclo de vida \cite{washi2024swebok}. Las recomendaciones curriculares internacionales de ACM e IEEE-CS apuntan en la misma dirección al reforzar seguridad, sociedad, ética y profesionalismo como contenidos transversales \cite{acm2024cs2023}.
+
+Como el software está presente en prácticamente todas las actividades económicas, el campo de aplicación del ingeniero es muy amplio. La Tabla~\ref{tab:campos} resume los principales campos y su presencia en el contexto ecuatoriano.
+
+{\footnotesize
+\setlength{\tabcolsep}{4pt}
+\begin{longtable}{@{}>{\raggedright\arraybackslash}p{3.1cm}>{\raggedright\arraybackslash}p{5.9cm}>{\raggedright\arraybackslash}p{5.5cm}@{}}
+\caption{Principales campos de aplicación de la Ingeniería en Software}
+\label{tab:campos}\\
+\toprule
+\rowcolor{cabecera}
+\textbf{Campo de aplicación} & \textbf{Ejemplos de sistemas} & \textbf{Presencia en Ecuador}\\
+\midrule
+\endfirsthead
+\toprule
+\rowcolor{cabecera}
+\textbf{Campo de aplicación} & \textbf{Ejemplos de sistemas} & \textbf{Presencia en Ecuador}\\
+\midrule
+\endhead
+\bottomrule
+\endfoot
+\bottomrule
+\endlastfoot
+Sector financiero y fintech & Core bancario, banca móvil, pagos interbancarios, scoring crediticio, detección de fraude & Bancos, 391 entidades del sector financiero popular y solidario con más de 6,4 millones de socios \cite{seps2026}\\
+\rowcolor{filapar}
+Gobierno y servicios públicos digitales & Trámites en línea, interoperabilidad, identidad digital, datos abiertos & Impulsado por la Ley Orgánica para la Transformación Digital y Audiovisual \cite{leytransformacion2023}\\
+Comercio electrónico y retail & Tiendas en línea, ERP, logística, facturación electrónica & Empresas comerciales, importadoras y pymes\\
+\rowcolor{filapar}
+Salud y educación & Historias clínicas electrónicas, telemedicina, plataformas LMS & Hospitales, IESS, universidades y unidades educativas\\
+Industria, agro y energía & IoT, trazabilidad, mantenimiento predictivo, sistemas embebidos & Agroexportación, industria textil y de calzado en Tungurahua, sector eléctrico\\
+\rowcolor{filapar}
+Empresas de software y outsourcing & Productos SaaS, fábricas de software, servicios a clientes del exterior & Empresas nacionales que exportan servicios a América y Europa\\
+Ciberseguridad y datos & Seguridad de aplicaciones, analítica, inteligencia artificial & Demanda creciente por la Ley Orgánica de Protección de Datos Personales \cite{lopdp2021}\\
+\end{longtable}
+}
+{\footnotesize\raggedright \textit{Fuente:} Elaboración propia a partir de \cite{washi2024swebok}, \cite{seps2026}, \cite{leytransformacion2023} y \cite{lopdp2021}.\par}
+
+\subapartado{b) Áreas profesionales con mayor proyección laboral}
+El Informe sobre el Futuro del Empleo 2025 del Foro Económico Mundial proyecta la creación de 170 millones de puestos y el desplazamiento de 92 millones hasta 2030; los roles de mayor crecimiento porcentual son tecnológicos: especialistas en big data, ingenieros fintech, especialistas en inteligencia artificial y aprendizaje automático, y desarrolladores de software y aplicaciones \cite{wef2025}. En Estados Unidos, la Oficina de Estadísticas Laborales (BLS) proyecta que el empleo de desarrolladores de software, analistas de calidad y testers crecerá 15\,\% entre 2024 y 2034, frente a un promedio de 3,1\,\% para todas las ocupaciones, con un salario mediano de USD 133\,080 anuales para desarrolladores en mayo de 2024 \cite{bls2025software}, \cite{bls2026ai}. La Figura~\ref{fig:crecimiento} muestra esta diferencia.
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.85\textwidth]{imagenes/fig1_crecimiento_bls.png}
+\caption{Crecimiento proyectado del empleo en EE. UU., 2024--2034}
+\label{fig:crecimiento}
+\par\vspace{0.3em}
+{\footnotesize\raggedright \textit{Fuente:} Elaboración propia con datos de la BLS \cite{bls2025software}.\par}
+\end{figure}
+
+En ciberseguridad, el estudio de fuerza laboral de ISC2 estimó en 2024 una brecha mundial de aproximadamente 4,8 millones de profesionales, 19\,\% más que el año anterior, y reportó que el 90\,\% de las organizaciones enfrenta carencias de habilidades, especialmente en inteligencia artificial y seguridad en la nube \cite{isc2_2024}. A partir de estas fuentes, las áreas con mayor proyección son: (1) inteligencia artificial, ciencia e ingeniería de datos; (2) ciberseguridad y desarrollo seguro (DevSecOps); (3) computación en la nube, arquitectura de microservicios y DevOps; (4) desarrollo full-stack y móvil; y (5) aseguramiento de la calidad y automatización de pruebas.
+
+\subapartado{c) Oportunidades de empleo en Ecuador y en el mercado internacional}
+\textbf{Ecuador.} El mercado local es todavía pequeño pero con demanda insatisfecha. Se estima que alrededor de 22\,000 personas trabajan en actividades vinculadas con la industria del software \cite{primicias_tecnologicos}, mientras que análisis citados por la prensa nacional ubican a desarrolladores de software, expertos en ciberseguridad, ingenieros cloud y científicos de datos entre los perfiles más buscados por los sectores de tecnología, banca, retail y energía \cite{vistazo2026}. En inteligencia artificial, el país requeriría unos 9\,000 profesionales especializados por año y enfrentaría un déficit de 45\,000 especialistas hacia 2030 \cite{elcomercio_ia}. A esto se suman motores de demanda propios del país: la transformación digital del Estado \cite{leytransformacion2023}, la obligación de proteger los datos personales \cite{lopdp2021} y un sistema financiero popular y solidario de 391 entidades que necesita modernizar sus canales digitales \cite{seps2026}.
+
+\textbf{Mercado internacional.} El trabajo remoto amplió el mercado del ingeniero ecuatoriano: puede trabajar desde el país para empresas de Estados Unidos, Canadá, Europa o Latinoamérica mediante contratación directa, outsourcing o staff augmentation. Estados Unidos mantiene la mayor demanda y los salarios más altos \cite{bls2025software}; Canadá, Alemania, España, Países Bajos e Irlanda tienen programas migratorios orientados a perfiles TIC; y países vecinos como Colombia, Chile y México concentran centros de desarrollo nearshore. La coincidencia horaria de Ecuador (GMT-5) con la costa este de EE. UU. y la dolarización son ventajas competitivas, mientras que el dominio del inglés es el requisito diferenciador.
+
+\subapartado{d) Competencias técnicas y habilidades blandas requeridas}
+La encuesta de desarrolladores de Stack Overflow 2025, con más de 49\,000 participantes de 177 países, muestra que JavaScript (66\,\%), HTML/CSS (61,9\,\%), SQL (58,6\,\%) y Python (57,9\,\%) son las tecnologías más utilizadas, con Python como la de mayor crecimiento interanual (Figura~\ref{fig:tecnologias}) \cite{stackoverflow2025}. La misma encuesta revela que el 84\,\% de los desarrolladores usa o planea usar herramientas de inteligencia artificial, aunque el 46\,\% desconfía de la exactitud de sus resultados \cite{stackoverflowblog2025}; por ello se valora cada vez más la capacidad de revisar, probar y validar código, no solo de escribirlo.
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.85\textwidth]{imagenes/fig2_tecnologias.png}
+\caption{Tecnologías más utilizadas por los desarrolladores (Stack Overflow, 2025)}
+\label{fig:tecnologias}
+\par\vspace{0.3em}
+{\footnotesize\raggedright \textit{Fuente:} Elaboración propia con datos de \cite{stackoverflow2025}.\par}
+\end{figure}
+
+\begin{table}[H]
+\centering
+\caption{Competencias técnicas y habilidades blandas requeridas por las empresas}
+\label{tab:competencias}
+\begin{tabular}{@{}>{\raggedright\arraybackslash}p{7.4cm}>{\raggedright\arraybackslash}p{6.9cm}@{}}
+\toprule
+\rowcolor{cabecera}
+\textbf{Competencias técnicas} & \textbf{Habilidades blandas}\\
+\midrule
+Programación backend y frontend (Java, C\#/.NET, JavaScript/TypeScript, Python; Angular, React) & Comunicación efectiva con usuarios no técnicos y traducción de necesidades a requisitos\\
+\rowcolor{filapar}
+Bases de datos relacionales y NoSQL; modelado y optimización de consultas SQL & Trabajo en equipo con metodologías ágiles (Scrum, Kanban)\\
+Diseño de APIs REST, arquitectura de software, principios SOLID y patrones de diseño & Pensamiento crítico y resolución de problemas bajo presión\\
+\rowcolor{filapar}
+Control de versiones (Git), integración y despliegue continuo (CI/CD), contenedores (Docker) & Adaptabilidad y aprendizaje continuo ante tecnologías nuevas\\
+Computación en la nube (AWS, Azure, GCP) y seguridad en el desarrollo (OWASP) & Ética profesional y manejo responsable de información confidencial\\
+\rowcolor{filapar}
+Pruebas automatizadas, calidad de software y uso crítico de asistentes de IA & Dominio del idioma inglés para comunicación y documentación técnica\\
+\bottomrule
+\end{tabular}
+\par\vspace{0.3em}
+{\footnotesize\raggedright \textit{Fuente:} Elaboración propia a partir de \cite{washi2024swebok}, \cite{wef2025}, \cite{stackoverflow2025} y \cite{isc2_2024}.\par}
+\end{table}
+
+\subsubsection{Especializaciones y formación profesional}
+Se identificaron cuatro especializaciones relacionadas con la Ingeniería en Software con alta demanda nacional e internacional. Para las universidades extranjeras se tomaron como referencia instituciones destacadas en la clasificación QS por materia de Ciencias de la Computación y Sistemas de Información \cite{qs2025}; para las nacionales, programas de posgrado vigentes o recientes ofertados en Ecuador \cite{espol2025}, \cite{espe2022}, \cite{ute2025}, \cite{uta_repo}. La Tabla~\ref{tab:especializaciones} presenta la comparación.
+
+{\footnotesize
+\setlength{\tabcolsep}{4pt}
+\begin{longtable}{@{}>{\raggedright\arraybackslash}p{2.4cm}>{\raggedright\arraybackslash}p{3.4cm}>{\raggedright\arraybackslash}p{3.7cm}>{\raggedright\arraybackslash}p{2.4cm}>{\raggedright\arraybackslash}p{2.1cm}@{}}
+\caption{Tabla comparativa de especializaciones de la Ingeniería en Software}
+\label{tab:especializaciones}\\
+\toprule
+\rowcolor{cabecera}
+\textbf{Especialización} & \textbf{Campo de aplicación y funciones} & \textbf{Universidades (nacionales / internacionales)} & \textbf{Países con oportunidades} & \textbf{Competencias y conocimientos requeridos}\\
+\midrule
+\endfirsthead
+\toprule
+\rowcolor{cabecera}
+\textbf{Especialización} & \textbf{Campo de aplicación y funciones} & \textbf{Universidades (nacionales / internacionales)} & \textbf{Países con oportunidades} & \textbf{Competencias y conocimientos requeridos}\\
+\midrule
+\endhead
+\bottomrule
+\endfoot
+\bottomrule
+\endlastfoot
+Ciencia de datos e inteligencia artificial & Banca, salud, retail, gobierno. Funciones: construir modelos predictivos, pipelines de datos, analítica y sistemas de IA generativa; evaluar riesgo y detectar fraude. & Nac.: ESPOL (Maestría en Ciencia de Datos), ESPOCH (Maestría en Ciencia de Datos). Int.: MIT, Stanford, Carnegie Mellon (EE. UU.), ETH Zúrich (Suiza), Universidad de Toronto (Canadá). & EE. UU., Canadá, Alemania, Reino Unido, España; demanda creciente en Ecuador (déficit proyectado de 45\,000 especialistas al 2030). & Python, SQL, estadística, aprendizaje automático y profundo, big data, nube, ética y gobernanza de datos.\\
+\rowcolor{filapar}
+Ciberseguridad y desarrollo seguro (DevSecOps) & Sector financiero, gobierno, telecomunicaciones. Funciones: asegurar aplicaciones desde el código, gestionar vulnerabilidades, auditar, responder a incidentes y cumplir normativa de datos. & Nac.: ESPE (Maestría en Computación, mención Ciberseguridad), UTE (Maestría en Ciberseguridad), PUCE (Ingeniería en Ciberseguridad). Int.: Georgia Tech, Carnegie Mellon (EE. UU.), Universidad Politécnica de Madrid (España). & EE. UU., Israel, Reino Unido, Alemania, España; brecha mundial de 4,8 millones de profesionales. & Redes, criptografía, OWASP, pruebas de penetración, ISO 27001, normativa (LOPDP), certificaciones (Security+, CISSP).\\
+Arquitectura de software, nube y DevOps & Empresas que migran de sistemas monolíticos a microservicios. Funciones: diseñar arquitecturas escalables, automatizar despliegues, operar infraestructura como código. & Nac.: UTA (Maestría en Tecnologías de la Información), UNL y UTMACH (Maestrías en Software). Int.: Carnegie Mellon (Máster en Ingeniería de Software), TU Múnich (Alemania), Universidad de los Andes (Colombia). & EE. UU., Canadá, Países Bajos, Irlanda, Colombia, Chile; trabajo remoto desde Ecuador. & Microservicios, Docker, Kubernetes, AWS/Azure, CI/CD, patrones de arquitectura, observabilidad y SRE.\\
+\rowcolor{filapar}
+Desarrollo full-stack y móvil & Fintech, comercio electrónico, startups. Funciones: construir aplicaciones web y móviles de extremo a extremo, billeteras digitales y canales transaccionales. & Nac.: UTA, EPN, ESPOL, Universidad de Cuenca (grado en Software y posgrados afines). Int.: Universidad Politécnica de Valencia (España), Tecnológico de Monterrey (México), Universidad de Chile. & EE. UU., México, Colombia, España, Canadá; alto volumen de vacantes remotas. & JavaScript/\allowbreak TypeScript, React o Angular, Node.js/\allowbreak .NET/Spring, Kotlin/Swift o Flutter, APIs REST, UX y pruebas.\\
+\end{longtable}
+}
+{\footnotesize\raggedright \textit{Fuente:} Elaboración propia a partir de \cite{qs2025}, \cite{espol2025}, \cite{espe2022}, \cite{ute2025}, \cite{uta_repo}, \cite{isc2_2024} y \cite{elcomercio_ia}.\par}
+
+\subsubsection{Ensayo: perspectivas profesionales de la Ingeniería en Software}
+\subapartado{Ingeniería en Software en Ecuador: oportunidades, desafíos y perspectivas en la era de la inteligencia artificial}
+
+\subapartado{Introducción}
+Pocas profesiones han cambiado tanto en tan poco tiempo como la Ingeniería en Software. Hace una década, el perfil típico del egresado era el de un programador que construía sistemas a pedido; hoy se le exige diseñar arquitecturas en la nube, proteger datos personales, integrar modelos de inteligencia artificial y comprender el negocio para el que trabaja. En Ecuador, esta transformación coincide con un mercado laboral que pide experiencia desde el primer empleo y con un sector productivo que apenas empieza su transformación digital. El presente ensayo analiza las oportunidades, los desafíos y las perspectivas futuras del ejercicio profesional, con el argumento de que el ingeniero ecuatoriano tiene hoy más oportunidades que nunca, pero que solo podrá aprovecharlas si complementa la formación universitaria con práctica real, inglés y una visión ética del uso de la tecnología.
+
+\subapartado{Desarrollo}
+\textbf{Las oportunidades.} La primera oportunidad es la demanda sostenida. La BLS proyecta para los desarrolladores un crecimiento del empleo de 15\,\% en una década, casi cinco veces el promedio de todas las ocupaciones \cite{bls2025software}, y el Foro Económico Mundial ubica a los roles de datos, inteligencia artificial, fintech y desarrollo de software entre los de crecimiento más rápido hasta 2030 \cite{wef2025}. La segunda es la apertura del mercado: el trabajo remoto permite que un ingeniero en Ambato colabore con un equipo en Nueva York en el mismo horario, cobrando en la misma moneda. La tercera es local: la transformación digital del Estado \cite{leytransformacion2023}, la Ley Orgánica de Protección de Datos Personales \cite{lopdp2021} y la modernización de un sector cooperativo con más de 6,4 millones de socios \cite{seps2026} crean necesidades concretas que solo los ingenieros de software pueden resolver.
+
+\textbf{Los desafíos.} El primero es la brecha entre la formación y la práctica. Las ofertas para puestos junior suelen pedir uno o dos años de experiencia, y muchos egresados conocen la sintaxis de un lenguaje pero no han trabajado con código heredado, flujos colaborativos en Git o despliegues en producción \cite{lagua2026entrevista}. El segundo es el idioma: sin inglés, el mercado internacional prácticamente se cierra. El tercero es la propia inteligencia artificial. El 84\,\% de los desarrolladores ya usa o planea usar herramientas de IA, pero el 46\,\% desconfía de su exactitud \cite{stackoverflowblog2025}; esto significa que la IA no reemplaza al ingeniero, sino que desplaza el valor hacia quien sabe especificar, revisar, probar y asumir la responsabilidad del código. Un cuarto desafío es estructural: el mercado ecuatoriano es pequeño ---unas 22\,000 personas en la industria del software \cite{primicias_tecnologicos}--- y la oferta de posgrados especializados todavía se concentra en Quito y Guayaquil.
+
+\textbf{Las perspectivas.} Todo indica que el ingeniero del futuro será menos un «escritor de código» y más un integrador de sistemas, datos y personas. Las nuevas áreas del SWEBOK ---arquitectura, operaciones y seguridad--- muestran hacia dónde se mueve la disciplina \cite{washi2024swebok}. La ciberseguridad tendrá demanda estructural mientras persista la brecha de 4,8 millones de profesionales \cite{isc2_2024}, y la ciencia de datos será clave en un país que necesitaría formar miles de especialistas en IA cada año \cite{elcomercio_ia}. Para aprovechar este escenario, la universidad debe acercar sus proyectos a problemas reales de empresas e instituciones locales, y el estudiante debe asumir que su aprendizaje no termina con el título: portafolio, certificaciones e inglés serán tan determinantes como el diploma.
+
+\subapartado{Conclusiones}
+La Ingeniería en Software ofrece en Ecuador y en el mundo un panorama favorable, con crecimiento de empleo superior al promedio, salarios competitivos y la posibilidad de trabajar para el exterior sin emigrar. Sin embargo, esas oportunidades no son automáticas: dependen de cerrar la brecha entre teoría y práctica, dominar el inglés, especializarse en áreas de alta demanda como datos, ciberseguridad y nube, y usar la inteligencia artificial de manera crítica. El ingeniero que combine solidez técnica, comprensión del negocio y ética profesional no solo tendrá empleo, sino que podrá contribuir al desarrollo digital del país.
+
+\subsubsection{Entrevista a un profesional de Ingeniería en Software}
+Se realizó una entrevista estructurada, con las ocho preguntas directrices de la guía, a un ingeniero de software que labora en el sector financiero cooperativo. La evidencia y la autorización del entrevistado se adjuntan en el Anexo A. La Tabla~\ref{tab:datos} resume los datos generales.
+
+\begin{table}[H]
+\centering
+\caption{Datos generales de la entrevista}
+\label{tab:datos}
+\begin{tabular}{@{}>{\raggedright\arraybackslash}p{4.5cm}>{\raggedright\arraybackslash}p{9.5cm}@{}}
+\toprule
+\rowcolor{cabecera}
+\textbf{Campo} & \textbf{Detalle}\\
+\midrule
+Nombre del profesional & Ing. Jairo Lagua\\
+\rowcolor{filapar}
+Título académico & Ingeniero en Software\\
+Sector laboral & Cooperativa de Ahorro y Crédito (sector financiero cooperativo)\\
+\rowcolor{filapar}
+Área / departamento & Área de Sistemas -- Desarrollo de Software\\
+Tiempo de experiencia & 2 años\\
+\rowcolor{filapar}
+Entrevistadores & Lagua Henry, Morales Matías, Rojas Maia, Supe Pedro\\
+Fecha & Noviembre de 2026\\
+\bottomrule
+\end{tabular}
+\par\vspace{0.3em}
+{\footnotesize\raggedright \textit{Fuente:} Elaboración propia.\par}
+\end{table}
+
+\subapartado{Cuestionario y respuestas}
+\textbf{1. ¿Cuál es su formación académica y en qué área profesional se desempeña actualmente?}
+
+Soy Ingeniero en Software graduado a nivel universitario. Actualmente me desempeño en el área de Sistemas de una Cooperativa de Ahorro y Crédito, específicamente dentro del equipo de desarrollo de software. Llevo dos años trabajando en el sector financiero cooperativo, enfocándome en el desarrollo, mantenimiento e integración de sistemas internos y canales electrónicos para los socios.
+
+\textbf{2. ¿Cuáles son sus principales funciones y responsabilidades?}
+
+Mis responsabilidades principales incluyen el levantamiento de requerimientos junto con las áreas operativas y financieras de la cooperativa, el diseño y desarrollo de nuevos módulos para el sistema core financiero y aplicaciones web internas, así como la creación y consumo de APIs REST para integrar servicios externos (como pagos interbancarios, consultas crediticias o facturación electrónica). Además, realizo mantenimiento correctivo y evolutivo del software existente, optimización de consultas en bases de datos relacionales (SQL), pruebas funcionales y soporte técnico de segundo nivel para garantizar la continuidad operativa y la seguridad de la información transaccional.
+
+\textbf{3. ¿Qué especializaciones considera que tienen mayor demanda laboral?}
+
+Desde mi experiencia en el sector financiero y tecnológico en Ecuador, las especializaciones con mayor demanda actual son:
+\begin{itemize}
+    \item Desarrollo Full-Stack y Arquitectura de Software (Microservicios y Cloud Computing): las instituciones están migrando sistemas monolíticos hacia arquitecturas más escalables.
+    \item Ciberseguridad y DevSecOps: debido al manejo de datos sensibles y normativas de protección de datos y control financiero, asegurar las aplicaciones desde el código es prioritario.
+    \item Ingeniería de Datos e Inteligencia Artificial / Analítica de Datos: muy demandada en cooperativas y bancos para evaluación de riesgo crediticio, detección de fraude y automatización de procesos.
+    \item Desarrollo Mobile: por el crecimiento constante de las billeteras digitales y aplicativos móviles transaccionales.
+\end{itemize}
+
+\textbf{4. ¿Qué conocimientos técnicos y habilidades blandas son más valorados por las empresas?}
+
+En la parte técnica, se valora mucho el dominio sólido de lenguajes backend (como C\# con .NET, Java con Spring Boot o Node.js), frameworks frontend modernos (Angular o React), manejo profundo de bases de datos SQL (SQL Server, PostgreSQL, Oracle), control de versiones con Git, arquitectura de APIs REST, principios SOLID y conocimientos de contenedores (Docker) y despliegue continuo.
+
+En cuanto a habilidades blandas, las empresas priorizan la comunicación efectiva ---especialmente saber traducir necesidades de usuarios no técnicos (contadores, asesores de crédito) a soluciones de software---, el trabajo en equipo bajo metodologías ágiles (Scrum), la resolución de problemas bajo presión, la adaptabilidad al cambio y la ética profesional al manejar información confidencial.
+
+\textbf{5. ¿Cuáles son las principales dificultades que enfrenta un recién graduado para conseguir empleo?}
+
+La principal barrera es la brecha entre la experiencia práctica que piden las ofertas laborales (incluso para puestos Junior suelen solicitar de 1 a 2 años de experiencia) y el perfil con el que se sale de la universidad. Además, muchos recién graduados conocen la sintaxis de un lenguaje, pero tienen dificultades al enfrentarse a proyectos reales con código legado (legacy code), flujos de trabajo colaborativos en Git, despliegues en entornos de producción o entendimiento de reglas de negocio complejas. También influye no contar con un portafolio de proyectos desplegados que respalde sus habilidades prácticas.
+
+\textbf{6. ¿Qué oportunidades laborales existen para los profesionales ecuatorianos en el mercado internacional?}
+
+Las oportunidades han crecido enormemente gracias al trabajo remoto. Hoy en día, un ingeniero en software ecuatoriano puede trabajar desde el país para empresas de Estados Unidos, Europa o del resto de Latinoamérica bajo modalidades de outsourcing, staff augmentation o contratación directa. Nuestro huso horario (GMT-5) coincide con la costa este de Estados Unidos, lo cual es una ventaja competitiva muy grande. Sin embargo, para acceder a estas vacantes internacionales con salarios altamente competitivos, el requisito indispensable ---además del nivel técnico--- es tener un dominio intermedio-avanzado o fluido del idioma inglés.
+
+\textbf{7. ¿Considera que la formación universitaria responde a las necesidades del mercado laboral? ¿Qué debería fortalecerse?}
+
+Considero que la universidad brinda una base lógica, algorítmica y metodológica fundamental que permite aprender cualquier tecnología después. Sin embargo, sí existe un desfase frente a la velocidad con la que evoluciona la industria. Debería fortalecerse el trabajo con entornos e infraestructuras reales: prácticas sobre sistemas en producción, manejo de código legado, integración y despliegue continuo (CI/CD), computación en la nube (AWS, Azure), seguridad en el desarrollo y pruebas automatizadas (Unit Testing / QA), además de vincular más los proyectos de aula con problemáticas reales de empresas e instituciones locales.
+
+\textbf{8. ¿Qué recomendaciones daría a los futuros ingenieros de software?}
+
+Les recomendaría tres cosas fundamentales: primero, que no se queden únicamente con lo que ven en clase; construyan un portafolio propio en GitHub con proyectos reales que resuelvan problemas concretos y desplieguen esas aplicaciones. Segundo, que estudien inglés de forma constante, ya que multiplica las oportunidades laborales y el acceso a documentación técnica actualizada. Y tercero, que entiendan que el software no se trata solo de escribir código, sino de comprender el negocio (ya sea financiero, comercial, médico, etc.) para aportar valor real a las organizaciones y a los usuarios finales.
+
+\subapartado{Análisis de la entrevista}
+\textbf{Perfil profesional del entrevistado.} La Tabla~\ref{tab:perfil} sintetiza el perfil del profesional.
+
+{\footnotesize
+\begin{table}[H]
+\centering
+\caption{Perfil profesional del entrevistado}
+\label{tab:perfil}
+\begin{tabular}{@{}>{\raggedright\arraybackslash}p{3.0cm}>{\raggedright\arraybackslash}p{3.0cm}>{\raggedright\arraybackslash}p{4.4cm}>{\raggedright\arraybackslash}p{3.2cm}@{}}
+\toprule
+\rowcolor{cabecera}
+\textbf{Formación} & \textbf{Cargo / área} & \textbf{Especialización} & \textbf{Experiencia}\\
+\midrule
+Ingeniero en Software (tercer nivel) & Desarrollador de software, Área de Sistemas de una cooperativa de ahorro y crédito & Desarrollo backend e integración de sistemas financieros (core financiero, APIs REST, bases de datos SQL) & 2 años en el sector financiero cooperativo\\
+\bottomrule
+\end{tabular}
+\par\vspace{0.3em}
+{\footnotesize\raggedright \textit{Fuente:} Elaboración propia con base en la entrevista \cite{lagua2026entrevista}.\par}
+\end{table}
+}
+
+\subapartado{Hallazgos relevantes.}
+\textbf{Hallazgo 1 --- La experiencia práctica es la principal barrera de entrada.} Incluso los puestos junior exigen de uno a dos años de experiencia, y el problema no es el lenguaje de programación, sino el trabajo con código legado, Git colaborativo, despliegues a producción y reglas de negocio complejas.
+
+\textbf{Hallazgo 2 --- El conocimiento del negocio es tan importante como el código.} En una cooperativa, el ingeniero debe dialogar con contadores y asesores de crédito y traducir sus necesidades en software; la comunicación con usuarios no técnicos aparece como la habilidad blanda más valorada.
+
+\textbf{Hallazgo 3 --- El sector financiero cooperativo es un empleador tecnológico relevante y exigente.} Demanda integración con servicios externos, seguridad de la información transaccional, optimización de bases de datos y, cada vez más, analítica de datos para riesgo crediticio y detección de fraude.
+
+\textbf{Hallazgo 4 --- El inglés es la llave del mercado internacional.} El trabajo remoto y la coincidencia horaria con EE. UU. abren oportunidades con salarios competitivos, pero el requisito indispensable, además del nivel técnico, es un inglés intermedio-avanzado.
+
+\textbf{Hallazgo 5 --- La universidad da bases sólidas, pero con desfase tecnológico.} Se valora la formación lógica y metodológica, aunque se recomienda incorporar CI/CD, nube, seguridad en el desarrollo, pruebas automatizadas y proyectos vinculados con empresas locales.
+
+\textbf{Contraste entre la investigación documental y la experiencia del profesional.} La Tabla~\ref{tab:contraste} resume las coincidencias y diferencias encontradas.
+
+{\footnotesize
+\setlength{\tabcolsep}{4pt}
+\begin{longtable}{@{}>{\raggedright\arraybackslash}p{2.8cm}>{\raggedright\arraybackslash}p{4.2cm}>{\raggedright\arraybackslash}p{4.1cm}>{\raggedright\arraybackslash}p{3.0cm}@{}}
+\caption{Contraste entre la investigación documental y la entrevista}
+\label{tab:contraste}\\
+\toprule
+\rowcolor{cabecera}
+\textbf{Aspecto} & \textbf{Investigación documental} & \textbf{Experiencia del profesional} & \textbf{Resultado}\\
+\midrule
+\endfirsthead
+\toprule
+\rowcolor{cabecera}
+\textbf{Aspecto} & \textbf{Investigación documental} & \textbf{Experiencia del profesional} & \textbf{Resultado}\\
+\midrule
+\endhead
+\bottomrule
+\endfoot
+\bottomrule
+\endlastfoot
+Especializaciones demandadas & IA y datos, ciberseguridad, nube/DevOps y desarrollo de software lideran el crecimiento \cite{wef2025}, \cite{isc2_2024} & Full-stack y arquitectura cloud, ciberseguridad/DevSecOps, datos e IA, desarrollo móvil & Coincidencia\\
+\rowcolor{filapar}
+Competencias técnicas & Predominan JavaScript, SQL y Python \cite{stackoverflow2025}; SWEBOK incorpora arquitectura, operaciones y seguridad \cite{washi2024swebok} & Destaca C\#/.NET y Java/Spring por el peso de los sistemas financieros corporativos; SQL es central & Coincidencia parcial: el sector define el stack\\
+Habilidades blandas & Pensamiento crítico, adaptabilidad y aprendizaje continuo \cite{wef2025} & Comunicación con usuarios no técnicos, Scrum, ética con datos confidenciales & Coincidencia\\
+\rowcolor{filapar}
+Inteligencia artificial & 84\,\% de desarrolladores usa o planea usar IA; tema central en la literatura \cite{stackoverflowblog2025} & La IA aparece sobre todo como especialización (riesgo crediticio, fraude), no como herramienta diaria & Diferencia de énfasis\\
+Barreras de inserción & Las fuentes enfatizan la escasez de talento y las vacantes no cubiertas \cite{elcomercio_ia}, \cite{isc2_2024} & Para el recién graduado la barrera es la falta de experiencia y de portafolio & Diferencia: hay vacantes, pero para perfiles con experiencia\\
+\rowcolor{filapar}
+Mercado internacional & Alta demanda y salarios elevados en EE. UU. \cite{bls2025software} & Trabajo remoto viable gracias al huso horario; el inglés es el filtro decisivo & Coincidencia; la entrevista añade el requisito del inglés\\
+\end{longtable}
+}
+{\footnotesize\raggedright \textit{Fuente:} Elaboración propia.\par}
+
+\textbf{Reflexión personal.} Como grupo, la investigación y la entrevista nos permitieron ver que la carrera ofrece oportunidades reales y cercanas: no hace falta emigrar para trabajar en proyectos internacionales, y en nuestra propia provincia hay cooperativas, empresas e instituciones que necesitan soluciones de software. Al mismo tiempo, reconocemos brechas propias que debemos cerrar antes de graduarnos: (1) construir un portafolio en GitHub con proyectos desplegados y no solo prácticas de aula; (2) mejorar nuestro nivel de inglés hasta un nivel intermedio-avanzado; (3) adquirir experiencia con Git colaborativo, Docker, CI/CD y servicios en la nube; (4) profundizar en seguridad de aplicaciones y en análisis de datos, que aparecen como especializaciones de alta demanda; y (5) desarrollar la habilidad de comunicarnos con usuarios no técnicos para entender el negocio. Las prácticas preprofesionales y el trabajo de titulación son la mejor oportunidad para empezar a cerrar estas brechas con un problema real.
+
+\subsubsection{Perfil preliminar del trabajo de titulación}
+La propuesta se construyó siguiendo la estructura de anteproyecto recomendada en la bibliografía de la guía \cite{alvarez2020manual} y retoma una necesidad identificada en la entrevista: el uso de analítica de datos para la evaluación del riesgo crediticio en el sector cooperativo.
+
+\textbf{Título tentativo:} Sistema web con analítica predictiva para la alerta temprana de morosidad en la cartera de microcrédito de una cooperativa de ahorro y crédito de la provincia de Tungurahua.
+
+\textbf{Planteamiento del problema.} El sector financiero popular y solidario ecuatoriano está formado por 391 entidades que atienden a más de 6,4 millones de socios \cite{seps2026}. La morosidad es uno de sus principales problemas: en las cooperativas grandes alcanzó 8,3\,\% en junio de 2026 y, en el segmento de microcrédito, 10,81\,\%, por encima del nivel previo a la recesión de 2024 \cite{tapia2026morosidad}. En muchas cooperativas medianas y pequeñas de Tungurahua el seguimiento de la cartera se realiza de forma reactiva: los asesores identifican a los socios en riesgo cuando ya registran cuotas vencidas, a partir de reportes estáticos del core financiero u hojas de cálculo. La falta de una herramienta que anticipe el riesgo de impago con base en el comportamiento histórico de pago provoca gestiones de cobranza tardías, mayores provisiones y pérdida de rentabilidad para la institución.
+
+\textbf{Justificación.} El proyecto es pertinente porque responde a un problema real y medible del sector financiero cooperativo, uno de los principales empleadores de ingenieros de software en la región, según la experiencia del profesional entrevistado \cite{lagua2026entrevista}. Es relevante tecnológicamente porque integra desarrollo web, ingeniería de datos y aprendizaje automático, áreas señaladas como de mayor proyección laboral \cite{wef2025}. Su impacto social radica en que una alerta temprana permite a la cooperativa ofrecer refinanciamientos o acompañamiento antes de que el socio caiga en mora, protegiendo tanto al socio como a la institución. Además, el diseño incorpora desde el inicio los principios de la Ley Orgánica de Protección de Datos Personales \cite{lopdp2021}. Es factible porque se apoya en herramientas de código abierto, en datos que la cooperativa ya genera y en las competencias desarrolladas en la carrera.
+
+\textbf{Objetivo general:} Desarrollar un sistema web con un módulo de analítica predictiva que genere alertas tempranas sobre el riesgo de morosidad en la cartera de microcrédito de una cooperativa de ahorro y crédito de la provincia de Tungurahua.
+
+\textbf{Objetivos específicos:}
+\begin{itemize}
+    \item Diagnosticar el proceso actual de seguimiento y recuperación de la cartera de microcrédito de la cooperativa e identificar las variables históricas disponibles para estimar el riesgo de morosidad.
+    \item Diseñar y entrenar un modelo de clasificación de riesgo de impago, comparando al menos dos algoritmos de aprendizaje automático con métricas de exactitud, sensibilidad y área bajo la curva (AUC).
+    \item Implementar y validar una aplicación web segura que muestre alertas y reportes de riesgo a los asesores de crédito, evaluando su usabilidad y su utilidad mediante pruebas con usuarios de la cooperativa.
+\end{itemize}
+
+\textbf{Propuesta de solución tecnológica.} Se propone una arquitectura por capas (Figura~\ref{fig:arquitectura}). Un proceso ETL programado extrae en modo de solo lectura los datos de cartera y pagos del core financiero, los anonimiza y los carga en un almacén PostgreSQL. Un servicio de analítica en Python (pandas, scikit-learn), expuesto como API REST con FastAPI, calcula un puntaje de riesgo para cada operación de crédito. Una aplicación web (Angular en el frontend y .NET o Spring Boot en el backend) presenta a los asesores un panel con alertas priorizadas, el detalle de cada socio y reportes por agencia. La capa transversal de seguridad implementa control de acceso por roles, cifrado, bitácora de auditoría y lineamientos de la LOPDP. El desarrollo seguirá la metodología ágil Scrum, con contenedores Docker y un flujo de integración continua.
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=\textwidth]{imagenes/fig3_arquitectura.png}
+\caption{Arquitectura propuesta para el sistema de alerta temprana de morosidad}
+\label{fig:arquitectura}
+\par\vspace{0.3em}
+{\footnotesize\raggedright \textit{Fuente:} Elaboración propia.\par}
+\end{figure}
+
+\textbf{Resultados esperados:}
+\begin{itemize}
+    \item Un diagnóstico documentado del proceso de gestión de cartera y un conjunto de datos depurado y anonimizado para el análisis.
+    \item Un modelo predictivo validado, con métricas de desempeño documentadas y una explicación de las variables que más influyen en el riesgo de impago.
+    \item Una aplicación web funcional desplegada en un entorno de pruebas de la cooperativa, con panel de alertas, reportes y control de acceso por roles.
+    \item Un informe de evaluación con usuarios que mida la usabilidad del sistema y la anticipación lograda en la detección de socios en riesgo frente al proceso actual.
+    \item Documentación técnica y manual de usuario que faciliten la adopción y el mantenimiento del sistema por parte del área de Sistemas.
+\end{itemize}
+
+\subsection{Habilidades blandas empleadas en la práctica}
+\begin{itemize}
+    \item[\squarebox] Liderazgo
+    \item[\checkedbox] Trabajo en equipo
+    \item[\checkedbox] Comunicación asertiva
+    \item[\squarebox] La empatía
+    \item[\checkedbox] Pensamiento crítico
+    \item[\squarebox] Flexibilidad
+    \item[\squarebox] La resolución de conflictos
+    \item[\squarebox] Adaptabilidad
+    \item[\checkedbox] Responsabilidad
+\end{itemize}
+
+\subsection{Conclusiones}
+La Ingeniería en Software tiene un campo de aplicación transversal ---finanzas, gobierno, comercio, salud, industria y servicios de software--- y un panorama laboral favorable: la BLS proyecta un crecimiento del empleo de 15\,\% entre 2024 y 2034, muy superior al promedio, y el Foro Económico Mundial ubica a los perfiles de datos, IA, fintech y desarrollo de software entre los de mayor crecimiento.
+
+Las especializaciones con mayor proyección son ciencia de datos e inteligencia artificial, ciberseguridad y DevSecOps, arquitectura de software en la nube con DevOps, y desarrollo full-stack y móvil; existe oferta de formación en Ecuador (ESPOL, ESPE, UTE, UTA, entre otras) y en universidades de referencia internacional, con oportunidades en EE. UU., Canadá, Europa y Latinoamérica.
+
+La entrevista confirmó las tendencias de la investigación documental y aportó matices del contexto ecuatoriano: el sector financiero cooperativo es un empleador relevante, el conocimiento del negocio es decisivo y la falta de experiencia práctica es la principal barrera del recién graduado.
+
+El inglés, el portafolio de proyectos reales y las prácticas con herramientas profesionales (Git, CI/CD, nube, pruebas automatizadas) son los factores que diferencian a un egresado empleable, tanto en el mercado local como en el internacional.
+
+El perfil preliminar de titulación propuesto ---un sistema web con analítica predictiva para la alerta temprana de morosidad en microcréditos--- responde a una problemática real y medible de Tungurahua e integra las áreas de mayor demanda identificadas en esta guía.
+
+\subsection{Recomendaciones}
+\begin{itemize}
+    \item Construir desde los primeros niveles un portafolio en GitHub con proyectos desplegados que resuelvan problemas reales, y aprovechar las prácticas preprofesionales para trabajar con sistemas en producción.
+    \item Estudiar inglés de forma sostenida hasta alcanzar al menos un nivel B2, ya que es el requisito determinante para acceder al mercado internacional y a la documentación técnica actualizada.
+    \item Elegir tempranamente una línea de especialización (datos e IA, ciberseguridad, nube/DevOps o full-stack) y complementarla con certificaciones reconocidas por la industria.
+    \item Sugerir a la carrera fortalecer contenidos de CI/CD, computación en la nube, seguridad en el desarrollo y pruebas automatizadas, y vincular los proyectos integradores con empresas e instituciones de la provincia.
+    \item Socializar con los compañeros del curso los hallazgos de esta guía y los distintos temas de perfil de titulación, para ampliar la visión sobre las oportunidades laborales disponibles.
+    \item Validar el perfil de titulación con una cooperativa interesada y con el docente tutor, asegurando desde el inicio el acceso autorizado a los datos y el cumplimiento de la LOPDP.
+\end{itemize}
+
+\subsection{Referencias bibliográficas}
+\printbibliography[heading=none]
+
+\clearpage
+\subsection{Anexos}
+\subapartado{Anexo A. Evidencia y autorización de la entrevista}
+El Ing. Jairo Lagua, Ingeniero en Software del Área de Sistemas -- Desarrollo de Software de una cooperativa de ahorro y crédito, autoriza el uso de sus respuestas y de la evidencia fotográfica o de videollamada adjunta, exclusivamente con fines académicos, en el marco de la Guía APE N.º 6 de la asignatura Realidad Nacional de la Universidad Técnica de Ambato.
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.45\textwidth]{imagenes/fig4_evidencia_entrevista.png}
+\caption{Evidencia de la entrevista al Ing. Jairo Lagua}
+\label{fig:evidencia}
+\par\vspace{0.3em}
+{\footnotesize\raggedright \textit{Fuente:} Registro de los autores, noviembre de 2026.\par}
+\end{figure}
+
+\begin{flushright}
+Ing. Jairo Lagua\\
+Ingeniero en Software -- Entrevistado\\
+C.I.: 1805456116
+\end{flushright}
+
+\vfill
+
+\end{document}
