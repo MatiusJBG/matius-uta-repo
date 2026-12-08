@@ -1,0 +1,135 @@
+{
+  "position": {
+    "width": 928,
+    "y": 240,
+    "z": 302,
+    "x": 968,
+    "tabOrder": 302,
+    "height": 396
+  },
+  "name": "p2_v2",
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.14.0/schema.json",
+  "visual": {
+    "query": {
+      "queryState": {
+        "Y": {
+          "projections": [
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "FactInternetSales"
+                    }
+                  },
+                  "Property": "Ventas Totales"
+                }
+              },
+              "nativeQueryRef": "Ventas Totales",
+              "queryRef": "FactInternetSales.Ventas Totales"
+            }
+          ]
+        },
+        "Category": {
+          "projections": [
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "DimCustomer"
+                    }
+                  },
+                  "Property": "Ocupacion"
+                }
+              },
+              "nativeQueryRef": "Ocupacion",
+              "active": true,
+              "queryRef": "DimCustomer.Ocupacion"
+            }
+          ]
+        },
+        "Series": {
+          "projections": [
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "DimCustomer"
+                    }
+                  },
+                  "Property": "SegmentoIngreso"
+                }
+              },
+              "nativeQueryRef": "SegmentoIngreso",
+              "active": true,
+              "queryRef": "DimCustomer.SegmentoIngreso"
+            }
+          ]
+        }
+      },
+      "sortDefinition": {
+        "sort": [
+          {
+            "field": {
+              "Measure": {
+                "Expression": {
+                  "SourceRef": {
+                    "Entity": "FactInternetSales"
+                  }
+                },
+                "Property": "Ventas Totales"
+              }
+            },
+            "direction": "Descending"
+          }
+        ]
+      }
+    },
+    "visualContainerObjects": {
+      "subTitle": [
+        {
+          "properties": {
+            "text": {
+              "expr": {
+                "Literal": {
+                  "Value": "'Profesionales y cargos de gestión lideran la demanda de bicicletas de gama alta'"
+                }
+              }
+            },
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "title": [
+        {
+          "properties": {
+            "text": {
+              "expr": {
+                "Literal": {
+                  "Value": "'Ventas Totales por Ocupación y Segmento de Ingreso (DimCustomer)'"
+                }
+              }
+            },
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            }
+          }
+        }
+      ]
+    },
+    "visualType": "clusteredBarChart",
+    "drillFilterOtherVisuals": true
+  }
+}

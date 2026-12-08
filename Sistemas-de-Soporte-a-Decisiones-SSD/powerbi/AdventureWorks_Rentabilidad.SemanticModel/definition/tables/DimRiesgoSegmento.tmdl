@@ -1,0 +1,41 @@
+/// Tabla desconectada de bandas de riesgo de abandono corporativo evaluada dinámicamente mediante transición de contexto DAX.
+table DimRiesgoSegmento
+	lineageTag: 610488f0-8bb4-43b2-9d22-10ec67a4d871
+
+	column RiesgoOrden
+		dataType: int64
+		isHidden
+		lineageTag: c9d617ec-f570-4c40-91a6-fae765e34dfc
+		summarizeBy: none
+		sourceColumn: RiesgoOrden
+
+	column SegmentoRiesgo
+		dataType: string
+		lineageTag: f7778e18-6c9e-44d6-99ce-d4a60a7a509c
+		summarizeBy: none
+		sourceColumn: SegmentoRiesgo
+		sortByColumn: RiesgoOrden
+
+	column AccionRecomendada
+		dataType: string
+		lineageTag: d29046c4-78aa-4cba-b775-6271159c789e
+		summarizeBy: none
+		sourceColumn: AccionRecomendada
+
+	partition DimRiesgoSegmento = m
+		mode: import
+		source =
+				let
+				    Origen = #table(
+				        type table [RiesgoOrden = Int64.Type, SegmentoRiesgo = text, AccionRecomendada = text],
+				        {
+				            {1, "1. Crítico (>365 días)", "Plan de rescate ejecutivo urgente"},
+				            {2, "2. Alto (181-365 días)", "Visita comercial y revisión de condiciones"},
+				            {3, "3. Medio (121-180 días)", "Contacto preventivo de seguimiento"},
+				            {4, "4. Bajo (Activo <=120 días)", "Fidelización y ajuste de mezcla rentable"},
+				            {5, "0. Sin Compras (Inactivo)", "Depuración o activación inicial"}
+				        }
+				    )
+				in
+				    Origen
+

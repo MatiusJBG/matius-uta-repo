@@ -1,0 +1,29 @@
+/// Bodegas y centros de almacenamiento físico.
+table DimUbicacion
+	lineageTag: be944378-3426-4d72-9554-2e7f402dda1e
+
+	column UbicacionKey
+		dataType: int64
+		isHidden
+		isKey
+		lineageTag: 897c4494-bf4e-4c76-8d77-bf51f56b4e66
+		summarizeBy: none
+		sourceColumn: UbicacionKey
+
+	column Ubicacion
+		dataType: string
+		lineageTag: d08ee181-2c5f-4594-b116-bf850023b298
+		summarizeBy: none
+		sourceColumn: Ubicacion
+
+	partition DimUbicacion = m
+		mode: import
+		source =
+				let
+				    Origen = Sql.Database(".\TABULAR", "DW_Logistica"),
+				    Tabla = Origen{[Schema="dbo",Item="DimUbicacion"]}[Data]
+				in
+				    Tabla
+
+	annotation PBI_ResultType = Table
+

@@ -1,0 +1,248 @@
+{
+  "position": {
+    "width": 1872,
+    "y": 652,
+    "z": 303,
+    "x": 24,
+    "tabOrder": 303,
+    "height": 404
+  },
+  "name": "p2_v3",
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.14.0/schema.json",
+  "visual": {
+    "query": {
+      "queryState": {
+        "Values": {
+          "projections": [
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "DimPromotion"
+                    }
+                  },
+                  "Property": "Promocion"
+                }
+              },
+              "nativeQueryRef": "Promocion",
+              "active": true,
+              "queryRef": "DimPromotion.Promocion"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "DimPromotion"
+                    }
+                  },
+                  "Property": "TipoPromocion"
+                }
+              },
+              "nativeQueryRef": "TipoPromocion",
+              "active": true,
+              "queryRef": "DimPromotion.TipoPromocion"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "DimPromotion"
+                    }
+                  },
+                  "Property": "CategoriaPromocion"
+                }
+              },
+              "nativeQueryRef": "CategoriaPromocion",
+              "active": true,
+              "queryRef": "DimPromotion.CategoriaPromocion"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "FactInternetSales"
+                    }
+                  },
+                  "Property": "Total Ordenes"
+                }
+              },
+              "nativeQueryRef": "Total Ordenes",
+              "active": true,
+              "queryRef": "FactInternetSales.Total Ordenes"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "FactInternetSales"
+                    }
+                  },
+                  "Property": "Unidades Vendidas"
+                }
+              },
+              "nativeQueryRef": "Unidades Vendidas",
+              "active": true,
+              "queryRef": "FactInternetSales.Unidades Vendidas"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "FactInternetSales"
+                    }
+                  },
+                  "Property": "Ventas Totales"
+                }
+              },
+              "nativeQueryRef": "Ventas Totales",
+              "active": true,
+              "queryRef": "FactInternetSales.Ventas Totales"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "FactInternetSales"
+                    }
+                  },
+                  "Property": "Costo Total"
+                }
+              },
+              "nativeQueryRef": "Costo Total",
+              "active": true,
+              "queryRef": "FactInternetSales.Costo Total"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "FactInternetSales"
+                    }
+                  },
+                  "Property": "Utilidad Bruta"
+                }
+              },
+              "nativeQueryRef": "Utilidad Bruta",
+              "active": true,
+              "queryRef": "FactInternetSales.Utilidad Bruta"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "FactInternetSales"
+                    }
+                  },
+                  "Property": "Margen Bruto %"
+                }
+              },
+              "nativeQueryRef": "Margen Bruto %",
+              "active": true,
+              "queryRef": "FactInternetSales.Margen Bruto %"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "FactInternetSales"
+                    }
+                  },
+                  "Property": "Impuestos Totales"
+                }
+              },
+              "nativeQueryRef": "Impuestos Totales",
+              "active": true,
+              "queryRef": "FactInternetSales.Impuestos Totales"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "FactInternetSales"
+                    }
+                  },
+                  "Property": "Flete Total"
+                }
+              },
+              "nativeQueryRef": "Flete Total",
+              "active": true,
+              "queryRef": "FactInternetSales.Flete Total"
+            }
+          ]
+        }
+      },
+      "sortDefinition": {
+        "sort": [
+          {
+            "field": {
+              "Measure": {
+                "Expression": {
+                  "SourceRef": {
+                    "Entity": "FactInternetSales"
+                  }
+                },
+                "Property": "Ventas Totales"
+              }
+            },
+            "direction": "Descending"
+          }
+        ]
+      }
+    },
+    "visualContainerObjects": {
+      "subTitle": [
+        {
+          "properties": {
+            "text": {
+              "expr": {
+                "Literal": {
+                  "Value": "'Auditoría de órdenes, unidades, ventas, costos, utilidad bruta, margen, impuestos y flete por promoción'"
+                }
+              }
+            },
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "title": [
+        {
+          "properties": {
+            "text": {
+              "expr": {
+                "Literal": {
+                  "Value": "'Matriz Tabular de Desempeño por Campaña Promocional y Costos Logísticos'"
+                }
+              }
+            },
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            }
+          }
+        }
+      ]
+    },
+    "visualType": "tableEx",
+    "drillFilterOtherVisuals": true
+  }
+}

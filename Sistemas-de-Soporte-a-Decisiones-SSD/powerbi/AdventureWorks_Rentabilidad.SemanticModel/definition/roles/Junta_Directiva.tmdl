@@ -1,0 +1,6 @@
+/// Acceso ejecutivo completo sin restricciones a todos los canales, regiones y ejecutivos.
+role Junta_Directiva
+	modelPermission: read
+
+	annotation PBI_Id = f0843bbd0f2042009f031416ff11b2d0
+

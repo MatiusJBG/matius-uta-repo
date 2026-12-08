@@ -1,0 +1,519 @@
+\documentclass{article}
+
+% =====================================================================
+% SSD_APE_4 — INFORME DE GUÍA PRÁCTICA
+% Sistemas de Soporte de Decisiones — Carrera Software — Quinto "A"
+% Tema: Servicios de SQL Server - Integration Services (SSIS)
+% Base: SSD/_PLANTILLA_SSD (encabezado, portada y esqueleto de la materia)
+% =====================================================================
+
+% Codificación e idioma
+\usepackage{booktabs}
+\usepackage[spanish,es-tabla,es-noshorthands]{babel}
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+
+% Diseño de página
+\usepackage[letterpaper,top=2cm,bottom=5cm,left=3cm,right=3cm,marginparwidth=1.75cm]{geometry}
+
+% Paquetes
+\usepackage{longtable}
+\usepackage{array}
+\usepackage{tabularx}
+\usepackage{amsmath, amssymb}
+\usepackage{graphicx}
+\usepackage[table]{xcolor}
+\usepackage{float}
+% Parametros de colocacion de flotantes (evita paginas con huecos grandes)
+\renewcommand{\topfraction}{0.9}
+\renewcommand{\bottomfraction}{0.8}
+\renewcommand{\textfraction}{0.1}
+\renewcommand{\floatpagefraction}{0.75}
+\setcounter{topnumber}{3}
+\setcounter{bottomnumber}{1}
+\setcounter{totalnumber}{5}
+\usepackage{listings}
+\usepackage[colorlinks=true, allcolors=blue]{hyperref}
+\usepackage{fancyhdr}
+\usepackage{multicol}
+\usepackage{pifont} % Para símbolos
+\usepackage{enumitem} % Mejoras en listas
+\usepackage[backend=biber,style=ieee]{biblatex} % Referencias en norma IEEE
+\addbibresource{referencias.bib}
+
+% biblatex pide versalitas que aquí no se generan (AGENTS.md sección 7.3)
+\renewcommand*{\mkbibacro}[1]{#1}
+\let\scshape\relax
+
+% Espaciado entre párrafos (parskip.sty no está instalado)
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{0.6em plus 0.1em minus 0.1em}
+\emergencystretch=3em
+\setlength{\tabcolsep}{4pt}
+
+% Listas con guion, según el estilo del documento original
+\setlist[itemize]{label=--}
+
+% Sub-apartado dentro de una sección (subtítulo en línea propia)
+\newcommand{\subapartado}[1]{%
+    \par\addvspace{0.8em}%
+    \noindent{\bfseries #1}%
+    \par\nobreak\vspace{0.1em}%
+}
+
+% Marca visible de lo que falta completar desde la guía / documento fuente.
+\newcommand{\pendiente}[1]{\textcolor{red}{\textbf{[COMPLETAR: #1]}}}
+
+% Definición de símbolos personalizados
+\newcommand{\checkedbox}{\ding{51}} % símbolo de check
+\newcommand{\squarebox}{\ding{113}} % símbolo de cuadrado vacío
+
+% Identificadores técnicos y servidor
+\newcommand{\instancia}{\texttt{DESTROYER\textbackslash MULTIDIMENSIONAL}}
+
+% Colores institucionales de las tablas (unificados en los tres APE)
+\definecolor{encabezadoSSAS}{HTML}{1F3864}
+
+% Colores de los listados de código
+\definecolor{azulSQL}{HTML}{1F4E9C}
+\definecolor{verdeSQL}{HTML}{1B7A3D}
+\definecolor{rojoSQL}{HTML}{9C2A2A}
+
+% Estilo base de los listados (acentos con literate: listings no acepta UTF-8 directo)
+\lstdefinestyle{basecode}{
+    basicstyle=\ttfamily\footnotesize,
+    numbers=left,
+    numberstyle=\tiny\color{gray},
+    numbersep=6pt,
+    xleftmargin=1.8em,
+    frame=single,
+    rulecolor=\color{gray!65},
+    backgroundcolor=\color{gray!8},
+    breaklines=true,
+    breakatwhitespace=false,
+    columns=fullflexible,
+    keepspaces=true,
+    showstringspaces=false,
+    tabsize=4,
+    extendedchars=true,
+    inputencoding=utf8,
+    upquote=true,
+    literate={á}{{\'a}}1 {é}{{\'e}}1 {í}{{\'i}}1 {ó}{{\'o}}1 {ú}{{\'u}}1
+             {Á}{{\'A}}1 {É}{{\'E}}1 {Í}{{\'I}}1 {Ó}{{\'O}}1 {Ú}{{\'U}}1
+             {ñ}{{\~n}}1 {Ñ}{{\~N}}1 {¿}{{?`}}1 {¡}{{!`}}1
+             {ü}{{\"u}}1 {Ü}{{\"U}}1
+}
+
+\lstdefinestyle{sqlcode}{
+    style=basecode,
+    language=SQL,
+    keywordstyle=\color{azulSQL},
+    commentstyle=\color{verdeSQL},
+    stringstyle=\color{rojoSQL}
+}
+
+\lstdefinestyle{txtcode}{
+    style=basecode,
+    language={}
+}
+
+\renewcommand{\lstlistingname}{Listado}
+
+% Encabezado
+\pagestyle{fancy}
+\fancyhf{}
+\setlength{\headheight}{70pt}
+
+\fancyhead[C]{%
+    \begin{minipage}[c]{2.0cm}
+        \centering
+        \includegraphics[width=2.0cm]{imagenes/uta.png}
+    \end{minipage}%
+    \hfill
+    \begin{minipage}[c]{8cm}
+        \centering
+        \small {\textbf{UNIVERSIDAD TÉCNICA DE AMBATO}} \\[0.1cm]
+        \scriptsize \textit{FACULTAD DE INGENIERÍA EN SISTEMAS ELECTRÓNICA E INDUSTRIAL} \\[0.1cm]
+        \scriptsize \textbf{CARRERA SOFTWARE - SISTEMAS DE SOPORTE DE DECISIONES} \\[0.1cm]
+        \scriptsize \textbf{CICLO ACADÉMICO: JULIO 2026 - DICIEMBRE 2026}
+    \end{minipage}%
+    \hfill
+    \begin{minipage}[c]{2.0cm}
+        \centering
+        \includegraphics[width=2.0cm]{imagenes/fisei.png}
+    \end{minipage}%
+}
+
+\begin{document}
+
+\begin{center}
+    {\large \textbf{\underline{INFORME DE GUÍA PRÁCTICA}}}\\
+\end{center}
+
+\section{PORTADA}
+\begin{flushleft}
+\begin{tabularx}{\textwidth}{@{} l X @{}}
+    \textbf{Tema:} & Servicios de SQL Server - Integration Services (SSIS)\\
+    \textbf{Unidad de Organización Curricular:} & Unidad Profesional\\
+    \textbf{Nivel y Paralelo:} & Quinto - A\\
+    \textbf{Alumnos participantes:} & Morales Aigaje Matías Benjamín\\
+    \textbf{Asignatura:} & Sistemas de Soporte de Decisiones\\
+    \textbf{Docente:} & Ing. Edison Homero Álvarez Mayorga, M.Sc.\\
+\end{tabularx}
+\end{flushleft}
+
+\section{INFORME DE GUÍA PRÁCTICA}
+
+\subsection{Objetivos}
+
+\subsubsection{General}
+Construir un paquete para automatizar tareas de ETL.
+
+\subsubsection{Específicos}
+\begin{itemize}
+    \item Crear un proyecto de Integration Services en Visual Studio con las conexiones al origen de datos, al Data Mart destino y al archivo plano de exportación.
+    \item Implementar los flujos de control y los flujos de datos que ejecutan la extracción, la transformación y la carga (ETL) del almacén AdventureWorksDW hacia un modelo estrella analítico.
+    \item Probar el funcionamiento del paquete mediante el depurador de Visual Studio, la utilidad DTExec y la verificación de resultados en SQL Server Management Studio.
+\end{itemize}
+
+\subsection{Modalidad}
+Presencial.
+
+\subsection{Tiempo de duración}
+\textbf{Presenciales: } 8 horas
+
+\textbf{No presenciales: } 0 horas
+
+\subsection{Instrucciones}
+\begin{enumerate}
+    \item Cree un proyecto de Integration Services en Visual Studio.
+    \item Cree una conexión al origen de datos a emplear.
+    \item Cree flujos de control.
+    \item Cree flujos de datos.
+    \item Pruebe el funcionamiento.
+\end{enumerate}
+
+\subsection{Listado de equipos, materiales y recursos}
+\textbf{Listado de equipos y materiales generales empleados en la guía práctica:}
+\begin{itemize}
+    \item Computador con Windows 11 de 64 bits (host \texttt{DESTROYER}).
+    \item Aula virtual de la asignatura e Internet.
+    \item SQL Server (motor de base de datos y servicio de Integration Services).
+    \item Visual Studio con la extensión SQL Server Integration Services Projects.
+    \item Microsoft Excel, empleado para el consumo del archivo plano exportado.
+    \item Recursos de inteligencia artificial como apoyo en la documentación y el diagnóstico de errores.
+\end{itemize}
+
+La Tabla~\ref{tab:recursos} detalla las versiones exactas verificadas en el equipo de desarrollo, dato indispensable para reproducir el laboratorio.
+
+\begin{table}[H]
+\centering
+\caption{Recursos, software y versiones verificadas en el entorno de desarrollo.}
+\label{tab:recursos}
+\small
+\begin{tabular}{@{}>{\raggedright\arraybackslash}p{3.2cm}>{\raggedright\arraybackslash}p{6.9cm}>{\raggedright\arraybackslash}p{4.7cm}@{}}
+\toprule
+\rowcolor{encabezadoSSAS}
+\textcolor{white}{\textbf{Recurso o componente}} & \textcolor{white}{\textbf{Especificación / versión}} & \textcolor{white}{\textbf{Función en la práctica}}\\
+\midrule
+Computador / entorno & Windows 11 x64, host \texttt{DESTROYER} & Estación de desarrollo y ejecución ETL\\
+\rowcolor{gray!12}Motor de SQL Server & SQL Server 2025 (v17.0.1155.3), instancia \instancia & Servidor de la base origen y del Data Mart destino\\
+Integration Services & SQL Server 2025 Integration Services (MsDtsServer170 / DTExec 17.0.1000.7) & Motor de ejecución de paquetes \texttt{.dtsx}\\
+\rowcolor{gray!12}Visual Studio & Visual Studio Community 2026 (v18.10.3) y SSIS Projects 17.0.1016.0 & Diseño, depuración y ejecución gráfica del ETL\\
+SQL Server Management Studio & SSMS 22 conectado a \instancia & Creación del DDL y verificación de resultados\\
+\rowcolor{gray!12}Bases de datos & Origen \texttt{AdventureWorksDW2025}; destino \texttt{AdventureWorksDW\_ETL\_APE} & 60,398 ventas de Internet y 3 dimensiones\\
+Microsoft Excel / CSV & Salida automatizada \texttt{Resumen\_\allowbreak Ventas\_\allowbreak Anual\_\allowbreak Territorio.csv} & Consumo analítico de los resultados agregados\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\textbf{TAC (Tecnologías para el Aprendizaje y Conocimiento) empleados en la guía práctica:}
+\begin{itemize}
+    \item[\squarebox] Plataformas educativas
+    \item[\squarebox] Simuladores y laboratorios virtuales
+    \item[\squarebox] Aplicaciones educativas
+    \item[\squarebox] Recursos audiovisuales
+    \item[\squarebox] Gamificación
+    \item[\checkedbox] Inteligencia Artificial
+    \item Otros (Especifique): \underline{aula virtual de la asignatura e Internet}
+\end{itemize}
+
+\subsection{Actividades por desarrollar}
+La guía indica desarrollar el APE con base en el formato y las instrucciones brindadas por el docente. En consecuencia, la práctica se organizó en cinco fases consecutivas: preparación del Data Mart destino, creación del proyecto de Integration Services, configuración de las conexiones, construcción de los flujos de control y de datos, y pruebas de funcionamiento. El procedimiento completo respondió al ciclo de vida de un proyecto de integración de datos descrito en la literatura de inteligencia de negocios sobre SQL Server~\cite{larson2017}.
+
+\subapartado{Preparación del Data Mart analítico}
+Antes de diseñar los flujos ETL se creó la base de datos destino \texttt{AdventureWorksDW\_ETL\_APE} en la instancia \instancia, con un modelo estrella de integridad referencial estricta. El esquema separa los hechos según un umbral de rentabilidad (margen bruto mayor o igual al 41\,\% frente a margen menor al 41\,\%), incorpora una tabla de agregación anual por territorio y una tabla de auditoría que registra los conteos reales de cada corrida. El DDL se ejecutó íntegramente en SQL Server Management Studio (Anexo~B) y las tablas resultantes se resumen en la Tabla~\ref{tab:tablas}.
+
+\begin{table}[H]
+\centering
+\caption{Tablas del Data Mart destino y su propósito analítico.}
+\label{tab:tablas}
+\small
+\begin{tabular}{@{}>{\raggedright\arraybackslash}p{4.4cm}>{\raggedright\arraybackslash}p{1.5cm}>{\raggedright\arraybackslash}p{8.8cm}@{}}
+\toprule
+\rowcolor{encabezadoSSAS}
+\textcolor{white}{\textbf{Tabla destino (dbo)}} & \textcolor{white}{\textbf{Tipo}} & \textcolor{white}{\textbf{Propósito analítico}}\\
+\midrule
+\texttt{dbo.DimTerritorio} & Dimensión & Regiones, países y grupos comerciales (11 territorios).\\
+\rowcolor{gray!12}\texttt{dbo.DimProducto} & Dimensión & Catálogo enriquecido con categoría, subcategoría, margen teórico y segmento de precio (606 productos).\\
+\texttt{dbo.DimCliente} & Dimensión & Clientes con ciudad, país, género estandarizado y segmento de ingreso (18,484 clientes).\\
+\rowcolor{gray!12}\texttt{dbo.FactVentasInternet\_\allowbreak MargenAlto} & Hechos & Líneas de venta de Internet con margen mayor o igual al 41\,\%, generadas por Conditional Split.\\
+\texttt{dbo.FactVentasInternet\_\allowbreak MargenModerado} & Hechos & Líneas de venta de Internet con margen menor al 41\,\%, generadas por Conditional Split.\\
+\rowcolor{gray!12}\texttt{dbo.FactResumenAnual\_\allowbreak Territorio} & Agregado & Resumen consolidado por año y territorio generado por la transformación Aggregate.\\
+\texttt{dbo.ETL\_AuditoriaCarga} & Auditoría & Registra la fecha, el conteo real de las seis tablas y el estado EXITOSO de cada ejecución.\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subapartado{Creación del proyecto de Integration Services en Visual Studio}
+El proyecto se creó desde el asistente \textit{Create a new project} de Visual Studio 2026, filtrando por \textit{Integration Services} y seleccionando la plantilla \textit{Integration Services Project} (Figura~\ref{fig:asistente}). Se generó así la solución \texttt{APE\_SSIS\_\allowbreak AdventureWorksDW} y el proyecto de Integration Services \texttt{APE\_SSIS\_\allowbreak AdventureWorksDW} con el modelo de implementación de proyecto, versión de servidor destino SQL Server 2025 y nivel de protección \textit{DontSaveSensitive}, dado que las conexiones emplean autenticación integrada de Windows. En el Explorador de soluciones se organizó el archivo \texttt{Project.params}, con el parámetro \texttt{ServidorSQL} igual a \instancia, y el paquete principal \texttt{ETL\_\allowbreak AdventureWorksDW.dtsx} dentro de la carpeta SSIS Packages; la compilación del proyecto cerró con 0 errores y 0 advertencias (Figura~\ref{fig:proyecto}).
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=\linewidth]{imagenes/fig01.png}
+\caption{Asistente \textit{Create a new project} con la plantilla Integration Services Project seleccionada.}
+\label{fig:asistente}
+\end{figure}
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=\linewidth]{imagenes/fig02.png}
+\caption{Proyecto SSIS creado en Visual Studio 2026 con 0 errores y 0 advertencias.}
+\label{fig:proyecto}
+\end{figure}
+
+\subapartado{Configuración de las conexiones de origen, destino y archivo plano}
+En el administrador de conexiones del paquete se configuraron tres conexiones: \texttt{OLEDB\_\allowbreak Origen\_\allowbreak AdventureWorksDW2025} (proveedor Native OLE DB for SQL Server, autenticación de Windows, base origen \texttt{AdventureWorksDW2025}), \texttt{OLEDB\_\allowbreak Destino\_\allowbreak AdventureWorksDW\_ETL} (misma instancia, base destino \texttt{AdventureWorksDW\_ETL\_APE}) y \texttt{FF\_Resumen\_Ventas\_Excel} (archivo plano delimitado por comas, con calificación de texto por comillas dobles, encabezados en la primera fila y decimales con punto). La Figura~\ref{fig:conexion} muestra la configuración de la conexión de origen y la Figura~\ref{fig:prueba} la validación de conectividad con el mensaje \textit{Test connection succeeded.}
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=\linewidth]{imagenes/fig03.png}
+\caption{Conexión OLE DB al origen AdventureWorksDW2025.}
+\label{fig:conexion}
+\end{figure}
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=\linewidth]{imagenes/fig04.png}
+\caption{Prueba de conexión exitosa contra la instancia.}
+\label{fig:prueba}
+\end{figure}
+
+\subapartado{Construcción del flujo de control}
+En la pestaña Control Flow se orquestó el ciclo completo de carga idempotente mediante cinco etapas encadenadas con restricciones de precedencia de tipo Success, de modo que ninguna tabla de hechos se carga si falla alguna dimensión. La secuencia y la responsabilidad de cada componente se detallan en la Tabla~\ref{tab:control} y su diseño gráfico se aprecia en la Figura~\ref{fig:control}. La etapa inicial de limpieza se configuró en el editor del Execute SQL Task con la conexión de destino y la sentencia de borrado previo (Figura~\ref{fig:sqltask}).
+
+\begin{table}[H]
+\centering
+\caption{Etapas del flujo de control del paquete ETL.}
+\label{tab:control}
+\small
+\begin{tabular}{@{}>{\raggedleft\arraybackslash}p{1.1cm}>{\raggedright\arraybackslash}p{4.8cm}>{\raggedright\arraybackslash}p{2.9cm}>{\raggedright\arraybackslash}p{5.2cm}@{}}
+\toprule
+\rowcolor{encabezadoSSAS}
+\textcolor{white}{\textbf{Orden}} & \textcolor{white}{\textbf{Componente}} & \textcolor{white}{\textbf{Tipo SSIS}} & \textcolor{white}{\textbf{Responsabilidad}}\\
+\midrule
+1 & \texttt{SQL\_Limpiar\_\allowbreak Tablas\_Destino} & Execute SQL Task & Elimina los registros previos en orden inverso de claves foráneas para asegurar cargas repetibles sin duplicados.\\
+\rowcolor{gray!12}2 & \texttt{SEQ\_Carga\_\allowbreak Dimensiones} & Sequence Container & Agrupa los tres flujos de dimensiones: territorio, producto y cliente.\\
+3 & \texttt{DFT\_Carga\_\allowbreak FactVentasInternet} & Data Flow Task & Extrae 60,398 ventas, calcula utilidad y margen y bifurca el flujo por umbral de rentabilidad hacia ambas tablas de hechos.\\
+\rowcolor{gray!12}4 & \texttt{DFT\_Resumen\_\allowbreak Anual\_Territorio} & Data Flow Task & Consolida las ventas cargadas, agrega por año y territorio y escribe en SQL Server y en el archivo CSV.\\
+5 & \texttt{SQL\_Registrar\_\allowbreak Auditoria\_ETL} & Execute SQL Task & Inserta los conteos reales de las tablas destino y el estado EXITOSO en la tabla de auditoría.\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=\linewidth]{imagenes/fig05.png}
+\caption{Flujo de control del paquete ETL con sus cinco etapas encadenadas.}
+\label{fig:control}
+\end{figure}
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=\linewidth]{imagenes/fig06.png}
+\caption{Editor del Execute SQL Task \texttt{SQL\_Limpiar\_Tablas\_Destino} con la sentencia de limpieza previa.}
+\label{fig:sqltask}
+\end{figure}
+
+\subapartado{Construcción de los flujos de datos}
+Se diseñaron cinco Data Flow Tasks con extracción mediante SQL tipado (\texttt{CAST} explícito y manejo de nulos con \texttt{COALESCE}) y transformaciones nativas de SSIS (Anexo~C).
+\begin{itemize}
+    \item Dimensiones dentro de \texttt{SEQ\_Carga\_Dimensiones}: el flujo de territorio carga 11 registros; el de producto integra las tablas de producto, subcategoría y categoría y aplica una Derived Column para calcular el margen teórico y el segmento de precio; el de cliente integra cliente y geografía y segmenta el ingreso anual en Alto (mayor o igual a 80,000), Medio (mayor o igual a 40,000) y Estándar.
+    \item \texttt{DFT\_Carga\_FactVentasInternet} extrae la tabla de hechos de ventas de Internet cruzada con la dimensión de fechas, calcula la utilidad bruta, el margen porcentual y la fecha de carga en una Derived Column (Figura~\ref{fig:derived}), y divide el flujo con un Conditional Split: las líneas con margen mayor o igual al 41\,\% van a la tabla de margen alto y el resto, por la salida por defecto, a la de margen moderado (Figuras~\ref{fig:dfhechos} y~\ref{fig:condsplit}).
+    \item \texttt{DFT\_Resumen\_Anual\_Territorio} lee la unión de ambas tablas de hechos, agrupa por año y territorio con la transformación Aggregate, ajusta la precisión decimal con otra Derived Column y utiliza un Multicast para escribir simultáneamente en SQL Server y en el archivo plano para Excel (Figura~\ref{fig:dfresumen}).
+\end{itemize}
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=\linewidth]{imagenes/fig07.png}
+\caption{Flujo de datos de las ventas de Internet.}
+\label{fig:dfhechos}
+\end{figure}
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=\linewidth]{imagenes/fig08.png}
+\caption{Editor de la Derived Column \texttt{DC\_Calcular\_Rentabilidad} con sus tres expresiones.}
+\label{fig:derived}
+\end{figure}
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=\linewidth]{imagenes/fig09.png}
+\caption{Editor del Conditional Split \texttt{CS\_Clasificar\_Margen} con la regla de margen mayor o igual al 41\,\%.}
+\label{fig:condsplit}
+\end{figure}
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=\linewidth]{imagenes/fig10.png}
+\caption{Flujo de datos del resumen anual por territorio.}
+\label{fig:dfresumen}
+\end{figure}
+
+\subapartado{Pruebas de funcionamiento}
+La validación se ejecutó en cuatro capas complementarias.
+\begin{enumerate}
+    \item Ejecución gráfica en Visual Studio: se inició la depuración del paquete y todas las tareas del flujo de control terminaron con indicador de verificación, con el mensaje \textit{Package execution completed with success.} (Figura~\ref{fig:vsok}).
+    \item Conteo de filas en el flujo de datos: durante la ejecución, el flujo de ventas de Internet confirmó el tránsito exacto de 60,398 filas desde el origen hasta el Conditional Split, distribuidas en 44,641 filas por la rama de margen alto y 15,757 por la rama de margen moderado, sin filas perdidas ni duplicados (Figura~\ref{fig:conteo}).
+    \item Ejecución desatendida con DTExec: la corrida completa se repitió por línea de comandos con la utilidad oficial de ejecución de paquetes~\cite{msdtexec}, que finalizó en 1.609 segundos con código de retorno \texttt{DTSER\_SUCCESS (0)} (Anexo~F).
+    \item Verificación en SQL Server Management Studio 22: se ejecutó el script de verificación sobre la base destino, confirmando el registro de auditoría, el resumen agregado por año y territorio y el cuadro comparativo de rentabilidad entre los dos segmentos (Figura~\ref{fig:ssms}).
+\end{enumerate}
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=\linewidth]{imagenes/fig11.png}
+\caption{Ejecución exitosa del flujo de control en Visual Studio.}
+\label{fig:vsok}
+\end{figure}
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=\linewidth]{imagenes/fig12.png}
+\caption{Conteo de filas en el flujo de ventas de Internet.}
+\label{fig:conteo}
+\end{figure}
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=\linewidth]{imagenes/fig13.png}
+\caption{Verificación de resultados en SSMS 22.}
+\label{fig:ssms}
+\end{figure}
+
+\subsection{Resultados obtenidos}
+Como resultado principal se obtuvo un paquete de Integration Services funcional, idempotente y auditable (\texttt{ETL\_\allowbreak AdventureWorksDW.dtsx}) que automatiza la totalidad del proceso ETL desde \texttt{AdventureWorksDW2025} hacia SQL Server y hacia un archivo plano compatible con Excel. La Tabla~\ref{tab:conciliacion} presenta la conciliación exacta de filas verificada después de la ejecución, conforme a los lineamientos de integración de datos para soluciones de inteligencia de negocios~\cite{msssis}.
+
+\begin{table}[H]
+\centering
+\caption{Conciliación de filas cargadas por el paquete ETL.}
+\label{tab:conciliacion}
+\small
+\begin{tabular}{@{}>{\raggedright\arraybackslash}p{4.5cm}>{\raggedright\arraybackslash}p{4.4cm}>{\raggedleft\arraybackslash}p{1.7cm}>{\raggedright\arraybackslash}p{4.1cm}@{}}
+\toprule
+\rowcolor{encabezadoSSAS}
+\textcolor{white}{\textbf{Destino}} & \textcolor{white}{\textbf{Origen / transformación}} & \textcolor{white}{\textbf{Filas}} & \textcolor{white}{\textbf{Estado de validación}}\\
+\midrule
+\texttt{dbo.DimTerritorio} & DimSalesTerritory (OLE DB Fast Load) & 11 & Verificado (100\,\% exacto)\\
+\rowcolor{gray!12}\texttt{dbo.DimProducto} & DimProduct, Subcategory, Category y Derived Column & 606 & Verificado (0 nulos)\\
+\texttt{dbo.DimCliente} & DimCustomer, DimGeography y Derived Column & 18,484 & Verificado (segmentado)\\
+\rowcolor{gray!12}\texttt{dbo.FactVentasInternet\_\allowbreak MargenAlto} & Conditional Split (margen mayor o igual a 41\,\%) & 44,641 & Verificado (60.68\,\% de margen promedio)\\
+\texttt{dbo.FactVentasInternet\_\allowbreak MargenModerado} & Conditional Split (margen menor a 41\,\%) & 15,757 & Verificado (32.56\,\% de margen promedio)\\
+\rowcolor{gray!12}\texttt{dbo.FactResumenAnual\_\allowbreak Territorio} & Aggregate por año y territorio, más Multicast & 41 & Verificado (2010--2014)\\
+\texttt{Resumen\_\allowbreak Ventas\_\allowbreak Anual\_\allowbreak Territorio.csv} & Multicast hacia Flat File Destination & 41 & Verificado (archivo generado)\\
+\rowcolor{gray!12}\texttt{dbo.ETL\_AuditoriaCarga} & Execute SQL Task de auditoría final & 3 corridas & EXITOSO en todas las pruebas\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+La Tabla~\ref{tab:top10} presenta el extracto de los diez registros con mayor volumen de ventas del resumen anual por territorio, con su grupo y país, la cantidad de líneas, las ventas y el margen; los registros se exportaron además al archivo CSV, lo que evidencia el valor inmediato del proceso para el análisis ejecutivo.
+
+\begin{table}[H]
+\centering
+\caption{Resumen anual por territorio con mayor volumen de ventas (extracto).}
+\label{tab:top10}
+\small
+\begin{tabular}{@{}>{\raggedleft\arraybackslash}p{1.1cm}>{\raggedright\arraybackslash}p{5.5cm}>{\raggedleft\arraybackslash}p{1.8cm}>{\raggedleft\arraybackslash}p{3.5cm}>{\raggedleft\arraybackslash}p{2.4cm}@{}}
+\toprule
+\rowcolor{encabezadoSSAS}
+\textcolor{white}{\textbf{Año}} & \textcolor{white}{\textbf{Territorio}} & \textcolor{white}{\textbf{Líneas}} & \textcolor{white}{\textbf{Ventas (USD)}} & \textcolor{white}{\textbf{Margen (\%)}}\\
+\midrule
+2013 & Pacific / Australia & 11,054 & 4,339,443.38 & 40.14\\
+\rowcolor{gray!12}2013 & North America / United States / Southwest & 10,889 & 3,356,890.10 & 41.97\\
+2011 & Pacific / Australia & 786 & 2,563,732.25 & 40.51\\
+\rowcolor{gray!12}2012 & Pacific / Australia & 1,167 & 2,128,407.46 & 41.91\\
+2013 & Europe / United Kingdom & 6,135 & 2,124,007.29 & 41.16\\
+\rowcolor{gray!12}2013 & North America / United States / Northwest & 7,965 & 2,091,249.51 & 42.29\\
+2013 & Europe / Germany & 4,937 & 1,761,876.36 & 41.32\\
+\rowcolor{gray!12}2013 & Europe / France & 4,880 & 1,578,511.80 & 41.35\\
+2011 & North America / United States / Southwest & 481 & 1,531,228.41 & 39.93\\
+\rowcolor{gray!12}2013 & North America / Canada & 6,863 & 1,085,632.65 & 43.18\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+Adicionalmente, la separación mediante Conditional Split reveló un patrón relevante para el soporte de decisiones: el segmento de margen alto concentra el 73.91\,\% de las líneas vendidas (44,641 líneas con un margen promedio de 60.68\,\% y 10.80 millones de dólares en ventas), mientras que el segmento de margen moderado concentra el 63.21\,\% del ingreso bruto (18.56 millones de dólares con un margen promedio de 32.56\,\% en 15,757 líneas, principalmente bicicletas de ticket alto). Un reporte plano no expone esa diferencia; el paquete ETL sí la deja disponible para el análisis.
+
+\subsection{Habilidades blandas empleadas en la práctica}
+\begin{itemize}
+    \item[\squarebox] Liderazgo
+    \item[\checkedbox] Trabajo en equipo
+    \item[\squarebox] Comunicación asertiva
+    \item[\squarebox] La empatía
+    \item[\checkedbox] Pensamiento crítico
+    \item[\squarebox] Flexibilidad
+    \item[\squarebox] La resolución de conflictos
+    \item[\squarebox] Adaptabilidad
+    \item[\squarebox] Responsabilidad
+\end{itemize}
+
+El trabajo en equipo se puso en práctica en la coordinación de las fases de diseño, carga y verificación, y en la validación cruzada de los conteos de filas entre el origen y el destino. El pensamiento crítico se aplicó al definir el umbral de rentabilidad del 41\,\%, al justificar la separación de hechos en dos tablas y al interpretar la comparación entre segmentos de margen antes de redactar las conclusiones.
+
+\subsection{Conclusiones}
+\begin{itemize}
+    \item La automatización de las tareas ETL con SQL Server Integration Services convierte el proceso de integración en un servicio repetible: la corrida completa de más de sesenta mil registros se ejecutó en 1.609 segundos, con cero filas perdidas y cero duplicados, lo que confirma que la guía se cumple al construir un paquete que automatiza el ETL.
+    \item La separación entre el flujo de control, encargado de la orquestación y del respeto a la integridad referencial, y el flujo de datos, encargado de la transformación en memoria, resultó determinante para lograr una carga idempotente: el borrado previo de las tablas y las restricciones de precedencia permitieron repetir la ejecución sin acumular registros.
+    \item Las transformaciones nativas de SSIS resolvieron en una sola canalización actividades que de otro modo exigirían scripts independientes: enriquecimiento de dimensiones con Derived Column, clasificación de rentabilidad con Conditional Split, agregación anual con Aggregate y publicación simultánea en SQL Server y en archivo plano con Multicast.
+    \item La clasificación por umbral de rentabilidad aportó un criterio de negocio directamente utilizable: aunque el segmento de margen alto concentra la mayor cantidad de líneas, el segmento de margen moderado concentra la mayor parte del ingreso bruto, hallazgo que respalda las decisiones comerciales y que se alinea con el enfoque de gobierno de organizaciones basado en evidencia~\cite{arino2024,galdos2016}.
+    \item La verificación en cuatro capas (depurador gráfico, conteo de filas en vivo, DTExec y consultas en SSMS) más la tabla de auditoría demostraron que la calidad de un proceso ETL puede objetivarse con evidencia cuantificable, condición necesaria para que un Data Mart sea confiable como soporte de decisiones~\cite{fuentes2021}.
+\end{itemize}
+
+\subsection{Recomendaciones}
+\begin{itemize}
+    \item Validar las versiones de cada componente antes de iniciar la implementación. En esta práctica se comprobó que, luego de actualizar Visual Studio 2026 a la versión 18.10.3, es indispensable asegurar que la extensión SSIS 17.0.1016.0 y sus manifiestos Side-by-Side (\texttt{Microsoft.SqlServer.\allowbreak ManagedDTS} 17.0.0.0) queden registrados en la instancia activa para evitar errores de carga de los proyectos \texttt{.dtproj}.
+    \item Declarar conversiones explícitas con \texttt{CAST} y sustituciones con \texttt{COALESCE} desde la consulta de origen, con el fin de evitar advertencias de truncamiento y de asegurar la compatibilidad con la carga rápida del destino OLE DB.
+    \item Desplegar el proyecto \texttt{.ispac} en el catálogo SSISDB y programar su ejecución periódica mediante un Job de SQL Server Agent, parametrizando las cadenas de conexión con el parámetro \texttt{ServidorSQL} del archivo \texttt{Project.params}.
+    \item Incorporar controles de negocio posteriores a la carga, como el cuadre entre ventas, costo y utilidad, y alertas cuando los conteos se aparten de los valores históricos registrados en la tabla de auditoría.
+    \item Conservar el historial completo de auditoría en lugar de reemplazarlo en cada corrida, de modo que el área decisora pueda comparar periodos y detectar variaciones en el volumen de datos integrado.
+\end{itemize}
+
+\subsection{Referencias bibliográficas}
+\printbibliography[heading=none]
+
+\subsection{Anexos}
+A continuación se presentan los comandos y scripts de la práctica, agrupados por fase.
+
+\subapartado{Anexo A. Registro del proyecto: archivo Project.params}
+\lstinputlisting[style=txtcode,caption={Parámetros del proyecto de Integration Services.}]{codigo/00_Project.params}
+
+\subapartado{Anexo B. DDL del Data Mart destino}
+\lstinputlisting[style=sqlcode,caption={Creación de la base de datos y de las tablas del Data Mart.}]{codigo/01_Crear_BD_Destino_ETL.sql}
+
+\subapartado{Anexo C. Consultas de extracción de los componentes OLE DB Source}
+\lstinputlisting[style=sqlcode,caption={Consultas SQL de origen de cada Data Flow Task.}]{codigo/02_Consultas_Origen_OLE_DB.sql}
+
+\subapartado{Anexo D. Expresiones de las transformaciones}
+\lstinputlisting[style=txtcode,caption={Expresiones de las transformaciones de los flujos de datos.}]{codigo/03_Expresiones_Transformacion.sql}
+
+\subapartado{Anexo E. Tareas Execute SQL del flujo de control}
+\lstinputlisting[style=sqlcode,caption={Sentencias de limpieza y de auditoría del flujo de control.}]{codigo/04_Tareas_Execute_SQL.sql}
+
+\subapartado{Anexo F. Verificación de resultados y ejecución desatendida}
+\lstinputlisting[style=sqlcode,caption={Script de verificación de resultados del paquete.}]{codigo/05_Verificar_Resultados_ETL.sql}
+
+\lstinputlisting[style=txtcode,caption={Ejecución del paquete con la utilidad DTExec.}]{codigo/06_Ejecucion_DTExec.txt}
+
+\vfill
+
+\end{document}

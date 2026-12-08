@@ -1,0 +1,165 @@
+{
+  "version": "1.1.0",
+  "diagrams": [
+    {
+      "ordinal": 0,
+      "scrollPosition": {
+        "x": 0,
+        "y": 0
+      },
+      "nodes": [
+        {
+          "location": {
+            "x": 1297.2637984843018,
+            "y": 415.021021109594
+          },
+          "nodeIndex": "_Medidas",
+          "nodeLineageTag": "15801697-33aa-44fa-8e0d-5b87d0499770",
+          "size": {
+            "height": 300,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 503.48417678263417,
+            "y": -50
+          },
+          "nodeIndex": "DimChannel",
+          "nodeLineageTag": "dd62dc80-4fe7-46e8-96b5-709816ede7b6",
+          "size": {
+            "height": 152,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 1063.2637984843016,
+            "y": 502.73036630819115
+          },
+          "nodeIndex": "DimCustomer",
+          "nodeLineageTag": "0e18eaaa-1aa0-4ede-9f7e-ab9d2be2e473",
+          "size": {
+            "height": 300,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 392.06673774918113,
+            "y": 734.84278633162751
+          },
+          "nodeIndex": "DimDate",
+          "nodeLineageTag": "e9746f27-e3d5-4908-b697-a74e58a27cea",
+          "size": {
+            "height": 300,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 966.14569304305735,
+            "y": 148.99692073818244
+          },
+          "nodeIndex": "DimProduct",
+          "nodeLineageTag": "841f310a-8c17-4c49-aaa3-91260eae1400",
+          "size": {
+            "height": 300,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 1581.2637984843018,
+            "y": 489.021021109594
+          },
+          "nodeIndex": "DimRiesgoSegmento",
+          "nodeLineageTag": "610488f0-8bb4-43b2-9d22-10ec67a4d871",
+          "size": {
+            "height": 152,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 336.28966350020454,
+            "y": 381.18386922203069
+          },
+          "nodeIndex": "DimSalesPerson",
+          "nodeLineageTag": "89b1e47a-4dfa-4794-91a0-05ba84a2c1f1",
+          "size": {
+            "height": 300,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 840.937064192568,
+            "y": 856.042042219188
+          },
+          "nodeIndex": "DimSpecialOffer",
+          "nodeLineageTag": "72ebac27-c417-41cb-8f1e-265628d198c5",
+          "size": {
+            "height": 224,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 216.38448005318122,
+            "y": 152.17522435272463
+          },
+          "nodeIndex": "DimTerritory",
+          "nodeLineageTag": "b07d0ca7-0696-40ae-ab38-7d6d789566f6",
+          "size": {
+            "height": 176,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 679.10435451347894,
+            "y": 428.06088374862884
+          },
+          "nodeIndex": "FactSales",
+          "nodeLineageTag": "d4edd88d-ce09-4b76-98b9-4213b750ecb5",
+          "size": {
+            "height": 300,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 50,
+            "y": 646.74678002069788
+          },
+          "nodeIndex": "FactSalesQuota",
+          "nodeLineageTag": "501e0414-6c45-422a-8d49-a6f9772e2dc8",
+          "size": {
+            "height": 248,
+            "width": 234
+          },
+          "zIndex": 0
+        }
+      ],
+      "name": "Todas las tablas",
+      "zoomValue": 25.348095444133179,
+      "pinKeyFieldsToTop": false,
+      "showExtraHeaderInfo": false,
+      "hideKeyFieldsWhenCollapsed": false,
+      "tablesLocked": false
+    }
+  ],
+  "selectedDiagram": "Todas las tablas",
+  "defaultDiagram": "Todas las tablas"
+}

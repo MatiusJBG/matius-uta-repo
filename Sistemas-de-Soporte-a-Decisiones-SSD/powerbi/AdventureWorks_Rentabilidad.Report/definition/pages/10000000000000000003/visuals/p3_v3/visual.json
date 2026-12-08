@@ -1,0 +1,218 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.14.0/schema.json",
+  "name": "p3_v3",
+  "position": {
+    "x": 24,
+    "y": 666,
+    "z": 303,
+    "height": 390,
+    "width": 1872,
+    "tabOrder": 303
+  },
+  "visual": {
+    "visualType": "tableEx",
+    "query": {
+      "queryState": {
+        "Values": {
+          "projections": [
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "DimSalesPerson"
+                    }
+                  },
+                  "Property": "SalesPersonName"
+                }
+              },
+              "queryRef": "DimSalesPerson.SalesPersonName",
+              "nativeQueryRef": "SalesPersonName",
+              "active": true
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "DimSalesPerson"
+                    }
+                  },
+                  "Property": "AssignedTerritoryName"
+                }
+              },
+              "queryRef": "DimSalesPerson.AssignedTerritoryName",
+              "nativeQueryRef": "AssignedTerritoryName",
+              "active": true
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "DimSalesPerson"
+                    }
+                  },
+                  "Property": "AssignedTerritoryGroup"
+                }
+              },
+              "queryRef": "DimSalesPerson.AssignedTerritoryGroup",
+              "nativeQueryRef": "AssignedTerritoryGroup",
+              "active": true
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "_Medidas"
+                    }
+                  },
+                  "Property": "Ventas B2B Ejecutivo"
+                }
+              },
+              "queryRef": "_Medidas.Ventas B2B Ejecutivo",
+              "nativeQueryRef": "Ventas B2B Ejecutivo",
+              "active": false
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "_Medidas"
+                    }
+                  },
+                  "Property": "Cuota Asignada"
+                }
+              },
+              "queryRef": "_Medidas.Cuota Asignada",
+              "nativeQueryRef": "Cuota Asignada",
+              "active": false
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "_Medidas"
+                    }
+                  },
+                  "Property": "Cumplimiento Cuota %"
+                }
+              },
+              "queryRef": "_Medidas.Cumplimiento Cuota %",
+              "nativeQueryRef": "Cumplimiento Cuota %",
+              "active": false
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "_Medidas"
+                    }
+                  },
+                  "Property": "Brecha vs Cuota"
+                }
+              },
+              "queryRef": "_Medidas.Brecha vs Cuota",
+              "nativeQueryRef": "Brecha vs Cuota",
+              "active": false
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "_Medidas"
+                    }
+                  },
+                  "Property": "Descuento Promedio B2B %"
+                }
+              },
+              "queryRef": "_Medidas.Descuento Promedio B2B %",
+              "nativeQueryRef": "Descuento Promedio B2B %",
+              "active": false
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "_Medidas"
+                    }
+                  },
+                  "Property": "Margen Operativo B2B %"
+                }
+              },
+              "queryRef": "_Medidas.Margen Operativo B2B %",
+              "nativeQueryRef": "Margen Operativo B2B %",
+              "active": false
+            }
+          ]
+        }
+      },
+      "sortDefinition": {
+        "sort": [
+          {
+            "field": {
+              "Measure": {
+                "Expression": {
+                  "SourceRef": {
+                    "Entity": "_Medidas"
+                  }
+                },
+                "Property": "Ventas B2B Ejecutivo"
+              }
+            },
+            "direction": "Descending"
+          }
+        ]
+      }
+    },
+    "visualContainerObjects": {
+      "subTitle": [
+        {
+          "properties": {
+            "text": {
+              "expr": {
+                "Literal": {
+                  "Value": "'Cruza cumplimiento comercial con disciplina de descuento y margen real generado'"
+                }
+              }
+            },
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "title": [
+        {
+          "properties": {
+            "text": {
+              "expr": {
+                "Literal": {
+                  "Value": "'Scorecard Ejecutivo: Cuota, Descuentos y Margen Operativo B2B'"
+                }
+              }
+            },
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            }
+          }
+        }
+      ]
+    },
+    "drillFilterOtherVisuals": true
+  }
+}

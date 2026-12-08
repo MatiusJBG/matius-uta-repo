@@ -1,0 +1,113 @@
+/// Hechos de logística de salida: líneas de pedido de venta, flete prorrateado y lead time.
+table FactEnvios
+	lineageTag: 1c6979fb-93c5-419d-8380-dde583d21097
+
+	column NumeroPedido
+		dataType: int64
+		formatString: 0
+		lineageTag: 6c1041ce-4988-4e8c-9bef-6df22d5a1630
+		summarizeBy: none
+		sourceColumn: NumeroPedido
+
+	column LineaPedido
+		dataType: int64
+		isHidden
+		lineageTag: 6d6c99e4-30d2-4239-9e80-023ac9546fa0
+		summarizeBy: none
+		sourceColumn: LineaPedido
+
+	column FechaPedidoKey
+		dataType: int64
+		isHidden
+		lineageTag: ab8d37c6-fe83-483a-b228-dd10ae87fd37
+		summarizeBy: none
+		sourceColumn: FechaPedidoKey
+
+	column FechaVencimientoKey
+		dataType: int64
+		isHidden
+		lineageTag: ee83693b-bc42-48c1-8d9a-1d7d2651f73f
+		summarizeBy: none
+		sourceColumn: FechaVencimientoKey
+
+	column FechaEnvioKey
+		dataType: int64
+		isHidden
+		lineageTag: c9b6b626-aed7-40f9-acc9-c074c11f2190
+		summarizeBy: none
+		sourceColumn: FechaEnvioKey
+
+	column TransportistaKey
+		dataType: int64
+		isHidden
+		lineageTag: 7970bc36-cfc2-4a07-96a6-89f70776fcbf
+		summarizeBy: none
+		sourceColumn: TransportistaKey
+
+	column GeografiaKey
+		dataType: int64
+		isHidden
+		lineageTag: 069b4ea0-eb89-468a-bc55-fa5ca09879c4
+		summarizeBy: none
+		sourceColumn: GeografiaKey
+
+	column ProductoKey
+		dataType: int64
+		isHidden
+		lineageTag: 0e940c25-8627-4b57-892e-207b8c5635c1
+		summarizeBy: none
+		sourceColumn: ProductoKey
+
+	column Cantidad
+		dataType: int64
+		formatString: #,0
+		lineageTag: 8dd0052c-a938-4fa4-9a0b-401e5d0b8863
+		summarizeBy: sum
+		sourceColumn: Cantidad
+
+	column ImporteLinea
+		dataType: double
+		formatString: \$#,0.00;(\$#,0.00);\$#,0.00
+		lineageTag: 5a83cd1b-d0fb-47d9-9e23-7f09e4fcf9fe
+		summarizeBy: sum
+		sourceColumn: ImporteLinea
+
+	column FleteAsignado
+		dataType: double
+		formatString: \$#,0.00;(\$#,0.00);\$#,0.00
+		lineageTag: dd300da7-0fbd-42c8-8f80-2a62f0100a8f
+		summarizeBy: sum
+		sourceColumn: FleteAsignado
+
+	column DiasLeadTime
+		dataType: int64
+		formatString: #,0
+		lineageTag: 2e2d72bd-5380-4086-ada8-bb0f8f6a4cc9
+		summarizeBy: none
+		sourceColumn: DiasLeadTime
+
+	column DiasHolguraVencimiento
+		dataType: int64
+		formatString: #,0
+		lineageTag: 33fb3239-fbd3-40f1-8b71-5c5015ff2b40
+		summarizeBy: none
+		sourceColumn: DiasHolguraVencimiento
+
+	column DiasRetraso
+		dataType: int64
+		formatString: #,0
+		lineageTag: 9518153c-c137-4062-98f1-3a423e4c6d37
+		summarizeBy: sum
+		sourceColumn: DiasRetraso
+
+	partition FactEnvios = m
+		mode: import
+		source =
+				let
+				    Origen = Sql.Database(".\TABULAR", "DW_Logistica"),
+				    Tabla = Origen{[Schema="dbo",Item="FactEnvios"]}[Data]
+				in
+				    Tabla
+
+	annotation PBI_ResultType = Table
+

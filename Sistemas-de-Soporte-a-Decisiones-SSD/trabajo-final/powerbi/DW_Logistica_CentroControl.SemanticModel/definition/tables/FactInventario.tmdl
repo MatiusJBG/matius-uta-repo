@@ -1,0 +1,36 @@
+/// Existencias físicas actuales por producto y ubicación de almacén.
+table FactInventario
+	lineageTag: 63c02148-dd8c-4cf1-a4cc-8e6af3aa0ee6
+
+	column ProductoKey
+		dataType: int64
+		isHidden
+		lineageTag: d71d00e6-02df-4a67-8c96-a67ec77a1fbc
+		summarizeBy: none
+		sourceColumn: ProductoKey
+
+	column UbicacionKey
+		dataType: int64
+		isHidden
+		lineageTag: c5e11022-ca0f-44c5-a057-7ff849491783
+		summarizeBy: none
+		sourceColumn: UbicacionKey
+
+	column Cantidad
+		dataType: int64
+		formatString: #,0
+		lineageTag: f433cced-9ceb-4f61-909b-6e7573a524a6
+		summarizeBy: sum
+		sourceColumn: Cantidad
+
+	partition FactInventario = m
+		mode: import
+		source =
+				let
+				    Origen = Sql.Database(".\TABULAR", "DW_Logistica"),
+				    Tabla = Origen{[Schema="dbo",Item="FactInventario"]}[Data]
+				in
+				    Tabla
+
+	annotation PBI_ResultType = Table
+

@@ -1,0 +1,412 @@
+<?xml version="1.0"?>
+<DTS:Executable xmlns:DTS="www.microsoft.com/SqlServer/Dts"
+  DTS:refId="Package"
+  DTS:CreationDate="9/15/2026 7:33:30 AM"
+  DTS:CreationName="Microsoft.Package"
+  DTS:CreatorComputerName="DESTROYER"
+  DTS:CreatorName="DESTROYER\Matius"
+  DTS:DTSID="{467FC56B-5D2F-40E8-9088-8A6064870651}"
+  DTS:ExecutableType="Microsoft.Package"
+  DTS:LastModifiedProductVersion="17.0.1016.0"
+  DTS:LocaleID="12298"
+  DTS:ObjectName="FlujoParalelo"
+  DTS:PackageType="5"
+  DTS:VersionGUID="{E792F504-51BA-47F8-BEDB-C5EE563BD073}">
+  <DTS:Property
+    DTS:Name="PackageFormatVersion">8</DTS:Property>
+  <DTS:Variables />
+  <DTS:Executables>
+    <DTS:Executable
+      DTS:refId="Package\DFT - Carga dimCategorias"
+      DTS:CreationName="Microsoft.Pipeline"
+      DTS:Description="Flujo de Datos para Carga de dimCategorias (Independiente)"
+      DTS:DTSID="{EA834199-AAA1-41A7-B32F-FAC083F7FDD0}"
+      DTS:ExecutableType="Microsoft.Pipeline"
+      DTS:LocaleID="-1"
+      DTS:ObjectName="DFT - Carga dimCategorias">
+      <DTS:Variables />
+      <DTS:ObjectData>
+        <pipeline version="1" />
+      </DTS:ObjectData>
+    </DTS:Executable>
+    <DTS:Executable
+      DTS:refId="Package\DFT - Carga dimSubCategorias"
+      DTS:CreationName="Microsoft.Pipeline"
+      DTS:Description="Flujo de Datos para Carga de dimSubCategorias (Depende de dimCategorias)"
+      DTS:DTSID="{9AF41D31-0E28-4A59-B02F-3EE0B1DE9F06}"
+      DTS:ExecutableType="Microsoft.Pipeline"
+      DTS:LocaleID="-1"
+      DTS:ObjectName="DFT - Carga dimSubCategorias">
+      <DTS:Variables />
+      <DTS:ObjectData>
+        <pipeline version="1" />
+      </DTS:ObjectData>
+    </DTS:Executable>
+    <DTS:Executable
+      DTS:refId="Package\DFT - Carga dimModelo"
+      DTS:CreationName="Microsoft.Pipeline"
+      DTS:Description="Flujo de Datos para Carga de dimModelo (Independiente)"
+      DTS:DTSID="{CEDBDC96-8AFB-44CB-A7D7-77DBA7B452D0}"
+      DTS:ExecutableType="Microsoft.Pipeline"
+      DTS:LocaleID="-1"
+      DTS:ObjectName="DFT - Carga dimModelo">
+      <DTS:Variables />
+      <DTS:ObjectData>
+        <pipeline version="1" />
+      </DTS:ObjectData>
+    </DTS:Executable>
+    <DTS:Executable
+      DTS:refId="Package\DFT - Carga dimProductos"
+      DTS:CreationName="Microsoft.Pipeline"
+      DTS:Description="Flujo de Datos para Carga de dimProductos (Depende de dimSubCategorias y dimModelo)"
+      DTS:DTSID="{DB26220A-6221-44AB-A28F-0E7C35778D2B}"
+      DTS:ExecutableType="Microsoft.Pipeline"
+      DTS:LocaleID="-1"
+      DTS:ObjectName="DFT - Carga dimProductos">
+      <DTS:Variables />
+      <DTS:ObjectData>
+        <pipeline version="1" />
+      </DTS:ObjectData>
+    </DTS:Executable>
+    <DTS:Executable
+      DTS:refId="Package\DFT - Carga dimClientes"
+      DTS:CreationName="Microsoft.Pipeline"
+      DTS:Description="Flujo de Datos para Carga de dimClientes (Independiente)"
+      DTS:DTSID="{5608309A-C11B-46DC-B749-D82BB81C7952}"
+      DTS:ExecutableType="Microsoft.Pipeline"
+      DTS:LocaleID="-1"
+      DTS:ObjectName="DFT - Carga dimClientes">
+      <DTS:Variables />
+      <DTS:ObjectData>
+        <pipeline version="1" />
+      </DTS:ObjectData>
+    </DTS:Executable>
+    <DTS:Executable
+      DTS:refId="Package\DFT - Carga dimFechas"
+      DTS:CreationName="Microsoft.Pipeline"
+      DTS:Description="Flujo de Datos para Carga de dimFechas (Independiente)"
+      DTS:DTSID="{A0097E74-4D8E-4E85-9625-039FC06646B1}"
+      DTS:ExecutableType="Microsoft.Pipeline"
+      DTS:LocaleID="-1"
+      DTS:ObjectName="DFT - Carga dimFechas">
+      <DTS:Variables />
+      <DTS:ObjectData>
+        <pipeline version="1" />
+      </DTS:ObjectData>
+    </DTS:Executable>
+    <DTS:Executable
+      DTS:refId="Package\DFT - Carga factVentas"
+      DTS:CreationName="Microsoft.Pipeline"
+      DTS:Description="Flujo de Datos para Carga de Tabla de Hechos factVentas (Depende de todas las dimensiones)"
+      DTS:DTSID="{3BC3C91F-DB83-449E-892E-0EF29891FD75}"
+      DTS:ExecutableType="Microsoft.Pipeline"
+      DTS:LocaleID="-1"
+      DTS:ObjectName="DFT - Carga factVentas">
+      <DTS:Variables />
+      <DTS:ObjectData>
+        <pipeline version="1" />
+      </DTS:ObjectData>
+    </DTS:Executable>
+  </DTS:Executables>
+  <DTS:PrecedenceConstraints>
+    <!-- Subjerarquia Nivel 2: dimCategorias -> dimSubCategorias -->
+    <DTS:PrecedenceConstraint
+      DTS:refId="Package.PrecedenceConstraints[Constraint_dimCategorias_dimSubCategorias]"
+      DTS:CreationName=""
+      DTS:DTSID="{ED4E87FC-D6BD-4EE0-B5E4-F672C7291B35}"
+      DTS:From="Package\DFT - Carga dimCategorias"
+      DTS:LogicalAnd="True"
+      DTS:ObjectName="Constraint_dimCategorias_dimSubCategorias"
+      DTS:To="Package\DFT - Carga dimSubCategorias" />
+
+    <!-- Convergencia Nivel 3: dimSubCategorias y dimModelo -> dimProductos -->
+    <DTS:PrecedenceConstraint
+      DTS:refId="Package.PrecedenceConstraints[Constraint_dimSubCategorias_dimProductos]"
+      DTS:CreationName=""
+      DTS:DTSID="{2C3FE372-9CC8-4479-8A28-5E539E5DF5E5}"
+      DTS:From="Package\DFT - Carga dimSubCategorias"
+      DTS:LogicalAnd="True"
+      DTS:ObjectName="Constraint_dimSubCategorias_dimProductos"
+      DTS:To="Package\DFT - Carga dimProductos" />
+    <DTS:PrecedenceConstraint
+      DTS:refId="Package.PrecedenceConstraints[Constraint_dimModelo_dimProductos]"
+      DTS:CreationName=""
+      DTS:DTSID="{8D3CF820-5D9B-41FA-90CC-DD485C0AD878}"
+      DTS:From="Package\DFT - Carga dimModelo"
+      DTS:LogicalAnd="True"
+      DTS:ObjectName="Constraint_dimModelo_dimProductos"
+      DTS:To="Package\DFT - Carga dimProductos" />
+
+    <!-- Convergencia Nivel 4: dimProductos, dimClientes y dimFechas -> factVentas -->
+    <DTS:PrecedenceConstraint
+      DTS:refId="Package.PrecedenceConstraints[Constraint_dimProductos_factVentas]"
+      DTS:CreationName=""
+      DTS:DTSID="{45100542-5DC8-44A3-9640-1D89A2129D60}"
+      DTS:From="Package\DFT - Carga dimProductos"
+      DTS:LogicalAnd="True"
+      DTS:ObjectName="Constraint_dimProductos_factVentas"
+      DTS:To="Package\DFT - Carga factVentas" />
+    <DTS:PrecedenceConstraint
+      DTS:refId="Package.PrecedenceConstraints[Constraint_dimClientes_factVentas]"
+      DTS:CreationName=""
+      DTS:DTSID="{ADB11A70-FB7F-4BD8-9E86-F43D2390A28E}"
+      DTS:From="Package\DFT - Carga dimClientes"
+      DTS:LogicalAnd="True"
+      DTS:ObjectName="Constraint_dimClientes_factVentas"
+      DTS:To="Package\DFT - Carga factVentas" />
+    <DTS:PrecedenceConstraint
+      DTS:refId="Package.PrecedenceConstraints[Constraint_dimFechas_factVentas]"
+      DTS:CreationName=""
+      DTS:DTSID="{EF650B1F-8487-4208-8D6B-888D5D6A4206}"
+      DTS:From="Package\DFT - Carga dimFechas"
+      DTS:LogicalAnd="True"
+      DTS:ObjectName="Constraint_dimFechas_factVentas"
+      DTS:To="Package\DFT - Carga factVentas" />
+  </DTS:PrecedenceConstraints>
+  <DTS:DesignTimeProperties><![CDATA[<?xml version="1.0"?>
+<!--This CDATA section contains the layout information of the package.-->
+<Objects
+  Version="8">
+  <!--Each node below will contain properties that do not affect runtime behavior.-->
+  <Package
+    design-time-name="Package">
+    <LayoutInfo>
+      <GraphLayout
+        Capacity="16" xmlns="clr-namespace:Microsoft.SqlServer.IntegrationServices.Designer.Model.Serialization;assembly=Microsoft.SqlServer.IntegrationServices.Graph" xmlns:mssgle="clr-namespace:Microsoft.SqlServer.Graph.LayoutEngine;assembly=Microsoft.SqlServer.Graph" xmlns:assembly="http://schemas.microsoft.com/winfx/2006/xaml">
+        <NodeLayout
+          Size="215,42"
+          Id="Package\DFT - Carga dimCategorias"
+          TopLeft="50,30" />
+        <NodeLayout
+          Size="233,42"
+          Id="Package\DFT - Carga dimSubCategorias"
+          TopLeft="41,130" />
+        <NodeLayout
+          Size="200,42"
+          Id="Package\DFT - Carga dimModelo"
+          TopLeft="310,30" />
+        <NodeLayout
+          Size="213,42"
+          Id="Package\DFT - Carga dimProductos"
+          TopLeft="175,230" />
+        <NodeLayout
+          Size="204,42"
+          Id="Package\DFT - Carga dimClientes"
+          TopLeft="550,30" />
+        <NodeLayout
+          Size="197,42"
+          Id="Package\DFT - Carga dimFechas"
+          TopLeft="790,30" />
+        <NodeLayout
+          Size="198,42"
+          Id="Package\DFT - Carga factVentas"
+          TopLeft="470,370" />
+
+        <!-- dimCategorias -> dimSubCategorias -->
+        <EdgeLayout
+          Id="Package.PrecedenceConstraints[Constraint_dimCategorias_dimSubCategorias]"
+          TopLeft="157.5,72">
+          <EdgeLayout.Curve>
+            <mssgle:Curve
+              StartConnector="{assembly:Null}"
+              EndConnector="0,58"
+              Start="0,0"
+              End="0,50.5">
+              <mssgle:Curve.Segments>
+                <mssgle:SegmentCollection
+                  Capacity="5">
+                  <mssgle:LineSegment
+                    End="0,50.5" />
+                </mssgle:SegmentCollection>
+              </mssgle:Curve.Segments>
+            </mssgle:Curve>
+          </EdgeLayout.Curve>
+          <EdgeLayout.Labels>
+            <EdgeLabelCollection />
+          </EdgeLayout.Labels>
+        </EdgeLayout>
+
+        <!-- dimSubCategorias -> dimProductos -->
+        <EdgeLayout
+          Id="Package.PrecedenceConstraints[Constraint_dimSubCategorias_dimProductos]"
+          TopLeft="157.5,172">
+          <EdgeLayout.Curve>
+            <mssgle:Curve
+              StartConnector="{assembly:Null}"
+              EndConnector="75,58"
+              Start="0,0"
+              End="75,50.5">
+              <mssgle:Curve.Segments>
+                <mssgle:SegmentCollection
+                  Capacity="5">
+                  <mssgle:LineSegment
+                    End="0,25" />
+                  <mssgle:CubicBezierSegment
+                    Point1="0,25"
+                    Point2="0,29"
+                    Point3="4,29" />
+                  <mssgle:LineSegment
+                    End="71,29" />
+                  <mssgle:CubicBezierSegment
+                    Point1="71,29"
+                    Point2="75,29"
+                    Point3="75,33" />
+                  <mssgle:LineSegment
+                    End="75,50.5" />
+                </mssgle:SegmentCollection>
+              </mssgle:Curve.Segments>
+            </mssgle:Curve>
+          </EdgeLayout.Curve>
+          <EdgeLayout.Labels>
+            <EdgeLabelCollection />
+          </EdgeLayout.Labels>
+        </EdgeLayout>
+
+        <!-- dimModelo -> dimProductos -->
+        <EdgeLayout
+          Id="Package.PrecedenceConstraints[Constraint_dimModelo_dimProductos]"
+          TopLeft="410,72">
+          <EdgeLayout.Curve>
+            <mssgle:Curve
+              StartConnector="{assembly:Null}"
+              EndConnector="-85,158"
+              Start="0,0"
+              End="-85,150.5">
+              <mssgle:Curve.Segments>
+                <mssgle:SegmentCollection
+                  Capacity="5">
+                  <mssgle:LineSegment
+                    End="0,85" />
+                  <mssgle:CubicBezierSegment
+                    Point1="0,85"
+                    Point2="0,89"
+                    Point3="-4,89" />
+                  <mssgle:LineSegment
+                    End="-81,89" />
+                  <mssgle:CubicBezierSegment
+                    Point1="-81,89"
+                    Point2="-85,89"
+                    Point3="-85,93" />
+                  <mssgle:LineSegment
+                    End="-85,150.5" />
+                </mssgle:SegmentCollection>
+              </mssgle:Curve.Segments>
+            </mssgle:Curve>
+          </EdgeLayout.Curve>
+          <EdgeLayout.Labels>
+            <EdgeLabelCollection />
+          </EdgeLayout.Labels>
+        </EdgeLayout>
+
+        <!-- dimProductos -> factVentas -->
+        <EdgeLayout
+          Id="Package.PrecedenceConstraints[Constraint_dimProductos_factVentas]"
+          TopLeft="281.5,272">
+          <EdgeLayout.Curve>
+            <mssgle:Curve
+              StartConnector="{assembly:Null}"
+              EndConnector="240,98"
+              Start="0,0"
+              End="240,90.5">
+              <mssgle:Curve.Segments>
+                <mssgle:SegmentCollection
+                  Capacity="5">
+                  <mssgle:LineSegment
+                    End="0,50" />
+                  <mssgle:CubicBezierSegment
+                    Point1="0,50"
+                    Point2="0,54"
+                    Point3="4,54" />
+                  <mssgle:LineSegment
+                    End="236,54" />
+                  <mssgle:CubicBezierSegment
+                    Point1="236,54"
+                    Point2="240,54"
+                    Point3="240,58" />
+                  <mssgle:LineSegment
+                    End="240,90.5" />
+                </mssgle:SegmentCollection>
+              </mssgle:Curve.Segments>
+            </mssgle:Curve>
+          </EdgeLayout.Curve>
+          <EdgeLayout.Labels>
+            <EdgeLabelCollection />
+          </EdgeLayout.Labels>
+        </EdgeLayout>
+
+        <!-- dimClientes -> factVentas -->
+        <EdgeLayout
+          Id="Package.PrecedenceConstraints[Constraint_dimClientes_factVentas]"
+          TopLeft="652,72">
+          <EdgeLayout.Curve>
+            <mssgle:Curve
+              StartConnector="{assembly:Null}"
+              EndConnector="-45,298"
+              Start="0,0"
+              End="-45,290.5">
+              <mssgle:Curve.Segments>
+                <mssgle:SegmentCollection
+                  Capacity="5">
+                  <mssgle:LineSegment
+                    End="0,170" />
+                  <mssgle:CubicBezierSegment
+                    Point1="0,170"
+                    Point2="0,174"
+                    Point3="-4,174" />
+                  <mssgle:LineSegment
+                    End="-41,174" />
+                  <mssgle:CubicBezierSegment
+                    Point1="-41,174"
+                    Point2="-45,174"
+                    Point3="-45,178" />
+                  <mssgle:LineSegment
+                    End="-45,290.5" />
+                </mssgle:SegmentCollection>
+              </mssgle:Curve.Segments>
+            </mssgle:Curve>
+          </EdgeLayout.Curve>
+          <EdgeLayout.Labels>
+            <EdgeLabelCollection />
+          </EdgeLayout.Labels>
+        </EdgeLayout>
+
+        <!-- dimFechas -> factVentas -->
+        <EdgeLayout
+          Id="Package.PrecedenceConstraints[Constraint_dimFechas_factVentas]"
+          TopLeft="888.5,72">
+          <EdgeLayout.Curve>
+            <mssgle:Curve
+              StartConnector="{assembly:Null}"
+              EndConnector="-280,298"
+              Start="0,0"
+              End="-280,290.5">
+              <mssgle:Curve.Segments>
+                <mssgle:SegmentCollection
+                  Capacity="5">
+                  <mssgle:LineSegment
+                    End="0,170" />
+                  <mssgle:CubicBezierSegment
+                    Point1="0,170"
+                    Point2="0,174"
+                    Point3="-4,174" />
+                  <mssgle:LineSegment
+                    End="-276,174" />
+                  <mssgle:CubicBezierSegment
+                    Point1="-276,174"
+                    Point2="-280,174"
+                    Point3="-280,178" />
+                  <mssgle:LineSegment
+                    End="-280,290.5" />
+                </mssgle:SegmentCollection>
+              </mssgle:Curve.Segments>
+            </mssgle:Curve>
+          </EdgeLayout.Curve>
+          <EdgeLayout.Labels>
+            <EdgeLabelCollection />
+          </EdgeLayout.Labels>
+        </EdgeLayout>
+      </GraphLayout>
+    </LayoutInfo>
+  </Package>
+</Objects>]]></DTS:DesignTimeProperties>
+</DTS:Executable>

@@ -1,0 +1,19 @@
+EVALUATE
+UNION(
+    ROW("Medida", "01. Pedidos", "Valor", FORMAT([Pedidos], "#,0")),
+    ROW("Medida", "02. Flete total", "Valor", FORMAT([Flete total], "$#,0.00")),
+    ROW("Medida", "03. Lead time promedio (días)", "Valor", FORMAT([Lead time promedio (días)], "0.0000")),
+    ROW("Medida", "04. Pedidos fuera de SLA", "Valor", FORMAT([Pedidos fuera de SLA], "#,0")),
+    ROW("Medida", "05. % Cumplimiento SLA", "Valor", FORMAT([% Cumplimiento SLA], "0.00%")),
+    ROW("Medida", "06. Penalización SLA envíos", "Valor", FORMAT([Penalización SLA envíos], "$#,0.00")),
+    ROW("Medida", "07. Órdenes de compra", "Valor", FORMAT([Órdenes de compra], "#,0")),
+    ROW("Medida", "08. OC retrasadas (fallos críticos)", "Valor", FORMAT([OC retrasadas (fallos críticos)], "#,0")),
+    ROW("Medida", "09. Días de retraso", "Valor", FORMAT([Días de retraso], "#,0")),
+    ROW("Medida", "10. Penalización SLA compras", "Valor", FORMAT([Penalización SLA compras], "$#,0.00")),
+    ROW("Medida", "11. Penalización total", "Valor", FORMAT([Penalización total], "$#,0.00")),
+    ROW("Medida", "12. Tasa de rechazo", "Valor", FORMAT([Tasa de rechazo], "0.00%")),
+    ROW("Medida", "13. Desv. estándar lead time compras", "Valor", FORMAT([Desv. estándar lead time compras], "0.00")),
+    ROW("Medida", "14. Stock total", "Valor", FORMAT([Stock total], "#,0")),
+    ROW("Medida", "15. Productos bajo punto de reorden", "Valor", FORMAT([Productos bajo punto de reorden], "#,0")),
+    ROW("Medida", "16. Productos agotados con demanda", "Valor", FORMAT([Productos agotados con demanda], "#,0"))
+)

@@ -1,0 +1,87 @@
+/// Calendario conformado continuo que cubre pedidos, vencimientos y envíos.
+table DimFecha
+	lineageTag: c9b37d0c-f0ec-41f4-bcfa-abaaaef91b4c
+	dataCategory: Time
+
+	column FechaKey
+		dataType: int64
+		isHidden
+		lineageTag: 00ca7792-0420-4a70-ad5b-5f74a171c79e
+		summarizeBy: none
+		sourceColumn: FechaKey
+
+	column Fecha
+		dataType: dateTime
+		isKey
+		formatString: yyyy-MM-dd
+		lineageTag: 073ab822-80f5-4dd6-a5d0-2e8b376ceeaa
+		summarizeBy: none
+		sourceColumn: Fecha
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column Anio
+		dataType: int64
+		formatString: 0
+		lineageTag: 62361df3-ee36-4d31-9f29-8a2fc94bddb5
+		summarizeBy: none
+		sourceColumn: Anio
+
+	column Trimestre
+		dataType: int64
+		formatString: 0
+		lineageTag: 02c137ab-2df3-4a4b-bda9-887216010745
+		summarizeBy: none
+		sourceColumn: Trimestre
+
+	column MesNum
+		dataType: int64
+		isHidden
+		lineageTag: 9ea61e41-133d-4f69-971e-7e9a18bb0f46
+		summarizeBy: none
+		sourceColumn: MesNum
+
+	column Mes
+		dataType: string
+		lineageTag: 4822d92b-8917-4bb7-b1b6-684e08936c94
+		summarizeBy: none
+		sourceColumn: Mes
+		sortByColumn: MesNum
+
+	column AnioMes
+		dataType: string
+		lineageTag: c70a0949-51e0-4daa-a816-ccb71a8b8379
+		summarizeBy: none
+		sourceColumn: AnioMes
+
+	column DiaSemanaNum
+		dataType: int64
+		isHidden
+		lineageTag: b2018aab-1993-4bab-b9bf-2c1be0923b7d
+		summarizeBy: none
+		sourceColumn: DiaSemanaNum
+
+	column DiaSemana
+		dataType: string
+		lineageTag: 654804d9-1e4f-43ed-b269-266c23d9f45d
+		summarizeBy: none
+		sourceColumn: DiaSemana
+		sortByColumn: DiaSemanaNum
+
+	column EsFinDeSemana
+		dataType: boolean
+		lineageTag: d90a7ad4-a4a2-4ecd-8135-77e611e998c6
+		summarizeBy: none
+		sourceColumn: EsFinDeSemana
+
+	partition DimFecha = m
+		mode: import
+		source =
+				let
+				    Origen = Sql.Database(".\TABULAR", "DW_Logistica"),
+				    Tabla = Origen{[Schema="dbo",Item="DimFecha"]}[Data]
+				in
+				    Tabla
+
+	annotation PBI_ResultType = Table
+

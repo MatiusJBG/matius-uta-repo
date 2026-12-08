@@ -1,0 +1,101 @@
+/// Dimensión Calendario (2010-2014) con jerarquía y ordenación cronológica.
+table DimDate
+	lineageTag: eab0bcc9-cb8e-4fcb-9b43-e90e019d3999
+	dataCategory: Time
+
+	column DateKey
+		dataType: int64
+		isHidden
+		lineageTag: 9d576b38-a616-4e17-b1e5-c6ccc9b2b0a2
+		summarizeBy: none
+		sourceColumn: DateKey
+
+	column FullDateAlternateKey
+		dataType: dateTime
+		isKey
+		formatString: yyyy-MM-dd
+		lineageTag: f26e0fa3-817e-4238-9172-3e2243ccd738
+		summarizeBy: none
+		sourceColumn: FullDateAlternateKey
+
+	column Anio
+		dataType: int64
+		formatString: 0
+		lineageTag: 94895b9e-84ef-44b9-af47-ac8e6279ec1a
+		summarizeBy: none
+		sourceColumn: Anio
+
+	column Trimestre
+		dataType: string
+		lineageTag: a02578ac-ba37-4a35-b099-5faecd15b59a
+		summarizeBy: none
+		sourceColumn: Trimestre
+		sortByColumn: CalendarQuarter
+
+	column CalendarQuarter
+		dataType: int64
+		isHidden
+		lineageTag: d2b28942-76a4-4381-ba8e-c437d62457ef
+		summarizeBy: none
+		sourceColumn: CalendarQuarter
+
+	column Mes
+		dataType: string
+		lineageTag: 371ece1a-0f85-424e-8aa1-021661730195
+		summarizeBy: none
+		sourceColumn: Mes
+		sortByColumn: MonthNumberOfYear
+
+	column MonthNumberOfYear
+		dataType: int64
+		isHidden
+		lineageTag: bf3ceee7-1bd2-421a-8045-e2ac8a313e4e
+		summarizeBy: none
+		sourceColumn: MonthNumberOfYear
+
+	column DiaSemana
+		dataType: string
+		lineageTag: 798b2e6b-0de2-43bb-926a-865f86a8c768
+		summarizeBy: none
+		sourceColumn: DiaSemana
+
+	column AnioMes
+		dataType: string
+		lineageTag: 6060ff5f-3902-4b27-b514-a973d0ae3465
+		summarizeBy: none
+		sourceColumn: AnioMes
+		sortByColumn: AnioMesOrden
+
+	column AnioMesOrden
+		dataType: int64
+		isHidden
+		lineageTag: da0c1b3f-700a-42c6-ab88-3a8e40f2d2b1
+		summarizeBy: none
+		sourceColumn: AnioMesOrden
+
+	hierarchy Calendario
+		lineageTag: 5afdbeb6-59eb-4e0d-a3aa-aff118dec85d
+
+		level Anio
+			lineageTag: 516f9007-9c4b-4d95-baad-9ace0bf13f8c
+			column: Anio
+
+		level Trimestre
+			lineageTag: d13dc71e-9a87-4e00-9277-4a2c282a079d
+			column: Trimestre
+
+		level Mes
+			lineageTag: b7689815-92e9-4726-a6b3-f27b427943cd
+			column: Mes
+
+	partition DimDate = m
+		mode: import
+		source =
+				let
+				    Origen = Sql.Database(".\TABULAR", "AdventureWorks_BI_DM"),
+				    Tabla = Origen{[Schema="dbo",Item="vw_APE6_DimDate"]}[Data]
+				in
+				    Tabla
+
+	annotation PBI_ResultType = Table
+

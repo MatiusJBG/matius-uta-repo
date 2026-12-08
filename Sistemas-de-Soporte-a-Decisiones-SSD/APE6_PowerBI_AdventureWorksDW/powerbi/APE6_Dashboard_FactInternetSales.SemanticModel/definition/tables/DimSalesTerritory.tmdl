@@ -1,0 +1,56 @@
+/// Territorios comerciales con jerarquía Grupo -> País -> Región.
+table DimSalesTerritory
+	lineageTag: 6cbca829-b60b-4900-bd6b-b9c1b4b866b7
+
+	column SalesTerritoryKey
+		dataType: int64
+		isHidden
+		isKey
+		lineageTag: fabea63b-0ad0-4f84-be51-362532e8a51c
+		summarizeBy: none
+		sourceColumn: SalesTerritoryKey
+
+	column Grupo
+		dataType: string
+		lineageTag: 7e49647d-7501-4f2a-93d8-c7ba8ebfadf2
+		summarizeBy: none
+		sourceColumn: Grupo
+
+	column Pais
+		dataType: string
+		lineageTag: fb6df846-50db-442f-8b1c-ea11bc5baed7
+		summarizeBy: none
+		sourceColumn: Pais
+
+	column Region
+		dataType: string
+		lineageTag: a089ebeb-bbc0-4a8c-852d-17328f329a2a
+		summarizeBy: none
+		sourceColumn: Region
+
+	hierarchy Geografia_Ventas
+		lineageTag: d681a380-d75b-4636-88a2-8285d4fe112c
+
+		level Grupo
+			lineageTag: c70d8194-bbf8-4fb7-8573-b2bfa6ebaac7
+			column: Grupo
+
+		level Pais
+			lineageTag: b52d17a0-2bd7-406a-b571-438cf1d08dd2
+			column: Pais
+
+		level Region
+			lineageTag: ac7dc8e4-1969-4425-9f60-28b3ae5c69e8
+			column: Region
+
+	partition DimSalesTerritory = m
+		mode: import
+		source =
+				let
+				    Origen = Sql.Database(".\TABULAR", "AdventureWorks_BI_DM"),
+				    Tabla = Origen{[Schema="dbo",Item="vw_APE6_DimSalesTerritory"]}[Data]
+				in
+				    Tabla
+
+	annotation PBI_ResultType = Table
+

@@ -1,0 +1,592 @@
+\documentclass{article}
+
+% Language setting
+\usepackage{booktabs} 
+\usepackage[spanish,es-tabla,es-noshorthands]{babel}
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern} % Fuentes escalables
+
+% Page layout
+\usepackage[letterpaper,top=2cm,bottom=5cm,left=3cm,right=3cm,marginparwidth=1.75cm]{geometry}
+
+% Packages
+\usepackage{longtable}
+\usepackage{amsmath, amssymb}
+\usepackage{graphicx}
+\usepackage{xcolor}
+\usepackage{tabularx}
+\usepackage{float}
+\usepackage[colorlinks=true, allcolors=blue]{hyperref}
+\usepackage{fancyhdr}
+\usepackage{lipsum}
+\usepackage{multicol}
+\usepackage{pifont} % Para símbolos
+\usepackage{enumitem} % Mejoras en listas
+\usepackage[backend=biber,style=ieee]{biblatex} % Formato IEEE
+\addbibresource{referencias.bib}
+
+% Espaciado entre párrafos
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{0.6em plus 0.1em minus 0.1em}
+\emergencystretch=3em % Evita desbordes en URLs largas
+
+% Definición de símbolos personalizados
+\newcommand{\checkedbox}{\ding{51}} % símbolo de check
+\newcommand{\squarebox}{\ding{113}} % símbolo de cuadrado vacío
+
+% Encabezado
+\pagestyle{fancy}
+\fancyhf{}
+\setlength{\headheight}{70pt}
+
+\fancyhead[C]{%
+    \begin{minipage}[c]{2.0cm}
+        \centering
+        \includegraphics[width=2.0cm]{imagenes/uta.png}
+    \end{minipage}%
+    \hfill
+    \begin{minipage}[c]{8cm} 
+        \centering
+        \small {\textbf{UNIVERSIDAD TÉCNICA DE AMBATO}} \\[0.1cm]
+        \scriptsize \textit{FACULTAD DE INGENIERÍA EN SISTEMAS ELECTRÓNICA E INDUSTRIAL} \\[0.1cm]
+        \scriptsize \textbf{CARRERA SOFTWARE - SISTEMAS DE SOPORTE DE DECISIONES} \\[0.1cm]
+        \scriptsize \textbf{CICLO ACADÉMICO: JULIO 2026 - DICIEMBRE 2026}
+    \end{minipage}%
+    \hfill
+    \begin{minipage}[c]{2.0cm}
+        \centering
+        \includegraphics[width=2.0cm]{imagenes/fisei.png}
+    \end{minipage}%
+}
+
+\begin{document}
+
+% =====================================================================
+% INFORME DE GUÍA PRÁCTICA (APE) - SISTEMAS DE SOPORTE DE DECISIONES
+% APE 3. Creación de un cubo - estructura multidimensional
+% (base de datos AdventureWorksDW2022)
+% Datos de portada y guía tomados de: SSD GUIA03 SW
+% Procedimiento adaptado de: APESSD3 (punto 1.7)
+% =====================================================================
+
+\begin{center}
+    {\large \textbf{\underline{INFORME DE GUÍA PRÁCTICA}}}\\
+\end{center}
+
+\section{PORTADA}
+\begin{flushleft}
+\begin{tabularx}{\textwidth}{@{} l X @{}}
+    \textbf{Tema:} & Creación de un cubo - estructura multidimensional\\
+    \textbf{Unidad de Organización Curricular:} & Unidad Profesional\\
+    \textbf{Nivel y Paralelo:} & Quinto - A\\
+    \textbf{Alumnos participantes:} & Morales Aigaje Matias Benjamin\\
+    \textbf{Asignatura:} & Sistemas de Soporte de Decisiones\\
+    \textbf{Docente:} & Ing. Edison Homero Álvarez Mayorga, M.Sc.\\
+\end{tabularx}
+\end{flushleft}
+
+\section{INFORME DE GUÍA PRÁCTICA}
+
+\subsection{Objetivos}
+\subsubsection{General}
+Construir un cubo multidimensional a partir de la base de datos AdventureWorksDW2022.
+
+\subsubsection{Específicos}
+\begin{itemize}
+    \item Acondicionar un entorno de desarrollo en Visual Studio destinado a un proyecto multidimensional de Analysis Services.
+    \item Modelar la estructura de información mediante una vista que combine la tabla de hechos con sus dimensiones vinculadas.
+    \item Verificar la operatividad del cubo produciendo reportes dinámicos en Microsoft Excel.
+\end{itemize}
+
+\subsection{Modalidad}
+Presencial.
+
+\subsection{Tiempo de duración}
+\textbf{Presenciales: } 8 horas\\
+
+\textbf{No presenciales: } 0 horas
+
+\subsection{Instrucciones}
+\begin{enumerate}
+    \item Crear un nuevo proyecto multidimensional en Visual Studio.
+    \item Establecer una conexión de origen de datos hacia SQL Server y la base de datos AdventureWorksDW2022.
+    \item Definir una vista de origen de datos.
+    \item Utilizar el asistente para generar el cubo correspondiente.
+    \item Verificar las dimensiones generadas.
+    \item Conectarse a Excel y poner a prueba el cubo.
+\end{enumerate}
+
+\subsection{Listado de equipos, materiales y recursos}
+\textbf{Listado de equipos y materiales generales empleados en la guía práctica:}
+\begin{itemize}
+    \item Computador personal.
+    \item Acceso a internet y al aula virtual de la asignatura.
+    \item SQL Server.
+    \item Visual Studio.
+    \item Microsoft Excel.
+    \item Recursos de inteligencia artificial como apoyo a la documentación.
+\end{itemize}
+
+\textbf{TAC (Tecnologías para el Aprendizaje y Conocimiento) empleados en la guía práctica:}
+\begin{itemize}
+    \item[\squarebox] Plataformas educativas
+    \item[\squarebox] Simuladores y laboratorios virtuales
+    \item[\checkedbox] Aplicaciones educativas
+    \item[\squarebox] Recursos audiovisuales
+    \item[\squarebox] Gamificación
+    \item[\checkedbox] Inteligencia Artificial
+    \item Otros (Especifique): \underline{Aula virtual de la asignatura}
+\end{itemize}
+
+\subsection{Actividades por desarrollar}
+% ---------------------------------------------------------------------
+% Procedimiento adaptado del punto 1.7 (Resultados obtenidos) del APESSD3
+% ---------------------------------------------------------------------
+
+\subsubsection{Creación del proyecto y configuraciones iniciales}
+
+El trabajo inició con la generación de un proyecto de Analysis Services. Se abrió Visual Studio, se eligió la opción \textit{Crear un nuevo proyecto} y, en el cuadro siguiente, se seleccionó la plantilla de proyecto multidimensional de Analysis Services (Figuras~\ref{fig:vs-menu} y \ref{fig:as-project}).
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.82\textwidth]{imagenes/fig01.png}
+\caption{Pantalla principal de Visual Studio 2022.}
+\label{fig:vs-menu}
+\end{figure}
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.82\textwidth]{imagenes/fig02.png}
+\caption{Elección de la plantilla de proyecto multidimensional de Analysis Services.}
+\label{fig:as-project}
+\end{figure}
+
+Seguidamente se asignó una denominación al proyecto y se procedió a generarlo (Figura~\ref{fig:new-project}).
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.82\textwidth]{imagenes/fig03.png}
+\caption{Cuadro de creación del nuevo proyecto.}
+\label{fig:new-project}
+\end{figure}
+
+Al crearse la solución, el Explorador de Soluciones desplegó las carpetas indispensables para la construcción del cubo (Figura~\ref{fig:project-folders}).
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.45\textwidth]{imagenes/fig04.png}
+\caption{Carpetas del proyecto desplegadas en el Explorador de Soluciones.}
+\label{fig:project-folders}
+\end{figure}
+
+Después se hizo clic derecho sobre el proyecto y se accedió a la opción \textit{Propiedades} (Figura~\ref{fig:project-options}).
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.82\textwidth]{imagenes/fig05.png}
+\caption{Menú de opciones disponibles sobre el proyecto.}
+\label{fig:project-options}
+\end{figure}
+
+En la ventana siguiente se escogió la pestaña de implementación (Figura~\ref{fig:config-properties}).
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.6\textwidth]{imagenes/fig06.png}
+\caption{Propiedades de configuración e implementación.}
+\label{fig:config-properties}
+\end{figure}
+
+Se sustituyó el nombre del servidor por el señalado en SQL Server Management Studio (Figuras~\ref{fig:server-name} y \ref{fig:server-config}).
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.82\textwidth]{imagenes/fig07.png}
+\caption{Nombre del servidor mostrado en SQL Server Management Studio.}
+\label{fig:server-name}
+\end{figure}
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.6\textwidth]{imagenes/fig08.png}
+\caption{Asignación del nombre del servidor en las propiedades del proyecto.}
+\label{fig:server-config}
+\end{figure}
+
+\subsubsection{Creación del origen de datos}
+
+La fase siguiente consistió en definir la conexión a la base de datos. Se hizo clic derecho sobre la carpeta \textit{Orígenes de datos} y se seleccionó \textit{Nuevo origen de datos} (Figura~\ref{fig:ds-new}).
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.4\textwidth]{imagenes/fig09.png}
+\caption{Opción para crear un nuevo origen de datos.}
+\label{fig:ds-new}
+\end{figure}
+
+En el asistente se pulsó \textit{Next} para avanzar (Figura~\ref{fig:ds-welcome}).
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.82\textwidth]{imagenes/fig10.png}
+\caption{Asistente de creación del origen de datos.}
+\label{fig:ds-welcome}
+\end{figure}
+
+En la siguiente página se marcó la opción de crear el origen a partir de una conexión nueva o existente y se hizo clic en \textit{Nueva} (Figura~\ref{fig:ds-connection}).
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.82\textwidth]{imagenes/fig11.png}
+\caption{Opciones de conexión para el origen de datos.}
+\label{fig:ds-connection}
+\end{figure}
+
+Dentro de la ventana de configuración se eligió el proveedor \textit{Microsoft OLE DB Driver for SQL Server} de la lista y se confirmó con \textit{Aceptar} (Figura~\ref{fig:ds-provider}).
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.82\textwidth]{imagenes/fig12.png}
+\caption{Selección del proveedor de datos OLE DB.}
+\label{fig:ds-provider}
+\end{figure}
+
+Se introdujo el nombre del servidor (Figura~\ref{fig:ds-manager}).
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.82\textwidth]{imagenes/fig13.png}
+\caption{Administrador de conexiones con el nombre del servidor.}
+\label{fig:ds-manager}
+\end{figure}
+
+Se escogió la base de datos AdventureWorksDW2022 del desplegable de catálogos (Figura~\ref{fig:ds-catalog}).
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.82\textwidth]{imagenes/fig14.png}
+\caption{Selección del catálogo inicial AdventureWorksDW2022.}
+\label{fig:ds-catalog}
+\end{figure}
+
+Tras elegir la base de datos se verificó la conexión; al ser exitosa se pulsó \textit{Aceptar} (Figura~\ref{fig:ds-test}).
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.82\textwidth]{imagenes/fig15.png}
+\caption{Prueba de la conexión en el administrador.}
+\label{fig:ds-test}
+\end{figure}
+
+Se seleccionó el origen de datos creado y se continuó con \textit{Next} (Figura~\ref{fig:ds-select}).
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.82\textwidth]{imagenes/fig16.png}
+\caption{Selección del origen de datos recién creado.}
+\label{fig:ds-select}
+\end{figure}
+
+Se indicaron las credenciales del usuario de Windows, disponibles en SQL Server Management Studio (Figuras~\ref{fig:ds-user} y \ref{fig:ds-credentials}).
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.5\textwidth]{imagenes/fig17.png}
+\caption{Usuario del servidor configurado en la conexión.}
+\label{fig:ds-user}
+\end{figure}
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.82\textwidth]{imagenes/fig18.png}
+\caption{Ingreso de las credenciales de Windows.}
+\label{fig:ds-credentials}
+\end{figure}
+
+Por último se nombró el origen de datos y se pulsó \textit{Finish} (Figura~\ref{fig:ds-finish}).
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.82\textwidth]{imagenes/fig19.png}
+\caption{Finalización del asistente de origen de datos.}
+\label{fig:ds-finish}
+\end{figure}
+
+El origen de datos quedó registrado correctamente en su carpeta (Figura~\ref{fig:ds-folder}).
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.4\textwidth]{imagenes/fig20.png}
+\caption{Carpeta de orígenes de datos con el elemento creado.}
+\label{fig:ds-folder}
+\end{figure}
+
+\subsubsection{Creación de la vista de origen de datos}
+
+A continuación se elaboró la vista de origen de datos. Se hizo clic derecho sobre la carpeta \textit{Vista de origen de datos} y se eligió \textit{Nueva vista del origen de datos} (Figura~\ref{fig:dsv-new}).
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.4\textwidth]{imagenes/fig21.png}
+\caption{Opción para crear una nueva vista de origen de datos.}
+\label{fig:dsv-new}
+\end{figure}
+
+En el asistente se seleccionó el origen de datos y se pulsó \textit{Next} (Figura~\ref{fig:dsv-select}).
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.82\textwidth]{imagenes/fig22.png}
+\caption{Selección del origen de datos para la vista.}
+\label{fig:dsv-select}
+\end{figure}
+
+Se mostraron las tablas disponibles y se marcó la tabla de hechos, que en esta ocasión corresponde a \textit{FactInternetSales} (Figura~\ref{fig:dsv-tables}).
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.82\textwidth]{imagenes/fig23.png}
+\caption{Selección de la tabla de hechos FactInternetSales.}
+\label{fig:dsv-tables}
+\end{figure}
+
+Se activó la opción \textit{Agregar tablas relacionadas} y se continuó con \textit{Next}, incorporando así las dimensiones vinculadas de manera automática (Figura~\ref{fig:dsv-related}).
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.82\textwidth]{imagenes/fig24.png}
+\caption{Opción para agregar las tablas relacionadas.}
+\label{fig:dsv-related}
+\end{figure}
+
+Se asignó un nombre a la vista y se pulsó \textit{Finalizar} (Figura~\ref{fig:dsv-finish}).
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.82\textwidth]{imagenes/fig25.png}
+\caption{Finalización del asistente de la vista de origen de datos.}
+\label{fig:dsv-finish}
+\end{figure}
+
+La vista quedó creada satisfactoriamente, tal como se aprecia en las Figuras~\ref{fig:dsv-created} y \ref{fig:dsv-tables2}.
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.45\textwidth]{imagenes/fig26.png}
+\caption{Vista de origen de datos creada en la solución.}
+\label{fig:dsv-created}
+\end{figure}
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.82\textwidth]{imagenes/fig27.png}
+\caption{Tablas incorporadas a la vista de origen de datos.}
+\label{fig:dsv-tables2}
+\end{figure}
+
+\subsubsection{Creación del cubo}
+
+El siguiente objetivo fue generar el cubo. Se hizo clic derecho sobre la carpeta \textit{Cubos} y se seleccionó \textit{Nuevo cubo} (Figura~\ref{fig:cube-new}).
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.4\textwidth]{imagenes/fig28.png}
+\caption{Opción para crear un nuevo cubo.}
+\label{fig:cube-new}
+\end{figure}
+
+En la ventana del asistente se escogió la alternativa de emplear tablas existentes (Figura~\ref{fig:cube-method}).
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.82\textwidth]{imagenes/fig29.png}
+\caption{Selección del método de creación del cubo.}
+\label{fig:cube-method}
+\end{figure}
+
+Se eligió la tabla de hechos \textit{FactInternetSales} y se continuó con \textit{Next}; el botón \textit{Sugerir} puede facilitar esta elección (Figura~\ref{fig:cube-measure}).
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.82\textwidth]{imagenes/fig30.png}
+\caption{Elección de la tabla de medidas del cubo.}
+\label{fig:cube-measure}
+\end{figure}
+
+Se seleccionaron las medidas requeridas y se pulsó \textit{Next} (Figura~\ref{fig:cube-measures}).
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.82\textwidth]{imagenes/fig31.png}
+\caption{Selección de las medidas del cubo.}
+\label{fig:cube-measures}
+\end{figure}
+
+De igual manera se eligieron las dimensiones necesarias y se avanzó con \textit{Next} (Figura~\ref{fig:cube-dimensions}).
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.82\textwidth]{imagenes/fig32.png}
+\caption{Selección de las dimensiones del cubo.}
+\label{fig:cube-dimensions}
+\end{figure}
+
+Se nombró el cubo y se pulsó \textit{Finalizar} (Figura~\ref{fig:cube-finish}).
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.82\textwidth]{imagenes/fig33.png}
+\caption{Finalización del asistente de creación del cubo.}
+\label{fig:cube-finish}
+\end{figure}
+
+El cubo quedó generado correctamente, como se evidencia en las Figuras~\ref{fig:cube-folders} y \ref{fig:cube-view}.
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.45\textwidth]{imagenes/fig34.png}
+\caption{Carpeta de cubos y dimensiones generada en la solución.}
+\label{fig:cube-folders}
+\end{figure}
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.82\textwidth]{imagenes/fig35.png}
+\caption{Vista del cubo creado en el diseñador.}
+\label{fig:cube-view}
+\end{figure}
+
+\subsubsection{Pruebas con el cubo}
+
+Para generar reportes fue preciso procesar el cubo, para lo cual se hizo clic en la opción \textit{Procesar}, situada en la pestaña \textit{Estructura de cubo} (Figura~\ref{fig:process-option}).
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.35\textwidth]{imagenes/fig36.png}
+\caption{Opciones de procesamiento del diseñador del cubo.}
+\label{fig:process-option}
+\end{figure}
+
+Al no aparecer errores, se desplegó la ventana de progreso con el proceso completado y se pulsó \textit{Cerrar} (Figura~\ref{fig:process-done}).
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.82\textwidth]{imagenes/fig37.png}
+\caption{Ventana de progreso que confirma el procesamiento exitoso.}
+\label{fig:process-done}
+\end{figure}
+
+Posteriormente se hizo clic en el \textit{Explorador} para visualizar el cubo (Figura~\ref{fig:cube-explorer-option}).
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.82\textwidth]{imagenes/fig38.png}
+\caption{Opciones del cubo con acceso al explorador.}
+\label{fig:cube-explorer-option}
+\end{figure}
+
+Dentro del explorador se seleccionó el ícono de Excel para iniciar la elaboración de reportes (Figura~\ref{fig:cube-explorer}).
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.82\textwidth]{imagenes/fig39.png}
+\caption{Explorador del cubo con el acceso a Excel.}
+\label{fig:cube-explorer}
+\end{figure}
+
+Se habilitaron las conexiones de datos en Excel (Figura~\ref{fig:excel-security}).
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.55\textwidth]{imagenes/fig40.png}
+\caption{Aviso de seguridad de Excel para habilitar la conexión.}
+\label{fig:excel-security}
+\end{figure}
+
+Se mostró una tabla dinámica vacía a la izquierda y la lista de campos a la derecha (Figura~\ref{fig:pivot-empty}).
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.82\textwidth]{imagenes/fig41.png}
+\caption{Tabla dinámica vacía junto con los campos disponibles.}
+\label{fig:pivot-empty}
+\end{figure}
+
+Se seleccionaron los campos necesarios para armar los reportes, ubicándolos como filtros, columnas, filas o valores (Figura~\ref{fig:pivot-fields}).
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.5\textwidth]{imagenes/fig42.png}
+\caption{Opciones de campo de la tabla dinámica.}
+\label{fig:pivot-fields}
+\end{figure}
+
+En la Figura~\ref{fig:top-products} se observa el reporte de los diez productos más vendidos.
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.45\textwidth]{imagenes/fig43.png}
+\caption{Reporte de los diez productos con mayor éxito comercial.}
+\label{fig:top-products}
+\end{figure}
+
+Finalmente se señaló que, ante cada modificación del cubo, debe emplearse la opción \textit{Actualizar} para reflejar los cambios más recientes en la tabla dinámica (Figura~\ref{fig:pivot-refresh}).
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.6\textwidth]{imagenes/fig44.png}
+\caption{Opción para actualizar la tabla dinámica.}
+\label{fig:pivot-refresh}
+\end{figure}
+
+\subsection{Resultados obtenidos}
+Una vez ejecutadas las actividades descritas, se alcanzaron los siguientes resultados:
+\begin{itemize}
+    \item Se obtuvo una estructura multidimensional funcional construida a partir de la base de datos AdventureWorksDW2022, empleando SQL Server Analysis Services.
+    \item Se comprobó que Microsoft Excel permite realizar el análisis de los datos tanto de forma tabular como mediante gráficos, conectándose directamente al cubo procesado.
+    \item Se generó un reporte dinámico de los diez productos más exitosos, evidenciando la utilidad del cubo para el análisis y soporte de decisiones.
+    \item Se verificaron las dimensiones creadas, entre ellas las provenientes de las tablas relacionadas con la tabla de hechos FactInternetSales, y su correcta integración al modelo multidimensional.
+\end{itemize}
+
+\subsection{Habilidades blandas empleadas en la práctica}
+\begin{itemize}
+    \item[\squarebox] Liderazgo
+    \item[\checkedbox] Trabajo en equipo
+    \item[\squarebox] Comunicación asertiva
+    \item[\squarebox] La empatía
+    \item[\checkedbox] Pensamiento crítico
+    \item[\squarebox] Flexibilidad
+    \item[\squarebox] La resolución de conflictos
+    \item[\squarebox] Adaptabilidad
+    \item[\squarebox] Responsabilidad
+\end{itemize}
+
+\subsection{Conclusiones}
+\begin{itemize}
+    \item La construcción del cubo multidimensional a partir de AdventureWorksDW2022 permitió convertir un esquema relacional en un modelo orientado al análisis, demostrando la eficacia de SQL Server Analysis Services para estructurar datos con fines de soporte de decisiones.
+    \item La estructura multidimensional, apoyada en la desnormalización propia del modelo en estrella, incrementa el rendimiento de las consultas analíticas al disminuir la cantidad de uniones necesarias para resolver una pregunta de negocio.
+    \item Los cubos son capaces de gestionar sin dificultad un número considerable de tablas de datos de forma simultánea, lo que los convierte en una alternativa robusta frente a volúmenes de información cada vez mayores.
+    \item Los asistentes de Visual Studio agilizaron la configuración del cubo, ya que permitieron seleccionar de forma guiada la tabla de hechos, las medidas y las dimensiones, reduciendo la posibilidad de errores durante el diseño.
+    \item El análisis de los datos realizado con Excel facilitó la comprensión de los hechos sobre los que se deben tomar decisiones, al permitir representar la información en forma tabular y gráfica mediante tablas dinámicas conectadas al cubo.
+\end{itemize}
+
+\subsection{Recomendaciones}
+\begin{itemize}
+    \item Al construir la vista de origen de datos, seleccionar primero la tabla de hechos y emplear después la función \textit{Agregar tablas relacionadas}, de modo que las dimensiones se integren automáticamente y sin omisiones.
+    \item Procesar el cubo cada vez que se modifique su estructura, pues de lo contrario los reportes no reflejarán la información actualizada y podrían surgir errores al consultarlo desde Excel.
+    \item Aunque Excel es una herramienta de uso cotidiano, la creación de tablas dinámicas avanzadas y de gráficos complejos exige un mayor dominio, por lo que conviene practicar y profundizar en estas funcionalidades.
+    \item Explorar capacidades más avanzadas, como la definición de jerarquías complejas dentro de las dimensiones, para enriquecer el análisis y aprovechar al máximo el modelo multidimensional.
+    \item Documentar cada fase mediante capturas de pantalla y una descripción técnica, de manera que el procedimiento sea reproducible y sirva como referencia para prácticas futuras.
+\end{itemize}
+
+\subsection{Referencias bibliográficas}
+\nocite{*}
+\printbibliography
+
+\subsection{Anexos}
+Las evidencias gráficas del procedimiento (creación del proyecto, del origen de datos, de la vista de origen de datos, del cubo y las pruebas realizadas en Excel) se encuentran incorporadas en la sección \textit{Actividades por desarrollar}, en las Figuras~\ref{fig:vs-menu} a \ref{fig:pivot-refresh}.
+
+\vfill
+
+\end{document}

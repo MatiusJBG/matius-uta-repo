@@ -1,0 +1,109 @@
+/// Dimensión calendario y períodos fiscales de cuotas Adventure Works (2022-2025).
+table DimDate
+	lineageTag: e9746f27-e3d5-4908-b697-a74e58a27cea
+	dataCategory: Time
+
+	column DateKey
+		dataType: int64
+		isHidden
+		lineageTag: 9064eab0-30d1-4bfb-a90c-c6ac63d983ef
+		summarizeBy: none
+		sourceColumn: DateKey
+
+	column FullDate
+		dataType: dateTime
+		isKey
+		formatString: yyyy-MM-dd
+		lineageTag: d7dbd26d-33dc-4e7a-90c9-9dc4ebb5971f
+		summarizeBy: none
+		sourceColumn: FullDate
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column CalendarYear
+		dataType: int64
+		formatString: 0
+		lineageTag: 96085efa-3102-4b41-a0ba-bbc5361d5297
+		summarizeBy: none
+		sourceColumn: CalendarYear
+
+	column CalendarQuarter
+		dataType: int64
+		formatString: 0
+		lineageTag: 11d34bae-ebd6-4bd7-a969-60c428d344ff
+		summarizeBy: none
+		sourceColumn: CalendarQuarter
+
+	column CalendarQuarterLabel
+		dataType: string
+		lineageTag: e6db922f-c9b6-477f-8d6e-c03eec35c971
+		summarizeBy: none
+		sourceColumn: CalendarQuarterLabel
+
+	column MonthNumber
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: 3551b552-803d-45cb-9e62-f1599b5b76fb
+		summarizeBy: none
+		sourceColumn: MonthNumber
+
+	column MonthNameEs
+		dataType: string
+		lineageTag: 114868e1-e3db-486c-aefb-2d60c052750e
+		summarizeBy: none
+		sourceColumn: MonthNameEs
+		sortByColumn: MonthNumber
+
+	column YearMonth
+		dataType: string
+		lineageTag: b6b05e29-e786-4a93-9851-1c6ebc424171
+		summarizeBy: none
+		sourceColumn: YearMonth
+		sortByColumn: YearMonthSort
+
+	column YearMonthSort
+		dataType: int64
+		isHidden
+		lineageTag: c7ec8358-eaff-4b50-828d-782de8a123cb
+		summarizeBy: none
+		sourceColumn: YearMonthSort
+
+	column FiscalYearCode
+		dataType: string
+		lineageTag: 52584e70-9888-4c5d-b564-3286cc7476ea
+		summarizeBy: none
+		sourceColumn: FiscalYearCode
+
+	column FiscalQuarterNum
+		dataType: int64
+		formatString: 0
+		lineageTag: 02ced1e6-e093-4b97-b634-97d3e77ae21a
+		summarizeBy: none
+		sourceColumn: FiscalQuarterNum
+
+	column QuotaPeriodSeq
+		dataType: int64
+		isHidden
+		lineageTag: 0950abff-3fd4-4fd6-9b39-60821c9a6ee6
+		summarizeBy: none
+		sourceColumn: QuotaPeriodSeq
+
+	column QuotaPeriodLabel
+		dataType: string
+		lineageTag: 7cba18af-e755-42e5-9b5d-cf8fb195d775
+		summarizeBy: none
+		sourceColumn: QuotaPeriodLabel
+		sortByColumn: QuotaPeriodSeq
+
+	partition DimDate = m
+		mode: import
+		source =
+				let
+				    Origen = Sql.Database(".\TABULAR", "AdventureWorks_BI_DM"),
+				    Tabla = Origen{[Schema="bi",Item="DimDate"]}[Data]
+				in
+				    Tabla
+
+	annotation PBI_ResultType = Table
+

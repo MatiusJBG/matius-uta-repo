@@ -1,0 +1,11 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/gitIntegration/platformProperties/2.0.0/schema.json",
+  "metadata": {
+    "type": "Report",
+    "displayName": "AdventureWorks_Rentabilidad"
+  },
+  "config": {
+    "version": "2.0",
+    "logicalId": "f64f9587-780f-49a5-8f64-a0aa08d82dc5"
+  }
+}

@@ -1,0 +1,63 @@
+/// Transportistas (ShipMethod) con SLA contractual en días y penalidad diaria del 2%.
+table DimTransportista
+	lineageTag: 176e20cc-cd71-41f4-a97e-64acac4700e2
+
+	column TransportistaKey
+		dataType: int64
+		isHidden
+		isKey
+		lineageTag: 8f25c961-8e88-42a4-a95e-5c64e21f052c
+		summarizeBy: none
+		sourceColumn: TransportistaKey
+
+	column Transportista
+		dataType: string
+		lineageTag: bad24a32-c4f4-4de0-aa13-5127093c4740
+		summarizeBy: none
+		sourceColumn: Transportista
+
+	column CostoBase
+		dataType: double
+		formatString: \$#,0.00;(\$#,0.00);\$#,0.00
+		lineageTag: 28a556b6-6845-484a-95ea-2d3fccbb1b4e
+		summarizeBy: sum
+		sourceColumn: CostoBase
+
+		annotation SummarizationSetBy = Automatic
+
+	column TarifaPorLibra
+		dataType: double
+		formatString: \$#,0.00;(\$#,0.00);\$#,0.00
+		lineageTag: 969bf19f-8909-45b7-99ed-0d9a98260b56
+		summarizeBy: sum
+		sourceColumn: TarifaPorLibra
+
+		annotation SummarizationSetBy = Automatic
+
+	column SLADias
+		dataType: int64
+		formatString: 0
+		lineageTag: 2249da89-e86b-43d5-a297-420b12ad8851
+		summarizeBy: none
+		sourceColumn: SLADias
+
+	column PenalidadPctDia
+		dataType: double
+		formatString: 0.00%
+		lineageTag: 878b8e84-130b-422c-b8f0-533ae778d12f
+		summarizeBy: sum
+		sourceColumn: PenalidadPctDia
+
+		annotation SummarizationSetBy = Automatic
+
+	partition DimTransportista = m
+		mode: import
+		source =
+				let
+				    Origen = Sql.Database(".\TABULAR", "DW_Logistica"),
+				    Tabla = Origen{[Schema="dbo",Item="DimTransportista"]}[Data]
+				in
+				    Tabla
+
+	annotation PBI_ResultType = Table
+

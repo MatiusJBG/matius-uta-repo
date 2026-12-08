@@ -1,0 +1,263 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.14.0/schema.json",
+  "name": "p4_v3",
+  "position": {
+    "x": 24,
+    "y": 636,
+    "z": 303,
+    "height": 420,
+    "width": 1872,
+    "tabOrder": 303
+  },
+  "visual": {
+    "visualType": "tableEx",
+    "query": {
+      "queryState": {
+        "Values": {
+          "projections": [
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "DimCustomer"
+                    }
+                  },
+                  "Property": "CustomerName"
+                }
+              },
+              "queryRef": "DimCustomer.CustomerName",
+              "nativeQueryRef": "CustomerName",
+              "active": true
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "DimCustomer"
+                    }
+                  },
+                  "Property": "BusinessTypeName"
+                }
+              },
+              "queryRef": "DimCustomer.BusinessTypeName",
+              "nativeQueryRef": "BusinessTypeName",
+              "active": true
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "DimCustomer"
+                    }
+                  },
+                  "Property": "Specialty"
+                }
+              },
+              "queryRef": "DimCustomer.Specialty",
+              "nativeQueryRef": "Specialty",
+              "active": true
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "DimCustomer"
+                    }
+                  },
+                  "Property": "AssignedTerritoryName"
+                }
+              },
+              "queryRef": "DimCustomer.AssignedTerritoryName",
+              "nativeQueryRef": "AssignedTerritoryName",
+              "active": true
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "_Medidas"
+                    }
+                  },
+                  "Property": "Frecuencia Pedidos B2B"
+                }
+              },
+              "queryRef": "_Medidas.Frecuencia Pedidos B2B",
+              "nativeQueryRef": "Frecuencia Pedidos B2B",
+              "active": false
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "_Medidas"
+                    }
+                  },
+                  "Property": "Última Compra Cliente"
+                }
+              },
+              "queryRef": "_Medidas.Última Compra Cliente",
+              "nativeQueryRef": "Última Compra Cliente",
+              "active": false
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "_Medidas"
+                    }
+                  },
+                  "Property": "Días Sin Compra"
+                }
+              },
+              "queryRef": "_Medidas.Días Sin Compra",
+              "nativeQueryRef": "Días Sin Compra",
+              "active": false
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "_Medidas"
+                    }
+                  },
+                  "Property": "Cadencia Promedio Días"
+                }
+              },
+              "queryRef": "_Medidas.Cadencia Promedio Días",
+              "nativeQueryRef": "Cadencia Promedio Días",
+              "active": false
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "_Medidas"
+                    }
+                  },
+                  "Property": "Score Riesgo Abandono (0-100)"
+                }
+              },
+              "queryRef": "_Medidas.Score Riesgo Abandono (0-100)",
+              "nativeQueryRef": "Score Riesgo Abandono (0-100)",
+              "active": false
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "_Medidas"
+                    }
+                  },
+                  "Property": "Nivel Riesgo Abandono"
+                }
+              },
+              "queryRef": "_Medidas.Nivel Riesgo Abandono",
+              "nativeQueryRef": "Nivel Riesgo Abandono",
+              "active": false
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "_Medidas"
+                    }
+                  },
+                  "Property": "Ingresos Netos"
+                }
+              },
+              "queryRef": "_Medidas.Ingresos Netos",
+              "nativeQueryRef": "Ingresos Netos",
+              "active": false
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "_Medidas"
+                    }
+                  },
+                  "Property": "Margen Operativo %"
+                }
+              },
+              "queryRef": "_Medidas.Margen Operativo %",
+              "nativeQueryRef": "Margen Operativo %",
+              "active": false
+            }
+          ]
+        }
+      },
+      "sortDefinition": {
+        "sort": [
+          {
+            "field": {
+              "Measure": {
+                "Expression": {
+                  "SourceRef": {
+                    "Entity": "_Medidas"
+                  }
+                },
+                "Property": "Score Riesgo Abandono (0-100)"
+              }
+            },
+            "direction": "Descending"
+          }
+        ]
+      }
+    },
+    "visualContainerObjects": {
+      "subTitle": [
+        {
+          "properties": {
+            "text": {
+              "expr": {
+                "Literal": {
+                  "Value": "'Detalle por tienda: frecuencia, última compra, días de atraso vs cadencia, score y rentabilidad'"
+                }
+              }
+            },
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "title": [
+        {
+          "properties": {
+            "text": {
+              "expr": {
+                "Literal": {
+                  "Value": "'Cuentas Corporativas Priorizadas para Plan de Retención'"
+                }
+              }
+            },
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            }
+          }
+        }
+      ]
+    },
+    "drillFilterOtherVisuals": true
+  }
+}

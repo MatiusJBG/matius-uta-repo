@@ -1,0 +1,281 @@
+\documentclass{article}
+
+% =====================================================================
+% SSD_TRABAJO_2 — INFORME DE TRABAJO
+% Revisión de dashboards de Excel: recomendaciones de seguridad,
+% interfaz y flexibilidad (HEFESTO / AdventureWorks).
+% Sistemas de Soporte de Decisiones — UTA FISEI
+% =====================================================================
+
+% Codificación e idioma
+\usepackage[spanish,es-tabla,es-noshorthands]{babel}
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+
+% Diseño de página
+\usepackage[letterpaper,top=2cm,bottom=3cm,left=2.5cm,right=2.5cm,marginparwidth=1.75cm]{geometry}
+
+% Tablas
+\usepackage{booktabs}
+\usepackage{array}
+\usepackage{tabularx}
+\usepackage{longtable}
+\usepackage[table]{xcolor}
+\setlength{\tabcolsep}{5pt}
+
+% Figuras
+\usepackage{graphicx}
+\usepackage{float}
+
+% Utilidades
+\usepackage{amsmath, amssymb}
+\usepackage{enumitem}
+\usepackage{needspace}
+\usepackage{pifont}
+\usepackage{fancyhdr}
+\usepackage[colorlinks=true, allcolors=blue]{hyperref}
+
+% Espaciado (parskip.sty no está instalado)
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{0.5em plus 0.1em minus 0.1em}
+\emergencystretch=3em
+\raggedbottom
+\sloppy
+
+% Colores
+\definecolor{encabezadoSSAS}{HTML}{1F3864}
+\definecolor{critico}{HTML}{9C2A2A}
+
+% Listas
+\setlist[itemize]{label=--}
+
+% Sub-apartado (título en línea propia)
+\newcommand{\subapartado}[1]{%
+    \needspace{3\baselineskip}%
+    \par\addvspace{0.9em}%
+    \noindent{\bfseries #1}%
+    \par\nobreak\vspace{0.15em}%
+}
+
+% Sub-apartado numerado
+\newcommand{\recomendacion}[2]{%
+    \needspace{4\baselineskip}%
+    \par\addvspace{0.9em}%
+    \noindent{\bfseries #1.~#2}%
+    \par\nobreak\vspace{0.15em}%
+}
+
+% Casillas
+\newcommand{\checkedbox}{\ding{51}}
+\newcommand{\squarebox}{\ding{113}}
+
+% Encabezado institucional
+\pagestyle{fancy}
+\fancyhf{}
+\setlength{\headheight}{70pt}
+
+\fancyhead[C]{%
+    \begin{minipage}[c]{2.0cm}
+        \centering
+        \includegraphics[width=2.0cm]{imagenes/uta.png}
+    \end{minipage}%
+    \hfill
+    \begin{minipage}[c]{8cm}
+        \centering
+        \small {\textbf{UNIVERSIDAD TÉCNICA DE AMBATO}} \\[0.1cm]
+        \scriptsize \textit{FACULTAD DE INGENIERÍA EN SISTEMAS ELECTRÓNICA E INDUSTRIAL} \\[0.1cm]
+        \scriptsize \textbf{CARRERA SOFTWARE - SISTEMAS DE SOPORTE DE DECISIONES} \\[0.1cm]
+        \scriptsize \textbf{CICLO ACADÉMICO: JULIO 2026 - DICIEMBRE 2026}
+    \end{minipage}%
+    \hfill
+    \begin{minipage}[c]{2.0cm}
+        \centering
+        \includegraphics[width=2.0cm]{imagenes/fisei.png}
+    \end{minipage}%
+}
+
+\begin{document}
+
+\begin{center}
+    {\large \textbf{\underline{INFORME DE TRABAJO}}}
+\end{center}
+
+\section{PORTADA}
+\begin{flushleft}
+\begin{tabularx}{\textwidth}{@{} l X @{}}
+    \textbf{Tema:} & Revisión de dashboards de Excel: recomendaciones de seguridad, interfaz y
+    flexibilidad\\
+    \textbf{Unidad de Organización Curricular:} & Unidad Profesional\\
+    \textbf{Nivel y Paralelo:} & Quinto - A\\
+    \textbf{Alumnos participantes:} & Ango Andrango Cristian Alonso\\
+     & Morales Aigaje Matias Benjamín\\
+    \textbf{Asignatura:} & Sistemas de Soporte de Decisiones\\
+    \textbf{Docente:} & Ing. Edison Homero Álvarez Mayorga, M.Sc.\\
+\end{tabularx}
+\end{flushleft}
+
+\section{INFORME DE TRABAJO}
+
+\subsection{Alcance y archivos revisados}
+
+El presente informe recoge quince recomendaciones adicionales de mejora para los tableros de
+control construidos en Microsoft Excel sobre el Data Warehouse DWHEFESTO. La revisión se
+concentra en tres ejes: \textbf{seguridad}, \textbf{interfaz} y \textbf{flexibilidad}, y no
+repite las recomendaciones de la revisión previa.
+
+{\raggedright
+Los archivos revisados fueron \texttt{HEFESTO-DASHBOARD respaldo-visual.xlsx}
+(Figura~\ref{fig:dash-hefesto}) y \texttt{Dashboard\_Lectura\_Completa.xlsx}, en su hoja
+\textit{01 | COSTOS Y PRODUCCIÓN} (Figura~\ref{fig:dash-lectura}), ambos analizados en este
+informe. Las capturas de ambos tableros se incluyen en los Anexos.\par}
+
+\subsection{Seguridad}
+
+\recomendacion{1}{Firma las macros del botón «Actualizar dashboard»}
+El archivo es \texttt{.xlsx} y ese formato no admite macros. Si el botón ejecuta código,
+guárdalo como \texttt{.xlsm}, fírmalo con un certificado y deja Excel en «deshabilitar macros
+con aviso». Quita el código que se ejecuta al abrir el archivo (\texttt{Workbook\_Open},
+\texttt{Auto\_Open}): hoy se conecta a la base de datos sin preguntar. Guarda los módulos
+fuera del libro para poder comparar versiones.
+
+\recomendacion{2}{Saca las contraseñas de las conexiones}
+Las conexiones suelen tener activado «Guardar contraseña» y la clave queda escrita dentro del
+archivo. Cambia a autenticación de Windows o de cuenta institucional. Antes de compartir el
+libro, revisa las propiedades de cada conexión y confirma que no viaja el usuario ni el
+servidor.
+
+\recomendacion{3}{Protege el libro y las hojas}
+Cualquiera puede hacer clic derecho y mostrar las hojas ocultas, donde están el modelo y los
+datos crudos. Protege la estructura del libro, protege cada hoja dejando activados filtros y
+tablas dinámicas (si no, los segmentadores dejan de funcionar) y deja editable solo las celdas
+de entrada. Las hojas de datos, en \texttt{VeryHidden}, no solo ocultas.
+
+\recomendacion{4}{Da al usuario de base de datos solo permiso de lectura}
+El tablero no debe leer tablas completas. Crea vistas que entreguen los datos ya filtrados y
+agregados, y da \texttt{SELECT} solo sobre esas vistas. Si el libro lo usan varias áreas,
+aplica la restricción de filas en el origen (por territorio o centro de trabajo) en lugar de
+confiar en que cada uno filtre el segmentador.
+
+\recomendacion{5}{Clasifica el archivo y no lo repartas por WhatsApp}
+El listado de proveedores, los montos de compra y el ROI por territorio son información
+sensible. Ponle etiqueta de confidencialidad y distribúyelo como PDF o como tablero con
+permisos, no como Excel. Si «Mano de Obra» llega a nivel de empleado, son datos personales y
+necesitas control de acceso y base legal (LOPDP).
+
+\recomendacion{6}{Registra cada actualización}
+«Conexión comprobada 07:16:02» no prueba nada. Guarda en una hoja oculta la fecha, el usuario,
+las filas cargadas y el resultado de cada actualización. Muestra en la cabecera si los datos
+tienen menos de 24 horas, menos de 72 o más, y bloquea la actualización si los totales no
+cuadran con el origen.
+
+\subsection{Interfaz}
+
+\recomendacion{7}{Corrige el cero falso y los totales que no cuadran}
+La tarjeta «Mano de Obra» dice \textbf{\$0} y el gráfico de al lado suma más de
+\textbf{\$1,6~M}. Eso es un error de fórmula o de filtro, y hace dudar de todo el tablero.
+Cuando no haya datos, muestra «---» o «Sin datos para este filtro», nunca \texttt{\$0}. Añade
+una comprobación que ponga la tarjeta en rojo cuando el total no coincida con el detalle.
+
+\recomendacion{8}{Usa un solo diseño y un solo formato de números}
+Hay dos estilos visuales distintos y tres formas de escribir cifras: \texttt{\$359.947},
+\texttt{\$15,23} y \texttt{\$1.11 M}. La última es ambigua: puede ser 1,11 millones o 1.110.
+Elige un formato (es-EC: \texttt{1.234,56}), una sola abreviatura para millones y fechas como
+\texttt{2026-11-10}, porque \texttt{10/11/2026} se puede leer como octubre o noviembre.
+
+\recomendacion{9}{Separa los gráficos con dos ejes}
+En «ROI y Rendimiento por Territorio» la línea llega a 900~\% y las barras a \$30~M.
+Australia, con $\approx$850~\%, aplasta la escala y hace parecer que hay una relación entre
+ventas y ROI que no está medida. Lo mismo pasa con «Merma» (unidades contra dólares). Divide
+cada uno en dos paneles alineados o usa una escala común. Si mantienes el eje secundario,
+etiquétalo y no pases de dos series.
+
+\recomendacion{10}{Haz usables los filtros}
+El segmentador de Proveedor es una lista larga con scroll y sin buscador; el de Año es una
+cuadrícula con un borrador enorme. Pon búsqueda, ordena por gasto y ofrece «Top 10 + Otros».
+Muestra arriba los filtros activos («2024 · Bicicletas · 3 proveedores»), el número de filas
+que quedan y un solo botón «Restablecer». Y elimina el \texttt{N/A} de Categoría: son datos
+sin clasificar, no una categoría.
+
+\recomendacion{11}{Añade navegación y ajusta el tamaño}
+La hoja se llama \textit{01 | COSTOS Y PRODUCCIÓN}, así que hay más secciones, pero no hay
+forma de navegar ni de volver. Agrega una barra fija (Inicio · Costos · Ventas · Calidad).
+Oculta la cinta de Excel, la barra de fórmulas y las líneas de cuadrícula. La captura está al
+\textbf{75~\% de zoom}: no cabe en un portátil de 1366$\times$768, así que diseña a 100~\% o
+haz una versión compacta.
+
+\recomendacion{12}{Quita los títulos escritos a mano}
+«Producto con mayor monto de compras: HL Crankarm» está fijo en el texto: cuando cambie el
+producto, el título será falso. Hazlo dinámico con una fórmula. Además, cada KPI necesita una
+definición visible: «Cobertura de valoración 11,21~\%» no se entiende sin saber cómo se
+calcula. Agrega un botón «?» con la fórmula, la fuente y el responsable de cada indicador.
+
+\recomendacion{13}{Da respuesta al botón y permite ver el detalle}
+«Actualizar dashboard» no muestra nada mientras trabaja. Debe indicar el progreso,
+desactivarse mientras se ejecuta (para evitar doble ejecución) y avisar si falla. En cada
+gráfico, doble clic para abrir el detalle filtrado, y en los tooltips muestra el valor exacto
+y el porcentaje del total.
+
+\subsection{Flexibilidad}
+
+\recomendacion{14}{Junta los parámetros en una hoja}
+Hoy los umbrales y años están repartidos en fórmulas. Crea una hoja «Parámetros» con rangos
+con nombre para los límites de los semáforos (por ejemplo, retraso mayor a 3 días = rojo), el
+inicio del año fiscal, la moneda, la ruta del origen y la lista de centros de trabajo. Así
+cambiar un umbral o agregar 2026 no obliga a editar fórmulas.
+
+\recomendacion{15}{Separa el modelo de la presentación y controla versiones}
+Deja un solo modelo de datos, una tabla de fechas marcada como tal y hojas de gráficos que solo
+lo consumen. El salto brusco de octubre a diciembre en «Evolución Mensual», con meses vacíos,
+apunta a un calendario mal armado. Aparte: el archivo se llama \texttt{respaldo-visual} y ese
+no debe ser el nombre de producción. Renómbralo con versión y fecha
+(\texttt{HEFESTO\_v1.4\_2026-11-10}), agrega una hoja de cambios y un panel «Acerca de» con
+versión, responsable y fecha de validación.
+
+\subsection{Conclusiones}
+
+\begin{enumerate}[label=\arabic*., leftmargin=*, itemsep=0.3em]
+    \item Los dos tableros revisados cumplen su función de visualización, pero presentan
+          riesgos de seguridad (conexiones con credenciales guardadas, macros sin firmar,
+          hojas ocultas y KPI sin validación) que deben atenderse antes de compartir los
+          archivos fuera del equipo.
+    \item La falta de un formato numérico único y de una regla común para los ejes provoca
+          lecturas ambiguas de las cifras; el caso más visible es la tarjeta de Mano de Obra
+          en \$0 frente al detalle que supera el millón y medio de dólares.
+    \item La aplicación de las quince recomendaciones permite pasar de un tablero de apoyo
+          interno a un producto analítico publicable, con control de versiones, parámetros
+          centralizados y una experiencia de uso consistente.
+\end{enumerate}
+
+\clearpage
+\subsection{Anexos}
+
+Como evidencia de la revisión se incluyen las capturas de los dos archivos analizados:
+
+\subapartado{Anexo A. Captura del tablero «AdventureWorks: Desempeño Operativo, Ventas y
+Compras»}
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=\linewidth]{imagenes/fig01.jpg}
+    \caption{Tablero del archivo \texttt{HEFESTO-DASHBOARD respaldo-visual.xlsx}: tarjetas KPI
+    de mano de obra, merma, ingresos, órdenes retrasadas, gasto en compras y producto con
+    mayor monto de compras; filtros por año, categoría y proveedor; y gráficos de costo real
+    frente a planificado, merma, ROI por territorio, retrasos y composición del costo.}
+    \label{fig:dash-hefesto}
+\end{figure}
+
+\subapartado{Anexo B. Captura de la hoja «01 | COSTOS Y PRODUCCIÓN»}
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.95\linewidth]{imagenes/fig02.jpg}
+    \caption{Hoja \textit{01 | COSTOS Y PRODUCCIÓN} del archivo
+    \texttt{Dashboard\_Lectura\_Completa.xlsx}: indicadores de costo real, costo por hora,
+    tasa de merma, merma parcial estimada, cobertura de valoración y retraso medio, con
+    segmentadores por año, categoría y centro de trabajo, y gráficos de costo por centro de
+    trabajo, motivos de merma y evolución mensual.}
+    \label{fig:dash-lectura}
+\end{figure}
+
+\end{document}

@@ -1,0 +1,34 @@
+/// Canal comercial: Corporativo B2B vs Online B2C.
+table DimChannel
+	lineageTag: dd62dc80-4fe7-46e8-96b5-709816ede7b6
+
+	column ChannelKey
+		dataType: int64
+		isHidden
+		lineageTag: 88ff0c82-384c-49c1-87a1-8c247c6c5831
+		summarizeBy: none
+		sourceColumn: ChannelKey
+
+	column ChannelName
+		dataType: string
+		lineageTag: db6973f5-72e9-4a77-9502-f0ab9ad09261
+		summarizeBy: none
+		sourceColumn: ChannelName
+
+	column ChannelDescription
+		dataType: string
+		lineageTag: 56c0d945-fadf-4a87-8587-83a7102944b0
+		summarizeBy: none
+		sourceColumn: ChannelDescription
+
+	partition DimChannel = m
+		mode: import
+		source =
+				let
+				    Origen = Sql.Database(".\TABULAR", "AdventureWorks_BI_DM"),
+				    Tabla = Origen{[Schema="bi",Item="DimChannel"]}[Data]
+				in
+				    Tabla
+
+	annotation PBI_ResultType = Table
+

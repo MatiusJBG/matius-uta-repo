@@ -1,0 +1,108 @@
+/// Catálogo desnormalizado de productos con líneas, categorías, subcategorías y manejo de NULLs.
+table DimProduct
+	lineageTag: 841f310a-8c17-4c49-aaa3-91260eae1400
+
+	column ProductKey
+		dataType: int64
+		isHidden
+		lineageTag: 43e54d59-8ce4-4259-8b8e-9fa73ee09602
+		summarizeBy: none
+		sourceColumn: ProductKey
+
+	column ProductNumber
+		dataType: string
+		lineageTag: 3b99cb99-1f6f-4001-bf99-3c43c89fa42c
+		summarizeBy: none
+		sourceColumn: ProductNumber
+
+	column ProductName
+		dataType: string
+		lineageTag: 7d9a94bc-c98c-4a55-92dd-cfe70abe822a
+		summarizeBy: none
+		sourceColumn: ProductName
+
+	column CategoryName
+		dataType: string
+		lineageTag: 5c84a930-3677-4ad6-b089-0ad2db89d8ca
+		summarizeBy: none
+		sourceColumn: CategoryName
+
+	column SubcategoryName
+		dataType: string
+		lineageTag: ef3cf9ef-2b68-40bf-9cdc-71b4c13fe7cb
+		summarizeBy: none
+		sourceColumn: SubcategoryName
+
+	column ModelName
+		dataType: string
+		lineageTag: 2aee697d-41dd-423f-a4e8-d25098404501
+		summarizeBy: none
+		sourceColumn: ModelName
+
+	column ProductLineCode
+		dataType: string
+		lineageTag: 773539da-9ed9-4777-8308-13b24cef5b65
+		summarizeBy: none
+		sourceColumn: ProductLineCode
+
+	column ProductLineName
+		dataType: string
+		lineageTag: 3a9207fa-b594-45b6-9844-c21fc2363e5c
+		summarizeBy: none
+		sourceColumn: ProductLineName
+
+	column ClassName
+		dataType: string
+		lineageTag: 76a05cf3-9ef3-48a4-9353-a14424d7f452
+		summarizeBy: none
+		sourceColumn: ClassName
+
+	column StyleName
+		dataType: string
+		lineageTag: aa5f613c-e083-4b73-bf84-e1bf35fe6766
+		summarizeBy: none
+		sourceColumn: StyleName
+
+	column ColorName
+		dataType: string
+		lineageTag: df909cdb-914a-4514-9f05-0e62fca76bf3
+		summarizeBy: none
+		sourceColumn: ColorName
+
+	column CurrentListPrice
+		dataType: double
+		formatString: \$#,0.00
+		lineageTag: 09915011-f8d7-4df2-a677-5a3b0354c767
+		summarizeBy: none
+		sourceColumn: CurrentListPrice
+
+	column CurrentStandardCost
+		dataType: double
+		formatString: \$#,0.00
+		lineageTag: 9af777e8-74f7-4b5e-84c6-0c125ee26c9b
+		summarizeBy: none
+		sourceColumn: CurrentStandardCost
+
+	column IsManufactured
+		dataType: boolean
+		lineageTag: fb618e15-b044-428c-9a59-4ef62de9a91c
+		summarizeBy: none
+		sourceColumn: IsManufactured
+
+	column IsDiscontinued
+		dataType: boolean
+		lineageTag: 2326906c-8343-4ac5-9aa8-7d72c9b9281d
+		summarizeBy: none
+		sourceColumn: IsDiscontinued
+
+	partition DimProduct = m
+		mode: import
+		source =
+				let
+				    Origen = Sql.Database(".\TABULAR", "AdventureWorks_BI_DM"),
+				    Tabla = Origen{[Schema="bi",Item="DimProduct"]}[Data]
+				in
+				    Tabla
+
+	annotation PBI_ResultType = Table
+

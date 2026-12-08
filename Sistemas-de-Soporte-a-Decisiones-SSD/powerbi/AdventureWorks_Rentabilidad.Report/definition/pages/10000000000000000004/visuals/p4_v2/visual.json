@@ -1,0 +1,135 @@
+{
+  "position": {
+    "width": 928,
+    "y": 240,
+    "z": 302,
+    "x": 968,
+    "tabOrder": 302,
+    "height": 380
+  },
+  "name": "p4_v2",
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.14.0/schema.json",
+  "visual": {
+    "query": {
+      "queryState": {
+        "Y": {
+          "projections": [
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "_Medidas"
+                    }
+                  },
+                  "Property": "Ingresos Históricos por Segmento"
+                }
+              },
+              "nativeQueryRef": "Ingresos Históricos por Segmento",
+              "queryRef": "_Medidas.Ingresos Históricos por Segmento"
+            }
+          ]
+        },
+        "Category": {
+          "projections": [
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "DimRiesgoSegmento"
+                    }
+                  },
+                  "Property": "SegmentoRiesgo"
+                }
+              },
+              "nativeQueryRef": "SegmentoRiesgo",
+              "active": true,
+              "queryRef": "DimRiesgoSegmento.SegmentoRiesgo"
+            }
+          ]
+        },
+        "Series": {
+          "projections": [
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "DimCustomer"
+                    }
+                  },
+                  "Property": "AssignedTerritoryGroup"
+                }
+              },
+              "nativeQueryRef": "AssignedTerritoryGroup",
+              "active": true,
+              "queryRef": "DimCustomer.AssignedTerritoryGroup"
+            }
+          ]
+        }
+      },
+      "sortDefinition": {
+        "sort": [
+          {
+            "field": {
+              "Column": {
+                "Expression": {
+                  "SourceRef": {
+                    "Entity": "DimRiesgoSegmento"
+                  }
+                },
+                "Property": "SegmentoRiesgo"
+              }
+            },
+            "direction": "Ascending"
+          }
+        ]
+      }
+    },
+    "visualContainerObjects": {
+      "subTitle": [
+        {
+          "properties": {
+            "text": {
+              "expr": {
+                "Literal": {
+                  "Value": "'Exposición financiera de cuentas con >180 días sin pedidos según región'"
+                }
+              }
+            },
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "title": [
+        {
+          "properties": {
+            "text": {
+              "expr": {
+                "Literal": {
+                  "Value": "'Ingresos Históricos en Riesgo por Banda y Región'"
+                }
+              }
+            },
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            }
+          }
+        }
+      ]
+    },
+    "visualType": "clusteredBarChart",
+    "drillFilterOtherVisuals": true
+  }
+}

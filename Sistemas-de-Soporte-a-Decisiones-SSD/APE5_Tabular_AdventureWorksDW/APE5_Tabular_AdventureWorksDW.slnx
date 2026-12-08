@@ -1,0 +1,9 @@
+<Solution>
+  <Configurations>
+    <BuildType Name="Development" />
+    <Platform Name="Default" />
+  </Configurations>
+  <Project Path="APE5_Tabular_AdventureWorksDW/APE5_Tabular_AdventureWorksDW.smproj" Type="2456bd12-ecf7-4988-a4a6-67d49173f565" Id="e7225edd-31f1-4229-9509-c8b07113bd36">
+    <Deploy />
+  </Project>
+</Solution>

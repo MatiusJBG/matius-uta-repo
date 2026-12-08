@@ -1,0 +1,190 @@
+/// Tabla contenedora de las 25 medidas DAX del Centro de Control Logístico.
+table _Medidas
+	lineageTag: 477e258a-fcf8-482c-86ee-660e290b4705
+
+	measure Pedidos = DISTINCTCOUNT ( FactEnvios[NumeroPedido] )
+		formatString: #,0
+		displayFolder: 01. Envíos (Ventas)
+		lineageTag: 8bf9aa5b-8b4c-4ae2-a096-1d942bc2bf50
+
+	measure 'Unidades vendidas' = SUM ( FactEnvios[Cantidad] )
+		formatString: #,0
+		displayFolder: 01. Envíos (Ventas)
+		lineageTag: e22fa04c-ff7f-4b5a-9118-38aca41d2f11
+
+	measure 'Flete total' = SUM ( FactEnvios[FleteAsignado] )
+		formatString: $#,0.00;($#,0.00);$#,0.00
+		displayFolder: 01. Envíos (Ventas)
+		lineageTag: b9e8fd23-793f-4bc0-a1e9-3810540a143a
+
+	measure 'Lead time promedio (días)' = AVERAGEX ( VALUES ( FactEnvios[NumeroPedido] ), CALCULATE ( MAX ( FactEnvios[DiasLeadTime] ) ) )
+		formatString: 0.0000
+		displayFolder: 01. Envíos (Ventas)
+		lineageTag: 93ccc7ef-1cd3-4fde-8bba-c4c45a8cd348
+
+	measure 'Pedidos fuera de SLA' =
+			SUMX (
+			    VALUES ( FactEnvios[NumeroPedido] ),
+			    VAR _lead = CALCULATE ( MAX ( FactEnvios[DiasLeadTime] ) )
+			    VAR _sla  = CALCULATE ( MAXX ( FactEnvios, RELATED ( DimTransportista[SLADias] ) ) )
+			    RETURN IF ( _lead > _sla, 1, 0 )
+			)
+		formatString: #,0
+		displayFolder: 01. Envíos (Ventas)
+		lineageTag: c00547e6-2be4-44ef-99b3-69a7382960cb
+
+	measure '% Cumplimiento SLA' =
+			VAR _total = [Pedidos]
+			RETURN DIVIDE ( _total - [Pedidos fuera de SLA], _total )
+		formatString: 0.00%
+		displayFolder: 01. Envíos (Ventas)
+		lineageTag: 1a0b4b60-305e-4163-af0e-8d6e7d3df5e0
+
+	measure 'Penalización SLA envíos' =
+			SUMX (
+			    FactEnvios,
+			    VAR _sla    = RELATED ( DimTransportista[SLADias] )
+			    VAR _pct    = RELATED ( DimTransportista[PenalidadPctDia] )
+			    VAR _exceso = MAX ( 0, FactEnvios[DiasLeadTime] - _sla )
+			    RETURN _exceso * _pct * FactEnvios[FleteAsignado]
+			)
+		formatString: $#,0.00;($#,0.00);$#,0.00
+		displayFolder: 01. Envíos (Ventas)
+		lineageTag: 6f29afba-f059-4256-ba71-af10293aab87
+
+	measure 'Órdenes de compra' = DISTINCTCOUNT ( FactCompras[NumeroOrdenCompra] )
+		formatString: #,0
+		displayFolder: 02. Compras (Entrada)
+		lineageTag: 182b7e57-ea94-4ded-99ab-195d52ffd917
+
+	measure 'Días de retraso' = SUM ( FactCompras[DiasRetraso] )
+		formatString: #,0
+		displayFolder: 02. Compras (Entrada)
+		lineageTag: e5aead2e-ff12-4899-971c-26d5e4e98427
+
+	measure 'OC retrasadas (fallos críticos)' = CALCULATE ( DISTINCTCOUNT ( FactCompras[NumeroOrdenCompra] ), FactCompras[DiasRetraso] > 0 )
+		formatString: #,0
+		displayFolder: 02. Compras (Entrada)
+		lineageTag: a6280c30-8605-4890-b344-279a2ed741ba
+
+	measure 'Penalización SLA compras' =
+			SUMX (
+			    FactCompras,
+			    FactCompras[DiasRetraso]
+			        * RELATED ( DimTransportista[PenalidadPctDia] )
+			        * FactCompras[FleteAsignado]
+			)
+		formatString: $#,0.00;($#,0.00);$#,0.00
+		displayFolder: 02. Compras (Entrada)
+		lineageTag: d905c5bd-9ed9-4be6-b67c-c25b1696539b
+
+	measure 'Penalización total' = [Penalización SLA envíos] + [Penalización SLA compras]
+		formatString: $#,0.00;($#,0.00);$#,0.00
+		displayFolder: 02. Compras (Entrada)
+		lineageTag: 976af865-8dd3-4fca-a303-007d515df2f6
+
+	measure 'Flete compras' = SUM ( FactCompras[FleteAsignado] )
+		formatString: $#,0.00;($#,0.00);$#,0.00
+		displayFolder: 02. Compras (Entrada)
+		lineageTag: 5eed4b72-9cca-46b6-ac81-f24850c5b695
+
+	measure '% Flete sobre compra' = DIVIDE ( [Flete compras], SUM ( FactCompras[ImporteLinea] ) )
+		formatString: 0.00%
+		displayFolder: 02. Compras (Entrada)
+		lineageTag: 68854cb8-610e-4204-a8bc-657da4dacc4a
+
+	measure 'Tasa de rechazo' = DIVIDE ( SUM ( FactCompras[CantidadRechazada] ), SUM ( FactCompras[CantidadRecibida] ) )
+		formatString: 0.00%
+		displayFolder: 02. Compras (Entrada)
+		lineageTag: 15eac193-a234-4c22-b03b-e392034f3990
+
+	measure 'Desv. estándar lead time compras' = STDEVX.P ( FactCompras, FactCompras[DiasLeadTime] )
+		formatString: 0.00
+		displayFolder: 03. Dispersión Temporal
+		lineageTag: 5325bcd7-000d-4888-b5f1-780c6e159787
+
+	measure 'Retraso máximo (días)' = MAX ( FactCompras[DiasRetraso] )
+		formatString: #,0
+		displayFolder: 03. Dispersión Temporal
+		lineageTag: ee637998-f17a-44ca-9341-88a9efad6758
+
+	measure 'Flete total mes anterior' = CALCULATE ( [Flete total], DATEADD ( DimFecha[Fecha], -1, MONTH ) )
+		formatString: $#,0.00;($#,0.00);$#,0.00
+		displayFolder: 04. Inteligencia de Tiempo
+		lineageTag: 9fab5302-72bc-49fb-8c3e-23285b73a345
+
+	measure 'Var. flete vs mes anterior %' =
+			VAR _act = [Flete total]
+			VAR _ant = [Flete total mes anterior]
+			RETURN DIVIDE ( _act - _ant, _ant )
+		formatString: 0.00%
+		displayFolder: 04. Inteligencia de Tiempo
+		lineageTag: 2059d655-55b2-4d72-a6c4-0cc753fd83ca
+
+	measure 'Flete total acumulado año' = TOTALYTD ( [Flete total], DimFecha[Fecha] )
+		formatString: $#,0.00;($#,0.00);$#,0.00
+		displayFolder: 04. Inteligencia de Tiempo
+		lineageTag: d0d41dca-ad10-4814-8cf9-96d7ce729bec
+
+	measure 'Pedidos por vencimiento' = CALCULATE ( [Pedidos], USERELATIONSHIP ( DimFecha[FechaKey], FactEnvios[FechaVencimientoKey] ) )
+		formatString: #,0
+		displayFolder: 04. Inteligencia de Tiempo
+		lineageTag: d57973c5-9bca-47f5-9168-fdef317e1322
+
+	measure 'Stock total' = SUM ( FactInventario[Cantidad] )
+		formatString: #,0
+		displayFolder: 05. Inventario
+		lineageTag: bcb3b79d-9a7d-43f6-9ceb-369c779992f5
+
+	measure 'Productos bajo punto de reorden' =
+			COUNTROWS (
+			    FILTER (
+			        VALUES ( DimProducto[ProductoKey] ),
+			        VAR _stock   = [Stock total]
+			        VAR _reorden = CALCULATE ( MAX ( DimProducto[PuntoReorden] ) )
+			        RETURN NOT ISBLANK ( _stock ) && _stock < _reorden
+			    )
+			)
+		formatString: #,0
+		displayFolder: 05. Inventario
+		lineageTag: 7ab72e96-a9b4-4a88-91d4-e9ebae57a890
+
+	measure 'Productos agotados con demanda' =
+			COUNTROWS (
+			    FILTER (
+			        VALUES ( DimProducto[ProductoKey] ),
+			        VAR _stock = [Stock total]
+			        RETURN NOT ISBLANK ( _stock ) && _stock = 0 && [Unidades vendidas] > 0
+			    )
+			)
+		formatString: #,0
+		displayFolder: 05. Inventario
+		lineageTag: 1585f37e-d475-4e67-b0a6-68d7a9b7cb94
+
+	measure 'Stock vs demanda (x)' = DIVIDE ( [Stock total], [Unidades vendidas] )
+		formatString: 0.00
+		displayFolder: 05. Inventario
+		lineageTag: 38d349ac-b9f4-43dc-be62-e52094e1ba37
+
+	measure 'Color Alerta Retraso' = IF ( [Días de retraso] > 0, "#DC2626", "#334155" )
+		displayFolder: 06. Formato Condicional
+		lineageTag: 1999112c-a5bf-467a-a8d9-c6965f396a6b
+
+	measure 'Fondo Alerta Retraso' = IF ( [Días de retraso] > 0, "#FEE2E2", BLANK() )
+		displayFolder: 06. Formato Condicional
+		lineageTag: 6960700d-7fad-47c0-b1b4-42588d8b0109
+
+	column Columna1
+		dataType: string
+		isHidden
+		lineageTag: 3f376a19-5444-414b-98a2-7885a0fe8c2d
+		sourceColumn: Columna1
+
+	partition _Medidas = m
+		mode: import
+		source =
+				let
+				    Origen = #table(type table [Columna1 = text], {})
+				in
+				    Origen
+

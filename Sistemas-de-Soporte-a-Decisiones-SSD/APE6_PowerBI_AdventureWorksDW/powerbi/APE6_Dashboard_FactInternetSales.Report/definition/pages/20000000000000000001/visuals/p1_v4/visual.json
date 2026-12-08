@@ -1,0 +1,218 @@
+{
+  "position": {
+    "width": 1096,
+    "y": 652,
+    "z": 304,
+    "x": 800,
+    "tabOrder": 304,
+    "height": 404
+  },
+  "name": "p1_v4",
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.14.0/schema.json",
+  "visual": {
+    "query": {
+      "queryState": {
+        "Values": {
+          "projections": [
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "DimProduct"
+                    }
+                  },
+                  "Property": "Categoria"
+                }
+              },
+              "nativeQueryRef": "Categoria",
+              "active": true,
+              "queryRef": "DimProduct.Categoria"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "DimProduct"
+                    }
+                  },
+                  "Property": "Subcategoria"
+                }
+              },
+              "nativeQueryRef": "Subcategoria",
+              "active": true,
+              "queryRef": "DimProduct.Subcategoria"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "FactInternetSales"
+                    }
+                  },
+                  "Property": "Unidades Vendidas"
+                }
+              },
+              "nativeQueryRef": "Unidades Vendidas",
+              "active": true,
+              "queryRef": "FactInternetSales.Unidades Vendidas"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "FactInternetSales"
+                    }
+                  },
+                  "Property": "Total Ordenes"
+                }
+              },
+              "nativeQueryRef": "Total Ordenes",
+              "active": true,
+              "queryRef": "FactInternetSales.Total Ordenes"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "FactInternetSales"
+                    }
+                  },
+                  "Property": "Ventas Totales"
+                }
+              },
+              "nativeQueryRef": "Ventas Totales",
+              "active": true,
+              "queryRef": "FactInternetSales.Ventas Totales"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "FactInternetSales"
+                    }
+                  },
+                  "Property": "Costo Total"
+                }
+              },
+              "nativeQueryRef": "Costo Total",
+              "active": true,
+              "queryRef": "FactInternetSales.Costo Total"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "FactInternetSales"
+                    }
+                  },
+                  "Property": "Utilidad Bruta"
+                }
+              },
+              "nativeQueryRef": "Utilidad Bruta",
+              "active": true,
+              "queryRef": "FactInternetSales.Utilidad Bruta"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "FactInternetSales"
+                    }
+                  },
+                  "Property": "Margen Bruto %"
+                }
+              },
+              "nativeQueryRef": "Margen Bruto %",
+              "active": true,
+              "queryRef": "FactInternetSales.Margen Bruto %"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "FactInternetSales"
+                    }
+                  },
+                  "Property": "Ticket Promedio"
+                }
+              },
+              "nativeQueryRef": "Ticket Promedio",
+              "active": true,
+              "queryRef": "FactInternetSales.Ticket Promedio"
+            }
+          ]
+        }
+      },
+      "sortDefinition": {
+        "sort": [
+          {
+            "field": {
+              "Measure": {
+                "Expression": {
+                  "SourceRef": {
+                    "Entity": "FactInternetSales"
+                  }
+                },
+                "Property": "Ventas Totales"
+              }
+            },
+            "direction": "Descending"
+          }
+        ]
+      }
+    },
+    "visualContainerObjects": {
+      "subTitle": [
+        {
+          "properties": {
+            "text": {
+              "expr": {
+                "Literal": {
+                  "Value": "'Cumplimiento de análisis profesional en forma tabular: unidades, órdenes, ingresos, costos, utilidad y margen'"
+                }
+              }
+            },
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "title": [
+        {
+          "properties": {
+            "text": {
+              "expr": {
+                "Literal": {
+                  "Value": "'Análisis Tabular Detallado por Categoría y Subcategoría (FactInternetSales)'"
+                }
+              }
+            },
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            }
+          }
+        }
+      ]
+    },
+    "visualType": "tableEx",
+    "drillFilterOtherVisuals": true
+  }
+}

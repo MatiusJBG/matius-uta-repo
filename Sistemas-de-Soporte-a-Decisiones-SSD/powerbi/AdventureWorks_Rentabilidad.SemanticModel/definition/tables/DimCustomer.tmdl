@@ -1,0 +1,106 @@
+/// Clientes corporativos B2B (tiendas deduplicadas) y consumidores Online B2C.
+table DimCustomer
+	lineageTag: 0e18eaaa-1aa0-4ede-9f7e-ab9d2be2e473
+
+	column CustomerKey
+		dataType: int64
+		isHidden
+		lineageTag: 0ed8968e-276c-4921-a064-5b573ee336c6
+		summarizeBy: none
+		sourceColumn: CustomerKey
+
+	column CustomerType
+		dataType: string
+		lineageTag: 1fd6f38f-39e5-460d-8912-40660f16dc88
+		summarizeBy: none
+		sourceColumn: CustomerType
+
+	column StoreID
+		dataType: int64
+		isHidden
+		lineageTag: 09aa2979-e180-4510-9daa-66cfabded181
+		summarizeBy: none
+		sourceColumn: StoreID
+
+	column CustomerName
+		dataType: string
+		lineageTag: 0a1166b0-fb78-4cf2-97dc-823dc3bb4ca0
+		summarizeBy: none
+		sourceColumn: CustomerName
+
+	column BusinessTypeCode
+		dataType: string
+		lineageTag: eb66db91-862f-4ce1-9aca-a64b3f2504b5
+		summarizeBy: none
+		sourceColumn: BusinessTypeCode
+
+	column BusinessTypeName
+		dataType: string
+		lineageTag: 7164a6e2-f845-417e-ac0b-270068ae48aa
+		summarizeBy: none
+		sourceColumn: BusinessTypeName
+
+	column Specialty
+		dataType: string
+		lineageTag: 4419ffc6-c0b4-4480-962a-6152e5b6efd2
+		summarizeBy: none
+		sourceColumn: Specialty
+
+	column AnnualSalesDeclared
+		dataType: double
+		formatString: \$#,0
+		lineageTag: b72bacba-fe9a-4e23-9ea6-93372ecba4e0
+		summarizeBy: none
+		sourceColumn: AnnualSalesDeclared
+
+	column AnnualRevenueDeclared
+		dataType: double
+		formatString: \$#,0
+		lineageTag: 1e1eb630-c2db-4801-b318-22d07e935362
+		summarizeBy: none
+		sourceColumn: AnnualRevenueDeclared
+
+	column NumberEmployees
+		dataType: int64
+		formatString: #,0
+		lineageTag: 9265d4f3-d4d9-4c23-a5af-9a849192bcec
+		summarizeBy: none
+		sourceColumn: NumberEmployees
+
+	column YearOpened
+		dataType: int64
+		formatString: 0
+		lineageTag: 65abb269-dfaf-4515-a57e-0cb9e41814ac
+		summarizeBy: none
+		sourceColumn: YearOpened
+
+	column AssignedSalesPersonKey
+		dataType: int64
+		isHidden
+		lineageTag: 23034886-36cb-41a7-b368-78ea8214e480
+		summarizeBy: none
+		sourceColumn: AssignedSalesPersonKey
+
+	column AssignedTerritoryName
+		dataType: string
+		lineageTag: 7e266a2c-6b4a-48a3-bef8-c4b36766b108
+		summarizeBy: none
+		sourceColumn: AssignedTerritoryName
+
+	column AssignedTerritoryGroup
+		dataType: string
+		lineageTag: 0df07474-99b7-459f-916e-621f2acd1eea
+		summarizeBy: none
+		sourceColumn: AssignedTerritoryGroup
+
+	partition DimCustomer = m
+		mode: import
+		source =
+				let
+				    Origen = Sql.Database(".\TABULAR", "AdventureWorks_BI_DM"),
+				    Tabla = Origen{[Schema="bi",Item="DimCustomer"]}[Data]
+				in
+				    Tabla
+
+	annotation PBI_ResultType = Table
+

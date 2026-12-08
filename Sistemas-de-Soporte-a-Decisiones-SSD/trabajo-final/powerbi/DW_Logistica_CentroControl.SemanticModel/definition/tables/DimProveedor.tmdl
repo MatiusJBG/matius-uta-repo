@@ -1,0 +1,48 @@
+/// Proveedores de compras con calificación crediticia y estado.
+table DimProveedor
+	lineageTag: ebd445df-dc12-4eda-a77e-1db9984472e3
+
+	column ProveedorKey
+		dataType: int64
+		isHidden
+		isKey
+		lineageTag: 9d74c6a9-b8b5-4a19-af5f-d9cc61b49b6f
+		summarizeBy: none
+		sourceColumn: ProveedorKey
+
+	column Proveedor
+		dataType: string
+		lineageTag: 1403addb-16af-4aee-b62c-9b6f1b53abf8
+		summarizeBy: none
+		sourceColumn: Proveedor
+
+	column Calificacion
+		dataType: int64
+		formatString: 0
+		lineageTag: c1bbd542-93fd-413e-ab13-048c81efe304
+		summarizeBy: none
+		sourceColumn: Calificacion
+
+	column Preferido
+		dataType: boolean
+		lineageTag: a32e06a2-7279-4d3a-ac8e-95698cccc12c
+		summarizeBy: none
+		sourceColumn: Preferido
+
+	column Activo
+		dataType: boolean
+		lineageTag: 3628cd50-a628-4658-8f0f-17413886e891
+		summarizeBy: none
+		sourceColumn: Activo
+
+	partition DimProveedor = m
+		mode: import
+		source =
+				let
+				    Origen = Sql.Database(".\TABULAR", "DW_Logistica"),
+				    Tabla = Origen{[Schema="dbo",Item="DimProveedor"]}[Data]
+				in
+				    Tabla
+
+	annotation PBI_ResultType = Table
+

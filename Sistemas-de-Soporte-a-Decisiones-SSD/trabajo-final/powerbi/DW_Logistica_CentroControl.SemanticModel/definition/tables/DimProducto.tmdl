@@ -1,0 +1,76 @@
+/// Catálogo de productos con categoría, subcategoría, stock de seguridad y punto de reorden.
+table DimProducto
+	lineageTag: 42b80ca4-9dff-4182-89cc-52b9f0e20be1
+
+	column ProductoKey
+		dataType: int64
+		isHidden
+		isKey
+		lineageTag: b03f6f2e-c733-4457-ac88-87f460f153fd
+		summarizeBy: none
+		sourceColumn: ProductoKey
+
+	column Producto
+		dataType: string
+		lineageTag: 9140a361-6bad-45aa-8a85-975ac3d5037a
+		summarizeBy: none
+		sourceColumn: Producto
+
+	column NumeroProducto
+		dataType: string
+		lineageTag: 2d3f5a5c-a74b-4c9b-a2bd-cc4bdf7ce27b
+		summarizeBy: none
+		sourceColumn: NumeroProducto
+
+	column Color
+		dataType: string
+		lineageTag: 6b180f75-2a0d-4571-a05a-1aa9d1b55635
+		summarizeBy: none
+		sourceColumn: Color
+
+	column Subcategoria
+		dataType: string
+		lineageTag: 906cb9ef-b64d-462a-a921-472c9cb3417c
+		summarizeBy: none
+		sourceColumn: Subcategoria
+
+	column Categoria
+		dataType: string
+		lineageTag: 8118417f-c3c0-45d6-80d9-f564d8883087
+		summarizeBy: none
+		sourceColumn: Categoria
+
+	column CostoEstandar
+		dataType: double
+		formatString: \$#,0.00;(\$#,0.00);\$#,0.00
+		lineageTag: ce4b7cda-f8db-4e28-a49a-8b659733f934
+		summarizeBy: sum
+		sourceColumn: CostoEstandar
+
+		annotation SummarizationSetBy = Automatic
+
+	column StockSeguridad
+		dataType: int64
+		formatString: #,0
+		lineageTag: 898dbec2-ce50-4e87-b981-f3bb586b4c2d
+		summarizeBy: none
+		sourceColumn: StockSeguridad
+
+	column PuntoReorden
+		dataType: int64
+		formatString: #,0
+		lineageTag: 0f519598-a5e2-4710-8a91-eb11c2f0824d
+		summarizeBy: none
+		sourceColumn: PuntoReorden
+
+	partition DimProducto = m
+		mode: import
+		source =
+				let
+				    Origen = Sql.Database(".\TABULAR", "DW_Logistica"),
+				    Tabla = Origen{[Schema="dbo",Item="DimProducto"]}[Data]
+				in
+				    Tabla
+
+	annotation PBI_ResultType = Table
+

@@ -1,0 +1,100 @@
+{
+  "version": "1.1.0",
+  "diagrams": [
+    {
+      "ordinal": 0,
+      "scrollPosition": {
+        "x": 0,
+        "y": 0
+      },
+      "nodes": [
+        {
+          "location": {
+            "x": 707.27504233179593,
+            "y": 235.39860450782794
+          },
+          "nodeIndex": "DimCustomer",
+          "nodeLineageTag": "b2592c61-c517-483e-887a-18e78bfbef3f",
+          "size": {
+            "height": 296,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 201.74342893484311,
+            "y": 650.44744278836538
+          },
+          "nodeIndex": "DimDate",
+          "nodeLineageTag": "eab0bcc9-cb8e-4fcb-9b43-e90e019d3999",
+          "size": {
+            "height": 300,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 334.21247876746543,
+            "y": -50
+          },
+          "nodeIndex": "DimProduct",
+          "nodeLineageTag": "26133d9b-379f-42c3-9483-8c2e235ae6ac",
+          "size": {
+            "height": 300,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 50,
+            "y": 280.6041780848783
+          },
+          "nodeIndex": "DimPromotion",
+          "nodeLineageTag": "fd6fcf75-eb20-4e13-8af8-221c88d96364",
+          "size": {
+            "height": 200,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 673.34420150457618,
+            "y": 581.67511868176314
+          },
+          "nodeIndex": "DimSalesTerritory",
+          "nodeLineageTag": "6cbca829-b60b-4900-bd6b-b9c1b4b866b7",
+          "size": {
+            "height": 272,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 389.16864732342822,
+            "y": 300.249077222752
+          },
+          "nodeIndex": "FactInternetSales",
+          "nodeLineageTag": "c8117fd7-fb4a-41c4-a7a1-42996fe17a1d",
+          "size": {
+            "height": 300,
+            "width": 234
+          },
+          "zIndex": 0
+        }
+      ],
+      "name": "Todas las tablas",
+      "zoomValue": 54.159787812294539,
+      "pinKeyFieldsToTop": false,
+      "showExtraHeaderInfo": false,
+      "hideKeyFieldsWhenCollapsed": false,
+      "tablesLocked": false
+    }
+  ],
+  "selectedDiagram": "Todas las tablas",
+  "defaultDiagram": "Todas las tablas"
+}

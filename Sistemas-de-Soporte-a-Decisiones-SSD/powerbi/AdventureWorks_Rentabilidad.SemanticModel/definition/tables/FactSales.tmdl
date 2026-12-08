@@ -1,0 +1,207 @@
+/// Tabla de hechos al grano SalesOrderDetailID (121,317 líneas) con costo histórico sin duplicidad.
+table FactSales
+	lineageTag: d4edd88d-ce09-4b76-98b9-4213b750ecb5
+
+	column SalesOrderDetailID
+		dataType: int64
+		isHidden
+		lineageTag: 7cd9abd4-bda9-47b4-96af-ff4ff7210c44
+		summarizeBy: none
+		sourceColumn: SalesOrderDetailID
+
+	column SalesOrderID
+		dataType: int64
+		isHidden
+		lineageTag: d291a192-637d-4dd9-85b0-c49606239cb5
+		summarizeBy: none
+		sourceColumn: SalesOrderID
+
+	column OrderDateKey
+		dataType: int64
+		isHidden
+		lineageTag: ab096d98-ae25-4270-8b04-aa52e59f7657
+		summarizeBy: none
+		sourceColumn: OrderDateKey
+
+	column ProductKey
+		dataType: int64
+		isHidden
+		lineageTag: 4f985304-4d9c-42cb-a18c-5d26e3cb8d67
+		summarizeBy: none
+		sourceColumn: ProductKey
+
+	column CustomerKey
+		dataType: int64
+		isHidden
+		lineageTag: deea0d8d-6784-43b4-a11f-cc589aea10cb
+		summarizeBy: none
+		sourceColumn: CustomerKey
+
+	column SalesPersonKey
+		dataType: int64
+		isHidden
+		lineageTag: 3885ea31-440f-4185-b325-432cdb8491ff
+		summarizeBy: none
+		sourceColumn: SalesPersonKey
+
+	column TerritoryKey
+		dataType: int64
+		isHidden
+		lineageTag: c92a66b2-4f07-427c-8dea-cd8e051d766b
+		summarizeBy: none
+		sourceColumn: TerritoryKey
+
+	column ChannelKey
+		dataType: int64
+		isHidden
+		lineageTag: 1b9b2ef5-49ba-4cc9-bbc4-2f9222443e42
+		summarizeBy: none
+		sourceColumn: ChannelKey
+
+	column PromotionKey
+		dataType: int64
+		isHidden
+		lineageTag: c47f5fb2-7a91-49fd-ab77-85e5f25a0d62
+		summarizeBy: none
+		sourceColumn: PromotionKey
+
+	column OrderQty
+		dataType: int64
+		isHidden
+		lineageTag: 68efd0a0-bd59-4a6e-9e16-93dabca50817
+		summarizeBy: sum
+		sourceColumn: OrderQty
+
+	column UnitPrice
+		dataType: double
+		isHidden
+		lineageTag: 268b9544-a744-4999-a93a-c3d2186dc978
+		summarizeBy: sum
+		sourceColumn: UnitPrice
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column ListPriceAtSale
+		dataType: double
+		isHidden
+		lineageTag: 3c12169c-80be-40a1-92a0-2ceaba4f5c83
+		summarizeBy: sum
+		sourceColumn: ListPriceAtSale
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column UnitPriceDiscountPct
+		dataType: double
+		isHidden
+		lineageTag: 0c9b46ef-ee82-45f2-98cc-656b886ce91b
+		summarizeBy: sum
+		sourceColumn: UnitPriceDiscountPct
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column UnitStandardCost
+		dataType: double
+		isHidden
+		lineageTag: c4198506-0bc5-426d-8f1d-cb04088f077c
+		summarizeBy: sum
+		sourceColumn: UnitStandardCost
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column GrossAmount
+		dataType: double
+		isHidden
+		lineageTag: dd8db51f-f9d9-409b-9ece-fa82e8d22a5e
+		summarizeBy: sum
+		sourceColumn: GrossAmount
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column DiscountAmount
+		dataType: double
+		isHidden
+		lineageTag: 442cefff-196a-4f90-a46b-924ae91b163e
+		summarizeBy: sum
+		sourceColumn: DiscountAmount
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column NetSalesAmount
+		dataType: double
+		isHidden
+		lineageTag: 7b4c9091-30fe-4336-a50c-3a4a7ddd6e0a
+		summarizeBy: sum
+		sourceColumn: NetSalesAmount
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column COGSAmount
+		dataType: double
+		isHidden
+		lineageTag: 101bf6d2-d7a2-49e8-b131-46c3119dbe37
+		summarizeBy: sum
+		sourceColumn: COGSAmount
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column AllocatedFreight
+		dataType: double
+		isHidden
+		lineageTag: 27f0dd42-f485-45c2-b92d-c4e16e39a825
+		summarizeBy: sum
+		sourceColumn: AllocatedFreight
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column AllocatedTax
+		dataType: double
+		isHidden
+		lineageTag: f385eed0-fd98-4442-8415-06e862c85c2e
+		summarizeBy: sum
+		sourceColumn: AllocatedTax
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column GrossProfit
+		dataType: double
+		isHidden
+		lineageTag: c02d36ae-4daa-4799-87d6-d3926a6393e1
+		summarizeBy: sum
+		sourceColumn: GrossProfit
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column OperatingProfit
+		dataType: double
+		isHidden
+		lineageTag: ad558b55-869c-4496-b9ba-d77d64a093a0
+		summarizeBy: sum
+		sourceColumn: OperatingProfit
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column CostSourceFlag
+		dataType: string
+		lineageTag: a306dfce-cdbc-4877-b041-2bbbe0551500
+		summarizeBy: none
+		sourceColumn: CostSourceFlag
+
+	partition FactSales = m
+		mode: import
+		source =
+				let
+				    Origen = Sql.Database(".\TABULAR", "AdventureWorks_BI_DM"),
+				    Tabla = Origen{[Schema="bi",Item="FactSales"]}[Data]
+				in
+				    Tabla
+
+	annotation PBI_ResultType = Table
+

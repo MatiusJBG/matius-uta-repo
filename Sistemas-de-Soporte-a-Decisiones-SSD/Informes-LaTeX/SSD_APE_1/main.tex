@@ -1,0 +1,643 @@
+\documentclass{article}
+
+% Language setting
+\usepackage{booktabs} 
+\usepackage[spanish,es-tabla,es-noshorthands]{babel}
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern} % Fuentes escalables
+
+% Page layout
+\usepackage[letterpaper,top=2cm,bottom=5cm,left=3cm,right=3cm,marginparwidth=1.75cm]{geometry}
+
+% Packages
+\usepackage{longtable}
+\usepackage{amsmath, amssymb}
+\usepackage{graphicx}
+\usepackage{xcolor}
+\usepackage{tabularx}
+\usepackage{float}
+\usepackage[colorlinks=true, allcolors=blue]{hyperref}
+\usepackage{fancyhdr}
+\usepackage{lipsum}
+\usepackage{multicol}
+\usepackage{pifont} % Para símbolos
+\usepackage{enumitem} % Mejoras en listas
+\usepackage[backend=biber,style=ieee]{biblatex} % Formato IEEE
+\addbibresource{referencias.bib}
+
+% Espaciado entre párrafos
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{0.6em plus 0.1em minus 0.1em}
+\emergencystretch=3em % Evita desbordes en URLs largas
+
+% Definición de símbolos personalizados
+\newcommand{\checkedbox}{\ding{51}} % símbolo de check
+\newcommand{\squarebox}{\ding{113}} % símbolo de cuadrado vacío
+
+% Encabezado
+\pagestyle{fancy}
+\fancyhf{}
+\setlength{\headheight}{70pt}
+
+\fancyhead[C]{%
+    \begin{minipage}[c]{2.0cm}
+        \centering
+        \includegraphics[width=2.0cm]{imagenes/uta.png}
+    \end{minipage}%
+    \hfill
+    \begin{minipage}[c]{8cm} 
+        \centering
+        \small {\textbf{UNIVERSIDAD TÉCNICA DE AMBATO}} \\[0.1cm]
+        \scriptsize \textit{FACULTAD DE INGENIERÍA EN SISTEMAS ELECTRÓNICA E INDUSTRIAL} \\[0.1cm]
+        \scriptsize \textbf{CARRERA SOFTWARE - SISTEMAS DE SOPORTE DE DECISIONES} \\[0.1cm]
+        \scriptsize \textbf{CICLO ACADÉMICO: JULIO 2026 - DICIEMBRE 2026}
+    \end{minipage}%
+    \hfill
+    \begin{minipage}[c]{2.0cm}
+        \centering
+        \includegraphics[width=2.0cm]{imagenes/fisei.png}
+    \end{minipage}%
+}
+
+\begin{document}
+
+% =====================================================================
+% INFORME DE GUÍA PRÁCTICA (APE) - SISTEMAS DE SOPORTE DE DECISIONES
+% APE 1. Configuración de SQL Server 2022 y Visual Studio 2022
+% Datos de portada y guía tomados de: SSD GUIA01 SW
+% Procedimiento adaptado de: APESSD1 (punto 2.7)
+% =====================================================================
+
+\begin{center}
+    {\large \textbf{\underline{INFORME DE GUÍA PRÁCTICA}}}\\
+\end{center}
+
+\section{PORTADA}
+\begin{flushleft}
+\begin{tabularx}{\textwidth}{@{} l X @{}}
+    \textbf{Tema:} & Configuración de SQL Server 2022 y Visual Studio 2022\\
+    \textbf{Unidad de Organización Curricular:} & Unidad Profesional\\
+    \textbf{Nivel y Paralelo:} & Quinto - A\\
+    \textbf{Alumnos participantes:} & Morales Aigaje Matias Benjamin\\
+    \textbf{Asignatura:} & Sistemas de Soporte de Decisiones\\
+    \textbf{Docente:} & Ing. Edison Homero Álvarez Mayorga, M.Sc.\\
+\end{tabularx}
+\end{flushleft}
+
+\section{INFORME DE GUÍA PRÁCTICA}
+
+\subsection{Objetivos}
+\subsubsection{General}
+Instalar y dejar operativos los servicios de inteligencia de negocios dentro de Visual Studio 2022.
+
+\subsubsection{Específicos}
+\begin{itemize}
+    \item Registrar de forma documentada la puesta en marcha de la edición SQL Server 2022 Developer.
+    \item Comprobar que el motor de base de datos quede correctamente configurado y en funcionamiento.
+    \item Documentar la incorporación de las extensiones de Analysis Services e Integration Services en el entorno de Visual Studio 2022.
+\end{itemize}
+
+\subsection{Modalidad}
+Presencial.
+
+\subsection{Tiempo de duración}
+\textbf{Presenciales: } 8 horas\\
+
+\textbf{No presenciales: } 0 horas
+
+\subsection{Instrucciones}
+\begin{itemize}
+    \item En el menú de Visual Studio, dirigirse a la sección de extensiones.
+    \item Localizar Analysis Services, descargarlo y proceder con su instalación.
+    \item Localizar Integration Services, descargarlo y proceder con su instalación.
+\end{itemize}
+
+\subsection{Listado de equipos, materiales y recursos}
+\textbf{Listado de equipos y materiales generales empleados en la guía práctica:}
+\begin{itemize}
+    \item Computador personal.
+    \item Acceso a internet y al aula virtual de la asignatura.
+    \item Base de datos de ejemplo \texttt{AdventureWorksDW2022}.
+    \item Herramientas de productividad (Microsoft Excel).
+    \item Recursos de inteligencia artificial como apoyo a la documentación.
+\end{itemize}
+
+\textbf{TAC (Tecnologías para el Aprendizaje y Conocimiento) empleados en la guía práctica:}
+\begin{itemize}
+    \item[\checkedbox] Plataformas educativas
+    \item[\squarebox] Simuladores y laboratorios virtuales
+    \item[\squarebox] Aplicaciones educativas
+    \item[\squarebox] Recursos audiovisuales
+    \item[\squarebox] Gamificación
+    \item[\checkedbox] Inteligencia Artificial
+    \item Otros (Especifique): \underline{Aula virtual de la asignatura}
+\end{itemize}
+
+\subsection{Actividades por desarrollar}
+% ---------------------------------------------------------------------
+% Procedimiento adaptado del punto 2.7 (Resultados obtenidos) del APESSD1
+% ---------------------------------------------------------------------
+
+\subsubsection{Puesta en marcha de SQL Server Management Studio 20 (SSMS 20)}
+
+Para comenzar con la preparación del entorno de trabajo se procedió a instalar la herramienta de administración de bases de datos. El primer paso consistió en obtener el instalador desde el portal oficial de Microsoft (\url{https://learn.microsoft.com/es-es/ssms/install/install}) y ejecutarlo (Figura~\ref{fig:ssms-instalador}).
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.82\textwidth]{imagenes/fig01.png}
+\caption{Asistente de instalación de SQL Server Management Studio 20.}
+\label{fig:ssms-instalador}
+\end{figure}
+
+Al concluir la instalación fue necesario reiniciar el equipo para que los cambios surtieran efecto de manera correcta.
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.82\textwidth]{imagenes/fig02.png}
+\caption{Panel de SQL Server Configuration Manager mostrando las instancias registradas.}
+\label{fig:config-manager}
+\end{figure}
+
+Posteriormente se abrió el administrador de configuración del servidor para verificar qué instancias de base de datos se encontraban activas en el sistema (Figura~\ref{fig:config-manager}).
+
+\subsubsection{Instalación de SQL Server 2022 Developer}
+
+A continuación se describe la secuencia completa de instalación del motor de base de datos. En primer lugar se descargó el instalador de la edición Developer desde el sitio oficial de Microsoft (\url{https://www.microsoft.com/es-es/sql-server/sql-server-downloads}) y se ejecutó (Figura~\ref{fig:sql-instalador}).
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.82\textwidth]{imagenes/fig03.png}
+\caption{Instalador de la edición SQL Server 2022 Developer.}
+\label{fig:sql-instalador}
+\end{figure}
+
+Se eligió la modalidad de instalación personalizada (\textit{Custom}) con la finalidad de descargar todas las dependencias requeridas y poder definir la configuración de la instancia a medida (Figura~\ref{fig:sql-custom}).
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.82\textwidth]{imagenes/fig04.png}
+\caption{Selección de la instalación personalizada de SQL Server 2022.}
+\label{fig:sql-custom}
+\end{figure}
+
+Una vez desplegada la ventana principal, se mantuvieron los valores por defecto y se ingresó a la sección de instalación (\textit{Installation}) para dar inicio a la configuración (Figura~\ref{fig:sql-planning}).
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.82\textwidth]{imagenes/fig05.png}
+\caption{Panel de planificación del asistente de instalación.}
+\label{fig:sql-planning}
+\end{figure}
+
+Dentro de las opciones de instalación se seleccionó la creación de una instalación independiente nueva (\textit{New SQL Server standalone installation}) (Figura~\ref{fig:sql-standalone}).
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.82\textwidth]{imagenes/fig06.png}
+\caption{Sección de instalación con la opción de instalación independiente.}
+\label{fig:sql-standalone}
+\end{figure}
+
+Se activó la búsqueda de actualizaciones mediante \textit{Microsoft Update} y se continuó con el botón \textit{Next} (Figura~\ref{fig:sql-update}).
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.82\textwidth]{imagenes/fig07.png}
+\caption{Configuración de las actualizaciones automáticas de SQL Server.}
+\label{fig:sql-update}
+\end{figure}
+
+A continuación, el asistente procedió a descargar e instalar los archivos de configuración necesarios para el proceso (Figura~\ref{fig:sql-configfiles}).
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.82\textwidth]{imagenes/fig08.png}
+\caption{Descarga de los archivos de configuración del instalador.}
+\label{fig:sql-configfiles}
+\end{figure}
+
+Al terminar la carga de dichos archivos se pulsó \textit{Next} para continuar (Figura~\ref{fig:sql-configfiles-ok}).
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.82\textwidth]{imagenes/fig09.png}
+\caption{Finalización de la carga de los archivos de configuración.}
+\label{fig:sql-configfiles-ok}
+\end{figure}
+
+Se marcó la opción de realizar una nueva instalación de SQL Server 2022 y se avanzó con \textit{Next} (Figura~\ref{fig:sql-new}).
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.82\textwidth]{imagenes/fig10.png}
+\caption{Elección del tipo de instalación de la nueva instancia.}
+\label{fig:sql-new}
+\end{figure}
+
+Para determinar la versión a instalar se escogió la edición gratuita \textit{Developer} y se continuó (Figura~\ref{fig:sql-edition}).
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.82\textwidth]{imagenes/fig11.png}
+\caption{Definición de la edición Developer del producto.}
+\label{fig:sql-edition}
+\end{figure}
+
+Se aceptaron los términos de la licencia del software y se pulsó \textit{Next} (Figura~\ref{fig:sql-license}).
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.82\textwidth]{imagenes/fig12.png}
+\caption{Aceptación de los términos de licencia.}
+\label{fig:sql-license}
+\end{figure}
+
+Se desmarcó la extensión de Azure dado que no resultaba necesaria para el alcance de la práctica, y se continuó (Figura~\ref{fig:sql-azure}).
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.82\textwidth]{imagenes/fig13.png}
+\caption{Desactivación de la extensión de Azure en la instalación.}
+\label{fig:sql-azure}
+\end{figure}
+
+Se habilitaron las características de \textit{Database Engine Services}, \textit{Analysis Services} e \textit{Integration Services}, que constituyen los componentes que se emplearán posteriormente en la instancia (Figura~\ref{fig:sql-features}).
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.82\textwidth]{imagenes/fig14.png}
+\caption{Selección de las características del motor, análisis e integración.}
+\label{fig:sql-features}
+\end{figure}
+
+Se asignó el nombre de la instancia mediante la opción de instancia por defecto o con nombre propio, y se avanzó con \textit{Next} (Figura~\ref{fig:sql-instance}).
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.82\textwidth]{imagenes/fig15.png}
+\caption{Configuración del nombre de la instancia.}
+\label{fig:sql-instance}
+\end{figure}
+
+Se continuó sin modificar la configuración del servidor (Figura~\ref{fig:sql-serverconfig}).
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.82\textwidth]{imagenes/fig16.png}
+\caption{Parámetros de configuración del servidor.}
+\label{fig:sql-serverconfig}
+\end{figure}
+
+En el apartado del motor de base de datos se seleccionó el modo de autenticación de Windows y se añadió el usuario actual mediante \textit{Add Current User}; el resto de pestañas se dejó sin cambios (Figura~\ref{fig:sql-engineconfig}).
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.82\textwidth]{imagenes/fig17.png}
+\caption{Configuración del motor de base de datos y su autenticación.}
+\label{fig:sql-engineconfig}
+\end{figure}
+
+Se eligió el modo multidimensional (\textit{Multidimensional Mode}) para la base de datos de análisis y se incorporó el usuario actual antes de continuar (Figura~\ref{fig:sql-analysisconfig}).
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.82\textwidth]{imagenes/fig18.png}
+\caption{Configuración de Analysis Services en modo multidimensional.}
+\label{fig:sql-analysisconfig}
+\end{figure}
+
+Finalmente se pulsó \textit{Install} para dar comienzo al proceso (Figura~\ref{fig:sql-start}).
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.82\textwidth]{imagenes/fig19.png}
+\caption{Resumen previo e inicio de la instalación.}
+\label{fig:sql-start}
+\end{figure}
+
+Al concluir, el asistente presentó un resumen con los detalles de la instalación; se cerró la ventana y la instancia de SQL Server 2022 Developer quedó lista para su uso (Figura~\ref{fig:sql-done}).
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.6\textwidth]{imagenes/fig20.png}
+\caption{Resumen final de la instalación completada.}
+\label{fig:sql-done}
+\end{figure}
+
+\subsubsection{Conexión con las instancias creadas}
+
+\textbf{Conexión mediante el motor de base de datos:}
+
+Al abrir SQL Server Management Studio 20 se desplegó la ventana de conexión; allí se seleccionó el tipo de servidor y la instancia deseada y se confirmó con \textit{OK} (Figura~\ref{fig:conn-engine}).
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.6\textwidth]{imagenes/fig21.png}
+\caption{Selección del servidor y la instancia en SSMS 20.}
+\label{fig:conn-engine}
+\end{figure}
+
+Se ajustó la opción de cifrado a obligatorio (\textit{Mandatory}) y se marcó la casilla para confiar en el certificado del servidor (Figura~\ref{fig:conn-encrypt}).
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.45\textwidth]{imagenes/fig22.png}
+\caption{Configuración del cifrado y de la confianza del certificado.}
+\label{fig:conn-encrypt}
+\end{figure}
+
+\textbf{Conexión mediante Analysis Services:}
+
+Se accedió a la opción \textit{Connect} del explorador de objetos y se seleccionó Analysis Services (Figura~\ref{fig:conn-options}).
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.6\textwidth]{imagenes/fig23.png}
+\caption{Opciones de conexión disponibles en el explorador de objetos.}
+\label{fig:conn-options}
+\end{figure}
+
+Se eligió la instancia correspondiente en \textit{Server Name}, se mantuvo la autenticación de Windows y se pulsó \textit{Connect} (Figura~\ref{fig:conn-analysis}).
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.6\textwidth]{imagenes/fig24.png}
+\caption{Selección de la instancia de Analysis Services.}
+\label{fig:conn-analysis}
+\end{figure}
+
+Al no presentarse errores, las instancias quedaron visibles en el explorador de objetos tal como se muestra en la Figura~\ref{fig:conn-instances}.
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.82\textwidth]{imagenes/fig25.png}
+\caption{Instancias creadas visibles en el explorador de objetos.}
+\label{fig:conn-instances}
+\end{figure}
+
+\subsubsection{Restauración de las bases de datos de ejemplo}
+
+\textbf{Adventure Works:}
+
+Se descargaron los archivos de respaldo \texttt{.bak} de las bases de datos Adventure Works desde el portal oficial de Microsoft \href{https://learn.microsoft.com/es-es/sql/samples/adventureworks-install-configure}{\texttt{learn.microsoft.com}}, obteniendo las versiones más recientes de los módulos OLTP y del almacén de datos (Figura~\ref{fig:aw-download}).
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.82\textwidth]{imagenes/fig26.png}
+\caption{Portal de descarga de los archivos de respaldo .bak.}
+\label{fig:aw-download}
+\end{figure}
+
+Los archivos descargados se copiaron a la carpeta de respaldos de la instancia recién creada, con una ruta similar a la siguiente (Figura~\ref{fig:aw-backupdir}):
+
+\path{C:\Program Files\Microsoft SQL Server\MSSQL16.MULTIDIMENSIONAL\MSSQL\Backup}
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.45\textwidth]{imagenes/fig27.png}
+\caption{Directorio de respaldos de la instancia MULTIDIMENSIONAL.}
+\label{fig:aw-backupdir}
+\end{figure}
+
+En el explorador de objetos se seleccionó la opción \textit{Restore Database} dentro del apartado de bases de datos de la instancia del motor (Figura~\ref{fig:aw-restoremenu}).
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.82\textwidth]{imagenes/fig28.png}
+\caption{Opciones de restauración disponibles en el explorador.}
+\label{fig:aw-restoremenu}
+\end{figure}
+
+En la ventana desplegada se escogió \textit{Device} y se pulsó el botón de puntos suspensivos (Figura~\ref{fig:aw-restore}).
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.6\textwidth]{imagenes/fig29.png}
+\caption{Asistente de restauración mediante dispositivo.}
+\label{fig:aw-restore}
+\end{figure}
+
+Se abrió una ventana para seleccionar los archivos de respaldo, se pulsó \textit{Add} y se eligió el archivo \texttt{AdventureWorks2022.bak} descargado previamente (Figura~\ref{fig:aw-device}).
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.82\textwidth]{imagenes/fig30.png}
+\caption{Selección del dispositivo de respaldo.}
+\label{fig:aw-device}
+\end{figure}
+
+Para evitar el error de acceso denegado, se marcó la opción \textit{Relocate all files to folder} en el apartado de archivos y se confirmó con \textit{OK} (Figura~\ref{fig:aw-files}).
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.82\textwidth]{imagenes/fig31.png}
+\caption{Reubicación de los archivos en la carpeta de destino.}
+\label{fig:aw-files}
+\end{figure}
+
+El mismo procedimiento se repitió con el archivo \texttt{AdventureWorksDW2022.bak} (Figura~\ref{fig:aw-dw}).
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.82\textwidth]{imagenes/fig32.png}
+\caption{Configuración de los archivos de la base de datos de ejemplo.}
+\label{fig:aw-dw}
+\end{figure}
+
+\textbf{Northwind:}
+
+Se descargó el script SQL de la base de datos Northwind desde el repositorio indicado y se ejecutó la consulta directamente en SSMS (Figura~\ref{fig:nw-script}).
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.45\textwidth]{imagenes/fig33.png}
+\caption{Ejecución del script de creación de la base de datos Northwind.}
+\label{fig:nw-script}
+\end{figure}
+
+Al no presentarse errores, las bases de datos quedaron correctamente cargadas en el explorador de objetos (Figura~\ref{fig:dbs-explorer}).
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.82\textwidth]{imagenes/fig34.png}
+\caption{Bases de datos restauradas visibles en el explorador de objetos.}
+\label{fig:dbs-explorer}
+\end{figure}
+
+\subsubsection{Instalación de Visual Studio Community 2022}
+
+Se descargó Visual Studio Community 2022 desde la página oficial de Microsoft y, dentro del instalador, se seleccionó la carga de trabajo \textit{Data storage and processing}, desmarcando Azure y GitHub Copilot (Figura~\ref{fig:vs-install}).
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.82\textwidth]{imagenes/fig35.png}
+\caption{Instalación de Visual Studio Community 2022 con la carga de trabajo de datos.}
+\label{fig:vs-install}
+\end{figure}
+
+\subsubsection{Instalación de las extensiones en Visual Studio}
+
+Se accedió al administrador de extensiones (\textit{Manage Extensions}) desde la barra de navegación superior de Visual Studio (Figura~\ref{fig:vs-extmenu}).
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.82\textwidth]{imagenes/fig36.png}
+\caption{Administrador de extensiones de Visual Studio Community 2022.}
+\label{fig:vs-extmenu}
+\end{figure}
+
+\textbf{Microsoft Analysis Services Projects 2022:}
+
+Se buscó la extensión \textit{Microsoft Analysis Services Projects 2022} y se seleccionó la opción de instalación (Figura~\ref{fig:as-ext}).
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.6\textwidth]{imagenes/fig37.png}
+\caption{Extensión Microsoft Analysis Services Projects 2022.}
+\label{fig:as-ext}
+\end{figure}
+
+Se ejecutó el instalador descargado (Figura~\ref{fig:as-installer}).
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.6\textwidth]{imagenes/fig38.png}
+\caption{Instalador de la extensión de Analysis Services.}
+\label{fig:as-installer}
+\end{figure}
+
+En la ventana de bienvenida se dio inicio al asistente (Figura~\ref{fig:as-welcome}).
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.6\textwidth]{imagenes/fig39.png}
+\caption{Pantalla de bienvenida del instalador.}
+\label{fig:as-welcome}
+\end{figure}
+
+Se marcaron los productos en los que se deseaba instalar la extensión, en este caso Visual Studio Community 2022, y se pulsó \textit{Install} (Figura~\ref{fig:as-target}).
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.6\textwidth]{imagenes/fig40.png}
+\caption{Selección del producto de destino de la extensión.}
+\label{fig:as-target}
+\end{figure}
+
+La instalación comenzó y finalizó en un breve lapso (Figuras~\ref{fig:as-progress} y \ref{fig:as-done}).
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.82\textwidth]{imagenes/fig41.png}
+\caption{Progreso de instalación de la extensión.}
+\label{fig:as-progress}
+\end{figure}
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.6\textwidth]{imagenes/fig42.png}
+\caption{Instalación completada de Analysis Services Projects.}
+\label{fig:as-done}
+\end{figure}
+
+\textbf{SQL Server Integration Services Projects 2022:}
+
+Se buscó la extensión \textit{SQL Server Integration Services Projects 2022} y se seleccionó la opción de instalación (Figura~\ref{fig:is-ext}).
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.6\textwidth]{imagenes/fig43.png}
+\caption{Extensión SQL Server Integration Services Projects 2022.}
+\label{fig:is-ext}
+\end{figure}
+
+Se ejecutó el instalador descargado (Figura~\ref{fig:is-installer}).
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.6\textwidth]{imagenes/fig44.png}
+\caption{Instalador de la extensión de Integration Services.}
+\label{fig:is-installer}
+\end{figure}
+
+Se seleccionó el idioma deseado para el proceso de instalación (Figura~\ref{fig:is-lang}).
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.6\textwidth]{imagenes/fig45.png}
+\caption{Selección del idioma del instalador.}
+\label{fig:is-lang}
+\end{figure}
+
+Se pulsó \textit{Next} para dar inicio al asistente (Figura~\ref{fig:is-start}).
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.6\textwidth]{imagenes/fig46.png}
+\caption{Inicio del asistente de instalación de SSIS.}
+\label{fig:is-start}
+\end{figure}
+
+Se seleccionaron las instancias donde se deseaba instalar la extensión (Visual Studio Community 2022) y se pulsó \textit{Install} (Figura~\ref{fig:is-target}).
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.6\textwidth]{imagenes/fig47.png}
+\caption{Selección de las instancias de destino de la extensión.}
+\label{fig:is-target}
+\end{figure}
+
+La instalación se ejecutó de forma automática (Figura 48).
+
+
+\subsection{Resultados obtenidos}
+Una vez ejecutadas las actividades descritas, se alcanzaron los siguientes resultados:
+\begin{itemize}
+    \item Visual Studio quedó habilitado para crear tres tipos de proyectos relacionados con inteligencia de negocios: proyecto de análisis multidimensional, proyecto de análisis tabular y proyecto de Integration Services.
+    \item Se instaló y configuró la edición SQL Server 2022 Developer junto con las características de \textit{Database Engine}, \textit{Analysis Services} (en modo multidimensional) e \textit{Integration Services}.
+    \item Se verificó la operatividad del servidor mediante conexiones realizadas desde SQL Server Management Studio 20, tanto por el motor de base de datos como por Analysis Services.
+    \item Se restauraron las bases de datos de ejemplo Adventure Works (OLTP y almacén de datos) y Northwind, dejándolas disponibles para las prácticas posteriores de análisis y soporte de decisiones.
+    \item Se integraron las extensiones de Microsoft Analysis Services Projects y SQL Server Integration Services Projects en Visual Studio Community 2022, completando el entorno de desarrollo de datos.
+\end{itemize}
+
+\subsection{Habilidades blandas empleadas en la práctica}
+\begin{itemize}
+    \item[\squarebox] Liderazgo
+    \item[\checkedbox] Trabajo en equipo
+    \item[\squarebox] Comunicación asertiva
+    \item[\squarebox] La empatía
+    \item[\checkedbox] Pensamiento crítico
+    \item[\squarebox] Flexibilidad
+    \item[\squarebox] La resolución de conflictos
+    \item[\squarebox] Adaptabilidad
+    \item[\squarebox] Responsabilidad
+\end{itemize}
+
+\subsection{Conclusiones}
+\begin{itemize}
+    \item El entorno de desarrollo de datos quedó completamente operativo, ya que se instaló y configuró SQL Server 2022 Developer con sus componentes de motor, análisis (modo multidimensional) e integración, lo que permite abordar tanto el procesamiento transaccional como el analítico dentro de un mismo servidor.
+    \item La incorporación de las extensiones de Analysis Services e Integration Services en Visual Studio 2022 resulta indispensable, pues de forma predeterminada el IDE no es capaz de crear proyectos de análisis multidimensional, tabular ni de integración; solo tras su instalación se habilitan dichas plantillas.
+    \item La restauración de las bases de datos de ejemplo (Adventure Works y Northwind) constituye un paso clave para disponer de datos realistas sobre los que construir modelos de soporte de decisiones, evidenciando la importancia de contar con fuentes de datos adecuadamente preparadas.
+    \item El servicio de integración facilita la construcción de paquetes que pueden ejecutarse de manera automática ante la ocurrencia de un evento, lo que favorece la automatización de los procesos de extracción, transformación y carga propios de la inteligencia de negocios.
+\end{itemize}
+
+\subsection{Recomendaciones}
+\begin{itemize}
+    \item Ejecutar todo el proceso con una cuenta con permisos de administrador, dado que los accesos y la instalación de servicios requieren privilegios elevados; asimismo, conviene asignar al equipo un nombre claro y conciso para simplificar la autenticación.
+    \item Verificar la versión de los paquetes y extensiones antes de instalarlos, ya que una incompatibilidad entre versiones es una de las causas más frecuentes de errores durante la configuración.
+    \item Ante fallos en la instalación, reiniciar el equipo para eliminar procesos en segundo plano que puedan estar bloqueando el acceso a los archivos o servicios.
+    \item Documentar cada fase mediante capturas de pantalla y una descripción técnica, de modo que el procedimiento sea reproducible y sirva de referencia para futuras prácticas.
+    \item Confirmar la conectividad con las instancias creadas (motor de base de datos y Analysis Services) antes de continuar con la restauración de bases de datos, para evitar errores de acceso denegado.
+\end{itemize}
+
+\subsection{Referencias bibliográficas}
+\nocite{*}
+\printbibliography
+
+\subsection{Anexos}
+Las evidencias gráficas del procedimiento (instalación de SSMS, SQL Server 2022 Developer, Visual Studio Community 2022 y sus extensiones, así como las conexiones y la restauración de bases de datos) se encuentran incorporadas en la sección \textit{Actividades por desarrollar}, en las Figuras~\ref{fig:ssms-instalador} a 48.
+
+\vfill
+
+\end{document}

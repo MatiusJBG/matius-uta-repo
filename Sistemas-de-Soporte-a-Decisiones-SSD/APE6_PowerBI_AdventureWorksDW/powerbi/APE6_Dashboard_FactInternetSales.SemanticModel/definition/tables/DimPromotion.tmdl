@@ -1,0 +1,48 @@
+/// Campañas promocionales aplicadas a ventas por Internet.
+table DimPromotion
+	lineageTag: fd6fcf75-eb20-4e13-8af8-221c88d96364
+
+	column PromotionKey
+		dataType: int64
+		isHidden
+		isKey
+		lineageTag: c4e7135c-7caf-4f22-b5d8-80a3297f13d6
+		summarizeBy: none
+		sourceColumn: PromotionKey
+
+	column Promocion
+		dataType: string
+		lineageTag: dc665ee1-760f-47a3-b076-6e1c38baa301
+		summarizeBy: none
+		sourceColumn: Promocion
+
+	column TipoPromocion
+		dataType: string
+		lineageTag: 3dd416b2-f346-4b39-89b0-196cf669f9ef
+		summarizeBy: none
+		sourceColumn: TipoPromocion
+
+	column CategoriaPromocion
+		dataType: string
+		lineageTag: 074a0721-de34-488f-9ebf-8be2ac343594
+		summarizeBy: none
+		sourceColumn: CategoriaPromocion
+
+	column PorcentajeDescuento
+		dataType: double
+		formatString: 0.00%
+		lineageTag: 723a25ad-da96-4227-aced-be9342340b6c
+		summarizeBy: none
+		sourceColumn: PorcentajeDescuento
+
+	partition DimPromotion = m
+		mode: import
+		source =
+				let
+				    Origen = Sql.Database(".\TABULAR", "AdventureWorks_BI_DM"),
+				    Tabla = Origen{[Schema="dbo",Item="vw_APE6_DimPromotion"]}[Data]
+				in
+				    Tabla
+
+	annotation PBI_ResultType = Table
+

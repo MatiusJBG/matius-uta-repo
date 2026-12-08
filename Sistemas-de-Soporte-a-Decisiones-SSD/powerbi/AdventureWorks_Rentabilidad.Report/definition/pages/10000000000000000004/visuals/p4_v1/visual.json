@@ -1,0 +1,116 @@
+{
+  "position": {
+    "width": 928,
+    "y": 240,
+    "z": 301,
+    "x": 24,
+    "tabOrder": 301,
+    "height": 380
+  },
+  "name": "p4_v1",
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.14.0/schema.json",
+  "visual": {
+    "query": {
+      "queryState": {
+        "Category": {
+          "projections": [
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "DimRiesgoSegmento"
+                    }
+                  },
+                  "Property": "SegmentoRiesgo"
+                }
+              },
+              "nativeQueryRef": "SegmentoRiesgo",
+              "active": true,
+              "queryRef": "DimRiesgoSegmento.SegmentoRiesgo"
+            }
+          ]
+        },
+        "Y": {
+          "projections": [
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "_Medidas"
+                    }
+                  },
+                  "Property": "Tiendas por Segmento Riesgo"
+                }
+              },
+              "nativeQueryRef": "Tiendas por Segmento Riesgo",
+              "queryRef": "_Medidas.Tiendas por Segmento Riesgo"
+            }
+          ]
+        }
+      },
+      "sortDefinition": {
+        "sort": [
+          {
+            "field": {
+              "Column": {
+                "Expression": {
+                  "SourceRef": {
+                    "Entity": "DimRiesgoSegmento"
+                  }
+                },
+                "Property": "SegmentoRiesgo"
+              }
+            },
+            "direction": "Ascending"
+          }
+        ]
+      }
+    },
+    "visualContainerObjects": {
+      "subTitle": [
+        {
+          "properties": {
+            "text": {
+              "expr": {
+                "Literal": {
+                  "Value": "'Calculado dinámicamente mediante transición de contexto sobre la cartera activa'"
+                }
+              }
+            },
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "title": [
+        {
+          "properties": {
+            "text": {
+              "expr": {
+                "Literal": {
+                  "Value": "'Distribución de Tiendas B2B por Nivel de Riesgo'"
+                }
+              }
+            },
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            }
+          }
+        }
+      ]
+    },
+    "visualType": "clusteredBarChart",
+    "drillFilterOtherVisuals": true
+  }
+}

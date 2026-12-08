@@ -1,0 +1,1248 @@
+\documentclass{article}
+
+% =====================================================================
+% SSD_TRABAJO_1 — INFORME DE TRABAJO
+% Aplicación de la Metodología HEFESTO, pasos 1 y 2 (AdventureWorks2025)
+% Sistemas de Soporte de Decisiones — UTA FISEI
+%
+% Documento derivado de SSD/_PLANTILLA_SSD; la plantilla institucional
+% (formato_apes/) no se edita nunca.
+% =====================================================================
+
+% Codificación e idioma
+\usepackage[spanish,es-tabla,es-noshorthands]{babel}
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+
+% Diseño de página
+\usepackage[letterpaper,top=2cm,bottom=3cm,left=2.5cm,right=2.5cm,marginparwidth=1.75cm]{geometry}
+
+% Tablas
+\usepackage{booktabs}
+\usepackage{array}
+\usepackage{tabularx}
+\usepackage{longtable}
+\usepackage[table]{xcolor}
+\setlength{\tabcolsep}{5pt}
+
+% Figuras y gráficos
+\usepackage{graphicx}
+\usepackage{float}
+
+% Código fuente
+\usepackage{listings}
+
+% Utilidades
+\usepackage{amsmath, amssymb}
+\usepackage{enumitem}
+\usepackage{needspace}
+\usepackage{pifont}
+\usepackage{fancyhdr}
+\usepackage{multicol}
+\usepackage[colorlinks=true, allcolors=blue]{hyperref}
+
+% Referencias IEEE
+\usepackage[backend=biber,style=ieee]{biblatex}
+\addbibresource{referencias.bib}
+\renewcommand*{\mkbibacro}[1]{#1}
+\let\scshape\relax
+
+% Espaciado entre párrafos (parskip.sty no está instalado: AGENTS.md §7.4)
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{0.5em plus 0.1em minus 0.1em}
+\emergencystretch=3em
+\raggedbottom
+\sloppy
+
+% Colores del documento
+\definecolor{encabezadoSSAS}{HTML}{1F3864}
+\definecolor{comentarioSQL}{HTML}{1B7A3D}
+\definecolor{claveSQL}{HTML}{1F4E9C}
+\definecolor{cadenaSQL}{HTML}{9C2A2A}
+
+% Listas con guion
+\setlist[itemize]{label=--}
+
+% Sub-apartado: título en línea propia, con espacio reservado para no dejarlo huérfano
+\newcommand{\subapartado}[1]{%
+    \needspace{3\baselineskip}%
+    \par\addvspace{0.9em}%
+    \noindent{\bfseries #1}%
+    \par\nobreak\vspace{0.15em}%
+}
+
+% Símbolos de casilla
+\newcommand{\checkedbox}{\ding{51}}
+\newcommand{\squarebox}{\ding{113}}
+
+% Estilo de los listados de código (SQL)
+\lstdefinestyle{sql}{
+    language=SQL,
+    basicstyle=\ttfamily\footnotesize,
+    keywordstyle=\color{claveSQL},
+    commentstyle=\color{comentarioSQL},
+    stringstyle=\color{cadenaSQL},
+    numbers=left,
+    numberstyle=\tiny\color{gray},
+    numbersep=6pt,
+    frame=single,
+    rulecolor=\color{gray!60},
+    backgroundcolor=\color{gray!5},
+    breaklines=true,
+    breakatwhitespace=false,
+    columns=fullflexible,
+    keepspaces=true,
+    showstringspaces=false,
+    tabsize=4,
+    extendedchars=true,
+    inputencoding=utf8,
+    upquote=true,
+    literate={á}{{\'a}}1 {é}{{\'e}}1 {í}{{\'i}}1 {ó}{{\'o}}1 {ú}{{\'u}}1
+             {Á}{{\'A}}1 {É}{{\'E}}1 {Í}{{\'I}}1 {Ó}{{\'O}}1 {Ú}{{\'U}}1
+             {ñ}{{\~n}}1 {Ñ}{{\~N}}1 {¿}{{?`}}1 {¡}{{!`}}1
+}
+\lstset{style=sql}
+\renewcommand{\lstlistingname}{Listado}
+
+% Encabezado institucional
+\pagestyle{fancy}
+\fancyhf{}
+\setlength{\headheight}{70pt}
+
+\fancyhead[C]{%
+    \begin{minipage}[c]{2.0cm}
+        \centering
+        \includegraphics[width=2.0cm]{imagenes/uta.png}
+    \end{minipage}%
+    \hfill
+    \begin{minipage}[c]{8cm}
+        \centering
+        \small {\textbf{UNIVERSIDAD TÉCNICA DE AMBATO}} \\[0.1cm]
+        \scriptsize \textit{FACULTAD DE INGENIERÍA EN SISTEMAS ELECTRÓNICA E INDUSTRIAL} \\[0.1cm]
+        \scriptsize \textbf{CARRERA SOFTWARE - SISTEMAS DE SOPORTE DE DECISIONES} \\[0.1cm]
+        \scriptsize \textbf{CICLO ACADÉMICO: JULIO 2026 - DICIEMBRE 2026}
+    \end{minipage}%
+    \hfill
+    \begin{minipage}[c]{2.0cm}
+        \centering
+        \includegraphics[width=2.0cm]{imagenes/fisei.png}
+    \end{minipage}%
+}
+
+\begin{document}
+
+\begin{center}
+    {\large \textbf{\underline{INFORME DE TRABAJO}}}
+\end{center}
+
+\section{PORTADA}
+\begin{flushleft}
+\begin{tabularx}{\textwidth}{@{} l X @{}}
+    \textbf{Tema:} & Implementación de un Data Warehouse con Metodología HEFESTO para el Control Integral de Operaciones, Ventas y Abastecimiento\\
+    \textbf{Unidad de Organización Curricular:} & Unidad Profesional\\
+    \textbf{Nivel y Paralelo:} & Quinto - A\\
+    \textbf{Alumnos participantes:} & Ango Andrango Cristian Alonso\\
+     & Morales Aigaje Matias Benjamín\\
+    \textbf{Asignatura:} & Sistemas de Soporte de Decisiones\\
+    \textbf{Docente:} & Ing. Edison Homero Álvarez Mayorga, M.Sc.\\
+\end{tabularx}
+\end{flushleft}
+
+\section{INFORME DE TRABAJO}
+
+\subsection{Objetivos}
+
+\subsubsection{General}
+
+Implementar un Data Warehouse bajo la metodología HEFESTO con el ecosistema Microsoft
+BI para optimizar la toma de decisiones estratégicas en AdventureWorks.
+
+\subsubsection{Específicos}
+
+\begin{itemize}[itemsep=0.2em]
+    \item Modelar la arquitectura lógica en constelación y copo de nieve a partir de los
+          requerimientos de negocio establecidos con HEFESTO.
+    \item Desarrollar y automatizar los flujos ETL en SSIS mediante SQL Server Agent para
+          la carga periódica de datos en DWHEFESTO.
+    \item Configurar un cubo multidimensional en SSAS con jerarquías y medidas calculadas
+          en MDX para evaluar los indicadores clave del negocio.
+    \item Construir un tablero de control interactivo en Microsoft Excel conectado al cubo
+          OLAP para la exploración ejecutiva de métricas.
+\end{itemize}
+
+\subsection{Modalidad}
+
+Presencial.
+
+\subsection{Tiempo de duración}
+
+\textbf{Presenciales:} 8 horas.
+
+\textbf{No presenciales:} 0 horas.
+
+\subsection{Instrucciones}
+
+\textbf{Preguntas de negocio:}
+\begin{enumerate}[label=\arabic*., leftmargin=*, itemsep=0.25em]
+    \item ¿Cuál es el costo real de mano de obra por hora versus el costo estándar
+          planificado, desglosado por departamento de producción y turno de trabajo
+          mensualmente?
+    \item ¿Qué impacto financiero (pérdida en dinero) generan los productos desechados en
+          las líneas de producción, y qué turnos o supervisores registran los mayores
+          índices de merma?
+    \item ¿Cuál es el ROI (Retorno de Inversión) de la productividad de los empleados,
+          calculando el total de ingresos netos generados por ventas frente al costo total
+          de su salario y bonificaciones por territorio al año?
+    \item ¿Cuál es la relación entre los días de ausencia o historial de bajas de los
+          empleados de planta y el retraso en los días de finalización de órdenes de
+          trabajo frente a su fecha límite?
+    \item ¿Qué subcategorías de productos sufren las mayores variaciones de costo estándar
+          y cómo afecta esto al margen de contribución neto de las órdenes de compra de
+          componentes por proveedor?
+\end{enumerate}
+
+Desarrolle los pasos 1 y 2 de la metodología.
+
+\subsection{Listado de equipos, materiales y recursos}
+
+\textbf{Listado de equipos y materiales generales empleados en la guía práctica:}
+\begin{itemize}[itemsep=0.15em]
+    \item Computador.
+    \item Aula virtual / Internet.
+    \item SQL Server Management Studio.
+    \item Visual Studio.
+    \item Herramientas de diagramación.
+\end{itemize}
+
+\textbf{TAC (Tecnologías para el Aprendizaje y Conocimiento) empleados en la guía práctica:}
+\begin{itemize}[itemsep=0.15em]
+    \item[\checkedbox] Plataformas educativas
+    \item[\squarebox] Simuladores y laboratorios virtuales
+    \item[\squarebox] Aplicaciones educativas
+    \item[\squarebox] Recursos audiovisuales
+    \item[\squarebox] Gamificación
+    \item[\checkedbox] Inteligencia Artificial
+    \item Otros (Especifique): \underline{\hspace{5cm}}
+\end{itemize}
+
+\subsection{Actividades por desarrollar}
+
+Desarrolle los pasos 1 y 2 de la metodología HEFESTO para dar respuesta a las siguientes
+preguntas de negocio:
+\begin{itemize}[itemsep=0.2em]
+    \item Mano de obra.
+    \item Merma (Scrap).
+    \item ROI de productividad.
+    \item Ausencias y retrasos.
+    \item Variación de costos.
+\end{itemize}
+
+\subsection{Resultados obtenidos}
+
+\subsubsection{Análisis de requerimientos (Paso 1)}
+
+La metodología de HEFESTO~\cite{alvarez2026} comienza con la recolección de las necesidades
+de información mediante preguntas clave del negocio, para luego descomponerlas en indicadores
+(valores numéricos) y perspectivas de análisis (entidades o dimensiones).
+
+\subapartado{Preguntas de negocio}
+
+Cada pregunta original se enriqueció con el valor agregado que aportan las perspectivas y
+con las dimensiones de análisis que permiten responderla con precisión, según se muestra en
+la Tabla~\ref{tab:preguntas}.
+
+\begin{table}[H]
+    \centering
+    \caption{Preguntas de negocio originales, valor agregado y preguntas enriquecidas.}
+    \label{tab:preguntas}
+    \small
+    \begin{tabular}{>{\raggedright\arraybackslash}p{4.6cm} >{\raggedright\arraybackslash}p{4.2cm} >{\raggedright\arraybackslash}p{5.2cm}}
+        \toprule
+        \rowcolor{encabezadoSSAS}
+        \textcolor{white}{\textbf{Pregunta de negocio original}} &
+        \textcolor{white}{\textbf{Valor agregado}} &
+        \textcolor{white}{\textbf{Pregunta de negocio enriquecida}} \\
+        \midrule
+        Mano de obra: ¿Cuál es el costo real de mano de obra por hora versus el costo
+        estándar planificado, desglosado por departamento de producción y turno de trabajo
+        mensualmente? &
+        Tiempo: Mes, trimestre, año. \newline Departamento: nombre del departamento.
+        \newline Turno: tipo de turno. &
+        ¿Cuál es la desviación y tendencia mensual o trimestral entre el costo real por hora
+        y el costo estándar planificado, analizando el desempeño presupuestario por cada
+        departamento de producción y tipo de turno? \\
+        \rowcolor{gray!12}
+        Merma (Scrap): ¿Qué impacto financiero (pérdida en dinero) generan los productos
+        desechados en las líneas de producción, y qué turnos o supervisores registran los
+        mayores índices de merma? &
+        Tiempo: Mes, año. \newline Producto: categoría, producto. \newline Turno: tipo de
+        turno. \newline Supervisor: nombre. &
+        ¿Cuál es el impacto financiero mensual derivado de los productos desechados, y qué
+        categorías de productos, turnos y supervisores concentran los mayores índices de
+        merma en relación con el total producido? \\
+        ROI productividad: ¿Cuál es el ROI (Retorno de Inversión) de la productividad de los
+        empleados, calculando el total de ingresos netos generados por ventas frente al
+        costo total de su salario y bonificaciones por territorio al año? &
+        Tiempo: Semestre, años. \newline Geografía: territorio, región. \newline Empleado:
+        nombre del vendedor, cargo. &
+        ¿Cuál es la tendencia semestral y anual del Retorno de Inversión (ROI) de la
+        productividad, y qué territorios y vendedores generan la mejor relación entre los
+        ingresos netos por ventas y sus costos salariales? \\
+        \rowcolor{gray!12}
+        Ausencia y retrasos: ¿Cuál es la relación entre los días de ausencia o historial de
+        bajas de los empleados de planta y el retraso en los días de finalización de órdenes
+        de trabajo frente a su fecha límite? &
+        Tiempo: Mes, trimestre. \newline Empleado: nombre, área de planta. \newline
+        Producción: tipo de orden de trabajo. &
+        ¿Cuál es el impacto mensual o trimestral de las ausencias de los empleados sobre el
+        promedio de días de retraso en la finalización de órdenes de trabajo, y qué áreas de
+        planta presentan la mayor criticidad? \\
+        Variación de costos: ¿Qué subcategorías de productos sufren las mayores variaciones
+        de costo estándar y cómo afecta esto al margen de contribución neto de las órdenes
+        de compra de componentes por proveedor? &
+        Tiempo: Mes, trimestre. \newline Producto: subcategoría de productos. \newline
+        Proveedor: nombre del proveedor. &
+        ¿Cuál es la variación y tendencia mensual o trimestral del costo estándar por
+        subcategoría de producto, y cómo impacta esta fluctuación en el margen de
+        contribución neto de las órdenes de compra asociadas a cada proveedor? \\
+        \bottomrule
+    \end{tabular}
+\end{table}
+
+\subapartado{Indicadores y perspectivas}
+
+De cada pregunta enriquecida se derivaron los indicadores a calcular y las perspectivas
+(dimensiones) necesarias para su análisis (Tabla~\ref{tab:indicadores-perspectivas}).
+
+\begin{table}[H]
+    \centering
+    \caption{Indicadores y perspectivas derivados de cada pregunta de negocio.}
+    \label{tab:indicadores-perspectivas}
+    \small
+    \begin{tabular}{>{\raggedright\arraybackslash}p{4.9cm} >{\raggedright\arraybackslash}p{4.4cm} >{\raggedright\arraybackslash}p{4.6cm}}
+        \toprule
+        \rowcolor{encabezadoSSAS}
+        \textcolor{white}{\textbf{Pregunta de negocio enriquecida}} &
+        \textcolor{white}{\textbf{Indicadores}} &
+        \textcolor{white}{\textbf{Perspectivas}} \\
+        \midrule
+        Mano de obra: ¿Cuál es la desviación y tendencia mensual o trimestral entre el costo
+        real por hora y el costo estándar planificado, analizando el desempeño presupuestario
+        por cada departamento de producción y tipo de turno? &
+        Costo real por hora. \newline Costo estándar por hora. \newline Desviación de costo. &
+        Tiempo (mes, trimestre). \newline Departamento (nombre). \newline Turno (tipo). \\
+        \rowcolor{gray!12}
+        Merma (Scrap): ¿Cuál es el impacto financiero mensual derivado de los productos
+        desechados, y qué categorías de productos, turnos y supervisores concentran los
+        mayores índices de merma en relación con el total producido? &
+        Unidades desechadas. \newline Impacto financiero. \newline Índice de merma (\%). &
+        Tiempo (mes, año). \newline Producto (categoría). \newline Turno (tipo). \newline
+        Supervisor (nombre). \\
+        ROI productividad: ¿Cuál es la tendencia semestral y anual del ROI de la
+        productividad, y qué territorios y vendedores generan la mejor relación entre los
+        ingresos netos por ventas y sus costos salariales? &
+        Ingresos netos por ventas. \newline Costo salario total. \newline ROI de
+        productividad (\%). &
+        Tiempo (semestre, año). \newline Geografía (territorio). \newline Vendedor
+        (nombre). \\
+        \rowcolor{gray!12}
+        Ausencia y retrasos: ¿Cuál es el impacto mensual o trimestral de las ausencias de los
+        empleados sobre el promedio de días de retraso en la finalización de órdenes de
+        trabajo, y qué áreas de planta presentan la mayor criticidad? &
+        Total de días de ausencia. \newline Días promedio de retraso. \newline Número de
+        órdenes. &
+        Tiempo (mes, trimestre). \newline Empleado (área de la planta). \newline Producción
+        (tipo de orden). \\
+        Variación de costos: ¿Cuál es la variación y tendencia mensual o trimestral del costo
+        estándar por subcategoría de producto, y cómo impacta esta fluctuación en el margen
+        de contribución neto de las órdenes de compra asociadas a cada proveedor? &
+        Variación de costos estándar. \newline Margen de contribución neto. \newline Monto de
+        órdenes de compra. &
+        Tiempo (mes, trimestre). \newline Producto (subcategoría). \newline Proveedor
+        (nombre). \\
+        \bottomrule
+    \end{tabular}
+\end{table}
+
+\subapartado{Modelo conceptual}
+
+De acuerdo con la metodología HEFESTO, el modelo conceptual radica en la unión de las
+perspectivas a través de una entidad central de relación (el proceso de negocio) para así dar
+resultado a los indicadores. En las Figuras~\ref{fig:conceptual-mano}
+a~\ref{fig:conceptual-costos} se presentan los esquemas gráficos de las cinco preguntas de
+negocio estructuradas en diagramas lógicos: a la izquierda las perspectivas, al centro el
+proceso de negocio y a la derecha los indicadores que se obtienen de él.
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.95\linewidth]{imagenes/fig01.png}
+    \caption{Modelo conceptual para Mano de Obra: las perspectivas Tiempo, Departamento y
+    Turno convergen en el proceso y alimentan los indicadores de costo real por hora, costo
+    estándar por hora y desviación de costo.}
+    \label{fig:conceptual-mano}
+\end{figure}
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.92\linewidth]{imagenes/fig02.png}
+    \caption{Modelo conceptual para Merma (Scrap): las perspectivas Tiempo, Producto, Turno
+    y Supervisor alimentan los indicadores de unidades desechadas, impacto financiero en
+    dólares e índice de merma porcentual.}
+    \label{fig:conceptual-merma}
+\end{figure}
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.95\linewidth]{imagenes/fig03.png}
+    \caption{Modelo conceptual para ROI de Productividad: sobre las perspectivas Tiempo,
+    Geografía y Vendedor se calculan los ingresos netos por ventas, el costo salarial total y
+    el ROI de productividad.}
+    \label{fig:conceptual-roi}
+\end{figure}
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.95\linewidth]{imagenes/fig04.png}
+    \caption{Modelo conceptual para Ausencias y Retrasos: el proceso Cumplimiento relaciona
+    las perspectivas Tiempo, Empleado (área) y Producción (orden) con el total de días de
+    ausencia, los días promedio de retraso y el número de órdenes retrasadas.}
+    \label{fig:conceptual-ausencias}
+\end{figure}
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.95\linewidth]{imagenes/fig05.png}
+    \caption{Modelo conceptual para Variación de Costos: las perspectivas Tiempo, Producto y
+    Proveedor permiten obtener la variación del costo estándar, el margen de contribución
+    neto y el monto de las órdenes de compra.}
+    \label{fig:conceptual-costos}
+\end{figure}
+
+\subsubsection{Análisis de Data Sources (Paso 2)}
+
+En esta fase se determina cómo serán calculados los indicadores y se establece el mapeo entre
+el modelo conceptual creado en el paso anterior y los datos transaccionales de la empresa
+(AdventureWorks2025).
+
+\subapartado{Hechos e indicadores}
+
+Se definen las fórmulas y funciones de agregación para cada indicador utilizando los campos
+exactos de AdventureWorks2025. La Tabla~\ref{tab:indicadores} agrupa los quince indicadores
+por pregunta de negocio e indica, para cada uno, los campos de hecho que lo alimentan, la
+función de agregación, la fórmula de cálculo y una aclaración de su significado.
+
+{\small
+\begin{longtable}{>{\raggedright\arraybackslash}p{2.4cm} >{\raggedright\arraybackslash}p{2.9cm} >{\raggedright\arraybackslash}p{1.86cm} >{\raggedright\arraybackslash}p{4.1cm} >{\raggedright\arraybackslash}p{3.5cm}}
+\caption{Hechos, función de agregación y fórmula de cálculo de cada indicador.}
+\label{tab:indicadores}\\
+\toprule
+\rowcolor{encabezadoSSAS}
+\textcolor{white}{\textbf{Indicador}} &
+\textcolor{white}{\textbf{Hechos (campos AW2025)}} &
+\textcolor{white}{\textbf{Agregación}} &
+\textcolor{white}{\textbf{Fórmula de cálculo}} &
+\textcolor{white}{\textbf{Aclaración}} \\
+\midrule
+\endfirsthead
+\toprule
+\rowcolor{encabezadoSSAS}
+\textcolor{white}{\textbf{Indicador}} &
+\textcolor{white}{\textbf{Hechos (campos AW2025)}} &
+\textcolor{white}{\textbf{Agregación}} &
+\textcolor{white}{\textbf{Fórmula de cálculo}} &
+\textcolor{white}{\textbf{Aclaración}} \\
+\midrule
+\endhead
+\bottomrule
+\endlastfoot
+\rowcolor{encabezadoSSAS!85}
+\multicolumn{5}{l}{\textcolor{white}{\textbf{Mano de obra}}}\\
+Costo real por hora & ActualCost, ActualResourceHrs & SUM, derivado &
+SUM(ActualCost) / SUM(ActualResourceHrs) &
+Promedio del costo real por hora operativa en el departamento de manufactura. \\
+\rowcolor{gray!12}
+Costo estándar por hora & PlannedCost, ActualResourceHrs & SUM, derivado &
+SUM(PlannedCost) / SUM(ActualResourceHrs) &
+Tasa horaria planificada teórica asignada al departamento. \\
+Desviación de costo & ActualCost, PlannedCost & SUM, derivado &
+SUM(ActualCost) - SUM(PlannedCost) &
+Diferencia monetaria entre lo ejecutado y lo presupuestado. \\
+\rowcolor{encabezadoSSAS!85}
+\multicolumn{5}{l}{\textcolor{white}{\textbf{Merma (Scrap)}}}\\
+Unidades desechadas & ScrappedQty & SUM & SUM(ScrappedQty) &
+Sumatoria de los artículos descartados o defectuosos. \\
+\rowcolor{gray!12}
+Impacto financiero (\$) & ScrappedQty, StandardCost & SUM, derivado &
+SUM(ScrappedQty * StandardCost) &
+Pérdida económica valorada al costo estándar del producto descartado. \\
+Índice de merma (\%) & ScrappedQty, OrderQty & Derivado &
+(SUM(ScrappedQty) / SUM(OrderQty)) * 100 &
+Proporción porcentual del desperdicio frente a la producción total. \\
+\rowcolor{encabezadoSSAS!85}
+\multicolumn{5}{l}{\textcolor{white}{\textbf{ROI de productividad}}}\\
+Ingresos netos por ventas & SubTotal & SUM & SUM(SubTotal) &
+Monto total generado en ventas por el empleado, antes de impuestos. \\
+\rowcolor{gray!12}
+Costo salarial total & Rate, Bonus, CommissionPct, SubTotal & Derivado, SUM &
+SUM((Rate * 160) + Bonus + (SubTotal * CommissionPct)) &
+Compensación mensual estimada: salario base (160 h laborales) más bono y comisión generada
+por sus ventas netas. \\
+ROI de productividad (\%) & SubTotal, CostoSalarialTotal & Derivado &
+((SUM(SubTotal) - SUM(CostoSalarialTotal)) / NULLIF(SUM(\allowbreak CostoSalarialTotal), 0)) * 100 &
+Retorno porcentual neto de la productividad del vendedor frente al costo integral invertido.
+Se protege con NULLIF para evitar la división por cero. \\
+\rowcolor{encabezadoSSAS!85}
+\multicolumn{5}{l}{\textcolor{white}{\textbf{Ausencias y retrasos}}}\\
+Total días de ausencia & SickLeaveHours & SUM & SUM(SickLeaveHours) / 8 &
+Conversión de horas de enfermedad a días laborables (turno de 8 h). \\
+\rowcolor{gray!12}
+Días promedio de retraso & EndDate, DueDate & AVG, derivado &
+AVG(CASE WHEN EndDate > DueDate THEN DATEDIFF(day, DueDate, EndDate) ELSE 0 END) &
+Promedio de días de demora de las órdenes cuya fecha real de finalización superó la fecha
+límite prometida. \\
+Número órdenes retrasadas & EndDate, DueDate, WorkOrderID & COUNT, derivado &
+SUM(CASE WHEN EndDate > DueDate THEN 1 ELSE 0 END) &
+Conteo de órdenes de trabajo finalizadas con retraso respecto a su fecha de entrega. \\
+\rowcolor{encabezadoSSAS!85}
+\multicolumn{5}{l}{\textcolor{white}{\textbf{Variación de costos}}}\\
+Variación costo estándar & UnitPrice, StandardCost, OrderQty & SUM, derivado &
+SUM((UnitPrice - StandardCost) * OrderQty) &
+Desviación monetaria total en compras (Purchase Price Variance): sobrecosto o ahorro frente
+al costo estándar según el volumen adquirido. \\
+\rowcolor{gray!12}
+Margen contribución neto & LineTotal, StandardCost, OrderQty & SUM, derivado &
+SUM((StandardCost * OrderQty) - LineTotal) &
+Impacto neto en el margen: ahorro positivo si lo facturado por el proveedor fue menor al
+estándar valorado, o pérdida de margen si lo superó. \\
+Monto órdenes de compra & LineTotal & SUM & SUM(LineTotal) &
+Gasto total bruto facturado en las órdenes de compra emitidas a los proveedores. \\
+\end{longtable}
+}
+
+\subapartado{Mapeo}
+
+Se identifican las tablas y campos del sistema transaccional (AdventureWorks2025) que
+alimentarán las perspectivas e indicadores del modelo. La
+Tabla~\ref{tab:mapeo-perspectivas} detalla el mapeo de las perspectivas y la
+Tabla~\ref{tab:mapeo-indicadores} el de los indicadores.
+
+\begin{table}[H]
+    \centering
+    \caption{Mapeo de las perspectivas con las tablas y campos de AdventureWorks2025.}
+    \label{tab:mapeo-perspectivas}
+    \small
+    \begin{tabular}{>{\raggedright\arraybackslash}p{3.2cm} >{\raggedright\arraybackslash}p{5.5cm} >{\raggedright\arraybackslash}p{5.4cm}}
+        \toprule
+        \rowcolor{encabezadoSSAS}
+        \textcolor{white}{\textbf{Perspectiva}} &
+        \textcolor{white}{\textbf{Tabla origen en AdventureWorks2025}} &
+        \textcolor{white}{\textbf{Campos clave (atributos)}} \\
+        \midrule
+        Tiempo & Production.WorkOrder, Sales.SalesOrderHeader,
+        Purchasing.PurchaseOrderHeader & OrderDate, StartDate, EndDate, DueDate \\
+        \rowcolor{gray!12}
+        Departamento & Production.Location & LocationID, Name (área de manufactura) \\
+        Turno & HumanResources.Shift, Production.WorkOrderRouting & ShiftID, Name, StartTime,
+        EndTime \\
+        \rowcolor{gray!12}
+        Producto (todas las ramas) & Production.Product, Production.ProductSubcategory,
+        Production.ProductCategory & ProductID, Name, ProductSubcategoryID,
+        ProductCategoryID \\
+        Supervisor / empleado & HumanResources.Employee, Person.Person,
+        HumanResources.EmployeeDepartmentHistory & BusinessEntityID, FirstName, LastName,
+        JobTitle \\
+        \rowcolor{gray!12}
+        Geografía & Sales.SalesTerritory & TerritoryID, Name, CountryRegionCode \\
+        Vendedor & Sales.SalesPerson, Person.Person & BusinessEntityID, FirstName, LastName \\
+        \rowcolor{gray!12}
+        Proveedor & Purchasing.Vendor & BusinessEntityID, Name (nombre empresa) \\
+        \bottomrule
+    \end{tabular}
+\end{table}
+
+\begin{table}[H]
+    \centering
+    \caption{Mapeo de los indicadores con las tablas de hechos de AdventureWorks2025.}
+    \label{tab:mapeo-indicadores}
+    \small
+    \begin{tabular}{>{\raggedright\arraybackslash}p{3.3cm} >{\raggedright\arraybackslash}p{5.6cm} >{\raggedright\arraybackslash}p{5.0cm}}
+        \toprule
+        \rowcolor{encabezadoSSAS}
+        \textcolor{white}{\textbf{Pregunta de negocio (área)}} &
+        \textcolor{white}{\textbf{Tabla origen de hechos en AW2025}} &
+        \textcolor{white}{\textbf{Campos de medida a extraer}} \\
+        \midrule
+        Mano de obra & Production.WorkOrderRouting & ActualCost, PlannedCost,
+        ActualResourceHrs \\
+        \rowcolor{gray!12}
+        Merma (Scrap) & Production.WorkOrder, Production.WorkOrderRouting,
+        Production.Product & OrderQty, ScrappedQty, StandardCost, ActualResourceHrs,
+        ActualCost \\
+        ROI productividad & Sales.SalesOrderHeader, Sales.SalesPerson,
+        HumanResources.EmployeePayHistory & SubTotal, Bonus, CommissionPct, Rate \\
+        \rowcolor{gray!12}
+        Ausencias y retrasos & Production.WorkOrder, HumanResources.Employee & EndDate,
+        DueDate, SickLeaveHours \\
+        Variación de costos & Purchasing.PurchaseOrderDetail, Production.Product & UnitPrice,
+        LineTotal, StandardCost, OrderQty \\
+        \bottomrule
+    \end{tabular}
+\end{table}
+
+\subapartado{Granularidad}
+
+Se define el nivel de detalle jerárquico al que se almacenará la información para permitir un
+análisis desde lo general hasta lo específico.
+
+\begin{itemize}[itemsep=0.2em]
+    \item \textbf{Perspectiva de tiempo:} Año $\rightarrow$ Semestre $\rightarrow$
+          Trimestre $\rightarrow$ Mes $\rightarrow$ Fecha.
+    \item \textbf{Perspectiva de producto:} Nombre de la categoría
+          (\texttt{ProductCategory.Name}) $\rightarrow$ nombre de la subcategoría
+          (\texttt{ProductSubcategory.Name}) $\rightarrow$ nombre del producto
+          (\texttt{Product.Name}).
+    \item \textbf{Perspectiva de geografía:} País / región
+          (\texttt{SalesTerritory.CountryRegionCode}) $\rightarrow$ territorio
+          (\texttt{SalesTerritory.Name}).
+    \item \textbf{Perspectiva de empleado, supervisor y vendedor:} nombre completo
+          (\texttt{Person.FirstName} + \texttt{Person.LastName}) $\rightarrow$ cargo
+          (\texttt{Employee.JobTitle}).
+    \item \textbf{Perspectiva de departamento:} nombre del departamento
+          (\texttt{Location.Name}).
+    \item \textbf{Perspectiva de turno:} tipo de turno (\texttt{Shift.Name}).
+    \item \textbf{Perspectiva de proveedor:} nombre del proveedor (\texttt{Vendor.Name}).
+\end{itemize}
+
+\subapartado{Modelo conceptual ampliado}
+
+A continuación se presentan los esquemas gráficos ampliados para las cinco preguntas de
+negocio. En estos diagramas se incorporan los campos de granularidad debajo de cada
+perspectiva y la fórmula de cálculo debajo de cada indicador, tal como lo establece la
+metodología HEFESTO (Figuras~\ref{fig:ampliado-mano} a~\ref{fig:ampliado-costos}).
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=\linewidth]{imagenes/fig06.png}
+    \caption{Modelo conceptual ampliado para Mano de Obra: cada perspectiva muestra sus
+    atributos de granularidad y cada indicador su fórmula de agregación sobre los costos
+    reales y planificados.}
+    \label{fig:ampliado-mano}
+\end{figure}
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.95\linewidth]{imagenes/fig07.png}
+    \caption{Modelo conceptual ampliado para Merma (Scrap): incluye las fórmulas de unidades
+    desechadas, impacto financiero e índice de merma, con la granularidad de tiempo,
+    producto, turno y supervisor.}
+    \label{fig:ampliado-merma}
+\end{figure}
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=\linewidth]{imagenes/fig08.png}
+    \caption{Modelo conceptual ampliado para ROI de Productividad: la fórmula del costo
+    salarial combina tarifa, bono y comisión sobre el subtotal de ventas, y el ROI se calcula
+    como (ventas -- costos) / costos.}
+    \label{fig:ampliado-roi}
+\end{figure}
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=\linewidth]{imagenes/fig09.png}
+    \caption{Modelo conceptual ampliado para Ausencias y Retrasos: fórmulas de días de
+    ausencia, días promedio de retraso y número de órdenes retrasadas por área de planta.}
+    \label{fig:ampliado-ausencias}
+\end{figure}
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=\linewidth]{imagenes/fig10.png}
+    \caption{Modelo conceptual ampliado para Variación de Costos: fórmulas de variación del
+    costo estándar, margen de contribución neto y monto de órdenes de compra por proveedor.}
+    \label{fig:ampliado-costos}
+\end{figure}
+
+\clearpage
+\subsubsection{Modelo lógico del Data Warehouse}
+
+\subapartado{Tipología}
+
+Se ha seleccionado un esquema en constelación con normalización en copo de nieve para la
+dimensión de producto. La organización requiere dar solución a cinco preguntas estratégicas
+de negocio que pertenecen a diferentes procesos operativos y poseen distintas granularidades:
+mano de obra, control de merma (Scrap), rendimiento y productividad de ventas, cumplimiento
+de órdenes de trabajo, y abastecimiento de compras.
+
+Para evitar la redundancia estructural y la proliferación de valores nulos que causaría una
+tabla de hechos única, se diseñaron cinco tablas de hechos especializadas
+(\texttt{factManoDeObra}, \texttt{factMermaProduccion}, \texttt{factProductividadVentas},
+\texttt{factRetrasosProduccion} y \texttt{factComprasProveedores}). Todas ellas comparten
+dimensiones conformadas (\texttt{dimFecha}, \texttt{dimProducto}, \texttt{dimDepartamento},
+\texttt{dimEmpleado}, \texttt{dimTurno}, \texttt{dimProveedor} y \texttt{dimTerritorio}), lo
+que optimiza el almacenamiento y permite el análisis cruzado en el cubo OLAP.
+
+Asimismo, la perspectiva de producto se modela normalizada en esquema de copo de nieve
+(\texttt{dimProducto} $\rightarrow$ \texttt{dimSubCategoria} $\rightarrow$
+\texttt{dimCategoria}) para reflejar con fidelidad la jerarquía transaccional y asegurar la
+integridad referencial.
+
+\subapartado{Tablas de dimensiones}
+
+Se implementan con claves sustitutas enteras artificiales (\texttt{IDENTITY(1,1)}),
+reservando el valor ID = 0 para el miembro no asignado o desconocido (``N/A''), lo que
+garantiza la integridad referencial frente a registros transaccionales con valores nulos. La
+estructura de cada dimensión se resume en la Tabla~\ref{tab:dimensiones}.
+
+\begin{table}[H]
+    \centering
+    \caption{Dimensiones del modelo lógico con sus campos y tipos de dato.}
+    \label{tab:dimensiones}
+    \small
+    \begin{tabular}{>{\raggedright\arraybackslash}p{3.1cm} >{\raggedright\arraybackslash}p{11.2cm}}
+        \toprule
+        \rowcolor{encabezadoSSAS}
+        \textcolor{white}{\textbf{Dimensión}} &
+        \textcolor{white}{\textbf{Campos y tipos de dato}} \\
+        \midrule
+        dimFecha & FechaID (INT, clave principal, formato AAAAMMDD); Fecha (DATE); Anio,
+        Semestre, Trimestre, Mes (INT); NombreMes (VARCHAR(20)); DiaDeLaSemana
+        (VARCHAR(15)) \\
+        \rowcolor{gray!12}
+        dimCategoria & CategoriaID (INT, clave principal); Categoria (VARCHAR(50)) \\
+        dimSubCategoria & SubCategoriaID (INT, clave principal); SubCategoria
+        (VARCHAR(50)); CategoriaID (INT, clave foránea hacia dimCategoria) \\
+        \rowcolor{gray!12}
+        dimProducto & ProductoID (INT, clave principal); Producto (VARCHAR(100));
+        SubCategoriaID (INT, clave foránea hacia dimSubCategoria); CostoEstandar (MONEY) \\
+        dimDepartamento & DepartamentoID (INT, clave principal y sustituta); Departamento
+        (VARCHAR(50)); CostoPorHoraEstandar (MONEY) \\
+        \rowcolor{gray!12}
+        dimTurno & TurnoID (INT, clave principal y sustituta); Turno (VARCHAR(50));
+        HoraInicio (TIME); HoraFin (TIME) \\
+        dimEmpleado & EmpleadoID (INT, clave principal y sustituta); Empleado
+        (VARCHAR(150)); Cargo (VARCHAR(50)); HorasAusencia (SMALLINT) \\
+        \rowcolor{gray!12}
+        dimProveedor & ProveedorID (INT, clave principal y sustituta); Proveedor
+        (VARCHAR(100)) \\
+        dimTerritorio & TerritorioID (INT, clave principal y sustituta); Territorio
+        (VARCHAR(50)); Pais (VARCHAR(50)); Grupo (VARCHAR(50)) \\
+        \bottomrule
+    \end{tabular}
+\end{table}
+
+\subapartado{Tablas de hechos}
+
+Cada proceso de negocio cuenta con su propia tabla de hechos, con las claves foráneas hacia
+las dimensiones conformadas, las claves degeneradas propias del proceso y las medidas
+aditivas que se resumen en la Tabla~\ref{tab:hechos}.
+
+\begin{table}[H]
+    \centering
+    \caption{Tablas de hechos con sus claves y medidas.}
+    \label{tab:hechos}
+    \small
+    \begin{tabular}{>{\raggedright\arraybackslash}p{3.9cm} >{\raggedright\arraybackslash}p{4.5cm} >{\raggedright\arraybackslash}p{6.0cm}}
+        \toprule
+        \rowcolor{encabezadoSSAS}
+        \textcolor{white}{\textbf{Tabla de hechos}} &
+        \textcolor{white}{\textbf{Claves}} &
+        \textcolor{white}{\textbf{Medidas}} \\
+        \midrule
+        factManoDeObra & FechaID, DepartamentoID, TurnoID (foráneas); NumeroOrden y
+        SecuenciaOperacion (degeneradas) & HorasReales, CostoReal, CostoPlanificado,
+        DesviacionCosto \\
+        \rowcolor{gray!12}
+        factMermaProduccion & FechaID, ProductoID, DepartamentoID, TurnoID, SupervisorID
+        (foráneas); NumeroOrden (degenerada) & CantidadOrdenada, CantidadDesechada,
+        ImpactoFinanciero \\
+        factProductividadVentas & FechaID, EmpleadoID (rol vendedor), TerritorioID
+        (foráneas); NumeroVenta (degenerada) & MontoVenta, CostoSalarial, Comision \\
+        \rowcolor{gray!12}
+        factRetrasosProduccion & FechaID, ProductoID, DepartamentoID, SupervisorID
+        (foráneas); NumeroOrden (degenerada) & DiasRetraso, OrdenRetrasada, DiasAusencia \\
+        factComprasProveedores & FechaID, ProductoID, ProveedorID (foráneas);
+        NumeroOrdenCompra y NumeroDetalleCompra (degeneradas) & CantidadComprada,
+        MontoCompra, CostoEstandar, VariacionCosto, MargenContribucion \\
+        \bottomrule
+    \end{tabular}
+\end{table}
+
+\textbf{Nota aclaratoria:} el indicador \texttt{RetornoInversion} (\%) no se almacena como
+columna fija para evitar distorsiones al agregar datos; se formula como medida calculada en
+el cubo OLAP mediante la expresión
+$((\text{MontoVenta} - \text{CostoSalarial}) / \text{CostoSalarial}) \times 100$.
+
+\subapartado{Uniones}
+
+Las Figuras~\ref{fig:union-mano} a~\ref{fig:union-compras} muestran el diagrama de uniones de
+cada tabla de hechos con sus dimensiones conformadas, con las claves principales y foráneas
+que garantizan la integridad referencial del modelo.
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=\linewidth]{imagenes/fig11.png}
+    \caption{Diagrama de uniones de factManoDeObra con dimFecha, dimDepartamento y dimTurno.}
+    \label{fig:union-mano}
+\end{figure}
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=\linewidth]{imagenes/fig12.png}
+    \caption{Diagrama de uniones de factMermaProduccion con las dimensiones de fecha, turno,
+    producto, departamento y empleado (supervisor).}
+    \label{fig:union-merma}
+\end{figure}
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=\linewidth]{imagenes/fig13.png}
+    \caption{Diagrama de uniones de factProductividadVentas con dimEmpleado, dimTerritorio y
+    dimFecha.}
+    \label{fig:union-ventas}
+\end{figure}
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=\linewidth]{imagenes/fig14.png}
+    \caption{Diagrama de uniones de factRetrasosProduccion con las dimensiones de producto
+    (copo de nieve), fecha, departamento y empleado.}
+    \label{fig:union-retrasos}
+\end{figure}
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=\linewidth]{imagenes/fig15.png}
+    \caption{Diagrama de uniones de factComprasProveedores con dimFecha, dimProducto y
+    dimProveedor.}
+    \label{fig:union-compras}
+\end{figure}
+
+\clearpage
+\subsubsection{Integración de datos (ETL)}
+
+En esta fase se implementa el proceso de extracción, transformación y carga (ETL) empleando
+SQL Server Integration Services (SSIS). El objetivo central es extraer la información desde la
+base de datos operacional (AdventureWorks2025), transformar los formatos, resolver claves
+foráneas, mitigar valores nulos y poblar de forma automatizada las dimensiones y tablas de
+hechos del Data Warehouse (DWHEFESTO).
+
+\subapartado{Carga inicial}
+
+La carga inicial corresponde a la reconstrucción integral e idempotente del almacén de datos
+desde cero. Para garantizar la consistencia, el flujo de trabajo orquestado en SSIS se divide
+en tres etapas secuenciales estrictas: limpieza y miembros neutros, poblado de dimensiones y
+poblado de hechos.
+
+\subapartado{Arquitectura del flujo de control (Control Flow)}
+
+El paquete SSIS (\texttt{Hefesto.dtsx}) implementa la siguiente lógica de ejecución, que se
+observa en la Figura~\ref{fig:control-flow}:
+
+\begin{enumerate}[label=\arabic*., leftmargin=*, itemsep=0.25em]
+    \item \textbf{Verificación de la base de datos y limpieza de tablas:} el flujo inicia con
+          la tarea \textit{Verificar Base de datos} y continúa con \textit{Limpiar Tablas}
+          (tarea Ejecutar SQL), que realiza un vaciado total de las tablas mediante
+          sentencias \texttt{DELETE}, respetando el orden inverso de las restricciones de
+          clave foránea (primero las tablas de hechos y posteriormente las dimensiones).
+    \item \textbf{Inserción de miembros neutros (\textit{InsertarNA}):} de forma inmediata,
+          inserta los registros artificiales por defecto con identificador ID = 0 (``N/A'' o
+          miembro desconocido) en cada una de las dimensiones (\texttt{dimCategoria},
+          \texttt{dimSubCategoria}, \texttt{dimProducto}, \texttt{dimDepartamento},
+          \texttt{dimTurno}, \texttt{dimEmpleado}, \texttt{dimProveedor} y
+          \texttt{dimTerritorio}). Esto garantiza la integridad referencial cuando los
+          registros operacionales contienen valores nulos (por ejemplo, piezas sin
+          subcategoría o ventas sin vendedor directo).
+    \item \textbf{Carga en cascada y paralela de dimensiones:}
+          \begin{itemize}[itemsep=0.15em, before=\raggedright]
+              \item \textit{Jerarquía de producto (copo de nieve):} se procesa en serie
+                    estricta: Poblar \texttt{dimCategoria} $\rightarrow$ Poblar
+                    \texttt{dimSubCategoria} $\rightarrow$ Poblar \texttt{dimProducto},
+                    asegurando que las claves foráneas existan antes de asociar el producto
+                    final.
+              \item \textit{Dimensiones independientes:} las tareas Poblar \texttt{dimFecha},
+                    Poblar \texttt{dimDepartamento}, Poblar \texttt{dimTurno}, Poblar
+                    \texttt{dimEmpleado}, Poblar \texttt{dimProveedor} y Poblar
+                    \texttt{dimTerritorio} se ejecutan en paralelo, reduciendo los tiempos de
+                    ejecución del paquete.
+          \end{itemize}
+    \item \textbf{Compuerta de sincronización (Fin Carga Dimensiones):} actúa como una barrera
+          lógica (AND booleano). Exige que las siete ramas dimensionales hayan concluido con
+          éxito antes de habilitar el paso a las tablas de hechos.
+    \item \textbf{Carga paralela de hechos:} al validarse la existencia de todas las
+          dimensiones, se ejecutan en paralelo las cinco tareas de carga correspondientes a
+          los procesos de negocio: Poblar \texttt{factManoDeObra}, Poblar
+          \texttt{factMermaProduccion}, Poblar \texttt{factProductividadVentas}, Poblar
+          \texttt{factRetrasosProduccion} y Poblar \texttt{factComprasProveedores}.
+    \item \textbf{Procesamiento del cubo (\textit{Procesar Cubo}):} al finalizar la carga de
+          las tablas de hechos, la tarea \textit{Procesar Cubo} actualiza el cubo
+          multidimensional de Analysis Services con los datos recién cargados.
+\end{enumerate}
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=\linewidth]{imagenes/fig16.png}
+    \caption{Arquitectura del flujo de control ETL en SSIS: verificación de la base de datos,
+    limpieza de tablas, inserción de miembros neutros (InsertarNA), carga de dimensiones
+    (jerarquía de producto en serie y dimensiones independientes en paralelo), compuerta ``Fin
+    Carga Dimensiones'', carga paralela de las cinco tablas de hechos y procesamiento del
+    cubo.}
+    \label{fig:control-flow}
+\end{figure}
+
+\subapartado{Transformaciones en el flujo de datos (Data Flow)}
+
+Dentro de cada tarea de flujo de datos se implementó una canalización dividida en tres
+componentes, cuyo resultado se aprecia en la Figura~\ref{fig:data-flow}:
+
+\begin{enumerate}[label=\Alph*., leftmargin=*, itemsep=0.25em]
+    \item \textbf{Homogeneización de cadenas mediante conversión de datos (Data Conversion).}
+          En la base operacional AdventureWorks2025 los atributos de texto se encuentran
+          codificados como \texttt{NVARCHAR} (Unicode / \texttt{DT\_WSTR} en SSIS). Dado que
+          el modelo relacional del Data Warehouse optimiza el almacenamiento utilizando tipos
+          no Unicode \texttt{VARCHAR} (\texttt{DT\_STR} en SSIS) con intercalación ANSI
+          (página de códigos 1252), se integró el componente de transformación de datos para
+          convertir cada columna textual (\textit{Copy of \ldots}) antes de transferirla al
+          destino relacional, evitando errores de truncamiento o incompatibilidad binaria.
+    \item \textbf{Generación calendárica de tiempo (Poblar dimFecha).} Para garantizar la
+          navegación temporal homogénea entre los distintos procesos (órdenes de manufactura,
+          registros de ventas y compras a proveedores), se implementó una extracción analítica
+          basada en una expresión de tabla común recursiva (CTE). Dicho procedimiento calcula
+          el rango mínimo y máximo de fechas operacionales del negocio e inserta de forma
+          ininterrumpida la serie de días con sus respectivos atributos calculados: Anio,
+          Semestre, Trimestre, Mes, NombreMes y DiaDeLaSemana.
+    \item \textbf{Lógica de transformación e integridad en tablas de hechos.} Para las cinco
+          tablas de hechos, la transformación de datos y el enlace con claves sustitutas se
+          procesó a nivel de comando SQL en el componente Origen de OLE DB:
+          \begin{itemize}[itemsep=0.15em, before=\raggedright]
+              \item \textit{Cálculo de desviaciones y retrasos:} en \texttt{factManoDeObra} y
+                    \texttt{factRetrasosProduccion} se aplicaron funciones condicionales
+                    (\texttt{DATEDIFF}, \texttt{CASE WHEN}) para aislar órdenes demoradas y
+                    contrastar costos reales frente a presupuestados.
+              \item \textit{Tratamiento de nulos y ventas web:} en
+                    \texttt{factProductividadVentas} se implementó la función
+                    \texttt{ISNULL} para ventas transaccionales directas (compras por
+                    catálogo web sin intermediación de un vendedor), imputando un costo
+                    salarial de \$0,00 y asignando EmpleadoID = 0, protegiendo la restricción
+                    de integridad \texttt{NOT NULL} de la tabla destino.
+              \item \textit{Impacto financiero de merma y variación en compras:} en
+                    \texttt{factMermaProduccion} y \texttt{factComprasProveedores} se
+                    valoraron monetariamente las mermas descartadas
+                    (\texttt{ScrappedQty * StandardCost}) y se determinó el margen de
+                    contribución frente a compras facturadas por proveedor.
+          \end{itemize}
+\end{enumerate}
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.85\linewidth]{imagenes/fig17.png}
+    \caption{Pipeline de extracción, conversión y carga en las tareas de flujo de datos: a la
+    izquierda el flujo de \texttt{dimTurno} (3 filas) con el componente Data Conversion, y a
+    la derecha el flujo de \texttt{factManoDeObra} (67.131 filas).}
+    \label{fig:data-flow}
+\end{figure}
+
+\subapartado{Actualización periódica}
+
+Una vez ejecutada la carga inicial y validada la consistencia de los datos en el Data
+Warehouse, se define e implementa la estrategia de actualización periódica para garantizar que
+la información analítica se mantenga sincronizada con las operaciones de la empresa sin
+interrumpir la disponibilidad del sistema gerencial.
+
+\subapartado{Políticas y estrategias de actualización}
+
+En conformidad con los requerimientos operativos y el comportamiento transaccional de los
+módulos de manufactura, ventas, recursos humanos y compras de AdventureWorks2025, se
+establecen las siguientes directrices formales:
+
+\begin{itemize}[itemsep=0.25em]
+    \item \textbf{Frecuencia y ventana de ejecución:} el proceso automatizado de extracción y
+          refresco se programa para ejecutarse de manera semanal los días domingos a las
+          23:00 (o diariamente a las 00:00), aprovechando el horario de menor concurrencia
+          transaccional para evitar bloqueos en el motor de base de datos operacional.
+    \item \textbf{Actualización de dimensiones (carga completa / reemplazo
+          truncate-insert):} las dimensiones conformadas (\texttt{dimCategoria},
+          \texttt{dimSubCategoria}, \texttt{dimProducto}, \texttt{dimDepartamento},
+          \texttt{dimTurno}, \texttt{dimEmpleado}, \texttt{dimProveedor} y
+          \texttt{dimTerritorio}) se refrescan en su totalidad. Esto asegura capturar cambios
+          estructurales (como nuevas contrataciones, reclasificaciones de turnos o nuevos
+          proveedores) manteniendo siempre intacto el registro neutro con identificador
+          ID = 0 (N/A) para preservar la integridad referencial.
+    \item \textbf{Actualización de la dimensión tiempo (\texttt{dimFecha}):} se gestiona de
+          forma incremental controlada, evaluando el valor máximo de FechaID existente en el
+          Data Warehouse y generando los registros calendario únicamente para los periodos
+          futuros requeridos.
+    \item \textbf{Actualización de tablas de hechos (ventana deslizante / carga
+          incremental):}
+          \begin{itemize}[itemsep=0.15em, before=\raggedright]
+              \item Para \texttt{factManoDeObra}, \texttt{factMermaProduccion} y
+                    \texttt{factRetrasosProduccion} se aplica una política de ventana de corte
+                    basada en las fechas de finalización y cierre contable de las órdenes de
+                    manufactura (\texttt{EndDate}).
+              \item Para \texttt{factProductividadVentas} y \texttt{factComprasProveedores} se
+                    capturan los registros generados en la última ventana temporal mediante
+                    el filtrado de fechas operacionales
+                    (\texttt{OrderDate >= @Fecha\_Desde AND OrderDate <= @Fecha\_Hasta}).
+          \end{itemize}
+\end{itemize}
+
+\subapartado{Automatización mediante SQL Server Agent (Job)}
+
+Para desacoplar la ejecución del entorno de desarrollo (Visual Studio) y asegurar su
+operatividad autónoma dentro del servidor de base de datos, se despliega el paquete SSIS
+(\texttt{Hefesto.dtsx}) en el catálogo de Integration Services (SSISDB) y se configura un Job
+en el Agente de SQL Server. La configuración del trabajo se resume en la
+Tabla~\ref{tab:job}.
+
+\begin{table}[H]
+    \centering
+    \caption{Configuración del job DWHEFESTO\_Actualizacion\_Periodica en SQL Server Agent.}
+    \label{tab:job}
+    \small
+    \begin{tabular}{>{\raggedright\arraybackslash}p{4.2cm} >{\raggedright\arraybackslash}p{10.0cm}}
+        \toprule
+        \rowcolor{encabezadoSSAS}
+        \textcolor{white}{\textbf{Parámetro}} &
+        \textcolor{white}{\textbf{Configuración}} \\
+        \midrule
+        Nombre del trabajo & \texttt{DWHEFESTO\_Actualizacion\_Periodica} \\
+        \rowcolor{gray!12}
+        Paso (Step) & Ejecutar Paquete SSIS \\
+        Tipo de paso & SQL Server Integration Services Package \\
+        \rowcolor{gray!12}
+        Origen del paquete & Catálogo de SSIS (SSIS Catalog) o sistema de archivos (File
+        System) apuntando al ejecutable \texttt{Hefesto.dtsx} \\
+        Autenticación & Cuenta de servicio con privilegios administrativos sobre la instancia
+        local de SQL Server, permisos de lectura sobre AdventureWorks2025 y de
+        lectura/escritura sobre DWHEFESTO \\
+        \rowcolor{gray!12}
+        Programación (Schedule) & Frecuencia semanal, recurrente los domingos a las 23:00:00 \\
+        Acción en caso de éxito & Procesa automáticamente el cubo multidimensional mediante la
+        tarea de Analysis Services integrada al final del flujo \\
+        \rowcolor{gray!12}
+        Acción en caso de error & Registra el evento en el log de auditoría del Agente \\
+        \bottomrule
+    \end{tabular}
+\end{table}
+
+Con el propósito de automatizar el mantenimiento del almacén de datos y desacoplar la
+ejecución del entorno de desarrollo, se implementó un trabajo programado en el Agente de SQL
+Server denominado \texttt{DWHEFESTO\_Actualizacion\_Periodica}. En la
+Figura~\ref{fig:job-step} se detalla la configuración del paso de ejecución (Step), el cual
+invoca el paquete desplegado en el catálogo de Integration Services (SSISDB) bajo una
+programación periódica.
+
+Finalmente, en la Figura~\ref{fig:job-run} se evidencia la prueba de ejecución manual
+satisfactoria del trabajo (Start Job at Step), confirmando que las tareas de extracción,
+transformación, carga y procesamiento del cubo se completaron con un estado de éxito sin
+inconsistencias de concurrencia o permisos.
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.9\linewidth]{imagenes/fig18.png}
+    \caption{Configuración del paso del job \texttt{DWHEFESTO\_Actualizacion\_Periodica} en
+    SQL Server Agent: lista de pasos, conexión al servidor y paso inicial del paquete SSIS.}
+    \label{fig:job-step}
+\end{figure}
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.6\linewidth]{imagenes/fig19.png}
+    \caption{Ejecución interactiva y verificación exitosa del job de actualización en SQL
+    Server Agent (2 acciones, 2 correctas).}
+    \label{fig:job-run}
+\end{figure}
+
+\clearpage
+\subsubsection{Cubo multidimensional}
+
+Una vez poblado el Data Warehouse y garantizada la sincronización periódica, se procedió al
+diseño, configuración y procesamiento del cubo multidimensional utilizando Microsoft SQL
+Server Analysis Services (SSAS).
+
+\subapartado{Estructura del cubo y grupos de medida}
+
+El cubo DWHEFESTO implementa una arquitectura en constelación donde convergen cinco grupos de
+medida independientes derivados directamente de las tablas de hechos:
+
+\begin{itemize}[itemsep=0.2em]
+    \item \textbf{Fact Mano De Obra:} almacena medidas cuantitativas como HorasReales,
+          CostoReal, CostoPlanificado y DesviacionCosto.
+    \item \textbf{Fact Merma Produccion:} registra CantidadOrdenada, CantidadDesechada e
+          ImpactoFinanciero.
+    \item \textbf{Fact Productividad Ventas:} consolida MontoVenta, CostoSalarial y Comision.
+    \item \textbf{Fact Retrasos Produccion:} mide DiasRetraso, OrdenRetrasada y DiasAusencia.
+    \item \textbf{Fact Compras Proveedores:} registra CantidadComprada, MontoCompra,
+          CostoEstandar, VariacionCosto y MargenContribucion.
+\end{itemize}
+
+\subapartado{Dimensiones conformadas y jerarquías}
+
+Los grupos de medida se vinculan a través de dimensiones conformadas para posibilitar el
+análisis cruzado (\textit{cross-dimensional}) y operaciones de agregación y desglose
+(\textit{drill-down} / \textit{roll-up}):
+
+\begin{itemize}[itemsep=0.2em]
+    \item \textbf{Jerarquía de producto:} estructurada bajo un esquema de copo de nieve que
+          abarca Categoría $\rightarrow$ SubCategoría $\rightarrow$ Producto, facilitando el
+          análisis de costos y mermas por nivel jerárquico.
+    \item \textbf{Jerarquía de tiempo:} estructurada de forma natural en Año $\rightarrow$
+          Semestre $\rightarrow$ Trimestre $\rightarrow$ Mes $\rightarrow$ Fecha, permitiendo
+          evaluaciones de estacionalidad y tendencias operativas.
+    \item \textbf{Dimensiones operativas y organizacionales:} \texttt{dimDepartamento},
+          \texttt{dimTurno}, \texttt{dimEmpleado} (supervisores y vendedores),
+          \texttt{dimTerritorio} y \texttt{dimProveedor}.
+\end{itemize}
+
+\subapartado{Medidas calculadas (cálculos MDX)}
+
+Para evitar anomalías estadísticas producidas al sumar o promediar directamente ratios o
+porcentajes en las tablas relacionales, se implementaron miembros calculados mediante
+expresiones MDX protegidas contra divisiones por cero mediante la función
+\texttt{IsEmpty}. La Tabla~\ref{tab:mdx} resume las medidas calculadas y su expresión, y la
+Figura~\ref{fig:cubo} muestra el cubo procesado en Analysis Services.
+
+\begin{table}[H]
+    \centering
+    \caption{Medidas calculadas del cubo y su expresión MDX.}
+    \label{tab:mdx}
+    \small
+    \begin{tabular}{>{\raggedright\arraybackslash}p{3.4cm} >{\raggedright\arraybackslash}p{11.0cm}}
+        \toprule
+        \rowcolor{encabezadoSSAS}
+        \textcolor{white}{\textbf{Medida calculada}} &
+        \textcolor{white}{\textbf{Expresión MDX}} \\
+        \midrule
+        ROI Productividad (\%) & \texttt{IIF(IsEmpty([Measures].[Costo Salarial]) OR
+        [Measures].[Costo Salarial] = 0, NULL, ([Measures].[Monto Venta] -
+        [Measures].[Costo Salarial]) / [Measures].[Costo Salarial])} \\
+        \rowcolor{gray!12}
+        Índice de Merma (\%) & \texttt{IIF(IsEmpty([Measures].[Cantidad Ordenada]) OR
+        [Measures].[Cantidad Ordenada] = 0, NULL, [Measures].[Cantidad Desechada] /
+        [Measures].[Cantidad Ordenada])} \\
+        Costo Real Por Hora & \texttt{IIF(IsEmpty([Measures].[Horas Reales]) OR
+        [Measures].[Horas Reales] = 0, NULL, [Measures].[Costo Real] /
+        [Measures].[Horas Reales])} \\
+        \bottomrule
+    \end{tabular}
+\end{table}
+
+La medida de ROI de productividad evalúa el retorno de la inversión del personal de ventas; el
+índice de merma calcula la relación porcentual entre el material descartado y el volumen
+programado; y el costo real por hora obtiene la tasa horaria real dividiendo el costo total
+devengado entre las horas de mano de obra efectivas.
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=\linewidth]{imagenes/fig20.png}
+    \caption{Vista del cubo multidimensional en Analysis Services: las cinco tablas de hechos
+    y las ocho dimensiones conformadas del esquema en constelación.}
+    \label{fig:cubo}
+\end{figure}
+
+\subsubsection{Dashboard}
+
+El tablero de control se construyó en Microsoft Excel conectado al cubo OLAP mediante tablas
+dinámicas y segmentadores, y reúne en una sola vista los seis indicadores clave del negocio
+—mano de obra, pérdida por merma, ingresos por ventas, órdenes retrasadas, gasto en compras y
+producto más vendido— junto con los gráficos de costo real versus planificado, pérdida
+financiera por merma, ROI y rendimiento por territorio, evolución mensual de retrasos y
+ausencias, y composición del costo estándar versus el sobrecosto por subcategoría. Los
+segmentadores permiten filtrar el tablero por año, categoría y proveedor
+(Figura~\ref{fig:dashboard}).
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=\linewidth]{imagenes/fig21.png}
+    \caption{Tablero de control ``Control Integral de Operaciones, Ventas y Abastecimiento''
+    en Excel: indicadores KPI, gráficos comparativos y filtros por año, categoría y
+    proveedor.}
+    \label{fig:dashboard}
+\end{figure}
+
+\subsection{Habilidades blandas empleadas en la práctica}
+
+\begin{itemize}[itemsep=0.15em]
+    \item[\checkedbox] Liderazgo
+    \item[\checkedbox] Trabajo en equipo
+    \item[\squarebox] Comunicación asertiva
+    \item[\squarebox] La empatía
+    \item[\squarebox] Pensamiento crítico
+    \item[\squarebox] Flexibilidad
+    \item[\squarebox] La resolución de conflictos
+    \item[\checkedbox] Adaptabilidad
+    \item[\checkedbox] Responsabilidad
+\end{itemize}
+
+\subsection{Conclusiones}
+
+\begin{enumerate}[label=\arabic*., leftmargin=*, itemsep=0.3em]
+    \item Se estructuró eficazmente un modelo dimensional en constelación con dimensiones
+          conformadas y normalización en copo de nieve para productos, logrando integrar cinco
+          áreas operativas clave y responder a las preguntas analíticas formuladas bajo la
+          metodología HEFESTO.
+    \item Se construyó y automatizó el flujo de integración de datos en SSIS mediante su
+          despliegue en el catálogo SSISDB y programación periódica en el Agente de SQL
+          Server, garantizando la carga continua, íntegra y autónoma de DWHEFESTO sin
+          intervención manual.
+    \item Se implementó exitosamente el cubo multidimensional en SSAS, integrando jerarquías
+          naturales de navegación y expresiones MDX que aseguraron un cálculo matemáticamente
+          consistente para métricas como el ROI de ventas, el índice de merma y el costo
+          horario.
+    \item Se consolidó un tablero de control interactivo en Microsoft Excel vinculado en
+          tiempo real al motor OLAP, proporcionando una interfaz amigable para la exploración
+          ejecutiva de los indicadores estratégicos de AdventureWorks mediante tablas
+          dinámicas y segmentadores.
+\end{enumerate}
+
+\subsection{Recomendaciones}
+
+\begin{enumerate}[label=\arabic*., leftmargin=*, itemsep=0.3em]
+    \item \textbf{Implementación de particionamiento dimensional:} para entornos de producción
+          con crecimiento acelerado del volumen transaccional, se recomienda particionar las
+          tablas de hechos por periodos anuales o semestrales en SSAS para acelerar los
+          tiempos de procesamiento y optimizar el consumo de memoria.
+    \item \textbf{Monitoreo proactivo con Database Mail:} configurar en el Agente de SQL
+          Server alertas y operadores de correo electrónico vinculados a la ejecución del Job,
+          de modo que el equipo de soporte reciba notificaciones automáticas inmediatas ante
+          eventuales bloqueos de red o fallos de conexión en el origen OLTP.
+    \item \textbf{Gestión de seguridad granular por roles en SSAS:} diseñar roles de usuario
+          dentro de Analysis Services para restringir la visualización de datos sensibles
+          (como comisiones y márgenes de ganancia), asignando accesos diferenciados según el
+          perfil gerencial u operativo de cada departamento.
+    \item \textbf{Expansión del ecosistema analítico hacia Power BI:} si bien Excel ofrece
+          flexibilidad para reportes internos, se aconseja integrar a futuro el cubo
+          procesado con Power BI para habilitar paneles directivos accesibles desde
+          dispositivos móviles y entornos web colaborativos.
+\end{enumerate}
+
+\subsection{Referencias bibliográficas}
+
+\nocite{*}
+\printbibliography[heading=none]
+
+\clearpage
+\subsection{Anexos}
+
+Se incluye el código SQL completo del script de creación y población del Data Warehouse,
+agrupado por fase: creación de la base de datos y de las tablas, limpieza de tablas y miembros
+neutros, poblado de dimensiones y poblado de las tablas de hechos.
+
+\subapartado{Anexo A. Creación de la base de datos y de las tablas}
+
+\lstinputlisting[caption={Creación de la base de datos DWHEFESTO y de las tablas de dimensiones y de hechos.}]{codigo/anexo_A_creacion.sql}
+
+\subapartado{Anexo B. Limpieza de tablas y miembros neutros}
+
+\lstinputlisting[caption={Vaciado de las tablas y carga de los registros neutros (ID = 0).}]{codigo/anexo_B_limpieza.sql}
+
+\subapartado{Anexo C. Poblado de dimensiones}
+
+\lstinputlisting[caption={Sentencias de extracción y transformación para poblar las ocho dimensiones.}]{codigo/anexo_C_dimensiones.sql}
+
+\subapartado{Anexo D. Poblado de las tablas de hechos}
+
+\lstinputlisting[caption={Sentencias de extracción y cálculo de las medidas para poblar las cinco tablas de hechos.}]{codigo/anexo_D_hechos.sql}
+
+\end{document}

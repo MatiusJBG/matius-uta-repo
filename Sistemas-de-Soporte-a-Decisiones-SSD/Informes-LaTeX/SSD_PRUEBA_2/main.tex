@@ -1,0 +1,435 @@
+\documentclass{article}
+
+% =====================================================================
+% SSD_PRUEBA_2 — INFORME DE PRUEBA
+% Adventure Works Cycles: auditoría de rentabilidad, cuotas y abandono B2B
+% Solo se incluye lo que se evalúa:
+%   Scripts SQL (DDL/DML) 35% · Modelo Estrella & DAX 35% · Storytelling & RLS 30%
+% =====================================================================
+
+% Codificación e idioma
+\usepackage[spanish,es-tabla,es-noshorthands]{babel}
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+
+% Diseño de página
+\usepackage[letterpaper,top=2cm,bottom=3cm,left=2.5cm,right=2.5cm,marginparwidth=1.75cm]{geometry}
+
+% Tablas
+\usepackage{booktabs}
+\usepackage{array}
+\usepackage{tabularx}
+\usepackage{longtable}
+\usepackage[table]{xcolor}
+\setlength{\tabcolsep}{5pt}
+
+% Figuras y código
+\usepackage{graphicx}
+\usepackage{float}
+\usepackage{listings}
+
+% Utilidades
+\usepackage{amsmath, amssymb}
+\usepackage{enumitem}
+\usepackage{needspace}
+\usepackage{pifont}
+\usepackage{fancyhdr}
+\usepackage[colorlinks=true, allcolors=blue]{hyperref}
+
+% Espaciado (parskip.sty no está instalado)
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{0.5em plus 0.1em minus 0.1em}
+\emergencystretch=3em
+\raggedbottom
+\sloppy
+
+% Colores
+\definecolor{encabezadoSSAS}{HTML}{1F3864}
+\definecolor{comentarioSQL}{HTML}{1B7A3D}
+\definecolor{claveSQL}{HTML}{1F4E9C}
+\definecolor{cadenaSQL}{HTML}{9C2A2A}
+
+\setlist[itemize]{label=--}
+
+% Sub-apartado
+\newcommand{\subapartado}[1]{%
+    \needspace{4\baselineskip}%
+    \par\addvspace{1.0em}%
+    \noindent{\bfseries #1}%
+    \par\nobreak\vspace{0.2em}%
+}
+
+% Listados SQL
+\lstdefinestyle{sql}{
+    language=SQL,
+    basicstyle=\ttfamily\footnotesize,
+    keywordstyle=\color{claveSQL},
+    commentstyle=\color{comentarioSQL},
+    stringstyle=\color{cadenaSQL},
+    numbers=left,
+    numberstyle=\tiny\color{gray},
+    numbersep=6pt,
+    frame=single,
+    rulecolor=\color{gray!60},
+    backgroundcolor=\color{gray!5},
+    breaklines=true,
+    breakatwhitespace=false,
+    columns=fullflexible,
+    keepspaces=true,
+    showstringspaces=false,
+    tabsize=4,
+    extendedchars=true,
+    inputencoding=utf8,
+    upquote=true,
+    literate={á}{{\'a}}1 {é}{{\'e}}1 {í}{{\'i}}1 {ó}{{\'o}}1 {ú}{{\'u}}1
+             {Á}{{\'A}}1 {É}{{\'E}}1 {Í}{{\'I}}1 {Ó}{{\'O}}1 {Ú}{{\'U}}1
+             {ñ}{{\~n}}1 {Ñ}{{\~N}}1 {¿}{{?`}}1 {¡}{{!`}}1
+}
+
+% Listados DAX
+\lstdefinestyle{dax}{
+    language={},
+    basicstyle=\ttfamily\footnotesize,
+    keywordstyle=\color{claveSQL}\bfseries,
+    commentstyle=\color{comentarioSQL},
+    morekeywords={VAR,RETURN,CALCULATE,FILTER,SUMX,VALUES,IF,DIVIDE,COUNTROWS,
+                  NOT,ISBLANK,BLANK,MAX,MIN,ROUND,SWITCH,TRUE,SELECTEDVALUE,
+                  REMOVEFILTERS,ALL,HASONEVALUE,LOOKUPVALUE,INT,DATEADD,SUM,
+                  DISTINCTCOUNT,COUNT,CONVERT,FORMAT,USERPRINCIPALNAME,LOWER},
+    numbers=left,
+    numberstyle=\tiny\color{gray},
+    numbersep=6pt,
+    frame=single,
+    rulecolor=\color{gray!60},
+    backgroundcolor=\color{gray!5},
+    breaklines=true,
+    breakatwhitespace=false,
+    columns=fullflexible,
+    keepspaces=true,
+    showstringspaces=false,
+    tabsize=4,
+    extendedchars=true,
+    inputencoding=utf8,
+    upquote=true,
+    literate={á}{{\'a}}1 {é}{{\'e}}1 {í}{{\'i}}1 {ó}{{\'o}}1 {ú}{{\'u}}1
+             {Á}{{\'A}}1 {É}{{\'E}}1 {Í}{{\'I}}1 {Ó}{{\'O}}1 {Ú}{{\'U}}1
+             {ñ}{{\~n}}1 {Ñ}{{\~N}}1 {¿}{{?`}}1 {¡}{{!`}}1
+}
+\renewcommand{\lstlistingname}{Listado}
+
+% Encabezado institucional
+\pagestyle{fancy}
+\fancyhf{}
+\setlength{\headheight}{70pt}
+
+\fancyhead[C]{%
+    \begin{minipage}[c]{2.0cm}
+        \centering
+        \includegraphics[width=2.0cm]{imagenes/uta.png}
+    \end{minipage}%
+    \hfill
+    \begin{minipage}[c]{8cm}
+        \centering
+        \small {\textbf{UNIVERSIDAD TÉCNICA DE AMBATO}} \\[0.1cm]
+        \scriptsize \textit{FACULTAD DE INGENIERÍA EN SISTEMAS ELECTRÓNICA E INDUSTRIAL} \\[0.1cm]
+        \scriptsize \textbf{CARRERA SOFTWARE - SISTEMAS DE SOPORTE DE DECISIONES} \\[0.1cm]
+        \scriptsize \textbf{CICLO ACADÉMICO: JULIO 2026 - DICIEMBRE 2026}
+    \end{minipage}%
+    \hfill
+    \begin{minipage}[c]{2.0cm}
+        \centering
+        \includegraphics[width=2.0cm]{imagenes/fisei.png}
+    \end{minipage}%
+}
+
+\begin{document}
+
+\begin{center}
+    {\large \textbf{\underline{INFORME DE PRUEBA}}}
+\end{center}
+
+\section{PORTADA}
+\begin{flushleft}
+\begin{tabularx}{\textwidth}{@{} l X @{}}
+    \textbf{Tema:} & Adventure Works Cycles: auditoría de rentabilidad real, cumplimiento de
+    cuotas y abandono corporativo\\
+    \textbf{Unidad de Organización Curricular:} & Unidad Profesional\\
+    \textbf{Nivel y Paralelo:} & Quinto - A\\
+    \textbf{Alumnos participantes:} & Morales Aigaje Matias Benjamín\\
+    \textbf{Asignatura:} & Sistemas de Soporte de Decisiones\\
+    \textbf{Docente:} & Ing. Edison Homero Álvarez Mayorga, M.Sc.\\
+\end{tabularx}
+\end{flushleft}
+
+\section{INFORME DE PRUEBA}
+
+El presente informe documenta los tres entregables evaluados del Data Mart analítico
+construido sobre AdventureWorks2025 y del tablero en Power BI Desktop: los scripts SQL
+(35~\%), el modelo estrella con las medidas DAX (35~\%) y el storytelling con la seguridad
+RLS (30~\%).
+
+\subsection{Scripts SQL (DDL/DML)}
+
+Los scripts son idempotentes y se ejecutan en el orden \texttt{01} $\rightarrow$ \texttt{02}
+$\rightarrow$ \texttt{03}: creación del Data Mart \texttt{AdventureWorks\_BI\_DM}, carga ETL
+desde el origen transaccional y auditoría de calidad de los datos cargados.
+
+\subapartado{Resolución sin duplicidad de Production.ProductCostHistory}
+
+\texttt{Production.ProductCostHistory} contiene 395 registros históricos para 293 productos
+(195 activos con \texttt{EndDate} nulo y 98 descontinuados con \texttt{EndDate} cerrado). Una
+auditoría previa sobre las 121.317 líneas de \texttt{Sales.SalesOrderDetail} reveló dos trampas
+críticas si se usa un \texttt{JOIN} convencional con \texttt{BETWEEN} e
+\texttt{ISNULL(EndDate, '9999-12-31')}:
+
+\begin{itemize}[itemsep=0.15em, before=\raggedright]
+    \item \textbf{Pérdida silenciosa o NULL en 64 líneas posteriores a \texttt{EndDate}:} 64
+          líneas de pedido se vendieron después de la fecha máxima de vigencia del costo
+          (liquidación de stock tras descontinuar el producto). Un \texttt{INNER JOIN} las
+          elimina y un \texttt{LEFT JOIN} deja \texttt{UnitStandardCost} nulo.
+    \item \textbf{Riesgo de duplicidad y degradación del plan de ejecución:} el predicado
+          \texttt{ISNULL(pch.EndDate, '9999-12-31')} impide \textit{Index Seeks} eficientes
+          (no es SARGable) y cualquier solapamiento de fechas multiplicaría las filas de
+          ventas.
+\end{itemize}
+
+La solución implementada construye la tabla temporal \texttt{\#CostIntervals} con clave
+primaria clúster \texttt{(ProductID, EffectiveFrom, EffectiveTo)} y calcula los límites con
+\texttt{ROW\_NUMBER()} y \texttt{LEAD(StartDate) OVER (PARTITION BY ProductID ORDER BY
+StartDate)}. Así, cada costo cubre el intervalo semiabierto
+\texttt{[EffectiveFrom, EffectiveTo)} y la última vigencia se extiende hasta
+\texttt{'9999-12-31'}, lo que garantiza cardinalidad 1:1 máxima (0 duplicados) y cobertura de
+las 64 líneas posteriores a \texttt{EndDate}, respaldada por
+\texttt{COALESCE(ci.StandardCost, p.StandardCost, 0)}.
+
+\subapartado{Manejo explícito de valores NULL}
+
+\begin{table}[H]
+    \centering
+    \caption{Orígenes con NULL y tratamiento aplicado en la carga DML.}
+    \label{tab:nulls}
+    \small
+    \begin{tabular}{>{\raggedright\arraybackslash}p{4.5cm} >{\raggedright\arraybackslash}p{4.2cm} >{\raggedright\arraybackslash}p{6.3cm}}
+        \toprule
+        \rowcolor{encabezadoSSAS}
+        \textcolor{white}{\textbf{Origen con NULL / anomalía}} &
+        \textcolor{white}{\textbf{Impacto si no se trata}} &
+        \textcolor{white}{\textbf{Tratamiento implementado}} \\
+        \midrule
+        \texttt{SalesOrderHeader.\allowbreak SalesPersonID} nulo (60.398 líneas Online) & Rompe la FK o
+        excluye las ventas Online del análisis & \texttt{COALESCE(soh.SalesPersonID, -1)}
+        $\rightarrow$ miembro «Canal Online / Sin Ejecutivo» \\
+        \rowcolor{gray!12}
+        \texttt{Product.\allowbreak ProductLine/\allowbreak Class/\allowbreak Style/\allowbreak Category}
+        nulos (226 SKU) & Agrupaciones
+        «(En blanco)» en Power BI & \texttt{COALESCE/NULLIF} $\rightarrow$ «Sin Línea», «Sin
+        Clase», «Sin Categoría», «Sin Modelo» \\
+        \texttt{ProductCostHistory.EndDate} nulo y 64 líneas posteriores & Costos nulos o
+        pérdida de líneas de venta & Intervalos semiabiertos con \texttt{LEAD()} +
+        \texttt{COALESCE(ci.StandardCost, p.StandardCost, 0)} \\
+        \rowcolor{gray!12}
+        \texttt{SalesPerson.TerritoryID} nulo en gerentes (274, 285, 287) & Cuotas de
+        gerentes fuera de su región & Mapeo por \texttt{JobTitle} a territorios gerenciales
+        (-10 NA, -20 Pacific, -30 Europe) \\
+        \texttt{Sales.Customer} con doble fila por \texttt{StoreID} (1.336 filas vs 701
+        tiendas) & Doble conteo de tiendas B2B en Churn & \texttt{ROW\_NUMBER()} por
+        \texttt{StoreID} priorizando \texttt{PersonID} no nulo (701 B2B exactas) \\
+        \rowcolor{gray!12}
+        \texttt{SalesOrderHeader.SubTotal} = 0 en el prorrateo de flete & División por cero &
+        \texttt{COALESCE(soh.Freight * (sod.LineTotal / NULLIF(soh.SubTotal, 0)), 0)} \\
+        \bottomrule
+    \end{tabular}
+\end{table}
+
+\subapartado{Evidencia de cuadre y eficiencia de planes de ejecución}
+
+La prueba directa con \texttt{OUTER APPLY} correlacionado sobre 121.317 líneas superaba los
+30 segundos y provocaba esperas \texttt{RESOURCE\_SEMAPHORE}. Al materializar
+\texttt{\#CostIntervals} indexado durante la carga ETL y crear índices de cobertura
+\texttt{NONCLUSTERED} con cláusula \texttt{INCLUDE} en el Data Mart, la consulta analítica
+multi-dimensión de dos años de \texttt{03\_Verify\_SQL\_Quality\_And\_Plans.sql} obtuvo los
+resultados de la Tabla~\ref{tab:verificacion}.
+
+\begin{table}[H]
+    \centering
+    \caption{Evidencia de ejecución real: cuadre de filas, cuadre monetario y eficiencia.}
+    \label{tab:verificacion}
+    \small
+    \begin{tabular}{>{\raggedright\arraybackslash}p{7.2cm} >{\raggedright\arraybackslash}p{8.2cm}}
+        \toprule
+        \rowcolor{encabezadoSSAS}
+        \textcolor{white}{\textbf{Métrica de verificación}} &
+        \textcolor{white}{\textbf{Resultado observado}} \\
+        \midrule
+        Filas OLTP (\texttt{SalesOrderDetail}) vs \texttt{FactSales} & 121.317 vs 121.317
+        (\texttt{DuplicateRowCount = 0}) \\
+        \rowcolor{gray!12}
+        Cuadre monetario neto (OLTP vs Data Mart) & \$109.846.381,40 vs \$109.846.381,43
+        (0,00003~\% de redondeo decimal) \\
+        Valores NULL en FK y métricas críticas de \texttt{FactSales} & 0 NULL en las
+        121.317 filas \\
+        \rowcolor{gray!12}
+        Tiempo de ejecución (2 años $\times$ 4 tablas) & CPU time = 109 ms · Elapsed time =
+        109 ms \\
+        Lecturas lógicas (\texttt{STATISTICS IO}) & \texttt{FactSales}: 825 ·
+        \texttt{DimDate}: 11 · \texttt{DimProduct}: 8 · \texttt{DimChannel}: 2 \\
+        \rowcolor{gray!12}
+        Derrames a \texttt{tempdb} & \texttt{Worktable = 0} · \texttt{Workfile = 0} (sin
+        spills ni memoria excesiva) \\
+        \bottomrule
+    \end{tabular}
+\end{table}
+
+\clearpage
+\subapartado{Script 1 — 01\_DDL\_Create\_DataMart.sql}
+
+\lstinputlisting[style=sql,caption={Creación idempotente del Data Mart: base de datos, esquema \texttt{bi}, dimensiones conformadas y tablas de hechos con índices de cobertura.}]{codigo/01_DDL_Create_DataMart.sql}
+
+\clearpage
+\subapartado{Script 2 — 02\_DML\_Load\_DataMart.sql}
+
+\lstinputlisting[style=sql,caption={Carga ETL idempotente: dimensiones conformadas, intervalos de costo sin duplicidad, tratamiento de NULL y carga de \texttt{FactSales} y \texttt{FactSalesQuota}.}]{codigo/02_DML_Load_DataMart.sql}
+
+\clearpage
+\subapartado{Script 3 — 03\_Verify\_SQL\_Quality\_And\_Plans.sql}
+
+\lstinputlisting[style=sql,caption={Auditoría de calidad: duplicidad, cuadre financiero, valores NULL y estadísticas de E/S para comparar planes de ejecución.}]{codigo/03_Verify_SQL_Quality_And_Plans.sql}
+
+\clearpage
+\subsection{Modelo Estrella y DAX}
+
+El modelo semántico en Power BI Desktop sigue un esquema estrella puro: las 7 dimensiones están
+completamente desnormalizadas (sin cadenas de copo de nieve en Categoría/Subcategoría/Producto
+ni en Territorio/Ejecutivo) y se conectan a las 2 tablas de hechos mediante 10 relaciones
+activas 1:N de dirección única (\texttt{OneDirection}). Se desactivó \texttt{AutoDateTime} para
+evitar las tablas ocultas \texttt{LocalDateTable} y se configuraron ordenamientos
+cronológicos explícitos con \texttt{SortByColumn} (Figura~\ref{fig:estrella}).
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.98\linewidth]{imagenes/fig02.png}
+    \caption{Esquema estrella puro del modelo: 7 dimensiones conformadas y desnormalizadas
+    (\texttt{DimDate}, \texttt{DimProduct}, \texttt{DimCustomer}, \texttt{DimSalesPerson},
+    \texttt{DimTerritory}, \texttt{DimChannel} y \texttt{DimSpecialOffer}) unidas a
+    \texttt{FactSales} y \texttt{FactSalesQuota} mediante 10 relaciones 1:N unidireccionales,
+    sin copo de nieve ni relaciones bidireccionales.}
+    \label{fig:estrella}
+\end{figure}
+
+\subapartado{Variables (VAR) y transición de contexto}
+
+Las medidas analíticas se escribieron en la tabla dedicada \texttt{\_Medidas} con bloques
+\texttt{VAR} \ldots \texttt{RETURN}, que mejoran la legibilidad, evitan la reevaluación de
+subexpresiones y fijan el contexto de evaluación antes de iterar. La transición de contexto se
+aplica de forma explícita e implícita:
+
+\begin{itemize}[itemsep=0.2em, before=\raggedright]
+    \item \textbf{Transición explícita} (\textit{Productos en Pérdida} y \textit{Ejecutivos
+          Sobre Meta}): \texttt{FILTER(VALUES(DimProduct[ProductKey]), VAR \_OpProd =
+          CALCULATE([Utilidad Operativa]) RETURN NOT ISBLANK(\_OpProd) \&\& \_OpProd < 0)}
+          convierte el contexto de fila de cada producto iterado en contexto de filtro sobre
+          \texttt{FactSales}.
+    \item \textbf{Transición implícita en agregaciones} (\textit{Pérdida Operativa Productos
+          Críticos}): \texttt{SUMX(VALUES(DimProduct[ProductKey]), VAR \_OpProd = [Utilidad
+          Operativa] RETURN IF(\_OpProd < 0, \_OpProd, 0))} invoca una medida dentro de
+          \texttt{SUMX}, lo que ejecuta \texttt{CALCULATE} de forma implícita por cada SKU
+          para sumar únicamente las pérdidas.
+    \item \textbf{Segmentación dinámica de Churn B2B} (tabla desconectada
+          \texttt{DimRiesgoSegmento}): las medidas \textit{Tiendas por Segmento Riesgo} e
+          \textit{Ingresos Históricos por Segmento} iteran
+          \texttt{VALUES(DimCustomer[CustomerKey])}, evalúan dinámicamente el
+          \textit{Nivel Riesgo Abandono} mediante transición de contexto y respetan los
+          filtros RLS activos.
+\end{itemize}
+
+\subapartado{Catálogo de medidas DAX}
+
+El modelo contiene 39 medidas organizadas en cuatro carpetas (\textit{Ingresos y Costos},
+\textit{Rentabilidad y Márgenes}, \textit{Cuotas y Ejecutivos} y \textit{Riesgo Abandono
+Corporativo}); el Listado~\ref{lst:dax} reproduce su nombre, formato y expresión extraídos del
+TMDL del modelo semántico.
+
+\lstinputlisting[style=dax,caption={Medidas DAX del modelo semántico (\texttt{\_Medidas}) con su formato y expresión.},label={lst:dax}]{codigo/medidas_dax.dax}
+
+\clearpage
+\subsection{Storytelling y RLS}
+
+Cada una de las cuatro páginas del reporte utiliza una retícula fija de $1920\times1080$ con el
+tema \texttt{Fluent2-CY26SU10}, fondo neutro (\texttt{\#F4F6F9}), un máximo de 3 segmentadores
+desplegables en la cabecera, 4 tarjetas KPI superiores y 3 visuales enfocados: 1.
+\textit{Diagnóstico del Margen} (¿por qué cae el margen si crecen los ingresos?), 2.
+\textit{Rentabilidad por Línea}, 3. \textit{Cuotas Ejecutivos} y 4. \textit{Riesgo Abandono
+B2B}.
+
+\subapartado{Respuesta analítica a la caída del margen}
+
+El tablero responde la pregunta central en una sola vista (Figura~\ref{fig:margen}): los
+ingresos netos crecen de \$14,6 M (2022) a \$43,7 M (2024) mientras el margen operativo cae de
+10,74~\% a 6,38~\% y 6,72~\%, y evidencia que la erosión se concentra en Bicicletas B2B
+($-4,53$~\%), cuya facturación mayorista opera por debajo del costo, frente a las líneas
+Online, que sostienen el resultado (Accesorios 60,10~\%; Bicicletas 38,13~\%).
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.98\linewidth]{imagenes/fig01.png}
+    \caption{Storytelling del diagnóstico: a la izquierda, crecimiento de los ingresos netos
+    frente a la caída del margen operativo (2022--2025); a la derecha, margen operativo por
+    categoría y canal, donde Bicicletas B2B destruye valor ($-4,53$~\%) frente a las líneas
+    Online.}
+    \label{fig:margen}
+\end{figure}
+
+\subapartado{Row-Level Security (RLS)}
+
+Se definieron 5 roles en el modelo TMDL y se verificaron empíricamente mediante consultas
+ADOMD con filtrado de rol e identidad simulada. La Tabla~\ref{tab:rls} resume el filtro DAX de
+cada rol y los resultados observados; la Figura~\ref{fig:rls} contrasta la cartera corporativa
+B2B por riesgo de abandono con los ingresos visibles bajo cada rol.
+
+\begin{table}[H]
+    \centering
+    \caption{Roles RLS, filtro DAX aplicado y resultado empírico de la consulta por rol.}
+    \label{tab:rls}
+    \small
+    \begin{tabular}{>{\raggedright\arraybackslash}p{3.3cm} >{\raggedright\arraybackslash}p{5.6cm} >{\raggedright\arraybackslash}p{1.75cm} >{\raggedright\arraybackslash}p{2.1cm} >{\raggedright\arraybackslash}p{1.55cm}}
+        \toprule
+        \rowcolor{encabezadoSSAS}
+        \textcolor{white}{\textbf{Rol RLS}} &
+        \textcolor{white}{\textbf{Filtro DAX aplicado}} &
+        \textcolor{white}{\textbf{Líneas FactSales}} &
+        \textcolor{white}{\textbf{Ingresos netos}} &
+        \textcolor{white}{\textbf{Tiendas (alto/\allowbreak crítico)}} \\
+        \midrule
+        Junta\_Directiva & Sin restricciones (acceso total) & 121.317 & \$109.846.381 & 701
+        (179) \\
+        \rowcolor{gray!12}
+        Ejecutivo\_Dinamico (michael9) & \texttt{LOWER(EmailAddress) =
+        LOWER(USERPRINCIPALNAME()) \textbar\textbar{} LOWER(LoginID) =
+        LOWER(USERPRINCIPALNAME())} & 7.069 & \$9.293.903 & 118 (72) \\
+        Ejecutivo\_Dinamico (linda3) & Filtro dinámico por \texttt{LoginID} sobre
+        \texttt{DimSalesPerson} & 7.107 & \$10.367.007 & 69 (26) \\
+        \rowcolor{gray!12}
+        Region\_NorthAmerica & \texttt{AssignedTerritoryGroup = "North America"} en
+        \texttt{DimCustomer} y \texttt{DimTerritory} & 79.217 & \$79.353.361 & 541 (166) \\
+        Region\_Europe & \texttt{AssignedTerritoryGroup = "Europe"} en \texttt{DimCustomer} y
+        \texttt{DimTerritory} & 27.042 & \$19.837.684 & 120 (11) \\
+        \rowcolor{gray!12}
+        Region\_Pacific & \texttt{AssignedTerritoryGroup = "Pacific"} en \texttt{DimCustomer}
+        y \texttt{DimTerritory} & 15.058 & \$10.655.336 & 40 (2) \\
+        \bottomrule
+    \end{tabular}
+\end{table}
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.98\linewidth]{imagenes/fig03.png}
+    \caption{Comprobación del tablero y de la seguridad: a la izquierda, cartera corporativa
+    B2B por banda de riesgo de abandono (701 tiendas); a la derecha, ingresos netos visibles
+    bajo cada rol RLS, donde cada región y cada ejecutivo observan únicamente su ámbito
+    (North America \$79,35 M; Europe \$19,84 M; Pacific \$10,65 M; ejecutivos \$9,29 M y
+    \$10,37 M).}
+    \label{fig:rls}
+\end{figure}
+
+\end{document}

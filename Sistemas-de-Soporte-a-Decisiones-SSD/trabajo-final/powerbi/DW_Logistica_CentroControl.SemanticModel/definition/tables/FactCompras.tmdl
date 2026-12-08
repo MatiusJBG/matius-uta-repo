@@ -1,0 +1,134 @@
+/// Hechos de logística de entrada: líneas de órdenes de compra, retrasos reales y rechazos.
+table FactCompras
+	lineageTag: ab854e96-0b79-478e-94be-2f3317cfb0d1
+
+	column NumeroOrdenCompra
+		dataType: int64
+		formatString: 0
+		lineageTag: 7cadb33c-e9d0-46c4-bc38-7c32e2095981
+		summarizeBy: none
+		sourceColumn: NumeroOrdenCompra
+
+	column LineaOrdenCompra
+		dataType: int64
+		isHidden
+		lineageTag: 000fe558-37e8-4e10-b147-6ecd6a33e6a4
+		summarizeBy: none
+		sourceColumn: LineaOrdenCompra
+
+	column FechaPedidoKey
+		dataType: int64
+		isHidden
+		lineageTag: dec3c5cc-4ec0-4026-a5ce-11f51db954eb
+		summarizeBy: none
+		sourceColumn: FechaPedidoKey
+
+	column FechaVencimientoKey
+		dataType: int64
+		isHidden
+		lineageTag: 7d6ce378-0437-409e-a3a8-06a2c9099bb7
+		summarizeBy: none
+		sourceColumn: FechaVencimientoKey
+
+	column FechaEnvioKey
+		dataType: int64
+		isHidden
+		lineageTag: 9852f628-3c51-49ec-807a-29c28853f62f
+		summarizeBy: none
+		sourceColumn: FechaEnvioKey
+
+	column TransportistaKey
+		dataType: int64
+		isHidden
+		lineageTag: 82e6f8b6-6e0d-4b8e-bd6a-8b8de85da03d
+		summarizeBy: none
+		sourceColumn: TransportistaKey
+
+	column ProveedorKey
+		dataType: int64
+		isHidden
+		lineageTag: 81d8e77e-9a71-4bc1-be7a-08aba672972a
+		summarizeBy: none
+		sourceColumn: ProveedorKey
+
+	column ProductoKey
+		dataType: int64
+		isHidden
+		lineageTag: 67663764-4de6-4d3c-acdf-33e037fd39af
+		summarizeBy: none
+		sourceColumn: ProductoKey
+
+	column GeografiaKey
+		dataType: int64
+		isHidden
+		lineageTag: ae3cf34d-1671-4511-b224-049235acfa57
+		summarizeBy: none
+		sourceColumn: GeografiaKey
+
+	column CantidadOrdenada
+		dataType: int64
+		formatString: #,0
+		lineageTag: d3690f55-8715-43b3-bece-69c0c01a7108
+		summarizeBy: sum
+		sourceColumn: CantidadOrdenada
+
+	column CantidadRecibida
+		dataType: double
+		formatString: #,0.00
+		lineageTag: 39e69263-d775-45ea-bfe9-6b2b8e3389a1
+		summarizeBy: sum
+		sourceColumn: CantidadRecibida
+
+	column CantidadRechazada
+		dataType: double
+		formatString: #,0.00
+		lineageTag: b4dba441-a3f9-43c1-8518-82a08168e44c
+		summarizeBy: sum
+		sourceColumn: CantidadRechazada
+
+	column ImporteLinea
+		dataType: double
+		formatString: \$#,0.00;(\$#,0.00);\$#,0.00
+		lineageTag: 89fd8f25-7ca1-4ca0-9454-cd8f08ebe431
+		summarizeBy: sum
+		sourceColumn: ImporteLinea
+
+	column FleteAsignado
+		dataType: double
+		formatString: \$#,0.00;(\$#,0.00);\$#,0.00
+		lineageTag: 6efd9371-6bee-48b9-84ab-7f0956ce439c
+		summarizeBy: sum
+		sourceColumn: FleteAsignado
+
+	column DiasLeadTime
+		dataType: int64
+		formatString: #,0
+		lineageTag: 715c69f8-7a6c-47af-bdc6-253dbc51da6b
+		summarizeBy: none
+		sourceColumn: DiasLeadTime
+
+	column DiasHolguraVencimiento
+		dataType: int64
+		formatString: #,0
+		lineageTag: 9a5d9da0-c52c-4382-974f-74f6a9dcd44b
+		summarizeBy: none
+		sourceColumn: DiasHolguraVencimiento
+
+	column DiasRetraso
+		dataType: int64
+		formatString: #,0
+		lineageTag: 1391112a-d0c0-40b1-868c-84c5f5187570
+		summarizeBy: sum
+		sourceColumn: DiasRetraso
+
+	partition FactCompras = m
+		mode: import
+		source =
+				let
+				    Origen = Sql.Database(".\TABULAR", "DW_Logistica"),
+				    Tabla = Origen{[Schema="dbo",Item="FactCompras"]}[Data]
+				in
+				    Tabla
+
+	annotation PBI_ResultType = Table
+

@@ -1,0 +1,130 @@
+{
+  "position": {
+    "width": 880,
+    "y": 240,
+    "z": 301,
+    "x": 24,
+    "tabOrder": 301,
+    "height": 410
+  },
+  "name": "p3_v1",
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.14.0/schema.json",
+  "visual": {
+    "query": {
+      "queryState": {
+        "Category": {
+          "projections": [
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "DimSalesPerson"
+                    }
+                  },
+                  "Property": "SalesPersonName"
+                }
+              },
+              "nativeQueryRef": "SalesPersonName",
+              "active": true,
+              "queryRef": "DimSalesPerson.SalesPersonName"
+            }
+          ]
+        },
+        "Y": {
+          "projections": [
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "_Medidas"
+                    }
+                  },
+                  "Property": "Ventas B2B Ejecutivo"
+                }
+              },
+              "nativeQueryRef": "Ventas B2B Ejecutivo",
+              "queryRef": "_Medidas.Ventas B2B Ejecutivo"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "_Medidas"
+                    }
+                  },
+                  "Property": "Cuota Asignada"
+                }
+              },
+              "nativeQueryRef": "Cuota Asignada",
+              "queryRef": "_Medidas.Cuota Asignada"
+            }
+          ]
+        }
+      },
+      "sortDefinition": {
+        "sort": [
+          {
+            "field": {
+              "Measure": {
+                "Expression": {
+                  "SourceRef": {
+                    "Entity": "_Medidas"
+                  }
+                },
+                "Property": "Ventas B2B Ejecutivo"
+              }
+            },
+            "direction": "Descending"
+          }
+        ]
+      }
+    },
+    "visualContainerObjects": {
+      "subTitle": [
+        {
+          "properties": {
+            "text": {
+              "expr": {
+                "Literal": {
+                  "Value": "'Desempeño individual frente a cuota asignada en el período seleccionado'"
+                }
+              }
+            },
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "title": [
+        {
+          "properties": {
+            "text": {
+              "expr": {
+                "Literal": {
+                  "Value": "'Ventas B2B vs Cuota Asignada por Ejecutivo'"
+                }
+              }
+            },
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            }
+          }
+        }
+      ]
+    },
+    "visualType": "clusteredBarChart",
+    "drillFilterOtherVisuals": true
+  }
+}

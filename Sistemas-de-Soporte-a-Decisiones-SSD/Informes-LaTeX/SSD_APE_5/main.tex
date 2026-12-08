@@ -1,0 +1,732 @@
+\documentclass{article}
+
+% =====================================================================
+% SSD_APE_5 - INFORME DE GUÍA PRÁCTICA 5
+% Materia: Sistemas de Soporte de Decisiones (carrera Software)
+% Tema: Creación de una estructura Tabular (SSAS Tabular / AdventureWorksDW)
+% Base: SSD/_PLANTILLA_SSD (no se modifica la plantilla ni formato_apes/)
+% =====================================================================
+
+% Codificación e idioma
+\usepackage{booktabs}
+\usepackage[spanish,es-tabla,es-noshorthands]{babel}
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+
+% Diseño de página
+\usepackage[letterpaper,top=2cm,bottom=5cm,left=3cm,right=3cm,marginparwidth=1.75cm]{geometry}
+
+% Paquetes
+\usepackage{longtable}
+\usepackage{array}
+\usepackage{tabularx}
+\usepackage{amsmath, amssymb}
+\usepackage{graphicx}
+\usepackage[table]{xcolor}
+\usepackage{float}
+\usepackage[colorlinks=true, allcolors=blue]{hyperref}
+\usepackage{fancyhdr}
+\usepackage{multicol}
+\usepackage{pifont} % Para símbolos
+\usepackage{enumitem} % Mejoras en listas
+\usepackage{listings} % Bloques de código (anexos)
+\usepackage[backend=biber,style=ieee]{biblatex} % Referencias en norma IEEE
+\addbibresource{referencias.bib}
+
+% Las versalitas que pide biblatex no están disponibles como fuente (AGENTS.md §7.3)
+\renewcommand*{\mkbibacro}[1]{#1}
+\let\scshape\relax
+
+% Espaciado entre párrafos (parskip.sty no está instalado: AGENTS.md §7.4)
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{0.6em plus 0.1em minus 0.1em}
+\emergencystretch=3em
+
+% Listas con guion, según el estilo del documento original
+\setlist[itemize]{label=--}
+
+% Tablas más compactas (evita desbordes en columnas p{...})
+\setlength{\tabcolsep}{4pt}
+\renewcommand{\arraystretch}{1.15}
+
+% Paleta única de tablas: azul institucional para el encabezado y gris claro alterno
+\definecolor{encabezadoSSAS}{HTML}{1F3864}
+\definecolor{comentarioSQL}{HTML}{1B7A3D}
+\definecolor{claveSQL}{HTML}{1F4E9C}
+\definecolor{cadenaSQL}{HTML}{9C2A2A}
+
+% Porcentaje sin el espacio fino que babel inserta en modo español (solo para encabezados de tabla)
+\newcommand{\pctsign}{{\spanishplainpercent\%}}
+
+% Sub-apartado dentro de una sección (subtítulo en línea propia)
+\newcommand{\subapartado}[1]{%
+    \par\addvspace{0.8em}%
+    \noindent{\bfseries #1}%
+    \par\nobreak\vspace{0.1em}%
+}
+
+% Marca visible de lo que falta completar (no debe quedar ninguna en el PDF final)
+\newcommand{\pendiente}[1]{\textcolor{red}{\textbf{[COMPLETAR: #1]}}}
+
+% Definición de símbolos personalizados
+\newcommand{\checkedbox}{\ding{51}} % símbolo de check
+\newcommand{\squarebox}{\ding{113}} % símbolo de cuadrado vacío
+
+% Macros del contenido de la práctica (rutas, instancias y nombres técnicos)
+% \brk permite cortar identificadores largos sin desbordar la línea (typographic break)
+\newcommand{\brk}{\allowbreak}
+\newcommand{\inst}{\texttt{DESTROYER\textbackslash\brk TABULAR}}
+\newcommand{\modelo}{\texttt{APE5\_\brk Tabular\_\brk AdventureWorksDW}}
+\newcommand{\bdd}{\texttt{Adventure\brk WorksDW2025}}
+\newcommand{\bddGuia}{\texttt{AdventureWorksDW2022}}
+\newcommand{\libro}{\texttt{Analisis\_\brk Tabular\_\brk AdventureWorksDW.xlsx}}
+\newcommand{\solucion}{\texttt{APE5\_\brk Tabular\_\brk AdventureWorksDW.slnx}}
+\newcommand{\proyecto}{\texttt{APE5\_\brk Tabular\_\brk AdventureWorksDW.smproj}}
+\newcommand{\dtsource}{\texttt{SQL\_\brk DESTROYER\_\brk TABULAR\_\brk Adventure\brk WorksDW2025}}
+\newcommand{\daxfile}{\texttt{01\_\brk Consultas\_\brk Verificacion\_\brk Tabular.dax}}
+
+% Bloques de código de los anexos (mismo estilo para los tres APE)
+\lstdefinestyle{sql}{
+    language=SQL,
+    basicstyle=\ttfamily\footnotesize,
+    keywordstyle=\color{claveSQL},
+    commentstyle=\color{comentarioSQL},
+    stringstyle=\color{cadenaSQL},
+    numbers=left,
+    numberstyle=\tiny\color{gray},
+    numbersep=6pt,
+    frame=single,
+    framerule=0.3pt,
+    rulecolor=\color{gray!65},
+    backgroundcolor=\color{gray!8},
+    columns=fullflexible,
+    keepspaces=true,
+    breaklines=true,
+    breakatwhitespace=false,
+    showstringspaces=false,
+    tabsize=4,
+    aboveskip=0.6em,
+    belowskip=0.7em,
+    literate={á}{{\'a}}1 {é}{{\'e}}1 {í}{{\'i}}1 {ó}{{\'o}}1 {ú}{{\'u}}1
+             {Á}{{\'A}}1 {É}{{\'E}}1 {Í}{{\'I}}1 {Ó}{{\'O}}1 {Ú}{{\'U}}1
+             {ñ}{{\~n}}1 {Ñ}{{\~N}}1 {ü}{{\"u}}1 {–}{{-}}1 {—}{{---}}1
+}
+\lstset{style=sql}
+
+% Encabezado
+\pagestyle{fancy}
+\fancyhf{}
+\setlength{\headheight}{70pt}
+
+\fancyhead[C]{%
+    \begin{minipage}[c]{2.0cm}
+        \centering
+        \includegraphics[width=2.0cm]{imagenes/uta.png}
+    \end{minipage}%
+    \hfill
+    \begin{minipage}[c]{8cm}
+        \centering
+        \small {\textbf{UNIVERSIDAD TÉCNICA DE AMBATO}} \\[0.1cm]
+        \scriptsize \textit{FACULTAD DE INGENIERÍA EN SISTEMAS ELECTRÓNICA E INDUSTRIAL} \\[0.1cm]
+        \scriptsize \textbf{CARRERA SOFTWARE - SISTEMAS DE SOPORTE DE DECISIONES} \\[0.1cm]
+        \scriptsize \textbf{CICLO ACADÉMICO: JULIO 2026 - DICIEMBRE 2026}
+    \end{minipage}%
+    \hfill
+    \begin{minipage}[c]{2.0cm}
+        \centering
+        \includegraphics[width=2.0cm]{imagenes/fisei.png}
+    \end{minipage}%
+}
+
+\begin{document}
+
+\begin{center}
+    {\large \textbf{\underline{INFORME DE GUÍA PRÁCTICA}}}\\
+\end{center}
+
+\section{PORTADA}
+\begin{flushleft}
+\begin{tabularx}{\textwidth}{@{} l X @{}}
+    \textbf{Tema:} & Creación de una estructura Tabular (modelo tabular de SQL Server Analysis Services sobre AdventureWorksDW)\\
+    \textbf{Unidad de Organización Curricular:} & Unidad Profesional\\
+    \textbf{Nivel y Paralelo:} & Quinto - A\\
+    \textbf{Alumnos participantes:} & Morales Aigaje Matías Benjamín\\
+    \textbf{Asignatura:} & Sistemas de Soporte de Decisiones\\
+    \textbf{Docente:} & Ing. Edison Homero Álvarez Mayorga, M.Sc.\\
+\end{tabularx}
+\end{flushleft}
+
+\section{INFORME DE GUÍA PRÁCTICA}
+
+\subsection{Objetivos}
+\subsubsection{General}
+Crear un modelo tabular a partir de la base de datos \bddGuia.
+\subsubsection{Específicos}
+\begin{itemize}
+    \item Crear el proyecto de Analysis Services Tabular en Visual Studio y configurar la conexión de origen de datos hacia la instancia de SQL Server que aloja la base de datos \bddGuia.
+    \item Modificar las columnas del modelo al formato requerido (tipos de datos, máscaras, visibilidad, ordenamiento) y construir las columnas calculadas, jerarquías y medidas DAX que sustentan el análisis.
+    \item Desplegar el modelo tabular en el servidor de Analysis Services y probar la estructura resultante desde Microsoft Excel mediante tablas dinámicas y gráficos conectados en vivo.
+\end{itemize}
+
+\subsection{Modalidad}
+La práctica se desarrolló en modalidad \textbf{presencial}, en el laboratorio de cómputo, con el acompañamiento del docente durante toda la sesión.
+
+\subsection{Tiempo de duración}
+\textbf{Presenciales:} 8 horas.
+
+\textbf{No presenciales:} 0 horas.
+
+\subsection{Instrucciones}
+Las instrucciones entregadas en la guía práctica fueron las siguientes:
+\begin{enumerate}
+    \item Cree un nuevo proyecto Tabular en Visual Studio.
+    \item Cree una conexión de Origen de datos a SQL Server y la base de datos \bddGuia.
+    \item Modifique las columnas al formato requerido.
+    \item Cree las medidas.
+    \item Conéctese a Excel y pruebe la estructura tabular.
+\end{enumerate}
+
+\subsection{Listado de equipos, materiales y recursos}
+\textbf{Listado de equipos y materiales generales empleados en la guía práctica:}
+\begin{itemize}
+    \item Computador.
+    \item Aula virtual / Internet.
+    \item Sql Server.
+    \item Visual Studio.
+    \item Microsoft Excel.
+    \item Inteligencia artificial (apoyo en el diseño del modelo y en la redacción de expresiones DAX).
+\end{itemize}
+
+
+En la Tabla~\ref{tab:recursos} se detalla el recurso, su especificación verificada durante la práctica y la función que cumplió en el desarrollo de la estructura tabular.
+
+\begin{table}[H]
+    \centering
+    \caption{Equipos, materiales y recursos verificados en la práctica.}
+    \label{tab:recursos}
+    \small
+    \begin{tabular}{@{}>{\raggedright\arraybackslash}p{3.3cm} >{\raggedright\arraybackslash}p{6.2cm} >{\raggedright\arraybackslash}p{5.0cm}@{}}
+        \toprule
+        \rowcolor{encabezadoSSAS}
+        \textcolor{white}{\textbf{Recurso}} &
+        \textcolor{white}{\textbf{Especificación}} &
+        \textcolor{white}{\textbf{Función}} \\
+        \midrule
+        Computador / Entorno & Windows 11 x64, host \texttt{DESTROYER} (\texttt{DESTROYER\textbackslash\brk Matius}) & Estación de diseño y pruebas OLAP \\
+        \rowcolor{gray!12}
+        Motor SQL Server & SQL Server 2025 (MSSQL\$\brk TABULAR), instancia \inst & Aloja la base de datos origen \bdd \\
+        Analysis Services Tabular & SSAS Tabular (MSOLAP\$\brk TABULAR v17.0.25.223, compatibilidad 1600) & Motor analítico en memoria VertiPaq \\
+        \rowcolor{gray!12}
+        SQL Server Browser & Servicio SQLBrowser en ejecución & Resolución de puerto para instancia nombrada \\
+        Visual Studio & Visual Studio Community 2026 (v18.10.3) + SSAS Projects & Diseño del modelo tabular (Model.bim) \\
+        \rowcolor{gray!12}
+        Microsoft Excel & Microsoft Excel 365 con proveedor nativo MSOLAP & Tablas dinámicas, gráficos y segmentación \\
+        \bottomrule
+    \end{tabular}
+\end{table}
+
+\vspace{0.2em}
+\textbf{TAC (Tecnologías para el Aprendizaje y Conocimiento) empleados en la guía práctica:}
+\begin{itemize}
+    \item[\squarebox] Plataformas educativas
+    \item[\squarebox] Simuladores y laboratorios virtuales
+    \item[\squarebox] Aplicaciones educativas
+    \item[\squarebox] Recursos audiovisuales
+    \item[\squarebox] Gamificación
+    \item[\checkedbox] Inteligencia Artificial
+    \item Otros (Especifique): Aula virtual / Internet, SQL Server, Visual Studio y Microsoft Excel.
+\end{itemize}
+
+
+
+
+\vspace{0.2em}
+
+\subsection{Actividades por desarrollar}
+El desarrollo del APE 5 siguió el orden de las cinco instrucciones de la guía: creación del proyecto Tabular, configuración de la conexión al origen de datos, estandarización de columnas, construcción de medidas DAX y prueba de la estructura desde Microsoft Excel. El proyecto se denominó \modelo{} y se desplegó en la instancia nombrada \inst.
+
+\subsubsection{Arquitectura de la estructura tabular (modelo estrella)}
+Antes del diseño del modelo se iniciaron los servicios SQLBrowser, \texttt{MSSQL\$TABULAR} y \texttt{MSOLAP\$TABULAR}, se restauró la base de datos \bdd{} directamente sobre \inst{} y se otorgó el rol \texttt{db\_datareader} a la cuenta de servicio \texttt{NT SERVICE\textbackslash MSOLAP\$TABULAR}, requisito para ejecutar el procesamiento Full en memoria propio del motor VertiPaq \cite{larson2017}.
+
+Sobre esa base se implementó el esquema estrella: la tabla de hechos \texttt{FactInternetSales} y las dimensiones DimDate, DimProduct, DimCustomer, DimSalesTerritory y DimPromotion. La Tabla~\ref{tab:arquitectura} resume las filas procesadas y el enriquecimiento de cada una. Las claves foráneas se ocultaron y las dimensiones se relacionaron en cardinalidad muchos a uno hacia la tabla de hechos, de modo que Excel reciba una experiencia de campos limpia.
+
+\begin{table}[H]
+    \centering
+    \caption{Tablas del modelo estrella implementado en la práctica.}
+    \label{tab:arquitectura}
+    \small
+    \begin{tabular}{@{}>{\raggedright\arraybackslash}p{2.9cm} >{\raggedright\arraybackslash}p{2.0cm} >{\raggedleft\arraybackslash}p{1.8cm} >{\raggedright\arraybackslash}p{7.4cm}@{}}
+        \toprule
+        \rowcolor{encabezadoSSAS}
+        \textcolor{white}{\textbf{Tabla}} &
+        \textcolor{white}{\textbf{Rol}} &
+        \textcolor{white}{\textbf{Filas}} &
+        \textcolor{white}{\textbf{Enriquecimiento}} \\
+        \midrule
+        \texttt{FactInternetSales} & Hechos & 60\,398 & Claves foráneas ocultas, columna calculada \texttt{UtilidadLinea} y 12 medidas DAX. \\
+        \rowcolor{gray!12}
+        \texttt{DimDate} & Dimensión & 1\,826 & Marcada como tabla de fechas (2010--2014), SortByColumn y jerarquía Calendario. \\
+        \texttt{DimProduct} & Dimensión & 606 & Integra categoría y subcategoría, \texttt{MargenUnitario}, \texttt{SegmentoPrecio} y \texttt{Jerarquia\_Producto}. \\
+        \rowcolor{gray!12}
+        \texttt{DimCustomer} & Dimensión & 18\,484 & Integra ciudad y país desde DimGeography y la columna calculada \texttt{SegmentoIngreso}. \\
+        \texttt{DimSalesTerritory} & Dimensión & 11 & Regiones comerciales con jerarquía \texttt{Geografia\_Ventas} (grupo, país, región). \\
+        \rowcolor{gray!12}
+        \texttt{DimPromotion} & Dimensión & 16 & Catálogo de promociones con \texttt{PorcentajeDescuento} formateado (0.00\,\%). \\
+        \bottomrule
+    \end{tabular}
+\end{table}
+
+\subsubsection{Creación del proyecto tabular en Visual Studio}
+Se creó la solución \solucion{} y el proyecto de Analysis Services Tabular \proyecto{} en Visual Studio 2026 a partir de la plantilla \emph{Analysis Services Tabular Project} (Figura~\ref{fig:crearproyecto}), con nivel de compatibilidad 1600 y servidor de despliegue configurado hacia \inst{} (base tabular \modelo). Al abrir el archivo \texttt{Model.bim} en el diseñador tabular con espacio de trabajo integrado (\emph{Integrated Workspace}) se visualiza en el \emph{Tabular Model Explorer} la estructura completa de Data Sources, Tables, Relationships y Measures, sin errores ni advertencias (Figura~\ref{fig:proyecto}).
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=\linewidth]{imagenes/fig01.png}
+    \caption{Asistente \emph{Create a new project} con el filtro Analysis Services Tabular y la plantilla Analysis Services Tabular Project.}
+    \label{fig:crearproyecto}
+\end{figure}
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=\linewidth]{imagenes/fig02.png}
+    \caption{Proyecto tabular abierto en Visual Studio 2026 con Model.bim, Tabular Model Explorer y Error List sin errores.}
+    \label{fig:proyecto}
+\end{figure}
+
+\subsubsection{Conexión al origen de datos SQL Server y carga en memoria}
+El origen de datos del modelo, \dtsource{}, se configuró en la sección Data Sources con el proveedor OLE DB (SQLOLEDB) y apunta a la instancia \inst{} y a la base de datos \bdd, con autenticación integrada de Windows (\texttt{Integrated Security=SSPI}) e impersonación mediante la cuenta de servicio (\texttt{Impersonate\allowbreak ServiceAccount}). La conectividad se validó con la opción \emph{Test Connection}, que confirmó la conexión de forma positiva (Figura~\ref{fig:conexion}).
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=\linewidth]{imagenes/fig03.png}
+    \caption{Cadena de conexión hacia \inst{} y confirmación de conectividad exitosa.}
+    \label{fig:conexion}
+\end{figure}
+
+Validada la conexión, en las propiedades de cada tabla se definió la consulta que alimenta el modelo. En \texttt{FactInternetSales} se mapearon las columnas del origen y se convirtieron las columnas monetarias a \texttt{DECIMAL(18,4)} mediante \texttt{CAST}, lo que evita diferencias de redondeo durante el procesamiento (Figura~\ref{fig:tabla}).
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=\linewidth]{imagenes/fig04.png}
+    \caption{Diálogo Edit Table Properties de FactInternetSales con la consulta SQL del origen y la vista previa de datos.}
+    \label{fig:tabla}
+\end{figure}
+
+A continuación se ejecutó \emph{Process All}, que cargó en memoria las seis tablas del modelo: seis elementos procesados, seis exitosos y cero errores, con 60\,398 filas transferidas en \texttt{FactInternetSales} (Figura~\ref{fig:process}).
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=\linewidth]{imagenes/fig05.png}
+    \caption{Procesamiento Full exitoso de las seis tablas del modelo (6 éxitos, 0 errores).}
+    \label{fig:process}
+\end{figure}
+
+Las relaciones se configuraron y verificaron en el diálogo \emph{Manage Relationships}: cinco relaciones activas de cardinalidad muchos a uno (N:1), con filtrado unidireccional desde las dimensiones hacia \texttt{FactInternetSales} y las claves técnicas subrogadas (*Key) ocultas (Figura~\ref{fig:relaciones}). En la vista de diagrama (\emph{Diagram View}) se comprobó el esquema estrella resultante (Figura~\ref{fig:diagrama}).
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=\linewidth]{imagenes/fig06.png}
+    \caption{Diálogo Manage Relationships con las cinco relaciones activas muchos a uno hacia FactInternetSales.}
+    \label{fig:relaciones}
+\end{figure}
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=\linewidth]{imagenes/fig07.png}
+    \caption{Diagrama del modelo estrella con FactInternetSales al centro y sus cinco dimensiones relacionadas.}
+    \label{fig:diagrama}
+\end{figure}
+
+\subsubsection{Modificación de columnas al formato requerido}
+Se estandarizaron los tipos de datos, las máscaras de formato, las propiedades de agregación, la ordenación cronológica (\emph{SortByColumn}) y la visibilidad en todas las tablas del modelo. Además se incorporaron columnas calculadas: \texttt{UtilidadLinea} en la tabla de hechos, \texttt{MargenUnitario} y \texttt{SegmentoPrecio} en \texttt{DimProduct}, y \texttt{SegmentoIngreso} en \texttt{DimCustomer}. La Tabla~\ref{tab:formato} resume las reglas de formateo aplicadas.
+
+\begin{table}[H]
+    \centering
+    \caption{Reglas de formato y visibilidad aplicadas a las columnas.}
+    \label{tab:formato}
+    \footnotesize
+    \begin{tabular}{@{}>{\raggedright\arraybackslash}p{3.0cm} >{\raggedright\arraybackslash}p{4.4cm} >{\raggedright\arraybackslash}p{3.4cm} >{\raggedright\arraybackslash}p{3.0cm}@{}}
+        \toprule
+        \rowcolor{encabezadoSSAS}
+        \textcolor{white}{\textbf{Tabla(s)}} &
+        \textcolor{white}{\textbf{Columnas}} &
+        \textcolor{white}{\textbf{Tipo / formato}} &
+        \textcolor{white}{\textbf{Propósito}} \\
+        \midrule
+        \texttt{FactInternetSales}, \texttt{DimProduct}, \texttt{DimCustomer} & \texttt{SalesAmount}, \texttt{TotalProductCost}, \texttt{TaxAmt}, \texttt{Freight}, \texttt{UnitPrice}, \texttt{UtilidadLinea}, \texttt{CostoEstandar}, \texttt{PrecioLista}, \texttt{MargenUnitario}, \texttt{IngresoAnual} & Currency (\$\#,0.00;\newline (\$\#,0.00);\newline \$\#,0.00) & Presentación monetaria uniforme en medidas y reportes de Excel. \\
+        \rowcolor{gray!12}
+        \texttt{FactInternetSales}, \texttt{DimDate} & \texttt{OrderDate}, \texttt{DueDate}, \texttt{ShipDate}, \texttt{FullDateAlternateKey} & DateTime (yyyy-MM-dd) & Estándar ISO sin componente horario innecesario. \\
+        \texttt{FactInternetSales} & \texttt{OrderQuantity} & Int64 (\#,0) & Separador de miles en cantidades enteras. \\
+        \rowcolor{gray!12}
+        \texttt{DimPromotion} & \texttt{PorcentajeDescuento} & Double (0.00\,\%) & Lectura directa de porcentajes de descuento. \\
+        \texttt{DimDate} & \texttt{Mes}, \texttt{Trimestre} & SortByColumn (MonthNumberOfYear, CalendarQuarter) & Orden cronológico enero--diciembre y T1--T4. \\
+        \rowcolor{gray!12}
+        Todas las tablas & \texttt{DateKey}, \texttt{ProductKey}, \texttt{CustomerKey}, \texttt{SalesTerritoryKey}, \texttt{PromotionKey}, \texttt{OrderDateKey} & IsHidden = True; SummarizeBy = None & Evita sumas accidentales de claves en tablas dinámicas. \\
+        \bottomrule
+    \end{tabular}
+\end{table}
+
+La Figura~\ref{fig:columnas} evidencia el resultado del formateo en la cuadrícula de \texttt{FactInternetSales}: fechas en formato yyyy-MM-dd, columnas monetarias con la máscara \$\#,0.00, la columna calculada \texttt{UtilidadLinea} y sus propiedades en el panel \emph{Properties}.
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=\linewidth]{imagenes/fig08.png}
+    \caption{Cuadrícula de FactInternetSales con formatos aplicados y propiedades de UtilidadLinea.}
+    \label{fig:columnas}
+\end{figure}
+
+\subsubsection{Creación de las medidas DAX}
+En la cuadrícula de medidas de \texttt{FactInternetSales} se construyeron doce medidas DAX organizadas en tres carpetas de visualización: indicadores financieros, indicadores operativos e inteligencia de tiempo. Se aplicó la función segura \texttt{DIVIDE} para prevenir divisiones por cero, variables \texttt{VAR} para mejorar la legibilidad y \texttt{SAMEPERIODLASTYEAR} sobre la tabla de fechas marcada \texttt{DimDate} para el análisis interanual (YoY). La Tabla~\ref{tab:medidas} presenta las medidas, la carpeta a la que pertenecen, su expresión DAX y el valor global obtenido.
+
+\begin{table}[H]
+    \centering
+    \caption{Medidas DAX construidas en FactInternetSales.}
+    \label{tab:medidas}
+    \footnotesize
+    \begin{tabular}{@{}>{\raggedright\arraybackslash}p{2.5cm} >{\raggedright\arraybackslash}p{2.4cm} >{\raggedright\arraybackslash}p{6.4cm} >{\raggedleft\arraybackslash}p{2.6cm}@{}}
+        \toprule
+        \rowcolor{encabezadoSSAS}
+        \textcolor{white}{\textbf{Medida}} &
+        \textcolor{white}{\textbf{Carpeta}} &
+        \textcolor{white}{\textbf{Expresión DAX}} &
+        \textcolor{white}{\textbf{Valor global}} \\
+        \midrule
+        Ventas Totales & Indicadores financieros & \texttt{SUM(\allowbreak FactInternetSales[\allowbreak SalesAmount])} & \$29\,358\,677.22 \\
+        \rowcolor{gray!12}
+        Costo Total & Indicadores financieros & \texttt{SUM(\allowbreak FactInternetSales[\allowbreak TotalProductCost])} & \$17\,277\,793.58 \\
+        Utilidad Bruta & Indicadores financieros & \texttt{[Ventas Totales] - [Costo Total]} & \$12\,080\,883.65 \\
+        \rowcolor{gray!12}
+        Margen Bruto \% & Indicadores financieros & \texttt{DIVIDE([Utilidad Bruta],\allowbreak{} [Ventas Totales], 0)} & 41.15\,\% \\
+        Impuestos Totales & Indicadores financieros & \texttt{SUM(\allowbreak FactInternetSales[\allowbreak TaxAmt])} & \$2\,348\,694.23 \\
+        \rowcolor{gray!12}
+        Flete Total & Indicadores financieros & \texttt{SUM(\allowbreak FactInternetSales[\allowbreak Freight])} & \$733\,969.61 \\
+        Unidades Vendidas & Indicadores operativos & \texttt{SUM(\allowbreak FactInternetSales[\allowbreak OrderQuantity])} & 60\,398 \\
+        \rowcolor{gray!12}
+        Total Órdenes & Indicadores operativos & \texttt{DISTINCTCOUNT(\allowbreak FactInternetSales[\allowbreak SalesOrderNumber])} & 27\,659 \\
+        Ticket Promedio & Indicadores operativos & \texttt{DIVIDE([Ventas Totales],\allowbreak{} [Total Órdenes], 0)} & \$1\,061.45 \\
+        \rowcolor{gray!12}
+        Clientes Activos & Indicadores operativos & \texttt{DISTINCTCOUNT(\allowbreak FactInternetSales[\allowbreak CustomerKey])} & 18\,484 \\
+        Ventas Año Anterior & Inteligencia de tiempo & \texttt{CALCULATE([Ventas Totales],\allowbreak{} SAMEPERIODLASTYEAR(\allowbreak DimDate[\allowbreak FullDateAlternateKey]))} & Por año (YoY) \\
+        \rowcolor{gray!12}
+        Crecimiento YoY \% & Inteligencia de tiempo & \texttt{VAR Prev = [Ventas Año Anterior]\allowbreak{} RETURN IF(NOT ISBLANK(Prev),\allowbreak{} DIVIDE([Ventas Totales] - Prev, Prev, 0))} & +179.87\,\% (2013) \\
+        \bottomrule
+    \end{tabular}
+\end{table}
+
+Las expresiones se verificaron ejecutando consultas DAX sobre el modelo desplegado en \inst{} (archivo \daxfile); su código completo se incluye en el Anexo C. La Figura~\ref{fig:medidas} muestra la cuadrícula de medidas en Visual Studio, con la fórmula de Margen Bruto \%, sus propiedades y los valores calculados en tiempo real.
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=\linewidth]{imagenes/fig09.png}
+    \caption{Cuadrícula de medidas DAX con la medida Margen Bruto \% y sus propiedades.}
+    \label{fig:medidas}
+\end{figure}
+
+\subsubsection{Despliegue en el servidor de Analysis Services y pruebas en vivo en Microsoft Excel}
+El modelo tabular se desplegó y se procesó en modo Full directamente en la instancia de Analysis Services \inst{} con el nombre \modelo. Posteriormente se conectó Microsoft Excel en vivo al cubo tabular mediante el proveedor nativo MSOLAP. La conexión se estableció con el asistente de Excel (\emph{Datos \(\rightarrow\) Obtener datos \(\rightarrow\) Desde una base de datos \(\rightarrow\) De Analysis Services}), indicando el servidor \inst{} con autenticación de Windows (Figura~\ref{fig:excelpaso1}) y seleccionando la base tabular \modelo{} con el cubo \texttt{Model} (Figura~\ref{fig:excelpaso2}).
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=\linewidth]{imagenes/fig10.png}
+    \caption{Asistente de conexión de Excel con el servidor \inst{} y autenticación de Windows.}
+    \label{fig:excelpaso1}
+\end{figure}
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=\linewidth]{imagenes/fig11.png}
+    \caption{Selección de la base tabular \modelo{} y del cubo Model en el asistente de Excel.}
+    \label{fig:excelpaso2}
+\end{figure}
+
+Con la conexión activa se construyó el libro \libro{} con tres tablas dinámicas OLAP, dos gráficos dinámicos y una segmentación de datos interactiva por categoría de producto, usando la cadena de conexión que se documenta en el Anexo A (Figuras~\ref{fig:excel1} y~\ref{fig:excel2}).
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=\linewidth]{imagenes/fig12.png}
+    \caption{Conexión en vivo de Excel al modelo tabular y panel de campos de tabla dinámica.}
+    \label{fig:excel1}
+\end{figure}
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=\linewidth]{imagenes/fig13.png}
+    \caption{Prueba funcional en Excel: tablas dinámicas, gráficos dinámicos y segmentación conectados al servidor SSAS.}
+    \label{fig:excel2}
+\end{figure}
+
+\subsection{Resultados obtenidos}
+Se obtuvo una estructura tabular operativa en memoria sobre \inst{} y un tablero conectado en Microsoft Excel que permite explorar los 60\,398 registros de ventas en milisegundos. El modelo quedó compuesto por seis tablas, cinco relaciones activas, tres jerarquías y doce medidas DAX, y responde de forma interactiva a los filtros y segmentaciones sin volver a consultar el motor relacional.
+
+La Tabla~\ref{tab:anual} consolida el resumen financiero anual obtenido de las tablas dinámicas OLAP y la Tabla~\ref{tab:yoy} reúne las órdenes y el crecimiento interanual del mismo periodo. La Figura~\ref{fig:excel2} muestra ese mismo análisis ya materializado en el libro de Excel.
+
+\begin{table}[H]
+    \centering
+    \caption{Resumen financiero anual de las tablas dinámicas OLAP.}
+    \label{tab:anual}
+    \small
+    \begin{tabular}{@{}>{\raggedright\arraybackslash}p{2.6cm} >{\raggedleft\arraybackslash}p{2.9cm} >{\raggedleft\arraybackslash}p{2.9cm} >{\raggedleft\arraybackslash}p{2.9cm} >{\raggedleft\arraybackslash}p{2.2cm}@{}}
+        \toprule
+        \rowcolor{encabezadoSSAS}
+        \textcolor{white}{\textbf{Año}} &
+        \textcolor{white}{\textbf{Ventas totales (USD)}} &
+        \textcolor{white}{\textbf{Costo total (USD)}} &
+        \textcolor{white}{\textbf{Utilidad bruta (USD)}} &
+        \textcolor{white}{\textbf{Margen bruto (\pctsign)}} \\
+        \midrule
+        2010 & 43\,421.04 & 25\,572.06 & 17\,848.97 & 41.11 \\
+        \rowcolor{gray!12}
+        2011 & 7\,075\,525.93 & 4\,231\,462.19 & 2\,844\,063.74 & 40.20 \\
+        2012 & 5\,842\,485.20 & 3\,414\,478.17 & 2\,428\,007.03 & 41.56 \\
+        \rowcolor{gray!12}
+        2013 & 16\,351\,550.34 & 9\,586\,139.37 & 6\,765\,410.97 & 41.37 \\
+        2014 (parcial) & 45\,694.72 & 20\,141.78 & 25\,552.94 & 55.92 \\
+        \rowcolor{gray!12}
+        \textbf{Total general} & \textbf{29\,358\,677.22} & \textbf{17\,277\,793.58} & \textbf{12\,080\,883.65} & \textbf{41.15} \\
+        \bottomrule
+    \end{tabular}
+\end{table}
+
+Del resumen anual se desprende que el periodo con mayor volumen es 2013, con \$16\,351\,550.34 en ventas y un crecimiento interanual de +179.87\,\% respecto de 2012, mientras que el margen bruto se mantiene estable alrededor del 41\,\% en todos los años completos. Los valores extremos de 2010 y 2014 se explican porque corresponden a periodos incompletos (inicio y cierre del histórico), por lo que sus variaciones porcentuales no son comparables con las de los años completos. La Tabla~\ref{tab:yoy} detalla las órdenes atendidas y la variación interanual de esos mismos periodos.
+
+\begin{table}[H]
+    \centering
+    \caption{Órdenes atendidas y crecimiento interanual (YoY) por año.}
+    \label{tab:yoy}
+    \small
+    \begin{tabular}{@{}>{\raggedright\arraybackslash}p{2.6cm} >{\raggedleft\arraybackslash}p{3.0cm} >{\raggedleft\arraybackslash}p{3.4cm}@{}}
+        \toprule
+        \rowcolor{encabezadoSSAS}
+        \textcolor{white}{\textbf{Año}} &
+        \textcolor{white}{\textbf{Órdenes}} &
+        \textcolor{white}{\textbf{Crecimiento YoY (\pctsign)}} \\
+        \midrule
+        2010 & 14 & --- \\
+        \rowcolor{gray!12}
+        2011 & 2\,216 & +16\,195.16 \\
+        2012 & 3\,269 & -17.43 \\
+        \rowcolor{gray!12}
+        2013 & 21\,289 & +179.87 \\
+        2014 (parcial) & 871 & -99.72 \\
+        \rowcolor{gray!12}
+        \textbf{Total general} & \textbf{27\,659} & --- \\
+        \bottomrule
+    \end{tabular}
+\end{table}
+
+Las Tablas~\ref{tab:territorio} y~\ref{tab:categoria} presentan la desagregación por territorio y por categoría de producto. Estados Unidos y Australia concentran el 62.85\,\% de las ventas totales, mientras que la categoría Bikes explica casi todo el volumen facturado; en contraste, Accessories presenta el margen bruto más alto (62.60\,\%) con un ticket unitario menor.
+
+\begin{table}[H]
+    \centering
+    \caption{Ventas y utilidad por territorio comercial.}
+    \label{tab:territorio}
+    \small
+    \begin{tabular}{@{}>{\raggedright\arraybackslash}p{3.4cm} >{\raggedleft\arraybackslash}p{3.2cm} >{\raggedleft\arraybackslash}p{3.2cm} >{\raggedleft\arraybackslash}p{2.2cm} >{\raggedleft\arraybackslash}p{1.8cm}@{}}
+        \toprule
+        \rowcolor{encabezadoSSAS}
+        \textcolor{white}{\textbf{País}} &
+        \textcolor{white}{\textbf{Ventas (USD)}} &
+        \textcolor{white}{\textbf{Utilidad (USD)}} &
+        \textcolor{white}{\textbf{Margen (\pctsign)}} &
+        \textcolor{white}{\textbf{Unidades}} \\
+        \midrule
+        United States & 9\,389\,789.51 & 3\,900\,980.80 & 41.54 & 21\,344 \\
+        \rowcolor{gray!12}
+        Australia & 9\,061\,000.58 & 3\,685\,855.08 & 40.68 & 13\,345 \\
+        United Kingdom & 3\,391\,712.21 & 1\,390\,490.78 & 41.00 & 6\,906 \\
+        \rowcolor{gray!12}
+        Germany & 2\,894\,312.34 & 1\,187\,370.77 & 41.02 & 5\,625 \\
+        France & 2\,644\,017.71 & 1\,086\,264.72 & 41.08 & 5\,558 \\
+        \rowcolor{gray!12}
+        Canada & 1\,977\,844.86 & 829\,921.50 & 41.96 & 7\,620 \\
+        \bottomrule
+    \end{tabular}
+\end{table}
+
+\begin{table}[H]
+    \centering
+    \caption{Ventas y utilidad por categoría de producto.}
+    \label{tab:categoria}
+    \small
+    \begin{tabular}{@{}>{\raggedright\arraybackslash}p{3.4cm} >{\raggedleft\arraybackslash}p{3.2cm} >{\raggedleft\arraybackslash}p{3.2cm} >{\raggedleft\arraybackslash}p{2.2cm} >{\raggedleft\arraybackslash}p{1.8cm}@{}}
+        \toprule
+        \rowcolor{encabezadoSSAS}
+        \textcolor{white}{\textbf{Categoría}} &
+        \textcolor{white}{\textbf{Ventas (USD)}} &
+        \textcolor{white}{\textbf{Utilidad (USD)}} &
+        \textcolor{white}{\textbf{Margen (\pctsign)}} &
+        \textcolor{white}{\textbf{Unidades}} \\
+        \midrule
+        Bikes & 28\,318\,144.65 & 11\,505\,796.50 & 40.63 & 15\,205 \\
+        \rowcolor{gray!12}
+        Accessories & 700\,759.96 & 438\,674.57 & 62.60 & 36\,092 \\
+        Clothing & 339\,772.61 & 136\,412.58 & 40.15 & 9\,101 \\
+        \bottomrule
+    \end{tabular}
+\end{table}
+
+En conjunto, los resultados confirman que la estructura tabular cumple el objetivo de la guía: los datos de \bdd{} quedan disponibles para el análisis en forma tabular y gráfica desde Excel, con tiempos de respuesta interactivos y medidas reutilizables que garantizan la consistencia de los indicadores entre las distintas tablas dinámicas del libro.
+
+\subsection{Habilidades blandas empleadas en la práctica}
+\begin{itemize}
+    \item[\squarebox] Liderazgo
+    \item[\checkedbox] Trabajo en equipo
+    \item[\squarebox] Comunicación asertiva
+    \item[\squarebox] La empatía
+    \item[\checkedbox] Pensamiento crítico
+    \item[\squarebox] Flexibilidad
+    \item[\squarebox] La resolución de conflictos
+    \item[\squarebox] Adaptabilidad
+    \item[\squarebox] Responsabilidad
+\end{itemize}
+
+\subsection{Conclusiones}
+La construcción del modelo tabular sobre \bdd{} confirmó que el enfoque relacional en memoria de SSAS Tabular permite pasar de una base de datos transaccional a un modelo analítico consultable en una sola sesión de trabajo: seis tablas, cinco relaciones, tres jerarquías y doce medidas DAX quedaron procesadas y disponibles sin tiempos de espera perceptibles para el usuario. El prototipado de soluciones de apoyo a la decisión deja de depender de un desarrollo extenso y se concentra en el modelado de los datos.
+
+La conexión en vivo de Microsoft Excel al modelo desplegado demostró que la capa de presentación puede mantenerse en una herramienta que los usuarios ya conocen. Gracias a ello se identificaron de inmediato hechos relevantes para la gestión comercial: 2013 concentra el mayor crecimiento interanual (+179.87\,\%), Estados Unidos y Australia reúnen el 62.85\,\% de las ventas y Accessories obtiene el margen más alto (62.60\,\%) pese a facturar un volumen menor.
+
+El trabajo también evidenció que la exactitud de los indicadores depende de decisiones de modelado que no son visibles para el usuario final: marcar la tabla de fechas, ocultar las claves subrogadas, ordenar los meses con SortByColumn y agrupar las medidas en carpetas de visualización son condiciones necesarias para que la inteligencia de tiempo y las tablas dinámicas se comporten de forma correcta. Un modelo sin esas reglas produce cifras aparentemente válidas pero difíciles de interpretar.
+
+Finalmente, el análisis de los resultados mostró que la interpretación de los datos debe acompañarse del contexto del periodo: los años 2010 y 2014 están incompletos y generan variaciones porcentuales que no reflejan el comportamiento real del negocio. La estructura tabular es una herramienta de apoyo a la decisión, no un sustituto del juicio del analista \cite{galdos2016,arino2024}.
+
+\subsection{Recomendaciones}
+\begin{itemize}
+    \item Versionar el archivo \texttt{Model.bim} y el proyecto de Visual Studio en un repositorio, y separar la configuración de despliegue por entornos (desarrollo, pruebas y producción) para evitar que cada cambio se aplique directamente sobre el servidor \inst.
+    \item Incorporar particiones incrementales y roles de seguridad a nivel de fila (RLS) antes de publicar el modelo a usuarios reales, de modo que el procesamiento de nuevos periodos no obligue a recargar la tabla de hechos completa \cite{larson2017,fuentes2021}.
+    \item Excluir de las comparaciones interanuales los periodos incompletos o sustituir el cálculo YoY por comparaciones mes contra mes, para que los indicadores de crecimiento sean consistentes y no induzcan a error en la toma de decisiones.
+    \item Documentar las medidas DAX, las jerarquías y las reglas de formato aplicadas, y capacitar a los usuarios en el manejo de tablas dinámicas OLAP, segmentaciones y gráficos dinámicos, ya que el dominio básico de Excel no es suficiente para explotar un modelo tabular completo.
+    \item Revisar el desempeño del modelo antes de ampliar su alcance, verificando el tiempo de procesamiento y el tamaño en memoria de las tablas, de modo que la incorporación de nuevas dimensiones o hechos no degrade la experiencia de análisis en Excel.
+\end{itemize}
+
+\subsection{Referencias bibliográficas}
+\printbibliography[heading=none]
+
+\subsection{Anexos}
+Los scripts y parámetros de configuración de la práctica se agrupan por fase. No se incluye material didáctico; únicamente el código utilizado en el desarrollo del APE.
+
+\subapartado{Anexo A. Parámetros de conexión y despliegue (fase 2)}
+
+\begin{lstlisting}
+-- Origen de datos OLE DB (SQL Server)
+Provider=SQLOLEDB;Data Source=DESTROYER\TABULAR;
+Initial Catalog=AdventureWorksDW2025;
+Integrated Security=SSPI;Persist Security Info=False
+
+-- Impersonacion: ImpersonateServiceAccount
+-- Proyecto / modelo
+Solucion      : APE5_Tabular_AdventureWorksDW.slnx
+Proyecto      : APE5_Tabular_AdventureWorksDW.smproj
+Modelo        : Model.bim
+Compatibilidad: 1600
+Servidor      : DESTROYER\TABULAR
+Base tabular  : APE5_Tabular_AdventureWorksDW
+
+-- Conexion de Microsoft Excel al modelo (proveedor MSOLAP)
+Data Source=DESTROYER\TABULAR;
+Initial Catalog=APE5_Tabular_AdventureWorksDW;
+Cube=Model
+\end{lstlisting}
+
+\clearpage
+\subapartado{Anexo B. Definición de medidas DAX (fase 4)}
+
+\begin{lstlisting}
+-- Indicadores Financieros
+Ventas Totales      := SUM ( FactInternetSales[SalesAmount] )
+Costo Total         := SUM ( FactInternetSales[TotalProductCost] )
+Utilidad Bruta      := [Ventas Totales] - [Costo Total]
+Margen Bruto %      := DIVIDE ( [Utilidad Bruta], [Ventas Totales], 0 )
+Impuestos Totales   := SUM ( FactInternetSales[TaxAmt] )
+Flete Total         := SUM ( FactInternetSales[Freight] )
+
+-- Indicadores Operativos
+Unidades Vendidas   := SUM ( FactInternetSales[OrderQuantity] )
+Total Ordenes       := DISTINCTCOUNT (
+                           FactInternetSales[SalesOrderNumber]
+                       )
+Ticket Promedio     := DIVIDE ( [Ventas Totales], [Total Ordenes], 0 )
+Clientes Activos    := DISTINCTCOUNT (
+                           FactInternetSales[CustomerKey]
+                       )
+
+-- Inteligencia de Tiempo
+Ventas Anio Anterior := CALCULATE (
+                           [Ventas Totales],
+                           SAMEPERIODLASTYEAR (
+                               DimDate[FullDateAlternateKey]
+                           )
+                       )
+Crecimiento YoY %   := VAR Prev = [Ventas Anio Anterior]
+                       RETURN IF (
+                           NOT ISBLANK ( Prev ),
+                           DIVIDE ( [Ventas Totales] - Prev, Prev, 0 )
+                       )
+
+-- Columnas calculadas
+UtilidadLinea (FactInternetSales) :=
+    FactInternetSales[SalesAmount]
+    - FactInternetSales[TotalProductCost]
+
+MargenUnitario (DimProduct) :=
+    DIVIDE (
+        DimProduct[PrecioLista] - DimProduct[CostoEstandar],
+        DimProduct[PrecioLista],
+        0
+    )
+
+SegmentoPrecio (DimProduct) :=
+    IF (
+        DimProduct[PrecioLista] >= 1000,
+        "Alto",
+        IF ( DimProduct[PrecioLista] >= 100, "Medio", "Bajo" )
+    )
+
+SegmentoIngreso (DimCustomer) :=
+    IF (
+        DimCustomer[IngresoAnual] >= 100000,
+        "Alto",
+        IF ( DimCustomer[IngresoAnual] >= 50000, "Medio", "Bajo" )
+    )
+\end{lstlisting}
+
+\clearpage
+\subapartado{Anexo C. Consultas DAX de verificación (fase 5)}
+
+\begin{lstlisting}
+/*
+===============================================================================
+  APE 5 - Creacion de una estructura Tabular (SSAS Tabular)
+  Instancia SSAS: DESTROYER\TABULAR | Modelo: APE5_Tabular_AdventureWorksDW
+  Consultas DAX de verificacion de medidas e inteligencia de tiempo
+===============================================================================
+*/
+
+-- 1. Resumen anual con Inteligencia de Tiempo (YoY)
+EVALUATE
+SUMMARIZECOLUMNS (
+    DimDate[Anio],
+    "Ventas Totales", [Ventas Totales],
+    "Costo Total", [Costo Total],
+    "Utilidad Bruta", [Utilidad Bruta],
+    "Margen Bruto %", [Margen Bruto %],
+    "Total Ordenes", [Total Ordenes],
+    "Ventas Anio Anterior", [Ventas Anio Anterior],
+    "Crecimiento YoY %", [Crecimiento YoY %]
+)
+ORDER BY DimDate[Anio];
+
+-- 2. Rentabilidad por Categoria de Producto
+EVALUATE
+SUMMARIZECOLUMNS (
+    DimProduct[Categoria],
+    "Ventas Totales", [Ventas Totales],
+    "Utilidad Bruta", [Utilidad Bruta],
+    "Margen Bruto %", [Margen Bruto %],
+    "Unidades Vendidas", [Unidades Vendidas],
+    "Clientes Activos", [Clientes Activos]
+)
+ORDER BY [Ventas Totales] DESC;
+\end{lstlisting}
+
+\end{document}

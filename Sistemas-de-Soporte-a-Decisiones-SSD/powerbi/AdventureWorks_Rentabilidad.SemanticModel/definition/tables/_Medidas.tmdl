@@ -1,0 +1,453 @@
+/// Medidas analíticas DAX organizadas por dominio de negocio.
+table _Medidas
+	lineageTag: 15801697-33aa-44fa-8e0d-5b87d0499770
+
+	measure 'Ingresos Brutos' = SUM(FactSales[GrossAmount])
+		formatString: $#,0
+		displayFolder: 01. Ingresos y Costos
+		lineageTag: a47ac38e-2031-4238-8e73-55ea785c16d9
+
+	measure 'Descuentos Totales' = SUM(FactSales[DiscountAmount])
+		formatString: $#,0
+		displayFolder: 01. Ingresos y Costos
+		lineageTag: dbd5f6a0-3e61-45c7-8756-8b90b286e0d8
+
+	measure 'Tasa Descuento %' =
+			VAR _Bruto = [Ingresos Brutos]
+			VAR _Desc = [Descuentos Totales]
+			RETURN
+			    DIVIDE(_Desc, _Bruto, 0)
+		formatString: 0.00%
+		displayFolder: 01. Ingresos y Costos
+		lineageTag: 0f7235ba-7799-4b3f-9629-117fed83a70c
+
+	measure 'Ingresos Netos' = SUM(FactSales[NetSalesAmount])
+		formatString: $#,0
+		displayFolder: 01. Ingresos y Costos
+		lineageTag: 7693428b-d764-438c-a05f-06acbf773e25
+
+	measure 'Costo Estándar (COGS)' = SUM(FactSales[COGSAmount])
+		formatString: $#,0
+		displayFolder: 01. Ingresos y Costos
+		lineageTag: 04fa93e4-f113-4fd5-9b3b-cebcd9f1d6ec
+
+	measure 'Flete Asignado' = SUM(FactSales[AllocatedFreight])
+		formatString: $#,0
+		displayFolder: 01. Ingresos y Costos
+		lineageTag: 23fce9f9-4406-41e4-9b47-aa599340e421
+
+	measure 'Unidades Vendidas' = SUM(FactSales[OrderQty])
+		formatString: #,0
+		displayFolder: 01. Ingresos y Costos
+		lineageTag: 0901811d-8f4c-4c24-9c7e-9a46eeddb4fe
+
+	measure 'Pedidos Únicos' = DISTINCTCOUNT(FactSales[SalesOrderID])
+		formatString: #,0
+		displayFolder: 01. Ingresos y Costos
+		lineageTag: 6de87012-25bf-46b3-be68-38b21b898421
+
+	measure 'Ingreso Bruto Lista' = SUMX(FactSales, FactSales[ListPriceAtSale] * FactSales[OrderQty])
+		formatString: $#,0
+		displayFolder: 01. Ingresos y Costos
+		lineageTag: 9a51a9a7-9279-4186-8311-3c784c48dcfc
+
+	/// Diferencia entre el ingreso a precio de lista vigente y el precio unitario facturado antes de descuentos promocionales.
+	measure 'Brecha Precio Mayorista' =
+			VAR _PrecioLista = [Ingreso Bruto Lista]
+			VAR _IngresoBruto = [Ingresos Brutos]
+			RETURN
+			    _PrecioLista - _IngresoBruto
+		formatString: $#,0
+		displayFolder: 01. Ingresos y Costos
+		lineageTag: 1a6de330-7eab-45f9-b4b3-9b766b32f472
+
+	measure 'Utilidad Bruta' =
+			VAR _Neto = [Ingresos Netos]
+			VAR _Costo = [Costo Estándar (COGS)]
+			RETURN
+			    _Neto - _Costo
+		formatString: $#,0
+		displayFolder: 02. Rentabilidad y Márgenes
+		lineageTag: 5e392ba1-5cc6-49ff-935a-ba0aaec08ce3
+
+	measure 'Margen Bruto %' =
+			VAR _Neto = [Ingresos Netos]
+			VAR _UtilidadBruta = [Utilidad Bruta]
+			RETURN
+			    DIVIDE(_UtilidadBruta, _Neto, 0)
+		formatString: 0.00%
+		displayFolder: 02. Rentabilidad y Márgenes
+		lineageTag: 444c8584-edc7-4407-a6e2-1daf1e047961
+
+	measure 'Utilidad Operativa' =
+			VAR _Neto = [Ingresos Netos]
+			VAR _Costo = [Costo Estándar (COGS)]
+			VAR _Flete = [Flete Asignado]
+			RETURN
+			    _Neto - _Costo - _Flete
+		formatString: $#,0
+		displayFolder: 02. Rentabilidad y Márgenes
+		lineageTag: 7c5bd0fc-f59c-4b41-985b-7726537f9d00
+
+	measure 'Margen Operativo %' =
+			VAR _Neto = [Ingresos Netos]
+			VAR _UtilidadOp = [Utilidad Operativa]
+			RETURN
+			    DIVIDE(_UtilidadOp, _Neto, 0)
+		formatString: 0.00%
+		displayFolder: 02. Rentabilidad y Márgenes
+		lineageTag: 00824032-96b1-4903-9701-d917d45d572a
+
+	measure 'Margen Operativo Año Anterior %' =
+			VAR _MargenPrev =
+			    CALCULATE(
+			        [Margen Operativo %],
+			        DATEADD(DimDate[FullDate], -1, YEAR)
+			    )
+			RETURN
+			    _MargenPrev
+		formatString: 0.00%
+		displayFolder: 02. Rentabilidad y Márgenes
+		lineageTag: 052b1a8b-6993-46c4-b171-b63a7bd993dc
+
+	measure 'Variación Margen YoY (pp)' =
+			VAR _Actual = [Margen Operativo %]
+			VAR _Anterior = [Margen Operativo Año Anterior %]
+			RETURN
+			    IF(
+			        NOT ISBLANK(_Anterior),
+			        (_Actual - _Anterior) * 100,
+			        BLANK()
+			    )
+		formatString: +0.0%;-0.0%;0.0%
+		displayFolder: 02. Rentabilidad y Márgenes
+		lineageTag: 629f580b-fb71-4ac1-a9e7-406ac2203613
+
+	measure 'Impacto Flete %' =
+			VAR _Neto = [Ingresos Netos]
+			VAR _Flete = [Flete Asignado]
+			RETURN
+			    DIVIDE(_Flete, _Neto, 0)
+		formatString: 0.00%
+		displayFolder: 02. Rentabilidad y Márgenes
+		lineageTag: 44e771f5-a750-42a1-99e9-12fa77318d16
+
+	/// Cuenta productos cuya utilidad operativa neta es negativa usando transición de contexto sobre DimProduct.
+	measure 'Productos en Pérdida' =
+			VAR _ProductosNegativos =
+			    FILTER(
+			        VALUES(DimProduct[ProductKey]),
+			        VAR _OpProd = CALCULATE([Utilidad Operativa])
+			        RETURN
+			            NOT ISBLANK(_OpProd) && _OpProd < 0
+			    )
+			RETURN
+			    COUNTROWS(_ProductosNegativos)
+		formatString: #,0
+		displayFolder: 02. Rentabilidad y Márgenes
+		lineageTag: 7701da01-8431-4221-b087-a7405a560bfe
+
+	/// Suma la pérdida operativa generada exclusivamente por productos con rentabilidad negativa mediante transición de contexto.
+	measure 'Pérdida Operativa Productos Críticos' =
+			SUMX(
+			    VALUES(DimProduct[ProductKey]),
+			    VAR _OpProd = [Utilidad Operativa]
+			    RETURN
+			        IF(_OpProd < 0, _OpProd, 0)
+			)
+		formatString: $#,0
+		displayFolder: 02. Rentabilidad y Márgenes
+		lineageTag: 96537872-123d-4bcb-a873-b698b1a79bce
+
+	measure 'Cuota Asignada' = SUM(FactSalesQuota[SalesQuota])
+		formatString: $#,0
+		displayFolder: 03. Cuotas y Ejecutivos
+		lineageTag: 22ad9798-a370-4d35-8ea7-69617b4bcffe
+
+	measure 'Ventas B2B Ejecutivo' =
+			CALCULATE(
+			    [Ingresos Netos],
+			    DimChannel[ChannelKey] = 1
+			)
+		formatString: $#,0
+		displayFolder: 03. Cuotas y Ejecutivos
+		lineageTag: e797e27d-45d4-4bb8-a509-235f9c4b62cc
+
+	measure 'Cumplimiento Cuota %' =
+			VAR _VentasB2B = [Ventas B2B Ejecutivo]
+			VAR _Cuota = [Cuota Asignada]
+			RETURN
+			    DIVIDE(_VentasB2B, _Cuota, BLANK())
+		formatString: 0.0%
+		displayFolder: 03. Cuotas y Ejecutivos
+		lineageTag: 701405ef-cc03-4260-b9cb-fad6b8d9524b
+
+	measure 'Brecha vs Cuota' =
+			VAR _VentasB2B = [Ventas B2B Ejecutivo]
+			VAR _Cuota = [Cuota Asignada]
+			RETURN
+			    IF(NOT ISBLANK(_Cuota), _VentasB2B - _Cuota, BLANK())
+		formatString: +$#,0;-$#,0;$0
+		displayFolder: 03. Cuotas y Ejecutivos
+		lineageTag: 372fd717-841d-4e5e-b760-56e003e16db4
+
+	/// Cuenta ejecutivos B2B que igualan o superan el 100% de su cuota en el contexto filtrado.
+	measure 'Ejecutivos Sobre Meta' =
+			VAR _EjecutivosEnMeta =
+			    FILTER(
+			        VALUES(DimSalesPerson[SalesPersonKey]),
+			        DimSalesPerson[SalesPersonKey] <> -1
+			            && NOT ISBLANK([Cuota Asignada])
+			            && [Cumplimiento Cuota %] >= 1
+			    )
+			RETURN
+			    COUNTROWS(_EjecutivosEnMeta)
+		formatString: #,0
+		displayFolder: 03. Cuotas y Ejecutivos
+		lineageTag: 91a0d3a5-cdf5-401a-b20b-c8ea8620a6cf
+
+	measure 'Margen Operativo B2B %' =
+			CALCULATE(
+			    [Margen Operativo %],
+			    DimChannel[ChannelKey] = 1
+			)
+		formatString: 0.00%
+		displayFolder: 03. Cuotas y Ejecutivos
+		lineageTag: 4c7834c8-86e3-45d8-b6e8-b5c8c9f656ec
+
+	measure 'Descuento Promedio B2B %' =
+			CALCULATE(
+			    [Tasa Descuento %],
+			    DimChannel[ChannelKey] = 1
+			)
+		formatString: 0.00%
+		displayFolder: 03. Cuotas y Ejecutivos
+		lineageTag: ff515022-b66e-4177-af97-4694507d8702
+
+	measure 'Tiendas Corporativas B2B' =
+			VAR _SoloUnRepRLS = COUNTROWS(ALL(DimSalesPerson)) = 1
+			VAR _Tiendas =
+			    FILTER(
+			        VALUES(DimCustomer[CustomerKey]),
+			        CALCULATE(MAX(DimCustomer[CustomerType])) = "Corporativo B2B"
+			            && (NOT _SoloUnRepRLS || [Frecuencia Pedidos B2B] > 0)
+			    )
+			RETURN
+			    COUNTROWS(_Tiendas)
+		formatString: #,0
+		displayFolder: 04. Riesgo Abandono Corporativo
+		lineageTag: ff13ab92-fbe6-478f-9398-532599ac466f
+
+	measure 'Última Compra Cliente' =
+			VAR _LastKey =
+			    CALCULATE(
+			        MAX(FactSales[OrderDateKey]),
+			        REMOVEFILTERS(DimDate)
+			    )
+			RETURN
+			    IF(
+			        NOT ISBLANK(_LastKey),
+			        LOOKUPVALUE(DimDate[FullDate], DimDate[DateKey], _LastKey),
+			        BLANK()
+			    )
+		formatString: yyyy-MM-dd
+		displayFolder: 04. Riesgo Abandono Corporativo
+		lineageTag: 4597453b-ddbe-477b-bdac-2b24f8f2aa5c
+
+	measure 'Días Sin Compra' =
+			VAR _MaxGlobalKey =
+			    CALCULATE(
+			        MAX(FactSales[OrderDateKey]),
+			        REMOVEFILTERS()
+			    )
+			VAR _FechaCorte = LOOKUPVALUE(DimDate[FullDate], DimDate[DateKey], _MaxGlobalKey)
+			VAR _UltimaCompra = [Última Compra Cliente]
+			RETURN
+			    IF(
+			        NOT ISBLANK(_UltimaCompra),
+			        INT(_FechaCorte - _UltimaCompra),
+			        BLANK()
+			    )
+		formatString: #,0
+		displayFolder: 04. Riesgo Abandono Corporativo
+		lineageTag: a3a128b5-7e60-4a1b-a285-938fb81b720c
+
+	measure 'Frecuencia Pedidos B2B' =
+			CALCULATE(
+			    DISTINCTCOUNT(FactSales[SalesOrderID]),
+			    REMOVEFILTERS(DimDate),
+			    DimCustomer[CustomerType] = "Corporativo B2B"
+			)
+		formatString: #,0
+		displayFolder: 04. Riesgo Abandono Corporativo
+		lineageTag: adea41dd-de3e-46ec-964f-b9bc0bcfa482
+
+	measure 'Cadencia Promedio Días' =
+			VAR _Pedidos = [Frecuencia Pedidos B2B]
+			VAR _FirstKey = CALCULATE(MIN(FactSales[OrderDateKey]), REMOVEFILTERS(DimDate))
+			VAR _LastKey = CALCULATE(MAX(FactSales[OrderDateKey]), REMOVEFILTERS(DimDate))
+			VAR _FirstDate = IF(NOT ISBLANK(_FirstKey), LOOKUPVALUE(DimDate[FullDate], DimDate[DateKey], _FirstKey))
+			VAR _LastDate = IF(NOT ISBLANK(_LastKey), LOOKUPVALUE(DimDate[FullDate], DimDate[DateKey], _LastKey))
+			RETURN
+			    IF(
+			        _Pedidos >= 2,
+			        DIVIDE(INT(_LastDate - _FirstDate), _Pedidos - 1, 90),
+			        IF(_Pedidos = 1, 90, BLANK())
+			    )
+		formatString: #,0.0
+		displayFolder: 04. Riesgo Abandono Corporativo
+		lineageTag: e4d1aced-51d2-44bc-8c46-46b3e5c050d4
+
+	measure 'Ratio Retraso Cadencia' =
+			VAR _Recency = [Días Sin Compra]
+			VAR _Cadencia = [Cadencia Promedio Días]
+			RETURN
+			    IF(
+			        NOT ISBLANK(_Recency),
+			        DIVIDE(_Recency, MAX(_Cadencia, 30), 0),
+			        BLANK()
+			    )
+		formatString: 0.00x
+		displayFolder: 04. Riesgo Abandono Corporativo
+		lineageTag: 3dfca8ea-878d-43e6-8be5-c4f20e38104b
+
+	measure 'Score Riesgo Abandono (0-100)' =
+			VAR _EsB2B = CALCULATE(MAX(DimCustomer[CustomerType])) = "Corporativo B2B"
+			VAR _SoloUnRepRLS = COUNTROWS(ALL(DimSalesPerson)) = 1
+			VAR _Pedidos = [Frecuencia Pedidos B2B]
+			VAR _Recency = [Días Sin Compra]
+			VAR _Ratio = [Ratio Retraso Cadencia]
+			VAR _ScoreRecency = MIN(60, DIVIDE(_Recency, 365, 0) * 60)
+			VAR _ScoreCadence = MIN(40, DIVIDE(MAX(_Ratio - 1, 0), 3, 0) * 40)
+			RETURN
+			    IF(
+			        NOT _EsB2B || (_SoloUnRepRLS && _Pedidos = 0),
+			        BLANK(),
+			        IF(
+			            _Pedidos = 0,
+			            100,
+			            IF(NOT ISBLANK(_Recency), ROUND(_ScoreRecency + _ScoreCadence, 1), BLANK())
+			        )
+			    )
+		formatString: 0.0
+		displayFolder: 04. Riesgo Abandono Corporativo
+		lineageTag: eb0a5b30-6a2e-4197-9b83-d94b966b5ff0
+
+	measure 'Nivel Riesgo Abandono' =
+			VAR _EsB2B = CALCULATE(MAX(DimCustomer[CustomerType])) = "Corporativo B2B"
+			VAR _SoloUnRepRLS = COUNTROWS(ALL(DimSalesPerson)) = 1
+			VAR _Pedidos = [Frecuencia Pedidos B2B]
+			VAR _Recency = [Días Sin Compra]
+			RETURN
+			    IF(
+			        NOT HASONEVALUE(DimCustomer[CustomerKey]) || NOT _EsB2B || (_SoloUnRepRLS && _Pedidos = 0),
+			        BLANK(),
+			        SWITCH(
+			            TRUE(),
+			            _Pedidos = 0, "0. Sin Compras (Inactivo)",
+			            _Recency > 365, "1. Crítico (>365 días)",
+			            _Recency > 180, "2. Alto (181-365 días)",
+			            _Recency > 120, "3. Medio (121-180 días)",
+			            "4. Bajo (Activo <=120 días)"
+			        )
+			    )
+		formatString: @
+		displayFolder: 04. Riesgo Abandono Corporativo
+		lineageTag: 90118b21-a28f-4c5d-9806-cdd7cca62f4f
+
+	/// Cuenta cuentas B2B activas históricamente que superan 180 días sin comprar mediante transición de contexto.
+	measure 'Tiendas en Riesgo Alto o Crítico' =
+			VAR _EnRiesgo =
+			    FILTER(
+			        VALUES(DimCustomer[CustomerKey]),
+			        CALCULATE(MAX(DimCustomer[CustomerType])) = "Corporativo B2B"
+			            && [Frecuencia Pedidos B2B] > 0
+			            && [Días Sin Compra] > 180
+			    )
+			RETURN
+			    COUNTROWS(_EnRiesgo)
+		formatString: #,0
+		displayFolder: 04. Riesgo Abandono Corporativo
+		lineageTag: d3fa83f9-3cef-49f8-916a-a54da5eb2255
+
+	measure 'Ingresos Históricos en Riesgo' =
+			SUMX(
+			    FILTER(
+			        VALUES(DimCustomer[CustomerKey]),
+			        CALCULATE(MAX(DimCustomer[CustomerType])) = "Corporativo B2B"
+			            && [Frecuencia Pedidos B2B] > 0
+			            && [Días Sin Compra] > 180
+			    ),
+			    CALCULATE([Ingresos Netos], REMOVEFILTERS(DimDate))
+			)
+		formatString: $#,0
+		displayFolder: 04. Riesgo Abandono Corporativo
+		lineageTag: 1fa6436c-51bf-4186-b397-b386ca849c46
+
+	measure 'Proyección Ingreso Anual en Riesgo' =
+			SUMX(
+			    FILTER(
+			        VALUES(DimCustomer[CustomerKey]),
+			        CALCULATE(MAX(DimCustomer[CustomerType])) = "Corporativo B2B"
+			            && [Frecuencia Pedidos B2B] > 0
+			            && [Días Sin Compra] > 180
+			    ),
+			    VAR _Hist = CALCULATE([Ingresos Netos], REMOVEFILTERS(DimDate))
+			    VAR _Score = [Score Riesgo Abandono (0-100)]
+			    RETURN
+			        (_Hist / 3.0) * DIVIDE(_Score, 100, 0)
+			)
+		formatString: $#,0
+		displayFolder: 04. Riesgo Abandono Corporativo
+		lineageTag: d45f92de-d4f1-4a59-bc5b-d24a622576cc
+
+	/// Métrica dinámica compatible con DimRiesgoSegmento y RLS.
+	measure 'Tiendas por Segmento Riesgo' =
+			VAR _Seg = SELECTEDVALUE(DimRiesgoSegmento[SegmentoRiesgo])
+			VAR _SoloUnRepRLS = COUNTROWS(ALL(DimSalesPerson)) = 1
+			VAR _Tiendas =
+			    FILTER(
+			        VALUES(DimCustomer[CustomerKey]),
+			        CALCULATE(MAX(DimCustomer[CustomerType])) = "Corporativo B2B"
+			            && (NOT _SoloUnRepRLS || [Frecuencia Pedidos B2B] > 0)
+			            && (ISBLANK(_Seg) || [Nivel Riesgo Abandono] = _Seg)
+			    )
+			RETURN
+			    COUNTROWS(_Tiendas)
+		formatString: #,0
+		displayFolder: 04. Riesgo Abandono Corporativo
+		lineageTag: 7d26027c-b99d-4788-93ca-eea91a374805
+
+	/// Suma de ingresos históricos por banda de riesgo dinámica mediante transición de contexto.
+	measure 'Ingresos Históricos por Segmento' =
+			VAR _Seg = SELECTEDVALUE(DimRiesgoSegmento[SegmentoRiesgo])
+			VAR _SoloUnRepRLS = COUNTROWS(ALL(DimSalesPerson)) = 1
+			RETURN
+			    SUMX(
+			        FILTER(
+			            VALUES(DimCustomer[CustomerKey]),
+			            CALCULATE(MAX(DimCustomer[CustomerType])) = "Corporativo B2B"
+			                && (NOT _SoloUnRepRLS || [Frecuencia Pedidos B2B] > 0)
+			                && (ISBLANK(_Seg) || [Nivel Riesgo Abandono] = _Seg)
+			        ),
+			        CALCULATE([Ingresos Netos], REMOVEFILTERS(DimDate))
+			    )
+		formatString: $#,0
+		displayFolder: 04. Riesgo Abandono Corporativo
+		lineageTag: 5ed53e5d-a752-4088-b017-af617b51cd01
+
+	column _
+		dataType: int64
+		isHidden
+		lineageTag: e2344613-c413-4476-9c92-442d43975ff8
+		summarizeBy: none
+		sourceColumn: _
+
+	partition _Medidas = m
+		mode: import
+		source =
+				let
+				    Origen = #table(type table [_ = Int64.Type], {{1}})
+				in
+				    Origen
+

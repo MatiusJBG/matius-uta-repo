@@ -1,0 +1,21 @@
+model Model
+	culture: es-EC
+	defaultPowerBIDataSourceVersion: powerBI_V3
+	sourceQueryCulture: es-EC
+	dataAccessOptions
+		legacyRedirects
+		returnErrorValuesAsNull
+
+annotation PBI_QueryOrder = ["DimDate","DimProduct","DimCustomer","DimSalesTerritory","DimPromotion","FactInternetSales"]
+
+annotation __PBI_TimeIntelligenceEnabled = 0
+
+annotation PBI_ProTooling = ["DevMode"]
+
+ref table DimDate
+ref table DimProduct
+ref table DimCustomer
+ref table DimSalesTerritory
+ref table DimPromotion
+ref table FactInternetSales
+

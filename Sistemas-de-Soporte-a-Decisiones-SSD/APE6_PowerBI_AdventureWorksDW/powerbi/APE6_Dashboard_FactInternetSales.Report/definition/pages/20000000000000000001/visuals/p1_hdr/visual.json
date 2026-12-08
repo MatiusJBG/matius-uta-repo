@@ -1,0 +1,49 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.14.0/schema.json",
+  "name": "p1_hdr",
+  "position": {
+    "x": 24,
+    "y": 16,
+    "z": 0,
+    "height": 76,
+    "width": 980,
+    "tabOrder": 0
+  },
+  "visual": {
+    "visualType": "textbox",
+    "objects": {
+      "general": [
+        {
+          "properties": {
+            "paragraphs": [
+              {
+                "textRuns": [
+                  {
+                    "value": "AdventureWorksDW — Dashboard Ejecutivo de Ventas (FactInternetSales)",
+                    "textStyle": {
+                      "color": "#0F2942",
+                      "fontFamily": "Segoe UI Semibold",
+                      "fontSize": "17pt"
+                    }
+                  }
+                ]
+              },
+              {
+                "textRuns": [
+                  {
+                    "value": "Análisis Tabular y Gráfico en Power BI conectado a DESTROYER\\TABULAR (60,398 filas | Ingresos: $29.36M | Margen: 41.15%).",
+                    "textStyle": {
+                      "color": "#475569",
+                      "fontFamily": "Segoe UI",
+                      "fontSize": "10.5pt"
+                    }
+                  }
+                ]
+              }
+            ]
+          }
+        }
+      ]
+    }
+  }
+}

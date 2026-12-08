@@ -1,0 +1,64 @@
+relationship Rel_Envios_FechaEnvio
+	fromColumn: FactEnvios.FechaEnvioKey
+	toColumn: DimFecha.FechaKey
+
+relationship Rel_Envios_FechaPedido
+	isActive: false
+	fromColumn: FactEnvios.FechaPedidoKey
+	toColumn: DimFecha.FechaKey
+
+relationship Rel_Envios_FechaVencimiento
+	isActive: false
+	fromColumn: FactEnvios.FechaVencimientoKey
+	toColumn: DimFecha.FechaKey
+
+relationship Rel_Compras_FechaEnvio
+	fromColumn: FactCompras.FechaEnvioKey
+	toColumn: DimFecha.FechaKey
+
+relationship Rel_Compras_FechaPedido
+	isActive: false
+	fromColumn: FactCompras.FechaPedidoKey
+	toColumn: DimFecha.FechaKey
+
+relationship Rel_Compras_FechaVencimiento
+	isActive: false
+	fromColumn: FactCompras.FechaVencimientoKey
+	toColumn: DimFecha.FechaKey
+
+relationship Rel_Envios_Transportista
+	fromColumn: FactEnvios.TransportistaKey
+	toColumn: DimTransportista.TransportistaKey
+
+relationship Rel_Compras_Transportista
+	fromColumn: FactCompras.TransportistaKey
+	toColumn: DimTransportista.TransportistaKey
+
+relationship Rel_Envios_Geografia
+	fromColumn: FactEnvios.GeografiaKey
+	toColumn: DimGeografia.GeografiaKey
+
+relationship Rel_Compras_Geografia
+	fromColumn: FactCompras.GeografiaKey
+	toColumn: DimGeografia.GeografiaKey
+
+relationship Rel_Envios_Producto
+	fromColumn: FactEnvios.ProductoKey
+	toColumn: DimProducto.ProductoKey
+
+relationship Rel_Compras_Producto
+	fromColumn: FactCompras.ProductoKey
+	toColumn: DimProducto.ProductoKey
+
+relationship Rel_Inventario_Producto
+	fromColumn: FactInventario.ProductoKey
+	toColumn: DimProducto.ProductoKey
+
+relationship Rel_Compras_Proveedor
+	fromColumn: FactCompras.ProveedorKey
+	toColumn: DimProveedor.ProveedorKey
+
+relationship Rel_Inventario_Ubicacion
+	fromColumn: FactInventario.UbicacionKey
+	toColumn: DimUbicacion.UbicacionKey
+

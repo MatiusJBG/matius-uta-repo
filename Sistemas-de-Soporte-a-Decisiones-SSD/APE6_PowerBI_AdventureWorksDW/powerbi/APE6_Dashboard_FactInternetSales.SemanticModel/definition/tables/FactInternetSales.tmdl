@@ -1,0 +1,193 @@
+/// Tabla de hechos central FactInternetSales (60,398 transacciones) con columnas formateadas y medidas DAX.
+table FactInternetSales
+	lineageTag: c8117fd7-fb4a-41c4-a7a1-42996fe17a1d
+
+	measure 'Ventas Totales' = SUM(FactInternetSales[SalesAmount])
+		formatString: $#,0.00;($#,0.00);$#,0.00
+		displayFolder: 01. Indicadores Financieros
+		lineageTag: 74815321-e2ab-4cba-9155-f65ea9918411
+
+	measure 'Costo Total' = SUM(FactInternetSales[TotalProductCost])
+		formatString: $#,0.00;($#,0.00);$#,0.00
+		displayFolder: 01. Indicadores Financieros
+		lineageTag: 9cc8b3be-0208-4f74-95ee-4c0ca8353192
+
+	measure 'Utilidad Bruta' = [Ventas Totales] - [Costo Total]
+		formatString: $#,0.00;($#,0.00);$#,0.00
+		displayFolder: 01. Indicadores Financieros
+		lineageTag: c3468469-c470-48f6-8503-8dea192d8bb0
+
+	measure 'Margen Bruto %' = DIVIDE([Utilidad Bruta], [Ventas Totales], 0)
+		formatString: 0.00%
+		displayFolder: 01. Indicadores Financieros
+		lineageTag: cf0f4321-48cb-41da-8d9d-c18398368317
+
+	measure 'Impuestos Totales' = SUM(FactInternetSales[TaxAmt])
+		formatString: $#,0.00;($#,0.00);$#,0.00
+		displayFolder: 01. Indicadores Financieros
+		lineageTag: c2909a00-c744-4b81-b1ff-7d3c05160e2b
+
+	measure 'Flete Total' = SUM(FactInternetSales[Freight])
+		formatString: $#,0.00;($#,0.00);$#,0.00
+		displayFolder: 01. Indicadores Financieros
+		lineageTag: 8a23ea21-e7ef-443d-a02a-9f4cdbb04a73
+
+	measure 'Unidades Vendidas' = SUM(FactInternetSales[OrderQuantity])
+		formatString: #,0
+		displayFolder: 02. Indicadores Operativos
+		lineageTag: c30f4667-5481-4ef6-b74d-23c1bd0c78a8
+
+	measure 'Total Ordenes' = DISTINCTCOUNT(FactInternetSales[SalesOrderNumber])
+		formatString: #,0
+		displayFolder: 02. Indicadores Operativos
+		lineageTag: 3474991a-4ad7-478a-bf0b-8464e9d709dd
+
+	measure 'Ticket Promedio' = DIVIDE([Ventas Totales], [Total Ordenes], 0)
+		formatString: $#,0.00;($#,0.00);$#,0.00
+		displayFolder: 02. Indicadores Operativos
+		lineageTag: 8eacf56e-3580-4b69-8a4e-1698666b46d5
+
+	measure 'Clientes Activos' = DISTINCTCOUNT(FactInternetSales[CustomerKey])
+		formatString: #,0
+		displayFolder: 02. Indicadores Operativos
+		lineageTag: 32c17d6d-4780-4d14-871c-c20d41529bd0
+
+	measure 'Ventas Anio Anterior' = CALCULATE([Ventas Totales], SAMEPERIODLASTYEAR(DimDate[FullDateAlternateKey]))
+		formatString: $#,0.00;($#,0.00);$#,0.00
+		displayFolder: 03. Inteligencia de Tiempo
+		lineageTag: 802ea89b-2417-47b8-bb6a-f54161d3af34
+
+	measure 'Crecimiento YoY %' = VAR Prev = [Ventas Anio Anterior] RETURN IF(NOT ISBLANK(Prev), DIVIDE([Ventas Totales] - Prev, Prev, 0))
+		formatString: 0.00%
+		displayFolder: 03. Inteligencia de Tiempo
+		lineageTag: d4aea974-1856-4ae3-a180-c13bf0e42ceb
+
+	column SalesOrderNumber
+		dataType: string
+		lineageTag: b6e9384b-fa1d-404e-86dd-6e2588039dbf
+		summarizeBy: none
+		sourceColumn: SalesOrderNumber
+
+	column SalesOrderLineNumber
+		dataType: int64
+		isHidden
+		lineageTag: db89a27a-3f82-443d-8b80-06d77ce71664
+		summarizeBy: none
+		sourceColumn: SalesOrderLineNumber
+
+	column OrderDateKey
+		dataType: int64
+		isHidden
+		lineageTag: c487a323-3731-497d-9fdf-242f39381da2
+		summarizeBy: none
+		sourceColumn: OrderDateKey
+
+	column ProductKey
+		dataType: int64
+		isHidden
+		lineageTag: ac971c1c-d4c9-4bde-9d8e-a38a6f5efa70
+		summarizeBy: none
+		sourceColumn: ProductKey
+
+	column CustomerKey
+		dataType: int64
+		isHidden
+		lineageTag: 4f4e376e-333f-4fb7-9e71-00f6b915cd60
+		summarizeBy: none
+		sourceColumn: CustomerKey
+
+	column SalesTerritoryKey
+		dataType: int64
+		isHidden
+		lineageTag: e9500b6a-cda3-4221-a015-6c858056c8c4
+		summarizeBy: none
+		sourceColumn: SalesTerritoryKey
+
+	column PromotionKey
+		dataType: int64
+		isHidden
+		lineageTag: e6b98a60-4a29-401d-8d0d-e163ee05de9a
+		summarizeBy: none
+		sourceColumn: PromotionKey
+
+	column OrderDate
+		dataType: dateTime
+		formatString: yyyy-MM-dd
+		lineageTag: fcfda24f-1615-487d-b90b-7ef5ad7ee368
+		summarizeBy: none
+		sourceColumn: OrderDate
+
+	column DueDate
+		dataType: dateTime
+		formatString: yyyy-MM-dd
+		lineageTag: 5d093b01-3cd4-4604-bc21-afbc6d4bd7dd
+		summarizeBy: none
+		sourceColumn: DueDate
+
+	column ShipDate
+		dataType: dateTime
+		formatString: yyyy-MM-dd
+		lineageTag: 17c090ac-dda9-4bee-9f67-378ee337602d
+		summarizeBy: none
+		sourceColumn: ShipDate
+
+	column OrderQuantity
+		dataType: int64
+		formatString: #,0
+		lineageTag: 3803e8a7-faf5-4eb3-bbcb-17201befa696
+		summarizeBy: sum
+		sourceColumn: OrderQuantity
+
+	column UnitPrice
+		dataType: double
+		formatString: \$#,0.00;(\$#,0.00);\$#,0.00
+		lineageTag: 1a427c2d-ab64-4e42-bd59-96c10b47cbb7
+		summarizeBy: sum
+		sourceColumn: UnitPrice
+
+		annotation SummarizationSetBy = Automatic
+
+	column SalesAmount
+		dataType: double
+		formatString: \$#,0.00;(\$#,0.00);\$#,0.00
+		lineageTag: 6711c91f-4370-4800-b6b2-5147ed865ef1
+		summarizeBy: sum
+		sourceColumn: SalesAmount
+
+	column TotalProductCost
+		dataType: double
+		formatString: \$#,0.00;(\$#,0.00);\$#,0.00
+		lineageTag: 0428d224-7f88-470a-a042-7a0f145e3db6
+		summarizeBy: sum
+		sourceColumn: TotalProductCost
+
+	column TaxAmt
+		dataType: double
+		formatString: \$#,0.00;(\$#,0.00);\$#,0.00
+		lineageTag: e3d15386-fecb-4bb9-b9c8-93fb1f692b92
+		summarizeBy: sum
+		sourceColumn: TaxAmt
+
+	column Freight
+		dataType: double
+		formatString: \$#,0.00;(\$#,0.00);\$#,0.00
+		lineageTag: ead708d4-39a1-4ede-baee-6b40be7c8b5f
+		summarizeBy: sum
+		sourceColumn: Freight
+
+	column UtilidadLinea = FactInternetSales[SalesAmount] - FactInternetSales[TotalProductCost]
+		dataType: decimal
+		formatString: \$#,0.00;(\$#,0.00);\$#,0.00
+		lineageTag: a24c8885-7cc8-45c1-bf74-d028537afcdf
+
+	partition FactInternetSales = m
+		mode: import
+		source =
+				let
+				    Origen = Sql.Database(".\TABULAR", "AdventureWorks_BI_DM"),
+				    Tabla = Origen{[Schema="dbo",Item="vw_APE6_FactInternetSales"]}[Data]
+				in
+				    Tabla
+
+	annotation PBI_ResultType = Table
+

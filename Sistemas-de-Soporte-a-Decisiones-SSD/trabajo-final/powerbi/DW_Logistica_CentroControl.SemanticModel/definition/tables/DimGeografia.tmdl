@@ -1,0 +1,68 @@
+/// Rutas geográficas: país, provincia, región y territorio de ventas.
+table DimGeografia
+	lineageTag: de7d938c-3f25-49a9-9119-b68aad652172
+
+	column GeografiaKey
+		dataType: int64
+		isHidden
+		isKey
+		lineageTag: e03459e9-d465-4fef-a81a-92de86a8bb4d
+		summarizeBy: none
+		sourceColumn: GeografiaKey
+
+	column Provincia
+		dataType: string
+		lineageTag: 0f0fdb22-a039-45f6-8c10-a88106f369e2
+		summarizeBy: none
+		sourceColumn: Provincia
+
+	column CodigoPais
+		dataType: string
+		lineageTag: b5f65938-e51e-4672-b110-bb682fb86a74
+		summarizeBy: none
+		sourceColumn: CodigoPais
+
+	column Pais
+		dataType: string
+		lineageTag: badfbb99-fd9d-45f2-969f-27d86b589b36
+		summarizeBy: none
+		sourceColumn: Pais
+
+	column RegionVentas
+		dataType: string
+		lineageTag: 5f233124-66bf-4cf1-9fe9-5082b575dd2a
+		summarizeBy: none
+		sourceColumn: RegionVentas
+
+	column TerritorioVenta
+		dataType: string
+		lineageTag: 1551bf22-bc62-4f04-87db-fa1be1a970fe
+		summarizeBy: none
+		sourceColumn: TerritorioVenta
+
+	hierarchy 'Ruta Geográfica'
+		lineageTag: d58524b6-2b7a-4255-9da2-d63ea1a31acc
+
+		level RegionVentas
+			lineageTag: 49749c92-bb24-4612-bc7e-67589c6c2ba1
+			column: RegionVentas
+
+		level Pais
+			lineageTag: 29d63593-c202-490e-8f09-dcc874fb95be
+			column: Pais
+
+		level Provincia
+			lineageTag: b069692d-532a-4478-b951-65b825eba031
+			column: Provincia
+
+	partition DimGeografia = m
+		mode: import
+		source =
+				let
+				    Origen = Sql.Database(".\TABULAR", "DW_Logistica"),
+				    Tabla = Origen{[Schema="dbo",Item="DimGeografia"]}[Data]
+				in
+				    Tabla
+
+	annotation PBI_ResultType = Table
+

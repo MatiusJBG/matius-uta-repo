@@ -1,0 +1,40 @@
+/// Territorios y regiones comerciales.
+table DimTerritory
+	lineageTag: b07d0ca7-0696-40ae-ab38-7d6d789566f6
+
+	column TerritoryKey
+		dataType: int64
+		isHidden
+		lineageTag: b2265ddc-735f-4bcb-a707-6284eedcf77f
+		summarizeBy: none
+		sourceColumn: TerritoryKey
+
+	column TerritoryName
+		dataType: string
+		lineageTag: fdb2564c-5b3d-4a2a-bbdb-8acfd7f965bd
+		summarizeBy: none
+		sourceColumn: TerritoryName
+
+	column CountryRegionCode
+		dataType: string
+		lineageTag: e3156fe3-24b1-4738-8f2c-bc5951524016
+		summarizeBy: none
+		sourceColumn: CountryRegionCode
+
+	column TerritoryGroup
+		dataType: string
+		lineageTag: cb7b04f9-69de-48f0-8cea-7724066cc936
+		summarizeBy: none
+		sourceColumn: TerritoryGroup
+
+	partition DimTerritory = m
+		mode: import
+		source =
+				let
+				    Origen = Sql.Database(".\TABULAR", "AdventureWorks_BI_DM"),
+				    Tabla = Origen{[Schema="bi",Item="DimTerritory"]}[Data]
+				in
+				    Tabla
+
+	annotation PBI_ResultType = Table
+

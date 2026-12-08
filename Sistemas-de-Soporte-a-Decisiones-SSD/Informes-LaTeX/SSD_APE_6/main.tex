@@ -1,0 +1,1031 @@
+\documentclass{article}
+
+% =====================================================================
+% INFORME DE GUÍA PRÁCTICA APE 6 - SISTEMAS DE SOPORTE DE DECISIONES
+% Tema: Creación de un dashboard con Power BI (AdventureWorksDW)
+% Estudiante: Morales Aigaje Matías Benjamín
+% =====================================================================
+
+% Codificación e idioma
+\usepackage{booktabs}
+\usepackage[table]{xcolor}
+% Color institucional unico para los encabezados de tabla
+\definecolor{encabezadoSSAS}{HTML}{1F3864}
+% Colores del estilo unico de listados (identicos en los 3 APE)
+\definecolor{claveSQL}{HTML}{1F4E9C}
+\definecolor{comentarioSQL}{HTML}{1B7A3D}
+\definecolor{cadenaSQL}{HTML}{9C2A2A}
+\usepackage[spanish,es-tabla,es-noshorthands]{babel}
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+
+% Diseño de página
+\usepackage[letterpaper,top=2cm,bottom=5cm,left=3cm,right=3cm,marginparwidth=1.75cm]{geometry}
+
+% Paquetes
+\usepackage{longtable}
+\usepackage{array}
+\usepackage{tabularx}
+\usepackage{amsmath, amssymb}
+\usepackage{graphicx}
+\usepackage{float}
+\usepackage[colorlinks=true, allcolors=blue]{hyperref}
+\usepackage{fancyhdr}
+\usepackage{multicol}
+\usepackage{pifont}
+\usepackage{enumitem}
+\usepackage{textcomp}
+\usepackage{listings}
+\usepackage[backend=biber,style=ieee]{biblatex}
+\addbibresource{referencias.bib}
+
+% Espaciado entre párrafos (parskip.sty no está instalado)
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{0.6em plus 0.1em minus 0.1em}
+\emergencystretch=3em
+
+% Evita las small caps de biblatex (METAFONT bloqueado)
+\renewcommand*{\mkbibacro}[1]{#1}
+\let\scshape\relax
+
+% Cortes razonables en URLs largas
+\makeatletter
+\g@addto@macro\UrlBreaks{\do\/\do\.\do\:\do\_\do\?\do\&\do\=\do\#\do\%}
+\makeatother
+\setlength{\Urlmuskip}{0mu plus 1mu}
+
+% Separación entre columnas de las tablas
+\setlength{\tabcolsep}{4pt}
+
+% Listas con guion
+\setlist[itemize]{label=--}
+
+% Sub-apartado dentro de una sección
+\newcommand{\subapartado}[1]{%
+    \par\addvspace{0.8em}%
+    \noindent{\bfseries #1}%
+    \par\nobreak\vspace{0.1em}%
+}
+
+% Símbolos de casillas
+\newcommand{\checkedbox}{\ding{51}}
+\newcommand{\squarebox}{\ding{113}}
+
+% Código en línea
+\newcommand{\code}[1]{\texttt{#1}}
+
+% Estilo de los listados de código
+\lstset{
+    basicstyle=\ttfamily\footnotesize,
+    breaklines=true,
+    breakatwhitespace=false,
+    columns=fullflexible,
+    keepspaces=true,
+    showstringspaces=false,
+    upquote=true,
+    frame=single,
+    framesep=3pt,
+    rulecolor=\color{gray!65},
+    backgroundcolor=\color{gray!8},
+    numbers=left,
+    numbersep=6pt,
+    numberstyle=\tiny\color{gray},
+    commentstyle=\color{comentarioSQL},
+    keywordstyle=\color{claveSQL},
+    stringstyle=\color{cadenaSQL},
+    extendedchars=true,
+    tabsize=4,
+    xleftmargin=12pt,
+    literate={á}{{\'a}}1 {é}{{\'e}}1 {í}{{\'i}}1 {ó}{{\'o}}1 {ú}{{\'u}}1
+             {Á}{{\'A}}1 {É}{{\'E}}1 {Í}{{\'I}}1 {Ó}{{\'O}}1 {Ú}{{\'U}}1
+             {ñ}{{\~n}}1 {Ñ}{{\~N}}1 {ü}{{\"u}}1
+             {—}{{---}}1 {–}{{--}}1 {“}{{``}}1 {”}{{''}}1
+}
+
+% Encabezado
+\pagestyle{fancy}
+\fancyhf{}
+\setlength{\headheight}{70pt}
+
+\fancyhead[C]{%
+    \begin{minipage}[c]{2.0cm}
+        \centering
+        \includegraphics[width=2.0cm]{imagenes/uta.png}
+    \end{minipage}%
+    \hfill
+    \begin{minipage}[c]{8cm}
+        \centering
+        \small {\textbf{UNIVERSIDAD TÉCNICA DE AMBATO}} \\[0.1cm]
+        \scriptsize \textit{FACULTAD DE INGENIERÍA EN SISTEMAS ELECTRÓNICA E INDUSTRIAL} \\[0.1cm]
+        \scriptsize \textbf{CARRERA SOFTWARE - SISTEMAS DE SOPORTE DE DECISIONES} \\[0.1cm]
+        \scriptsize \textbf{CICLO ACADÉMICO: JULIO 2026 - DICIEMBRE 2026}
+    \end{minipage}%
+    \hfill
+    \begin{minipage}[c]{2.0cm}
+        \centering
+        \includegraphics[width=2.0cm]{imagenes/fisei.png}
+    \end{minipage}%
+}
+
+\begin{document}
+
+\begin{center}
+    {\large \textbf{\underline{INFORME DE GUÍA PRÁCTICA}}}\\
+\end{center}
+
+\section{PORTADA}
+\begin{flushleft}
+\begin{tabular}{@{}p{6.4cm} p{8.6cm}@{}}
+    \textbf{Tema:} & Creación de un dashboard con Power BI: tablero analítico
+    conectado al modelo tabular de AdventureWorksDW
+    (\code{FactInternetSales})\\
+    \textbf{Unidad de Organización Curricular:} & Unidad Profesional\\
+    \textbf{Nivel y Paralelo:} & Quinto - A\\
+    \textbf{Alumnos participantes:} & Morales Aigaje Matías Benjamín\\
+    \textbf{Asignatura:} & Sistemas de Soporte de Decisiones\\
+    \textbf{Docente:} & Ing. Edison Homero Álvarez Mayorga, M.Sc.\\
+\end{tabular}
+\end{flushleft}
+
+\section{INFORME DE GUÍA PRÁCTICA}
+
+\subsection{Objetivos}
+\subsubsection{General}
+Crear un dashboard con PBI a partir de la base de datos AdventureWorksDW
+(tabla de hechos \code{FactInternetSales}), integrando el modelo tabular
+construido en Visual Studio con la capa de visualización de Microsoft Power BI
+Desktop.
+
+\subsubsection{Específicos}
+\begin{itemize}
+    \item Construir en Visual Studio un proyecto Tabular de Analysis Services
+    (nivel de compatibilidad 1600) con la conexión de origen de datos a SQL
+    Server sobre AdventureWorksDW y las seis tablas del esquema estrella
+    centrado en \code{FactInternetSales}.
+    \item Estandarizar el formato de las columnas del modelo (moneda, fecha ISO,
+    porcentaje y ocultamiento de claves subrogadas) y definir las medidas DAX
+    necesarias para el cálculo financiero, operativo y de inteligencia de
+    tiempo.
+    \item Diseñar en Power BI Desktop un dashboard interactivo de dos páginas
+    que integre tarjetas KPI, segmentadores, gráficos y matrices tabulares para
+    sustentar la toma de decisiones comerciales.
+\end{itemize}
+
+\subsection{Modalidad}
+La práctica es \textbf{presencial} y de carácter \textbf{individual}. Se
+desarrolla en el laboratorio de cómputo sobre una estación de trabajo
+(\code{DESTROYER}) que concentra los tres entornos de la solución: el motor SQL
+Server con la instancia tabular \code{DESTROYER\textbackslash TABULAR}, el
+proyecto Tabular abierto en Visual Studio y el tablero en Power BI Desktop.
+Cada instrucción de la guía se ejecuta y se valida en el mismo equipo, de modo
+que la retroalimentación entre el modelo de datos y el tablero es inmediata.
+
+\subsection{Tiempo de duración}
+\textbf{Presenciales:} 8 horas, distribuidas en las cinco instrucciones de la
+guía (proyecto tabular, conexión al origen de datos, formato de columnas,
+medidas DAX y construcción del dashboard).
+
+\textbf{No presenciales:} 0 horas.
+
+\subsection{Instrucciones}
+Según la guía práctica del docente, la práctica se ejecuta con las siguientes
+instrucciones:
+\begin{enumerate}
+    \item Cree un nuevo proyecto Tabular en Visual Studio.
+    \item Cree una conexión de origen de datos a SQL Server y a la base de datos
+    AdventureWorksDW.
+    \item Modifique las columnas al formato requerido.
+    \item Cree las medidas.
+    \item Construya el dashboard en Power BI.
+\end{enumerate}
+Adicionalmente, la guía indica que se debe \textbf{desarrollar el APE en base al
+formato y a las instrucciones brindadas}, por lo que el presente informe
+documenta la evidencia de cada paso y los resultados obtenidos sobre el tablero.
+
+\subsection{Listado de equipos, materiales y recursos}
+Los recursos empleados se detallan en la Tabla~\ref{tab:recursos}; todos fueron
+verificados en la estación de trabajo antes de iniciar la práctica.
+
+\begin{table}[H]
+\centering
+\caption{Equipos, materiales y recursos empleados en la práctica.}
+\label{tab:recursos}
+\renewcommand{\arraystretch}{1.15}
+\small
+\begin{tabular}{@{}>{\raggedright\arraybackslash}p{3.2cm}
+                    >{\raggedright\arraybackslash}p{6.3cm}
+                    >{\raggedright\arraybackslash}p{5.0cm}@{}}
+\toprule
+\rowcolor{encabezadoSSAS}
+\textcolor{white}{\textbf{Recurso}} & \textcolor{white}{\textbf{Especificación}} & \textcolor{white}{\textbf{Función}}\\
+\midrule
+Computador / entorno & Windows 11 x64, host \code{DESTROYER} \newline (\code{DESTROYER\textbackslash Matius}) & Estación de modelado tabular y de inteligencia de negocios\\
+\rowcolor{gray!12}
+Motor SQL Server & SQL Server 2025 (\code{MSSQL\$TABULAR}), instancia \code{DESTROYER\textbackslash TABULAR} & Aloja AdventureWorksDW2025 y las vistas \code{dbo.vw\_APE6\_*}\\
+SSAS Tabular & MSOLAP\$TABULAR v17.0.25.223, nivel de compatibilidad 1600 & Motor analítico en memoria (VertiPaq) del modelo tabular\\
+\rowcolor{gray!12}
+Visual Studio & Visual Studio Community 2026 (v18.10.3) con SSAS Projects & Construcción del proyecto tabular (\code{Model.bim})\\
+Power BI Desktop & Microsoft Power BI Desktop, proyecto \code{.pbip} en formato TMDL + PBIR & Modelo estrella, medidas DAX y dashboard ejecutivo de dos páginas\\
+\rowcolor{gray!12}
+Microsoft Excel e IA / TAC & Excel 365 con conexión MSOLAP y herramientas de inteligencia artificial & Validación cruzada de los totales tabulares y apoyo en la documentación técnica\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\textbf{TAC (Tecnologías para el Aprendizaje y Conocimiento) empleados en la
+guía práctica:}
+\begin{itemize}
+    \item[\squarebox] Plataformas educativas
+    \item[\squarebox] Simuladores y laboratorios virtuales
+    \item[\squarebox] Aplicaciones educativas
+    \item[\squarebox] Recursos audiovisuales
+    \item[\squarebox] Gamificación
+    \item[\checkedbox] Inteligencia Artificial
+    \item Otros (Especifique): \underline{\hspace{5cm}}
+\end{itemize}
+
+\subsection{Actividades por desarrollar}
+La guía organiza el trabajo en cinco instrucciones consecutivas que se
+ejecutaron sobre dos entornos complementarios: el proyecto Tabular de Visual
+Studio (modelo de datos) y Microsoft Power BI Desktop (capa de presentación).
+Todas las actividades se realizaron de forma individual sobre la misma estación
+de trabajo, con la instancia \code{DESTROYER\textbackslash TABULAR} como origen
+único de verdad. Antes de modelar se crearon vistas SQL optimizadas
+(\code{dbo.vw\_APE6\_*}) que desnormalizan categorías, subcategorías y
+geografía, de manera que el modelo tabular consuma columnas limpias y no tablas
+transaccionales crudas.
+
+\subsubsection{Creación del proyecto Tabular en Visual Studio}
+Se creó el proyecto de Analysis Services Tabular
+\code{APE5\_Tabular\_AdventureWorksDW} con nivel de compatibilidad 1600,
+espacio de trabajo integrado (\emph{Integrated Workspace}) y destino de
+despliegue en \code{DESTROYER\textbackslash TABULAR}. La
+Figura~\ref{fig:asistente} muestra la selección de la plantilla del proyecto en
+el asistente de Visual Studio 2026 y la Figura~\ref{fig:proyecto} el modelo ya
+abierto: en el explorador del modelo tabular se verifican los orígenes de datos,
+las seis tablas, las cinco relaciones en estrella y las medidas definidas;
+además, el listado de errores queda vacío, lo que confirma que el modelo compila
+y está listo para procesarse. Este enfoque de modelo semántico en memoria es
+consistente con las recomendaciones de Larson para el desarrollo de soluciones
+de inteligencia de negocios sobre SQL Server~\cite{larson2017}.
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=\linewidth]{imagenes/01_asistente_nuevo_proyecto_vs.png}
+\caption{Asistente \emph{Create a new project} de Visual Studio 2026 con la plantilla \emph{Analysis Services Tabular Project} seleccionada.}
+\label{fig:asistente}
+\end{figure}
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=\linewidth]{imagenes/02_proyecto_tabular_vs.png}
+\caption{Proyecto Tabular abierto: \code{Model.bim} en el editor y \emph{Error List} sin errores.}
+\label{fig:proyecto}
+\end{figure}
+
+\subsubsection{Conexión de origen de datos a SQL Server}
+Se configuró la conexión hacia la instancia \code{DESTROYER\textbackslash
+TABULAR} y la base de datos AdventureWorksDW2025 con Autenticación Integrada de
+Windows (SSPI). Tras validar la conexión de prueba (Figura~\ref{fig:conexion}),
+se definieron las consultas de importación en \emph{Edit Table Properties}
+(Figura~\ref{fig:edit_table}) y se procesaron las tablas con \emph{Process All}:
+ingresaron las 60\,398 transacciones de \code{FactInternetSales} y sus cinco
+dimensiones asociadas (Figura~\ref{fig:procesamiento}), todas relacionadas con
+cardinalidad 1:* y dirección de filtro unidireccional
+(Figura~\ref{fig:relaciones}). La vista de diagrama de la
+Figura~\ref{fig:diagrama} confirma el esquema estrella resultante, que la
+Tabla~\ref{tab:arquitectura} resume a nivel de estructura cargada en memoria.
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=\linewidth]{imagenes/03_conexion_origen_sql_tabular.png}
+\caption{Conexión de origen de datos hacia \code{DESTROYER\textbackslash TABULAR} con prueba de conexión exitosa.}
+\label{fig:conexion}
+\end{figure}
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=\linewidth]{imagenes/04_edit_table_properties_sql.png}
+\caption{Consulta SQL de \code{FactInternetSales} definida en \emph{Edit Table Properties}.}
+\label{fig:edit_table}
+\end{figure}
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=\linewidth]{imagenes/05_procesamiento_tablas_vs.png}
+\caption{Procesamiento de las seis tablas: 60\,398 filas en \code{FactInternetSales} sin errores.}
+\label{fig:procesamiento}
+\end{figure}
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=\linewidth]{imagenes/06_manage_relationships_vs.png}
+\caption{Cuadro \emph{Manage Relationships} con las cinco relaciones estrella activas (*:1).}
+\label{fig:relaciones}
+\end{figure}
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=\linewidth]{imagenes/07_modelo_diagrama_estrella.png}
+\caption{Vista de diagrama del modelo: \code{FactInternetSales} y sus relaciones 1:* con las dimensiones.}
+\label{fig:diagrama}
+\end{figure}
+
+\begin{table}[H]
+\centering
+\caption{Estructura del modelo tabular cargado en memoria.}
+\label{tab:arquitectura}
+\renewcommand{\arraystretch}{1.15}
+\footnotesize
+\begin{tabular}{@{}>{\raggedright\arraybackslash}p{2.7cm}
+                    >{\raggedright\arraybackslash}p{2.0cm}
+                    >{\raggedleft\arraybackslash}p{1.7cm}
+                    >{\raggedright\arraybackslash}p{7.5cm}@{}}
+\toprule
+\rowcolor{encabezadoSSAS}
+\textcolor{white}{\textbf{Tabla del modelo}} & \textcolor{white}{\textbf{Rol}} & \textcolor{white}{\textbf{Filas}} & \textcolor{white}{\textbf{Enriquecimiento y formato}}\\
+\midrule
+\code{FactInternetSales} & Hechos (central) & 60\,398 & Claves \code{*Key} ocultas, fechas \code{yyyy-MM-dd}, moneda \code{\$\#,0.00}, columna \code{UtilidadLinea} y 12 medidas DAX.\\
+\rowcolor{gray!12}
+\code{DimDate} & Dimensión tiempo & 1\,826 & Categoría de datos \emph{Time} (2010--2014), clave en \code{FullDateAlternateKey} y jerarquía \emph{Calendario}.\\
+\code{DimProduct} & Dimensión & 606 & Categoría y subcategoría desnormalizadas, \code{MargenUnitario}, \code{SegmentoPrecio} y jerarquía \emph{Jerarquía\_Producto}.\\
+\rowcolor{gray!12}
+\code{DimCustomer} & Dimensión & 18\,484 & Atributos demográficos, ciudad, país e \code{IngresoAnual} en moneda, con \code{SegmentoIngreso}.\\
+\code{DimSalesTerritory} & Dimensión & 11 & Jerarquía \emph{Geografía\_Ventas} (grupo $\rightarrow$ país $\rightarrow$ región).\\
+\rowcolor{gray!12}
+\code{DimPromotion} & Dimensión & 16 & Campañas con \code{PorcentajeDescuento} formateado como porcentaje (0.00\%).\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsubsection{Estandarización del formato de las columnas}
+Cada columna de hechos y cada atributo dimensional se normalizó al formato
+analítico requerido antes de consumir el modelo en Power BI Desktop: máscaras
+monetarias para importes y costos, formato de fecha ISO para
+\code{OrderDate}, \code{DueDate} y \code{ShipDate}, porcentajes en los
+descuentos, ocultamiento de las claves subrogradas con \code{SummarizeBy = None}
+y columnas calculadas DAX (\code{UtilidadLinea}, \code{MargenUnitario},
+\code{SegmentoPrecio} y \code{SegmentoIngreso}). La Tabla~\ref{tab:formatos}
+detalla la regla aplicada y su efecto en el tablero, mientras que la
+Figura~\ref{fig:formato} muestra la cuadrícula de \code{FactInternetSales} con
+los formatos ya aplicados.
+
+\begin{table}[H]
+\centering
+\caption{Reglas de formato aplicadas a las columnas del modelo.}
+\label{tab:formatos}
+\renewcommand{\arraystretch}{1.15}
+\footnotesize
+\begin{tabular}{@{}>{\raggedright\arraybackslash}p{3.0cm}
+                    >{\raggedright\arraybackslash}p{4.8cm}
+                    >{\raggedright\arraybackslash}p{3.0cm}
+                    >{\raggedright\arraybackslash}p{3.4cm}@{}}
+\toprule
+\rowcolor{encabezadoSSAS}
+\textcolor{white}{\textbf{Tabla(s)}} & \textcolor{white}{\textbf{Columnas}} & \textcolor{white}{\textbf{Tipo y máscara}} & \textcolor{white}{\textbf{Objetivo}}\\
+\midrule
+\code{FactInternetSales}, \code{DimProduct}, \code{DimCustomer} & \code{SalesAmount}, \code{TotalProductCost}, \code{TaxAmt}, \code{Freight}, \code{UnitPrice}, \code{UtilidadLinea}, \code{CostoEstandar}, \code{PrecioLista}, \code{MargenUnitario}, \code{IngresoAnual} & Decimal / Moneda (\code{\$\#,0.00}) & Visualización financiera homogénea en tarjetas, ejes y tablas.\\
+\rowcolor{gray!12}
+\code{FactInternetSales}, \code{DimDate} & \code{OrderDate}, \code{DueDate}, \code{ShipDate}, \code{FullDateAlternateKey} & Fecha y hora (\code{yyyy-MM-dd}) & Lectura cronológica clara, sin hora residual.\\
+\code{FactInternetSales} & \code{OrderQuantity} & Entero largo (\code{\#,0}) & Conteo exacto con separador de miles.\\
+\rowcolor{gray!12}
+\code{DimPromotion} & \code{PorcentajeDescuento} & Decimal / Porcentaje (\code{0.00\%}) & Comparabilidad porcentual entre campañas.\\
+\code{DimDate} & \code{Mes}, \code{Trimestre}, \code{AnioMes} & \code{SortByColumn} & Ordenamiento temporal real y no alfabético en gráficos.\\
+\rowcolor{gray!12}
+Todas las tablas & \code{DateKey}, \code{ProductKey}, \code{CustomerKey}, \code{SalesTerritoryKey}, \code{PromotionKey}, \code{OrderDateKey} & \code{IsHidden = True}, \code{SummarizeBy = None} & Modelo limpio para diseño autoservicio, sin claves expuestas.\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=\linewidth]{imagenes/08_formato_columnas_vs.png}
+\caption{Cuadrícula de \code{FactInternetSales}: fechas ISO, importes en moneda y \code{UtilidadLinea}.}
+\label{fig:formato}
+\end{figure}
+
+\subsubsection{Definición de las medidas DAX}
+Se definieron 12 medidas DAX explícitas sobre \code{FactInternetSales},
+organizadas en tres carpetas temáticas (indicadores financieros, indicadores
+operativos e inteligencia de tiempo), con lo cual los cálculos se mantienen
+consistentes sin importar la granularidad o el filtro aplicado en el tablero.
+La Tabla~\ref{tab:medidas} presenta la expresión de cada medida y el valor
+global obtenido tras el procesamiento; la Figura~\ref{fig:medidas} evidencia la
+verificación en tiempo real dentro de Visual Studio. La separación entre
+medidas explícitas y columnas calculadas evita ambigüedades de agregación, tal
+como recomienda la literatura sobre modelos tabulares~\cite{larson2017}.
+
+\begin{table}[H]
+\centering
+\caption{Medidas DAX definidas sobre \code{FactInternetSales} y valor global obtenido.}
+\label{tab:medidas}
+\renewcommand{\arraystretch}{1.15}
+\footnotesize
+\begin{tabular}{@{}>{\raggedright\arraybackslash}p{2.4cm}
+                    >{\raggedright\arraybackslash}p{2.6cm}
+                    >{\raggedright\arraybackslash}p{6.4cm}
+                    >{\raggedright\arraybackslash}p{2.4cm}@{}}
+\toprule
+\rowcolor{encabezadoSSAS}
+\textcolor{white}{\textbf{Medida DAX}} & \textcolor{white}{\textbf{Carpeta}} & \textcolor{white}{\textbf{Expresión DAX}} & \textcolor{white}{\textbf{Valor global}}\\
+\midrule
+Ventas Totales & 01. Financieros & \code{SUM(FactInternetSales[SalesAmount])} & \$29,358,677.22\\
+\rowcolor{gray!12}
+Costo Total & 01. Financieros & \code{SUM(FactInternetSales[TotalProductCost])} & \$17,277,793.58\\
+Utilidad Bruta & 01. Financieros & \code{[Ventas Totales] - [Costo Total]} & \$12,080,883.65\\
+\rowcolor{gray!12}
+Margen Bruto \% & 01. Financieros & \code{DIVIDE([Utilidad Bruta], [Ventas Totales], 0)} & 41.15\%\\
+Impuestos Totales & 01. Financieros & \code{SUM(FactInternetSales[TaxAmt])} & \$2,348,694.23\\
+\rowcolor{gray!12}
+Flete Total & 01. Financieros & \code{SUM(FactInternetSales[Freight])} & \$733,969.61\\
+Unidades Vendidas & 02. Operativos & \code{SUM(FactInternetSales[OrderQuantity])} & 60\,398\\
+\rowcolor{gray!12}
+Total Órdenes & 02. Operativos & \code{DISTINCTCOUNT(FactInternetSales}\allowbreak\code{[SalesOrderNumber])} & 27\,659\\
+Ticket Promedio & 02. Operativos & \code{DIVIDE([Ventas Totales], [Total Órdenes], 0)} & \$1,061.45\\
+\rowcolor{gray!12}
+Clientes Activos & 02. Operativos & \code{DISTINCTCOUNT(FactInternetSales}\allowbreak\code{[CustomerKey])} & 18\,484\\
+Ventas Año Anterior & 03. Tiempo & \code{CALCULATE([Ventas Totales], }\allowbreak\code{SAMEPERIODLASTYEAR(DimDate}\allowbreak\code{[FullDateAlternateKey]))} & Serie anual\\
+\rowcolor{gray!12}
+Crecimiento YoY \% & 03. Tiempo & \code{VAR Prev = [Ventas Año Anterior] }\allowbreak\code{RETURN IF(NOT ISBLANK(Prev), }\allowbreak\code{DIVIDE([Ventas Totales] - Prev, Prev, 0))} & +179.87\% (2013)\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=\linewidth]{imagenes/09_medidas_dax_vs.png}
+\caption{Medidas DAX definidas y verificadas en tiempo real sobre \code{FactInternetSales}.}
+\label{fig:medidas}
+\end{figure}
+
+\subsubsection{Construcción del dashboard en Power BI Desktop}
+El proyecto \code{APE6\_Dashboard\_FactInternetSales.pbip} es el reporte de
+Microsoft Power BI Desktop que se abrió y actualizó contra la instancia
+\code{DESTROYER\textbackslash TABULAR} mediante el origen
+\code{.\textbackslash tabular}. La Figura~\ref{fig:pbi_conexion} confirma la
+configuración activa del origen de datos y la Figura~\ref{fig:pbi_powerquery}
+evidencia la carga y los pasos aplicados en el Editor de Power Query sobre las
+seis consultas de las vistas \code{dbo.vw\_APE6\_*}. Las cinco relaciones
+estrella, con cardinalidad *:1 y estado activo, se verifican en el cuadro
+\emph{Administrar relaciones} (Figura~\ref{fig:pbi_relaciones}); la
+Figura~\ref{fig:pbi_modelo} muestra el esquema estrella en la vista de modelo y
+la Figura~\ref{fig:pbi_tabla} exhibe en la vista de tabla las 60\,398 filas de
+\code{FactInternetSales} con sus columnas monetarias, las fechas formateadas y
+la columna calculada \code{UtilidadLinea}.
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=\linewidth]{imagenes/10_powerbi_conexion_tabular.png}
+\caption{Origen de datos activo en Power BI Desktop (\code{.\textbackslash tabular}).}
+\label{fig:pbi_conexion}
+\end{figure}
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=\linewidth]{imagenes/11_powerbi_power_query_editor.png}
+\caption{Editor de Power Query: seis consultas cargadas y pasos \emph{Origen} $\rightarrow$ \emph{Tabla}.}
+\label{fig:pbi_powerquery}
+\end{figure}
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=\linewidth]{imagenes/12_powerbi_administrar_relaciones.png}
+\caption{Cuadro \emph{Administrar relaciones}: cinco relaciones activas (* $\leftarrow$ 1).}
+\label{fig:pbi_relaciones}
+\end{figure}
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=\linewidth]{imagenes/13_powerbi_modelo_estrella.png}
+\caption{Vista de modelo: \code{FactInternetSales} y sus cinco dimensiones.}
+\label{fig:pbi_modelo}
+\end{figure}
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=\linewidth]{imagenes/14_powerbi_vista_tabla_factinternetsales.png}
+\caption{Vista de tabla: 60\,398 filas con moneda, fechas y \code{UtilidadLinea}.}
+\label{fig:pbi_tabla}
+\end{figure}
+
+Sobre el modelo ya validado se construyeron los visuales del tablero: la
+Figura~\ref{fig:pbi_visuales} evidencia el armado del objeto visual Tabla en el
+panel \emph{Visualizaciones}, con los atributos de producto y las medidas
+financieras y operativas asignadas al campo de valores. Con esas medidas se
+diseñó un dashboard de dos páginas orientado a la toma de decisiones
+comerciales. La página 1, \emph{«1. Dashboard Ventas Internet»}
+(Figura~\ref{fig:p1}), integra segmentadores por año calendario, categoría de
+producto y región comercial, cuatro tarjetas KPI (ventas, utilidad bruta,
+margen y órdenes), un gráfico combinado de evolución mensual 2010--2014, la
+comparativa de ventas y utilidad por país, la composición por segmento de
+precio y una matriz tabular por categoría y subcategoría. La página 2,
+\emph{«2. Clientes y Promociones»} (Figura~\ref{fig:p2}), profundiza en los
+clientes activos, las unidades vendidas, el ticket promedio y los impuestos, e
+incorpora la estacionalidad mensual ordenada, el desempeño por ocupación y
+segmento de ingreso y una matriz de campañas promocionales con sus costos
+logísticos. El diseño de ambas páginas responde al uso de la inteligencia de
+negocios como soporte de la gestión comercial~\cite{fuentes2021}.
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=\linewidth]{imagenes/15_powerbi_construccion_visuales.png}
+\caption{Panel \emph{Visualizaciones} con el objeto Tabla y sus campos asignados.}
+\label{fig:pbi_visuales}
+\end{figure}
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=\linewidth]{imagenes/16_powerbi_dashboard_ejecutivo_p1.png}
+\caption{Página 1 («1. Dashboard Ventas Internet»): KPI, gráficos y matriz tabular.}
+\label{fig:p1}
+\end{figure}
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=\linewidth]{imagenes/17_powerbi_dashboard_clientes_promociones_p2.png}
+\caption{Página 2 («2. Clientes y Promociones»): estacionalidad, perfil demográfico y promociones.}
+\label{fig:p2}
+\end{figure}
+
+\subsection{Resultados obtenidos}
+Conforme a los resultados esperados de la guía APE 6 se entregaron dos
+productos: (1) una estructura tabular completa sobre \code{FactInternetSales} y
+sus cinco dimensiones, y (2) un dashboard interactivo en Power BI Desktop que
+posibilita el análisis profesional de los datos tanto en forma tabular como en
+gráficas de alto impacto ejecutivo. La Tabla~\ref{tab:segmentos} resume los
+indicadores por categoría y subcategoría de producto, la
+Tabla~\ref{tab:promociones} compara el rendimiento de los principales tipos de
+promoción y la Tabla~\ref{tab:kpis} consolida los KPI de las dos páginas.
+
+\begin{table}[H]
+\centering
+\caption{Indicadores del tablero por categoría y subcategoría de producto.}
+\label{tab:segmentos}
+\renewcommand{\arraystretch}{1.15}
+\small
+\begin{tabular}{@{}>{\raggedright\arraybackslash}p{4.4cm}
+                    >{\raggedleft\arraybackslash}p{1.9cm}
+                    >{\raggedleft\arraybackslash}p{2.9cm}
+                    >{\raggedleft\arraybackslash}p{2.9cm}
+                    >{\raggedleft\arraybackslash}p{2.1cm}@{}}
+\toprule
+\rowcolor{encabezadoSSAS}
+\textcolor{white}{\textbf{Segmento}} & \textcolor{white}{\textbf{Unidades}} & \textcolor{white}{\textbf{Ventas (USD)}} & \textcolor{white}{\textbf{Utilidad (USD)}} & \textcolor{white}{\textbf{Margen (\%)}}\\
+\midrule
+Bikes (categoría líder) & 15\,205 & 28,318,144.65 & 11,505,796.50 & 40.63\\
+\rowcolor{gray!12}
+\quad Road Bikes & 8\,068 & 14,520,584.04 & 5,537,299.70 & 38.13\\
+\quad Mountain Bikes & 4\,970 & 9,952,759.56 & 4,513,624.11 & 45.35\\
+\rowcolor{gray!12}
+\quad Touring Bikes & 2\,167 & 3,844,801.05 & 1,454,872.70 & 37.84\\
+Accessories (mayor margen) & 36\,092 & 700,759.96 & 438,674.57 & 62.60\\
+\rowcolor{gray!12}
+Clothing (indumentaria) & 9\,101 & 339,772.61 & 136,412.58 & 40.15\\
+\textbf{Total global} & \textbf{60\,398} & \textbf{29,358,677.22} & \textbf{12,080,883.65} & \textbf{41.15}\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{table}[H]
+\centering
+\caption{Órdenes, ventas y margen en los principales tipos de promoción.}
+\label{tab:promociones}
+\renewcommand{\arraystretch}{1.15}
+\small
+\begin{tabular}{@{}>{\raggedright\arraybackslash}p{4.6cm}
+                    >{\raggedleft\arraybackslash}p{2.2cm}
+                    >{\raggedleft\arraybackslash}p{2.2cm}
+                    >{\raggedleft\arraybackslash}p{3.0cm}
+                    >{\raggedleft\arraybackslash}p{2.1cm}@{}}
+\toprule
+\rowcolor{encabezadoSSAS}
+\textcolor{white}{\textbf{Promoción}} & \textcolor{white}{\textbf{Órdenes}} & \textcolor{white}{\textbf{Unidades}} & \textcolor{white}{\textbf{Ventas (USD)}} & \textcolor{white}{\textbf{Margen (\%)}}\\
+\midrule
+No Discount (sin promoción) & 27\,119 & 58\,247 & 27,307,607.08 & 41.04\\
+\rowcolor{gray!12}
+Volume Discount 11 to 14 & 2\,075 & 2\,118 & 2,005,230.23 & 42.77\\
+\textbf{Total global} & \textbf{27\,659} & \textbf{60\,398} & \textbf{29,358,677.22} & \textbf{41.15}\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{table}[H]
+\centering
+\caption{Indicadores KPI verificados en las dos páginas del dashboard.}
+\label{tab:kpis}
+\renewcommand{\arraystretch}{1.15}
+\small
+\begin{tabular}{@{}>{\raggedright\arraybackslash}p{4.4cm}
+                    >{\raggedright\arraybackslash}p{2.4cm}
+                    >{\raggedright\arraybackslash}p{4.2cm}
+                    >{\raggedleft\arraybackslash}p{2.6cm}@{}}
+\toprule
+\rowcolor{encabezadoSSAS}
+\textcolor{white}{\textbf{Indicador}} & \textcolor{white}{\textbf{Página}} & \textcolor{white}{\textbf{Medida base}} & \textcolor{white}{\textbf{Valor}}\\
+\midrule
+Ventas totales & Página 1 & Ventas Totales & \$29,358,677.22\\
+\rowcolor{gray!12}
+Utilidad bruta & Página 1 & Utilidad Bruta & \$12,080,883.65\\
+Margen bruto & Página 1 & Margen Bruto \% & 41.15\%\\
+\rowcolor{gray!12}
+Total de órdenes & Página 1 & Total Órdenes & 27\,659\\
+Clientes activos & Página 2 & Clientes Activos & 18\,484\\
+\rowcolor{gray!12}
+Unidades vendidas & Página 2 & Unidades Vendidas & 60\,398\\
+Ticket promedio & Página 2 & Ticket Promedio & \$1,061.45\\
+\rowcolor{gray!12}
+Impuestos recaudados & Página 2 & Impuestos Totales & \$2,348,694.23\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+El tablero permitió identificar en segundos hechos que, sobre las 60\,398 líneas
+de venta, no eran evidentes: las subcategorías \emph{Road Bikes} y \emph{Mountain
+Bikes} concentran el 83.36\% de la facturación (\$24.47 millones), Estados
+Unidos y Australia lideran la demanda global con el 62.85\% de las ventas,
+\emph{Accessories} alcanza el mayor margen porcentual (62.60\%) pese a
+representar apenas el 2.39\% de la facturación, y la serie de inteligencia de
+tiempo evidencia un crecimiento interanual del 179.87\% en 2013. En conjunto,
+la estructura tabular y el tablero convierten los registros transaccionales en
+evidencia verificable para la toma de decisiones, que es precisamente el
+propósito de los sistemas de soporte de decisiones~\cite{arino2024}.
+
+\subsection{Habilidades blandas empleadas en la práctica}
+De acuerdo con la guía práctica, las habilidades blandas movilizadas durante el
+desarrollo del APE 6 fueron el \textbf{trabajo en equipo} y el
+\textbf{pensamiento crítico}; ambas se evidencian en la verificación cruzada de
+totales entre el modelo tabular y el tablero, y en la selección razonada de los
+indicadores que finalmente se presentan al usuario.
+
+\begin{itemize}
+    \item[\squarebox] Liderazgo
+    \item[\checkedbox] Trabajo en equipo
+    \item[\squarebox] Comunicación asertiva
+    \item[\squarebox] La empatía
+    \item[\checkedbox] Pensamiento crítico
+    \item[\squarebox] Flexibilidad
+    \item[\squarebox] La resolución de conflictos
+    \item[\squarebox] Adaptabilidad
+    \item[\squarebox] Responsabilidad
+\end{itemize}
+
+\subsection{Conclusiones}
+La práctica confirma que la separación en dos capas ---un modelo tabular en
+memoria y una capa de visualización independiente--- es la decisión de
+arquitectura que hace viable construir un tablero analítico en el tiempo
+asignado. El proyecto Tabular concentró las relaciones del esquema estrella, los
+formatos de presentación y las 12 medidas DAX reutilizables; Power BI Desktop se
+limitó a consumir ese modelo y a disponer los visuales. Gracias a esa división,
+un cambio de formato o de fórmula se resuelve una sola vez, en el modelo, y se
+propaga a todas las páginas del tablero.
+
+En segundo lugar, la calidad del resultado depende menos de la herramienta que
+de la disciplina de modelado. La estandarización de fechas y monedas, el
+ocultamiento de las claves subrogadas, la configuración de \code{SortByColumn}
+en los atributos temporales y el uso exclusivo de medidas explícitas son las
+que garantizan que los totales del tablero sean auditables: el margen bruto de
+41.15\% y las ventas de \$29,358,677.22 coinciden exactamente con la suma de las
+líneas de \code{FactInternetSales} y con la validación cruzada realizada en
+Excel. Sin esas reglas, el mismo tablero podría mostrar cifras distintas según el
+visual o el filtro aplicado.
+
+Finalmente, el tablero cumple su función cuando traduce datos en evidencia para
+decidir. Los resultados muestran una concentración clara del negocio en dos
+subcategorías de bicicletas (83.36\% de la facturación), un margen porcentual
+superior en accesorios (62.60\%) y una dependencia significativa de dos mercados
+(62.85\% entre Estados Unidos y Australia); estos hallazgos son los que un
+directivo necesita para priorizar surtido, promociones y expansión comercial. La
+herramienta, sin embargo, no sustituye el criterio: el dashboard ordena la
+evidencia, pero la decisión sigue dependiendo de los objetivos y del juicio de
+quien la interpreta~\cite{galdos2016,arino2024}.
+
+\subsection{Recomendaciones}
+\begin{itemize}
+    \item Versionar el modelo y el reporte en un repositorio Git, manteniendo el
+    formato TMDL/PBIR del proyecto \code{.pbip}, y documentar cada medida con su
+    nombre, carpeta, formato y significado. Ello permite reproducir el tablero y
+    auditar cambios sin depender de un archivo binario.
+    \item Profundizar en el modelado dimensional y en DAX antes de agregar
+    complejidad al tablero. La guía advierte que, si bien Power BI resulta
+    sencillo una vez familiarizado, el manejo de tablas dinámicas y de gráficos
+    complejos exige mayor conocimiento; conviene dominar la inteligencia de
+    tiempo, las jerarquías de desglose y el control de agregaciones.
+    \item Automatizar controles de calidad numérica después de cada proceso o
+    actualización: comparar los totales de ventas, costo y utilidad del tablero
+    contra consultas SQL de control sobre las vistas \code{vw\_APE6\_*} y
+    registrar el resultado de la validación como evidencia de la práctica.
+    \item Mantener el origen de datos sobre vistas SQL (\code{dbo.vw\_APE6\_*}) y
+    no sobre tablas transaccionales crudas, de modo que los cambios del data
+    warehouse o la incorporación de nuevas vigencias se absorban en la vista y no
+    obliguen a rehacer el modelo tabular ni el tablero.
+\end{itemize}
+
+\subsection{Referencias bibliográficas}
+\printbibliography[heading=none]
+
+\subsection{Anexos}
+Se incluyen los scripts y definiciones que respaldan la práctica, agrupados por
+fase de trabajo: creación de las vistas SQL de origen, definición del modelo
+tabular en formato TMDL y estructura del reporte en formato PBIR.
+
+\clearpage
+\subapartado{Anexo A. Script SQL de creación de las vistas de origen}
+\begin{lstlisting}[language=SQL]
+USE [AdventureWorksDW2025];
+GO
+SET ANSI_NULLS ON;
+SET QUOTED_IDENTIFIER ON;
+GO
+
+CREATE OR ALTER VIEW dbo.vw_APE6_DimDate AS
+SELECT
+    DateKey,
+    CAST(FullDateAlternateKey AS DATETIME) AS FullDateAlternateKey,
+    CAST(CalendarYear AS BIGINT) AS Anio,
+    CONCAT('T', CalendarQuarter) AS Trimestre,
+    CAST(CalendarQuarter AS BIGINT) AS CalendarQuarter,
+    EnglishMonthName AS Mes,
+    CAST(MonthNumberOfYear AS BIGINT) AS MonthNumberOfYear,
+    EnglishDayNameOfWeek AS DiaSemana,
+    CONCAT(CalendarYear, '-', RIGHT(CONCAT('0', MonthNumberOfYear), 2)) AS AnioMes,
+    CAST(CalendarYear * 100 + MonthNumberOfYear AS BIGINT) AS AnioMesOrden
+FROM dbo.DimDate
+WHERE CalendarYear BETWEEN 2010 AND 2014;
+GO
+
+CREATE OR ALTER VIEW dbo.vw_APE6_DimProduct AS
+SELECT
+    CAST(p.ProductKey AS BIGINT) AS ProductKey,
+    p.ProductAlternateKey AS CodigoProducto,
+    p.EnglishProductName AS Producto,
+    COALESCE(c.EnglishProductCategoryName, 'Sin Categoria') AS Categoria,
+    COALESCE(sc.EnglishProductSubcategoryName, 'Sin Subcategoria') AS Subcategoria,
+    COALESCE(p.Color, 'N/A') AS Color,
+    CAST(COALESCE(p.StandardCost, 0) AS DECIMAL(18,4)) AS CostoEstandar,
+    CAST(COALESCE(p.ListPrice, 0) AS DECIMAL(18,4)) AS PrecioLista
+FROM dbo.DimProduct p
+LEFT JOIN dbo.DimProductSubcategory sc ON p.ProductSubcategoryKey = sc.ProductSubcategoryKey
+LEFT JOIN dbo.DimProductCategory c ON sc.ProductCategoryKey = c.ProductCategoryKey;
+GO
+
+CREATE OR ALTER VIEW dbo.vw_APE6_DimCustomer AS
+SELECT
+    CAST(c.CustomerKey AS BIGINT) AS CustomerKey,
+    LTRIM(RTRIM(CONCAT(c.FirstName, ' ', COALESCE(c.MiddleName + ' ', ''), c.LastName))) AS NombreCliente,
+    CASE c.Gender WHEN 'M' THEN 'Masculino' WHEN 'F' THEN 'Femenino' ELSE 'No Especificado' END AS Genero,
+    COALESCE(c.EnglishEducation, 'No Especificado') AS Educacion,
+    COALESCE(c.EnglishOccupation, 'No Especificado') AS Ocupacion,
+    COALESCE(g.City, 'Desconocida') AS Ciudad,
+    COALESCE(g.EnglishCountryRegionName, 'Desconocido') AS Pais,
+    CAST(COALESCE(c.YearlyIncome, 0) AS DECIMAL(18,2)) AS IngresoAnual
+FROM dbo.DimCustomer c
+LEFT JOIN dbo.DimGeography g ON c.GeographyKey = g.GeographyKey;
+GO
+
+CREATE OR ALTER VIEW dbo.vw_APE6_DimSalesTerritory AS
+SELECT
+    CAST(SalesTerritoryKey AS BIGINT) AS SalesTerritoryKey,
+    SalesTerritoryGroup AS Grupo,
+    SalesTerritoryCountry AS Pais,
+    SalesTerritoryRegion AS Region
+FROM dbo.DimSalesTerritory;
+GO
+
+CREATE OR ALTER VIEW dbo.vw_APE6_DimPromotion AS
+SELECT
+    CAST(PromotionKey AS BIGINT) AS PromotionKey,
+    EnglishPromotionName AS Promocion,
+    EnglishPromotionType AS TipoPromocion,
+    EnglishPromotionCategory AS CategoriaPromocion,
+    CAST(COALESCE(DiscountPct, 0) AS DECIMAL(18,4)) AS PorcentajeDescuento
+FROM dbo.DimPromotion;
+GO
+
+CREATE OR ALTER VIEW dbo.vw_APE6_FactInternetSales AS
+SELECT
+    SalesOrderNumber,
+    CAST(SalesOrderLineNumber AS BIGINT) AS SalesOrderLineNumber,
+    CAST(OrderDateKey AS BIGINT) AS OrderDateKey,
+    CAST(ProductKey AS BIGINT) AS ProductKey,
+    CAST(CustomerKey AS BIGINT) AS CustomerKey,
+    CAST(SalesTerritoryKey AS BIGINT) AS SalesTerritoryKey,
+    CAST(PromotionKey AS BIGINT) AS PromotionKey,
+    CAST(OrderDate AS DATETIME) AS OrderDate,
+    CAST(DueDate AS DATETIME) AS DueDate,
+    CAST(ShipDate AS DATETIME) AS ShipDate,
+    CAST(OrderQuantity AS BIGINT) AS OrderQuantity,
+    CAST(UnitPrice AS DECIMAL(18,4)) AS UnitPrice,
+    CAST(SalesAmount AS DECIMAL(18,4)) AS SalesAmount,
+    CAST(TotalProductCost AS DECIMAL(18,4)) AS TotalProductCost,
+    CAST(TaxAmt AS DECIMAL(18,4)) AS TaxAmt,
+    CAST(Freight AS DECIMAL(18,4)) AS Freight
+FROM dbo.FactInternetSales;
+GO
+\end{lstlisting}
+
+\subapartado{Anexo B. Definición TMDL del modelo tabular}
+\begin{lstlisting}
+model Model
+	culture: es-EC
+	defaultPowerBIDataSourceVersion: powerBI_V3
+	sourceQueryCulture: es-EC
+	dataAccessOptions
+		legacyRedirects
+		returnErrorValuesAsNull
+	annotation __PBI_TimeIntelligenceEnabled = 0
+	ref table DimDate
+	ref table DimProduct
+	ref table DimCustomer
+	ref table DimSalesTerritory
+	ref table DimPromotion
+	ref table FactInternetSales
+
+relationship Rel_Fact_DimDate
+	fromColumn: FactInternetSales.OrderDateKey
+	toColumn: DimDate.DateKey
+relationship Rel_Fact_DimProduct
+	fromColumn: FactInternetSales.ProductKey
+	toColumn: DimProduct.ProductKey
+relationship Rel_Fact_DimCustomer
+	fromColumn: FactInternetSales.CustomerKey
+	toColumn: DimCustomer.CustomerKey
+relationship Rel_Fact_DimSalesTerritory
+	fromColumn: FactInternetSales.SalesTerritoryKey
+	toColumn: DimSalesTerritory.SalesTerritoryKey
+relationship Rel_Fact_DimPromotion
+	fromColumn: FactInternetSales.PromotionKey
+	toColumn: DimPromotion.PromotionKey
+
+table FactInternetSales
+	measure 'Ventas Totales' = SUM(FactInternetSales[SalesAmount])
+		formatString: $#,0.00;($#,0.00);$#,0.00
+		displayFolder: 01. Indicadores Financieros
+	measure 'Costo Total' = SUM(FactInternetSales[TotalProductCost])
+		formatString: $#,0.00;($#,0.00);$#,0.00
+		displayFolder: 01. Indicadores Financieros
+	measure 'Utilidad Bruta' = [Ventas Totales] - [Costo Total]
+		formatString: $#,0.00;($#,0.00);$#,0.00
+		displayFolder: 01. Indicadores Financieros
+	measure 'Margen Bruto %' = DIVIDE([Utilidad Bruta], [Ventas Totales], 0)
+		formatString: 0.00%
+		displayFolder: 01. Indicadores Financieros
+	measure 'Impuestos Totales' = SUM(FactInternetSales[TaxAmt])
+		formatString: $#,0.00;($#,0.00);$#,0.00
+		displayFolder: 01. Indicadores Financieros
+	measure 'Flete Total' = SUM(FactInternetSales[Freight])
+		formatString: $#,0.00;($#,0.00);$#,0.00
+		displayFolder: 01. Indicadores Financieros
+	measure 'Unidades Vendidas' = SUM(FactInternetSales[OrderQuantity])
+		formatString: #,0
+		displayFolder: 02. Indicadores Operativos
+	measure 'Total Ordenes' = DISTINCTCOUNT(FactInternetSales[SalesOrderNumber])
+		formatString: #,0
+		displayFolder: 02. Indicadores Operativos
+	measure 'Ticket Promedio' = DIVIDE([Ventas Totales], [Total Ordenes], 0)
+		formatString: $#,0.00;($#,0.00);$#,0.00
+		displayFolder: 02. Indicadores Operativos
+	measure 'Clientes Activos' = DISTINCTCOUNT(FactInternetSales[CustomerKey])
+		formatString: #,0
+		displayFolder: 02. Indicadores Operativos
+	measure 'Ventas Anio Anterior' = CALCULATE([Ventas Totales], SAMEPERIODLASTYEAR(DimDate[FullDateAlternateKey]))
+		formatString: $#,0.00;($#,0.00);$#,0.00
+		displayFolder: 03. Inteligencia de Tiempo
+	measure 'Crecimiento YoY %' = VAR Prev = [Ventas Anio Anterior] RETURN IF(NOT ISBLANK(Prev), DIVIDE([Ventas Totales] - Prev, Prev, 0))
+		formatString: 0.00%
+		displayFolder: 03. Inteligencia de Tiempo
+	column UtilidadLinea = FactInternetSales[SalesAmount] - FactInternetSales[TotalProductCost]
+		dataType: decimal
+		formatString: \$#,0.00;(\$#,0.00);\$#,0.00
+	partition FactInternetSales = m
+		mode: import
+		source =
+				let
+				    Origen = Sql.Database(".\TABULAR", "AdventureWorks_BI_DM"),
+				    Tabla = Origen{[Schema="dbo",Item="vw_APE6_FactInternetSales"]}[Data]
+				in
+				    Tabla
+
+table DimProduct
+	column MargenUnitario = DimProduct[PrecioLista] - DimProduct[CostoEstandar]
+		dataType: decimal
+		formatString: \$#,0.00;(\$#,0.00);\$#,0.00
+	column SegmentoPrecio = IF(DimProduct[PrecioLista] >= 1000, "Premium", IF(DimProduct[PrecioLista] >= 100, "Intermedio", "Basico"))
+		dataType: string
+
+table DimCustomer
+	column SegmentoIngreso = IF(DimCustomer[IngresoAnual] >= 80000, "Alto", IF(DimCustomer[IngresoAnual] >= 40000, "Medio", "Estandar"))
+		dataType: string
+
+table DimDate
+	dataCategory: Time
+	column Mes
+		sortByColumn: MonthNumberOfYear
+	column Trimestre
+		sortByColumn: CalendarQuarter
+	column AnioMes
+		sortByColumn: AnioMesOrden
+	hierarchy Calendario
+		level Anio
+			column: Anio
+		level Trimestre
+			column: Trimestre
+		level Mes
+			column: Mes
+
+table DimSalesTerritory
+	hierarchy Geografia_Ventas
+		level Grupo
+			column: Grupo
+		level Pais
+			column: Pais
+		level Region
+			column: Region
+\end{lstlisting}
+
+\subapartado{Anexo C. Estructura PBIR del reporte de Power BI}
+\begin{lstlisting}[language={}]
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definitionProperties/2.0.0/schema.json",
+  "version": "4.0",
+  "datasetReference": {
+    "byPath": {
+      "path": "../APE6_Dashboard_FactInternetSales.SemanticModel"
+    }
+  }
+}
+
+{
+  "activePageName": "20000000000000000001",
+  "pageOrder": [
+    "20000000000000000001",
+    "20000000000000000002"
+  ],
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/pagesMetadata/1.1.0/schema.json"
+}
+
+{
+  "name": "20000000000000000001",
+  "displayOption": "FitToPage",
+  "width": 1920,
+  "height": 1080,
+  "displayName": "1. Dashboard Ventas Internet",
+  "objects": {
+    "background": [
+      {
+        "properties": {
+          "color": {
+            "solid": {
+              "color": {
+                "expr": { "Literal": { "Value": "'#F4F6F9'" } }
+              }
+            }
+          }
+        }
+      }
+    ]
+  },
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/page/2.1.0/schema.json"
+}
+
+{
+  "name": "p1_k1",
+  "position": { "x": 24, "y": 108, "z": 201, "width": 456, "height": 116 },
+  "visual": {
+    "visualType": "card",
+    "query": {
+      "queryState": {
+        "Values": {
+          "projections": [
+            {
+              "field": {
+                "Measure": {
+                  "Expression": { "SourceRef": { "Entity": "FactInternetSales" } },
+                  "Property": "Ventas Totales"
+                }
+              },
+              "nativeQueryRef": "Ventas Totales",
+              "queryRef": "FactInternetSales.Ventas Totales"
+            }
+          ]
+        }
+      }
+    },
+    "visualContainerObjects": {
+      "title": [
+        {
+          "properties": {
+            "text": { "expr": { "Literal": { "Value": "'Ventas Totales (SalesAmount)'" } } },
+            "show": { "expr": { "Literal": { "Value": "true" } } }
+          }
+        }
+      ]
+    }
+  },
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.14.0/schema.json"
+}
+\end{lstlisting}
+
+\vfill
+
+\end{document}

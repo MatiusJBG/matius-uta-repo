@@ -1,0 +1,8 @@
+/// RLS dinámico por usuario autenticado (EmailAddress o LoginID via USERPRINCIPALNAME).
+role Ejecutivo_Dinamico
+	modelPermission: read
+
+	tablePermission DimSalesPerson = LOWER(DimSalesPerson[EmailAddress]) = LOWER(USERPRINCIPALNAME()) || LOWER(DimSalesPerson[LoginID]) = LOWER(USERPRINCIPALNAME())
+
+	annotation PBI_Id = 8e68d6fb4ac04df7a9fc5437bc394b82
+

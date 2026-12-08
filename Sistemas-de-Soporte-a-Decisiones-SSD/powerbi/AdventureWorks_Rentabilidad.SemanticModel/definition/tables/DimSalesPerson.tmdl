@@ -1,0 +1,82 @@
+/// Ejecutivos de ventas corporativos y miembro especial -1 para canal Online.
+table DimSalesPerson
+	lineageTag: 89b1e47a-4dfa-4794-91a0-05ba84a2c1f1
+
+	column SalesPersonKey
+		dataType: int64
+		isHidden
+		lineageTag: 7f4945c0-f37a-40d6-9d56-303710346f84
+		summarizeBy: none
+		sourceColumn: SalesPersonKey
+
+	column SalesPersonName
+		dataType: string
+		lineageTag: 55f62cdd-8a29-4113-a957-e22811820f6a
+		summarizeBy: none
+		sourceColumn: SalesPersonName
+
+	column JobTitle
+		dataType: string
+		lineageTag: 30b17c1f-c23b-42f5-8047-76049d9c0144
+		summarizeBy: none
+		sourceColumn: JobTitle
+
+	column LoginID
+		dataType: string
+		lineageTag: fbc3c54f-3dce-46e8-b616-b7c51e929c0b
+		summarizeBy: none
+		sourceColumn: LoginID
+
+	column EmailAddress
+		dataType: string
+		lineageTag: 33b1ce1e-848d-4791-8fed-6203ac8fe8c8
+		summarizeBy: none
+		sourceColumn: EmailAddress
+
+	column AssignedTerritoryName
+		dataType: string
+		lineageTag: 681b6fda-f7d7-42d0-ac77-44aa162bf11c
+		summarizeBy: none
+		sourceColumn: AssignedTerritoryName
+
+	column AssignedTerritoryGroup
+		dataType: string
+		lineageTag: a31b6df9-5ce5-437b-9cd3-fdd2de648443
+		summarizeBy: none
+		sourceColumn: AssignedTerritoryGroup
+
+	column IsManager
+		dataType: boolean
+		lineageTag: 74adb466-0464-4da4-86ea-991a5c039ac3
+		summarizeBy: none
+		sourceColumn: IsManager
+
+	column CommissionPct
+		dataType: double
+		formatString: 0.00%
+		lineageTag: 0d6751b4-0306-4fd3-9cef-c14733c4e55d
+		summarizeBy: sum
+		sourceColumn: CommissionPct
+
+		annotation SummarizationSetBy = Automatic
+
+	column CurrentSalesQuota
+		dataType: double
+		formatString: \$#,0.00
+		lineageTag: 9eef83c9-0de8-4710-b662-708a3726dff2
+		summarizeBy: sum
+		sourceColumn: CurrentSalesQuota
+
+		annotation SummarizationSetBy = Automatic
+
+	partition DimSalesPerson = m
+		mode: import
+		source =
+				let
+				    Origen = Sql.Database(".\TABULAR", "AdventureWorks_BI_DM"),
+				    Tabla = Origen{[Schema="bi",Item="DimSalesPerson"]}[Data]
+				in
+				    Tabla
+
+	annotation PBI_ResultType = Table
+

@@ -1,0 +1,384 @@
+\documentclass{article}
+
+% =====================================================================
+% SSD_PRUEBA_1 — Documento de PRUEBA (Sistemas de Soporte de Decisiones)
+% Derivado de SSD/_PLANTILLA_SSD (que a su vez deriva de formato_apes/,
+% plantilla maestra institucional que NO se edita).
+%
+% Alcance pedido por el usuario: solo PORTADA + 2.6 + 2.7, conservando la
+% numeración del formato (2.6 y 2.7). Todo lo demás se eliminó.
+% Si el PDF muestra texto rojo, el documento NO está terminado.
+% =====================================================================
+
+% Codificación e idioma
+\usepackage{booktabs}
+\usepackage[spanish,es-tabla,es-noshorthands]{babel}
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+
+% Diseño de página
+\usepackage[letterpaper,top=2cm,bottom=5cm,left=3cm,right=3cm,marginparwidth=1.75cm]{geometry}
+
+% Paquetes
+\usepackage{longtable}
+\usepackage{array}
+\usepackage{tabularx}
+\usepackage{amsmath, amssymb}
+\usepackage{graphicx}
+\usepackage[table]{xcolor} % Colores de celda y fila en las tablas
+\usepackage{float}
+\usepackage[colorlinks=true, allcolors=blue]{hyperref}
+\usepackage{fancyhdr}
+\usepackage{multicol}
+\usepackage{pifont} % Para símbolos
+\usepackage{enumitem} % Mejoras en listas
+\usepackage[backend=biber,style=ieee]{biblatex} % Referencias en norma IEEE
+\addbibresource{referencias.bib}
+
+% Espaciado entre párrafos (parskip.sty no está instalado: AGENTS.md §7.4)
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{0.6em plus 0.1em minus 0.1em}
+\emergencystretch=3em
+
+% Color institucional de las tablas
+\definecolor{encabezadoSSAS}{HTML}{244061}
+
+% Listas con guion, según el estilo del documento original
+\setlist[itemize]{label=--}
+
+% Sub-apartado dentro de una sección (subtítulo en línea propia)
+\newcommand{\subapartado}[1]{%
+    \par\addvspace{0.8em}%
+    \noindent{\bfseries #1}%
+    \par\nobreak\vspace{0.1em}%
+}
+
+% Marca visible de lo que falta completar desde la guía / documento fuente.
+% Si el PDF entregado muestra texto rojo, el informe NO está terminado.
+\newcommand{\pendiente}[1]{\textcolor{red}{\textbf{[COMPLETAR: #1]}}}
+
+% Definición de símbolos personalizados
+\newcommand{\checkedbox}{\ding{51}} % símbolo de check
+\newcommand{\squarebox}{\ding{113}} % símbolo de cuadrado vacío
+
+% Encabezado
+\pagestyle{fancy}
+\fancyhf{}
+\setlength{\headheight}{70pt}
+
+\fancyhead[C]{%
+    \begin{minipage}[c]{2.0cm}
+        \centering
+        \includegraphics[width=2.0cm]{imagenes/uta.png}
+    \end{minipage}%
+    \hfill
+    \begin{minipage}[c]{8cm}
+        \centering
+        \small {\textbf{UNIVERSIDAD TÉCNICA DE AMBATO}} \\[0.1cm]
+        \scriptsize \textit{FACULTAD DE INGENIERÍA EN SISTEMAS ELECTRÓNICA E INDUSTRIAL} \\[0.1cm]
+        \scriptsize \textbf{CARRERA SOFTWARE - SISTEMAS DE SOPORTE DE DECISIONES} \\[0.1cm]
+        \scriptsize \textbf{CICLO ACADÉMICO: JULIO 2026 - DICIEMBRE 2026}
+    \end{minipage}%
+    \hfill
+    \begin{minipage}[c]{2.0cm}
+        \centering
+        \includegraphics[width=2.0cm]{imagenes/fisei.png}
+    \end{minipage}%
+}
+
+\begin{document}
+
+\begin{center}
+    {\large \textbf{\underline{INFORME DE PRUEBA}}}
+\end{center}
+
+\section{PORTADA}
+\begin{flushleft}
+\begin{tabularx}{\textwidth}{@{} l X @{}}
+    \textbf{Tema:} & Prueba 01\\
+    \textbf{Unidad de Organización Curricular:} & Unidad Profesional\\
+    \textbf{Nivel y Paralelo:} & Quinto - A\\
+    \textbf{Alumnos participantes:} & Ango Andrango Cristian Alonso\\
+     & Herrera Lescano Mateo Renato\\
+     & Morales Aigaje Matias Benjamin\\
+    \textbf{Asignatura:} & Sistemas de Soporte de Decisiones\\
+    \textbf{Docente:} & Ing. Edison Homero Álvarez Mayorga, M.Sc.\\
+\end{tabularx}
+\end{flushleft}
+
+\section{INFORME DE PRUEBA}
+
+\setcounter{subsection}{5} % Conserva la numeración 2.6 y 2.7 del formato
+
+\subsection{Actividades por desarrollar}
+
+Construya un Modelo Tabular, empleando la BD NorthWind.
+
+\begin{itemize}[leftmargin=*, itemsep=0.15em]
+    \item Capture el modelo.
+    \item Capture las relaciones.
+    \item Campos nuevos creados.
+    \item Genere consultas en Excel para probar el modelo.
+\end{itemize}
+
+\textbf{Archivo resultante:} Apellido01 + Apellido02 + Apellido03.pdf
+
+\textbf{En grupos de 3 estudiantes.}
+
+\subsection{Resultados obtenidos}
+
+A continuación se presentan los resultados obtenidos en la construcción del modelo tabular sobre la base de datos NorthWind, organizados según las actividades planteadas en el apartado 2.6.
+
+\subapartado{Modelo construido}
+
+El modelo se construyó en el diseñador de modelos tabulares de SQL Server Analysis Services. Primero se restauró la base de datos NorthWind, luego se creó el proyecto tabular, se importaron las tablas desde el origen de datos y finalmente se obtuvo la vista del modelo.
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.70\linewidth]{imagenes/fig01.png}
+    \caption{Restauración de la base de datos NorthWind en SQL Server Management Studio.}
+\end{figure}
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.92\linewidth]{imagenes/fig02.png}
+    \caption{Selección del proyecto tabular de Analysis Services.}
+\end{figure}
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.92\linewidth]{imagenes/fig03.png}
+    \caption{Configuración del nombre y de la ubicación del proyecto tabular.}
+\end{figure}
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.70\linewidth]{imagenes/fig04.png}
+    \caption{Área de trabajo y nivel de compatibilidad del diseñador de modelos tabulares.}
+\end{figure}
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.92\linewidth]{imagenes/fig05.png}
+    \caption{Vista del proyecto tabular creado desde cero.}
+\end{figure}
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.62\linewidth]{imagenes/fig06.png}
+    \caption{Importación desde el origen de datos en el explorador de modelos tabulares.}
+\end{figure}
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.72\linewidth]{imagenes/fig07.png}
+    \caption{Ventana Obtener datos del diseñador de modelos tabulares.}
+\end{figure}
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.72\linewidth]{imagenes/fig08.png}
+    \caption{Selección del origen de datos Base de datos SQL Server Analysis Services.}
+\end{figure}
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.90\linewidth]{imagenes/fig09.png}
+    \caption{Nombre del servidor de Analysis Services al que se conecta el modelo.}
+\end{figure}
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.90\linewidth]{imagenes/fig10.png}
+    \caption{Credenciales de acceso al servidor de Analysis Services.}
+\end{figure}
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.85\linewidth]{imagenes/fig11.png}
+    \caption{Navegador con las tablas disponibles en el origen de datos.}
+\end{figure}
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.85\linewidth]{imagenes/fig12.png}
+    \caption{Tablas seleccionadas para el modelo: Categories, Customers, Employees, Order Details, Orders y Products.}
+\end{figure}
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.92\linewidth]{imagenes/fig13.png}
+    \caption{Modelo tabular de la base de datos NorthWind.}
+\end{figure}
+
+\subapartado{Relaciones del modelo}
+
+Las tablas del modelo se relacionaron mediante las claves del esquema NorthWind, todas con cardinalidad de varios a uno, como se resume en la Tabla~\ref{tab:relaciones} y se muestra en la Figura~\ref{fig:relaciones}.
+
+\begin{table}[H]
+    \centering
+    \caption{Relaciones del modelo tabular de NorthWind.}
+    \label{tab:relaciones}
+    \begin{tabular}{>{\raggedright\arraybackslash}p{5.2cm} >{\raggedright\arraybackslash}p{4.6cm} >{\raggedright\arraybackslash}p{3.4cm}}
+        \toprule
+        \rowcolor{encabezadoSSAS}
+        \textcolor{white}{\textbf{Tabla 1}} & \textcolor{white}{\textbf{Tabla 2}} & \textcolor{white}{\textbf{Cardinalidad}} \\
+        \midrule
+        Order Details[OrderID] & Orders[OrderID] & Varios a uno (*:1) \\
+        \rowcolor{gray!12}
+        Order Details[ProductID] & Products[ProductID] & Varios a uno (*:1) \\
+        Orders[CustomerID] & Customers[CustomerID] & Varios a uno (*:1) \\
+        \rowcolor{gray!12}
+        Orders[EmployeeID] & Employees[EmployeeID] & Varios a uno (*:1) \\
+        Products[CategoryID] & Categories[CategoryID] & Varios a uno (*:1) \\
+        \bottomrule
+    \end{tabular}
+\end{table}
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.82\linewidth]{imagenes/fig14.png}
+    \caption{Relaciones del modelo con su cardinalidad en el administrador de relaciones.}
+    \label{fig:relaciones}
+\end{figure}
+
+\subapartado{Campos nuevos creados}
+
+Se agregaron campos nuevos a las tablas del modelo para obtener información que no existe de forma directa en el origen de datos. En la tabla Order Details se crearon las columnas Venta y MontotDescuento y en la tabla Employees la columna Empleados; además, se tradujeron al español los nombres de varios campos, según se muestra en las capturas. El detalle de las fórmulas y de los campos renombrados consta en los Anexos (apartado~\ref{anexos}).
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.78\linewidth]{imagenes/fig15.png}
+    \caption{Campos de la tabla Order Details antes de crear la columna Venta.}
+\end{figure}
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.92\linewidth]{imagenes/fig16.png}
+    \caption{Columnas Venta y MontotDescuento creadas en la tabla Order Details.}
+\end{figure}
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.92\linewidth]{imagenes/fig17.png}
+    \caption{Columna Empleados creada en la tabla Employees.}
+\end{figure}
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.92\linewidth]{imagenes/fig18.png}
+    \caption{Campos Empleados, Titulo, Ciudad y Pais en la tabla Employees.}
+\end{figure}
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.92\linewidth]{imagenes/fig19.png}
+    \caption{Campos Productos y Precio Unitario en la tabla Products.}
+\end{figure}
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.92\linewidth]{imagenes/fig20.png}
+    \caption{Campos Categoria y Descripcion en la tabla Categories.}
+\end{figure}
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.92\linewidth]{imagenes/fig21.png}
+    \caption{Campos Cliente, Ciudad, NombreContacto y CargoContacto en la tabla Customers.}
+\end{figure}
+
+\clearpage
+\subapartado{Consultas en Excel para probar el modelo}
+
+El modelo se probó en Excel mediante tablas dinámicas conectadas al modelo tabular. Se realizaron tres consultas: ventas netas por categoría de producto filtradas por el país del cliente, los diez mejores clientes por total de ventas y la matriz de ventas por empleado y categoría.
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.60\linewidth]{imagenes/fig22.png}
+    \caption{Total de ventas netas por categoría de producto con filtro por país del cliente.}
+\end{figure}
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.60\linewidth]{imagenes/fig23.png}
+    \caption{Top 10 de mejores clientes según el total de ventas generadas.}
+\end{figure}
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.92\linewidth]{imagenes/fig24.png}
+    \caption{Total de ventas netas por empleado y categoría de producto.}
+\end{figure}
+
+\clearpage
+\setcounter{subsection}{11} % Conserva la numeración 2.12 del formato
+\subsection{Anexos}\label{anexos}
+
+Se detallan las fórmulas de las columnas calculadas, las medidas creadas y los campos renombrados en el modelo.
+
+\subapartado{1. Campos nuevos creados (columnas calculadas DAX a nivel de fila)}
+
+\begin{table}[H]
+    \centering
+    \caption{Campos nuevos creados en el modelo.}
+    \label{tab:campos}
+    \begin{tabular}{>{\raggedright\arraybackslash}p{2.3cm} >{\raggedright\arraybackslash}p{2.8cm} >{\raggedright\arraybackslash}p{4.6cm} >{\raggedright\arraybackslash}p{4.0cm}}
+        \toprule
+        \rowcolor{encabezadoSSAS}
+        \textcolor{white}{\textbf{Tabla}} & \textcolor{white}{\textbf{Columna}} & \textcolor{white}{\textbf{Fórmula}} & \textcolor{white}{\textbf{Objetivo}} \\
+        \midrule
+        Order Details & Venta & \texttt{=[Precio unitario] * [Cantidad] * (1 - [Descuento])} & Calcular el subtotal neto de cada ítem de venta descontando la rebaja otorgada. \\
+        \rowcolor{gray!12}
+        Order Details & MontotDescuento & \texttt{=[Precio unitario] * [Cantidad] * [Descuento]} & Determinar en dinero el monto exacto descontado en cada línea de orden. \\
+        Employees & Empleados & \texttt{=[FirstName] \& " " \& [LastName]} & Concatenar nombres y apellidos para visualizar al vendedor completo en las tablas dinámicas de Excel. \\
+        \rowcolor{gray!12}
+        Employees & Titulo & \texttt{=[TitleOfCourtesy] \& " - " \& [Title]} & Unificar el cargo laboral con el tratamiento de cortesía (ej. Ms. - Sales Representative). \\
+        \bottomrule
+    \end{tabular}
+\end{table}
+
+\subapartado{2. Medidas analíticas creadas}
+
+\begin{table}[H]
+    \centering
+    \caption{Medidas analíticas creadas en el modelo.}
+    \label{tab:medidas}
+    \begin{tabular}{>{\raggedright\arraybackslash}p{3.6cm} >{\raggedright\arraybackslash}p{6.4cm} >{\raggedright\arraybackslash}p{4.2cm}}
+        \toprule
+        \rowcolor{encabezadoSSAS}
+        \textcolor{white}{\textbf{Medida}} & \textcolor{white}{\textbf{Fórmula}} & \textcolor{white}{\textbf{Resultado consolidado}} \\
+        \midrule
+        TotalDeVentas (ventas netas totales) & \texttt{TotalDeVentas := SUM('Order Details'[Venta])} & \$1.265.793. Formato: moneda (\$). \\
+        \rowcolor{gray!12}
+        NumeroOrdenes (volumen de transacciones) & \texttt{NumeroOrdenes := DISTINCTCOUNT('Order Details'[OrderID])} & 830 órdenes únicas procesadas. \\
+        \bottomrule
+    \end{tabular}
+\end{table}
+
+\subapartado{3. Nombres traducidos / campos renombrados}
+
+\begin{table}[H]
+    \centering
+    \caption{Campos renombrados en el modelo.}
+    \label{tab:renombrados}
+    \begin{tabular}{>{\raggedright\arraybackslash}p{2.4cm} >{\raggedright\arraybackslash}p{11.6cm}}
+        \toprule
+        \rowcolor{encabezadoSSAS}
+        \textcolor{white}{\textbf{Tabla}} & \textcolor{white}{\textbf{Campos renombrados}} \\
+        \midrule
+        Order Details & UnitPrice $\rightarrow$ Precio unitario; Quantity $\rightarrow$ Cantidad; Discount $\rightarrow$ Descuento \\
+        \rowcolor{gray!12}
+        Products & ProductName $\rightarrow$ Productos; UnitPrice $\rightarrow$ Precio Unitario \\
+        Categories & CategoryName $\rightarrow$ Categoria; Description $\rightarrow$ Descripcion \\
+        \rowcolor{gray!12}
+        Customers & CompanyName $\rightarrow$ Cliente; City $\rightarrow$ Ciudad; ContactName $\rightarrow$ NombreContacto; ContactTitle $\rightarrow$ CargoContacto \\
+        Employees & City $\rightarrow$ Ciudad; Country $\rightarrow$ Pais \\
+        \bottomrule
+    \end{tabular}
+\end{table}
+
+\vfill
+
+\end{document}

@@ -1,0 +1,10 @@
+/// Visibilidad restringida únicamente a la región North America.
+role Region_NorthAmerica
+	modelPermission: read
+
+	tablePermission DimCustomer = DimCustomer[AssignedTerritoryGroup] = "North America"
+
+	tablePermission DimTerritory = DimTerritory[TerritoryGroup] = "North America"
+
+	annotation PBI_Id = 3c52acea44fb4275b53bfcd243f1f072
+

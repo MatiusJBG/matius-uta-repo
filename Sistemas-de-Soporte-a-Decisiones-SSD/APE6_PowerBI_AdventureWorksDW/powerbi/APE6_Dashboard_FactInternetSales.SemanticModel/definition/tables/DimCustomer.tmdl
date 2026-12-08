@@ -1,0 +1,70 @@
+/// Clientes de canal Internet enriquecidos con Geografía y Segmento de Ingreso.
+table DimCustomer
+	lineageTag: b2592c61-c517-483e-887a-18e78bfbef3f
+
+	column CustomerKey
+		dataType: int64
+		isHidden
+		isKey
+		lineageTag: d396b2a5-3733-4663-aa47-7f4a5b9016fa
+		summarizeBy: none
+		sourceColumn: CustomerKey
+
+	column NombreCliente
+		dataType: string
+		lineageTag: 84ffad34-d530-4451-8f61-a8617080c877
+		summarizeBy: none
+		sourceColumn: NombreCliente
+
+	column Genero
+		dataType: string
+		lineageTag: acaa7486-dd41-427d-bc60-d465c3ceec6c
+		summarizeBy: none
+		sourceColumn: Genero
+
+	column Educacion
+		dataType: string
+		lineageTag: 553079a2-bdd6-44b5-8575-9d420364d478
+		summarizeBy: none
+		sourceColumn: Educacion
+
+	column Ocupacion
+		dataType: string
+		lineageTag: 5e4322d4-aada-4822-a381-09d8a5ef6a86
+		summarizeBy: none
+		sourceColumn: Ocupacion
+
+	column Ciudad
+		dataType: string
+		lineageTag: cca0cfa5-605b-4c52-95c7-5e016d3246a5
+		summarizeBy: none
+		sourceColumn: Ciudad
+
+	column Pais
+		dataType: string
+		lineageTag: accbea9f-c15f-44e3-b464-5f32a9615f53
+		summarizeBy: none
+		sourceColumn: Pais
+
+	column IngresoAnual
+		dataType: double
+		formatString: \$#,0.00;(\$#,0.00);\$#,0.00
+		lineageTag: 4562cc9e-8649-46f0-aadf-6a0b497dee91
+		summarizeBy: none
+		sourceColumn: IngresoAnual
+
+	column SegmentoIngreso = IF(DimCustomer[IngresoAnual] >= 80000, "Alto", IF(DimCustomer[IngresoAnual] >= 40000, "Medio", "Estandar"))
+		dataType: string
+		lineageTag: fb6e8747-77d5-4b03-b7fc-29205b30be21
+
+	partition DimCustomer = m
+		mode: import
+		source =
+				let
+				    Origen = Sql.Database(".\TABULAR", "AdventureWorks_BI_DM"),
+				    Tabla = Origen{[Schema="dbo",Item="vw_APE6_DimCustomer"]}[Data]
+				in
+				    Tabla
+
+	annotation PBI_ResultType = Table
+

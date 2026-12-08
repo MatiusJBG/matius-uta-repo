@@ -1,0 +1,620 @@
+{
+  "name": "SemanticModel",
+  "compatibilityLevel": 1600,
+  "model": {
+    "culture": "es-EC",
+    "dataSources": [
+      {
+        "name": "SQL_DESTROYER_TABULAR_AdventureWorksDW2025",
+        "description": "Conexion a SQL Server instancia DESTROYER\\TABULAR, base AdventureWorksDW2025",
+        "connectionString": "Provider=SQLOLEDB;Data Source=DESTROYER\\TABULAR;Initial Catalog=AdventureWorksDW2025;Integrated Security=SSPI;Persist Security Info=false",
+        "impersonationMode": "impersonateServiceAccount"
+      }
+    ],
+    "tables": [
+      {
+        "name": "DimDate",
+        "dataCategory": "Time",
+        "columns": [
+          {
+            "name": "DateKey",
+            "dataType": "int64",
+            "isHidden": true,
+            "sourceColumn": "DateKey",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "FullDateAlternateKey",
+            "dataType": "dateTime",
+            "isKey": true,
+            "sourceColumn": "FullDateAlternateKey",
+            "formatString": "yyyy-MM-dd"
+          },
+          {
+            "name": "Anio",
+            "dataType": "int64",
+            "sourceColumn": "Anio",
+            "formatString": "0",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "Trimestre",
+            "dataType": "string",
+            "sourceColumn": "Trimestre",
+            "sortByColumn": "CalendarQuarter"
+          },
+          {
+            "name": "CalendarQuarter",
+            "dataType": "int64",
+            "isHidden": true,
+            "sourceColumn": "CalendarQuarter",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "Mes",
+            "dataType": "string",
+            "sourceColumn": "Mes",
+            "sortByColumn": "MonthNumberOfYear"
+          },
+          {
+            "name": "MonthNumberOfYear",
+            "dataType": "int64",
+            "isHidden": true,
+            "sourceColumn": "MonthNumberOfYear",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "DiaSemana",
+            "dataType": "string",
+            "sourceColumn": "DiaSemana"
+          }
+        ],
+        "partitions": [
+          {
+            "name": "DimDate",
+            "mode": "import",
+            "source": {
+              "type": "query",
+              "query": "SELECT DateKey, FullDateAlternateKey, CalendarYear AS Anio, CONCAT('T', CalendarQuarter) AS Trimestre, CalendarQuarter, EnglishMonthName AS Mes, MonthNumberOfYear, EnglishDayNameOfWeek AS DiaSemana FROM dbo.DimDate WHERE CalendarYear BETWEEN 2010 AND 2014;",
+              "dataSource": "SQL_DESTROYER_TABULAR_AdventureWorksDW2025"
+            }
+          }
+        ],
+        "hierarchies": [
+          {
+            "name": "Calendario",
+            "levels": [
+              {
+                "name": "Anio",
+                "ordinal": 0,
+                "column": "Anio"
+              },
+              {
+                "name": "Trimestre",
+                "ordinal": 1,
+                "column": "Trimestre"
+              },
+              {
+                "name": "Mes",
+                "ordinal": 2,
+                "column": "Mes"
+              },
+              {
+                "name": "Fecha",
+                "ordinal": 3,
+                "column": "FullDateAlternateKey"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "name": "DimProduct",
+        "columns": [
+          {
+            "name": "ProductKey",
+            "dataType": "int64",
+            "isHidden": true,
+            "isKey": true,
+            "sourceColumn": "ProductKey",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "CodigoProducto",
+            "dataType": "string",
+            "sourceColumn": "CodigoProducto"
+          },
+          {
+            "name": "Producto",
+            "dataType": "string",
+            "sourceColumn": "Producto"
+          },
+          {
+            "name": "Categoria",
+            "dataType": "string",
+            "sourceColumn": "Categoria"
+          },
+          {
+            "name": "Subcategoria",
+            "dataType": "string",
+            "sourceColumn": "Subcategoria"
+          },
+          {
+            "name": "Color",
+            "dataType": "string",
+            "sourceColumn": "Color"
+          },
+          {
+            "name": "CostoEstandar",
+            "dataType": "decimal",
+            "sourceColumn": "CostoEstandar",
+            "formatString": "$#,0.00;($#,0.00);$#,0.00"
+          },
+          {
+            "name": "PrecioLista",
+            "dataType": "decimal",
+            "sourceColumn": "PrecioLista",
+            "formatString": "$#,0.00;($#,0.00);$#,0.00"
+          },
+          {
+            "type": "calculated",
+            "name": "MargenUnitario",
+            "dataType": "decimal",
+            "expression": "DimProduct[PrecioLista] - DimProduct[CostoEstandar]",
+            "formatString": "$#,0.00;($#,0.00);$#,0.00"
+          },
+          {
+            "type": "calculated",
+            "name": "SegmentoPrecio",
+            "dataType": "string",
+            "expression": "IF(DimProduct[PrecioLista] >= 1000, \"Premium\", IF(DimProduct[PrecioLista] >= 100, \"Intermedio\", \"Basico\"))"
+          }
+        ],
+        "partitions": [
+          {
+            "name": "DimProduct",
+            "mode": "import",
+            "source": {
+              "type": "query",
+              "query": "SELECT p.ProductKey, p.ProductAlternateKey AS CodigoProducto, p.EnglishProductName AS Producto, COALESCE(c.EnglishProductCategoryName, 'Sin Categoria') AS Categoria, COALESCE(sc.EnglishProductSubcategoryName, 'Sin Subcategoria') AS Subcategoria, COALESCE(p.Color, 'N/A') AS Color, CAST(COALESCE(p.StandardCost, 0) AS DECIMAL(18,4)) AS CostoEstandar, CAST(COALESCE(p.ListPrice, 0) AS DECIMAL(18,4)) AS PrecioLista FROM dbo.DimProduct p LEFT JOIN dbo.DimProductSubcategory sc ON p.ProductSubcategoryKey = sc.ProductSubcategoryKey LEFT JOIN dbo.DimProductCategory c ON sc.ProductCategoryKey = c.ProductCategoryKey;",
+              "dataSource": "SQL_DESTROYER_TABULAR_AdventureWorksDW2025"
+            }
+          }
+        ],
+        "hierarchies": [
+          {
+            "name": "Jerarquia_Producto",
+            "levels": [
+              {
+                "name": "Categoria",
+                "ordinal": 0,
+                "column": "Categoria"
+              },
+              {
+                "name": "Subcategoria",
+                "ordinal": 1,
+                "column": "Subcategoria"
+              },
+              {
+                "name": "Producto",
+                "ordinal": 2,
+                "column": "Producto"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "name": "DimCustomer",
+        "columns": [
+          {
+            "name": "CustomerKey",
+            "dataType": "int64",
+            "isHidden": true,
+            "isKey": true,
+            "sourceColumn": "CustomerKey",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "NombreCliente",
+            "dataType": "string",
+            "sourceColumn": "NombreCliente"
+          },
+          {
+            "name": "Genero",
+            "dataType": "string",
+            "sourceColumn": "Genero"
+          },
+          {
+            "name": "Educacion",
+            "dataType": "string",
+            "sourceColumn": "Educacion"
+          },
+          {
+            "name": "Ocupacion",
+            "dataType": "string",
+            "sourceColumn": "Ocupacion"
+          },
+          {
+            "name": "Ciudad",
+            "dataType": "string",
+            "sourceColumn": "Ciudad"
+          },
+          {
+            "name": "Pais",
+            "dataType": "string",
+            "sourceColumn": "Pais"
+          },
+          {
+            "name": "IngresoAnual",
+            "dataType": "decimal",
+            "sourceColumn": "IngresoAnual",
+            "formatString": "$#,0.00;($#,0.00);$#,0.00"
+          },
+          {
+            "type": "calculated",
+            "name": "SegmentoIngreso",
+            "dataType": "string",
+            "expression": "IF(DimCustomer[IngresoAnual] >= 80000, \"Alto\", IF(DimCustomer[IngresoAnual] >= 40000, \"Medio\", \"Estandar\"))"
+          }
+        ],
+        "partitions": [
+          {
+            "name": "DimCustomer",
+            "mode": "import",
+            "source": {
+              "type": "query",
+              "query": "SELECT c.CustomerKey, LTRIM(RTRIM(CONCAT(c.FirstName, ' ', COALESCE(c.MiddleName + ' ', ''), c.LastName))) AS NombreCliente, CASE c.Gender WHEN 'M' THEN 'Masculino' WHEN 'F' THEN 'Femenino' ELSE 'No Especificado' END AS Genero, COALESCE(c.EnglishEducation, 'No Especificado') AS Educacion, COALESCE(c.EnglishOccupation, 'No Especificado') AS Ocupacion, COALESCE(g.City, 'Desconocida') AS Ciudad, COALESCE(g.EnglishCountryRegionName, 'Desconocido') AS Pais, CAST(COALESCE(c.YearlyIncome, 0) AS DECIMAL(18,2)) AS IngresoAnual FROM dbo.DimCustomer c LEFT JOIN dbo.DimGeography g ON c.GeographyKey = g.GeographyKey;",
+              "dataSource": "SQL_DESTROYER_TABULAR_AdventureWorksDW2025"
+            }
+          }
+        ]
+      },
+      {
+        "name": "DimSalesTerritory",
+        "columns": [
+          {
+            "name": "SalesTerritoryKey",
+            "dataType": "int64",
+            "isHidden": true,
+            "isKey": true,
+            "sourceColumn": "SalesTerritoryKey",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "Grupo",
+            "dataType": "string",
+            "sourceColumn": "Grupo"
+          },
+          {
+            "name": "Pais",
+            "dataType": "string",
+            "sourceColumn": "Pais"
+          },
+          {
+            "name": "Region",
+            "dataType": "string",
+            "sourceColumn": "Region"
+          }
+        ],
+        "partitions": [
+          {
+            "name": "DimSalesTerritory",
+            "mode": "import",
+            "source": {
+              "type": "query",
+              "query": "SELECT SalesTerritoryKey, SalesTerritoryGroup AS Grupo, SalesTerritoryCountry AS Pais, SalesTerritoryRegion AS Region FROM dbo.DimSalesTerritory;",
+              "dataSource": "SQL_DESTROYER_TABULAR_AdventureWorksDW2025"
+            }
+          }
+        ],
+        "hierarchies": [
+          {
+            "name": "Geografia_Ventas",
+            "levels": [
+              {
+                "name": "Grupo",
+                "ordinal": 0,
+                "column": "Grupo"
+              },
+              {
+                "name": "Pais",
+                "ordinal": 1,
+                "column": "Pais"
+              },
+              {
+                "name": "Region",
+                "ordinal": 2,
+                "column": "Region"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "name": "DimPromotion",
+        "columns": [
+          {
+            "name": "PromotionKey",
+            "dataType": "int64",
+            "isHidden": true,
+            "isKey": true,
+            "sourceColumn": "PromotionKey",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "Promocion",
+            "dataType": "string",
+            "sourceColumn": "Promocion"
+          },
+          {
+            "name": "TipoPromocion",
+            "dataType": "string",
+            "sourceColumn": "TipoPromocion"
+          },
+          {
+            "name": "CategoriaPromocion",
+            "dataType": "string",
+            "sourceColumn": "CategoriaPromocion"
+          },
+          {
+            "name": "PorcentajeDescuento",
+            "dataType": "double",
+            "sourceColumn": "PorcentajeDescuento",
+            "formatString": "0.00%"
+          }
+        ],
+        "partitions": [
+          {
+            "name": "DimPromotion",
+            "mode": "import",
+            "source": {
+              "type": "query",
+              "query": "SELECT PromotionKey, EnglishPromotionName AS Promocion, EnglishPromotionType AS TipoPromocion, EnglishPromotionCategory AS CategoriaPromocion, CAST(COALESCE(DiscountPct, 0) AS FLOAT) AS PorcentajeDescuento FROM dbo.DimPromotion;",
+              "dataSource": "SQL_DESTROYER_TABULAR_AdventureWorksDW2025"
+            }
+          }
+        ]
+      },
+      {
+        "name": "FactInternetSales",
+        "columns": [
+          {
+            "name": "SalesOrderNumber",
+            "dataType": "string",
+            "sourceColumn": "SalesOrderNumber"
+          },
+          {
+            "name": "SalesOrderLineNumber",
+            "dataType": "int64",
+            "isHidden": true,
+            "sourceColumn": "SalesOrderLineNumber",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "OrderDateKey",
+            "dataType": "int64",
+            "isHidden": true,
+            "sourceColumn": "OrderDateKey",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "ProductKey",
+            "dataType": "int64",
+            "isHidden": true,
+            "sourceColumn": "ProductKey",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "CustomerKey",
+            "dataType": "int64",
+            "isHidden": true,
+            "sourceColumn": "CustomerKey",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "SalesTerritoryKey",
+            "dataType": "int64",
+            "isHidden": true,
+            "sourceColumn": "SalesTerritoryKey",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "PromotionKey",
+            "dataType": "int64",
+            "isHidden": true,
+            "sourceColumn": "PromotionKey",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "OrderDate",
+            "dataType": "dateTime",
+            "sourceColumn": "OrderDate",
+            "formatString": "yyyy-MM-dd"
+          },
+          {
+            "name": "DueDate",
+            "dataType": "dateTime",
+            "sourceColumn": "DueDate",
+            "formatString": "yyyy-MM-dd"
+          },
+          {
+            "name": "ShipDate",
+            "dataType": "dateTime",
+            "sourceColumn": "ShipDate",
+            "formatString": "yyyy-MM-dd"
+          },
+          {
+            "name": "OrderQuantity",
+            "dataType": "int64",
+            "sourceColumn": "OrderQuantity",
+            "formatString": "#,0"
+          },
+          {
+            "name": "UnitPrice",
+            "dataType": "decimal",
+            "sourceColumn": "UnitPrice",
+            "formatString": "$#,0.00;($#,0.00);$#,0.00"
+          },
+          {
+            "name": "SalesAmount",
+            "dataType": "decimal",
+            "sourceColumn": "SalesAmount",
+            "formatString": "$#,0.00;($#,0.00);$#,0.00"
+          },
+          {
+            "name": "TotalProductCost",
+            "dataType": "decimal",
+            "sourceColumn": "TotalProductCost",
+            "formatString": "$#,0.00;($#,0.00);$#,0.00"
+          },
+          {
+            "name": "TaxAmt",
+            "dataType": "decimal",
+            "sourceColumn": "TaxAmt",
+            "formatString": "$#,0.00;($#,0.00);$#,0.00"
+          },
+          {
+            "name": "Freight",
+            "dataType": "decimal",
+            "sourceColumn": "Freight",
+            "formatString": "$#,0.00;($#,0.00);$#,0.00"
+          },
+          {
+            "type": "calculated",
+            "name": "UtilidadLinea",
+            "dataType": "decimal",
+            "expression": "FactInternetSales[SalesAmount] - FactInternetSales[TotalProductCost]",
+            "formatString": "$#,0.00;($#,0.00);$#,0.00"
+          }
+        ],
+        "partitions": [
+          {
+            "name": "FactInternetSales",
+            "mode": "import",
+            "source": {
+              "type": "query",
+              "query": "SELECT SalesOrderNumber, SalesOrderLineNumber, OrderDateKey, ProductKey, CustomerKey, SalesTerritoryKey, PromotionKey, OrderDate, DueDate, ShipDate, OrderQuantity, CAST(UnitPrice AS DECIMAL(18,4)) AS UnitPrice, CAST(SalesAmount AS DECIMAL(18,4)) AS SalesAmount, CAST(TotalProductCost AS DECIMAL(18,4)) AS TotalProductCost, CAST(TaxAmt AS DECIMAL(18,4)) AS TaxAmt, CAST(Freight AS DECIMAL(18,4)) AS Freight FROM dbo.FactInternetSales;",
+              "dataSource": "SQL_DESTROYER_TABULAR_AdventureWorksDW2025"
+            }
+          }
+        ],
+        "measures": [
+          {
+            "name": "Ventas Totales",
+            "expression": "SUM(FactInternetSales[SalesAmount])",
+            "formatString": "$#,0.00;($#,0.00);$#,0.00",
+            "displayFolder": "Indicadores Financieros"
+          },
+          {
+            "name": "Costo Total",
+            "expression": "SUM(FactInternetSales[TotalProductCost])",
+            "formatString": "$#,0.00;($#,0.00);$#,0.00",
+            "displayFolder": "Indicadores Financieros"
+          },
+          {
+            "name": "Utilidad Bruta",
+            "expression": "[Ventas Totales] - [Costo Total]",
+            "formatString": "$#,0.00;($#,0.00);$#,0.00",
+            "displayFolder": "Indicadores Financieros"
+          },
+          {
+            "name": "Margen Bruto %",
+            "expression": "DIVIDE([Utilidad Bruta], [Ventas Totales], 0)",
+            "formatString": "0.00%",
+            "displayFolder": "Indicadores Financieros"
+          },
+          {
+            "name": "Impuestos Totales",
+            "expression": "SUM(FactInternetSales[TaxAmt])",
+            "formatString": "$#,0.00;($#,0.00);$#,0.00",
+            "displayFolder": "Indicadores Financieros"
+          },
+          {
+            "name": "Flete Total",
+            "expression": "SUM(FactInternetSales[Freight])",
+            "formatString": "$#,0.00;($#,0.00);$#,0.00",
+            "displayFolder": "Indicadores Financieros"
+          },
+          {
+            "name": "Unidades Vendidas",
+            "expression": "SUM(FactInternetSales[OrderQuantity])",
+            "formatString": "#,0",
+            "displayFolder": "Indicadores Operativos"
+          },
+          {
+            "name": "Total Ordenes",
+            "expression": "DISTINCTCOUNT(FactInternetSales[SalesOrderNumber])",
+            "formatString": "#,0",
+            "displayFolder": "Indicadores Operativos"
+          },
+          {
+            "name": "Ticket Promedio",
+            "expression": "DIVIDE([Ventas Totales], [Total Ordenes], 0)",
+            "formatString": "$#,0.00;($#,0.00);$#,0.00",
+            "displayFolder": "Indicadores Operativos"
+          },
+          {
+            "name": "Clientes Activos",
+            "expression": "DISTINCTCOUNT(FactInternetSales[CustomerKey])",
+            "formatString": "#,0",
+            "displayFolder": "Indicadores Operativos"
+          },
+          {
+            "name": "Ventas Anio Anterior",
+            "expression": "CALCULATE([Ventas Totales], SAMEPERIODLASTYEAR(DimDate[FullDateAlternateKey]))",
+            "formatString": "$#,0.00;($#,0.00);$#,0.00",
+            "displayFolder": "Inteligencia de Tiempo"
+          },
+          {
+            "name": "Crecimiento YoY %",
+            "expression": [
+              "VAR Prev = [Ventas Anio Anterior]",
+              "RETURN IF(NOT ISBLANK(Prev), DIVIDE([Ventas Totales] - Prev, Prev, 0))"
+            ],
+            "formatString": "0.00%",
+            "displayFolder": "Inteligencia de Tiempo"
+          }
+        ]
+      }
+    ],
+    "relationships": [
+      {
+        "name": "Rel_Fact_DimDate",
+        "fromTable": "FactInternetSales",
+        "fromColumn": "OrderDateKey",
+        "toTable": "DimDate",
+        "toColumn": "DateKey"
+      },
+      {
+        "name": "Rel_Fact_DimProduct",
+        "fromTable": "FactInternetSales",
+        "fromColumn": "ProductKey",
+        "toTable": "DimProduct",
+        "toColumn": "ProductKey"
+      },
+      {
+        "name": "Rel_Fact_DimCustomer",
+        "fromTable": "FactInternetSales",
+        "fromColumn": "CustomerKey",
+        "toTable": "DimCustomer",
+        "toColumn": "CustomerKey"
+      },
+      {
+        "name": "Rel_Fact_DimSalesTerritory",
+        "fromTable": "FactInternetSales",
+        "fromColumn": "SalesTerritoryKey",
+        "toTable": "DimSalesTerritory",
+        "toColumn": "SalesTerritoryKey"
+      },
+      {
+        "name": "Rel_Fact_DimPromotion",
+        "fromTable": "FactInternetSales",
+        "fromColumn": "PromotionKey",
+        "toTable": "DimPromotion",
+        "toColumn": "PromotionKey"
+      }
+    ]
+  },
+  "id": "SemanticModel"
+}

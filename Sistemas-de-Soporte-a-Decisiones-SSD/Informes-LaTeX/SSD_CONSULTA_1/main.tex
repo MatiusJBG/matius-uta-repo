@@ -1,0 +1,124 @@
+\documentclass{article}
+
+% Codificación e idioma
+\usepackage[spanish,es-tabla,es-noshorthands]{babel}
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+
+% Diseño de página
+\usepackage[letterpaper,top=2cm,bottom=3cm,left=3cm,right=3cm]{geometry}
+
+% Paquetes
+\usepackage{amsmath, amssymb}
+\usepackage{booktabs}
+\usepackage{array}
+\usepackage{tabularx}
+\usepackage[table]{xcolor} % Colores de celda y fila en las tablas
+\usepackage{longtable}
+\usepackage{graphicx}
+\usepackage{float}
+\usepackage{enumitem}
+\usepackage[colorlinks=true, allcolors=blue]{hyperref}
+\usepackage{fancyhdr}
+
+% Espaciado entre párrafos
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{0.5em plus 0.1em minus 0.1em}
+\emergencystretch=3em
+
+% Color institucional de las tablas del informe
+\definecolor{encabezadoSSAS}{HTML}{244061}
+
+% Sub-apartado dentro del desarrollo (equivale a los subtítulos del documento original)
+\newcommand{\subapartado}[1]{%
+    \par\addvspace{0.9em}%
+    \noindent{\bfseries #1}%
+    \par\nobreak\vspace{0.15em}%
+}
+
+% Encabezado institucional
+\pagestyle{fancy}
+\fancyhf{}
+\setlength{\headheight}{72pt}
+
+\fancyhead[C]{%
+    \begin{minipage}[c]{2.3cm}
+        \centering
+        \includegraphics[height=1.9cm]{imagenes/logo_uta.png}
+    \end{minipage}%
+    \hfill
+    \begin{minipage}[c]{9.5cm}
+        \centering
+        \small {\textbf{UNIVERSIDAD TÉCNICA DE AMBATO}} \\[0.1cm]
+        \scriptsize \textit{FACULTAD DE INGENIERÍA EN SISTEMAS, ELECTRÓNICA E INDUSTRIAL} \\[0.1cm]
+        \scriptsize \textbf{CARRERA SOFTWARE - SISTEMAS DE SOPORTE DE DECISIONES} \\[0.1cm]
+        \scriptsize \textbf{CICLO ACADÉMICO: JULIO 2026 - DICIEMBRE 2026}
+    \end{minipage}%
+    \hfill
+    \begin{minipage}[c]{1.4cm}
+        \centering
+        \includegraphics[height=1.7cm]{imagenes/logo_fisei.jpeg}
+    \end{minipage}%
+}
+
+\begin{document}
+
+\begin{center}
+    {\large \textbf{\underline{INFORME DE CONSULTA}}}
+\end{center}
+
+\section{PORTADA}
+\begin{flushleft}
+\begin{tabularx}{\textwidth}{@{} l X @{}}
+    \textbf{Tema:} & Consulta sobre el Servicio de Análisis de SQL Server (SSAS)\\
+    \textbf{Estudiantes:} & Ango Andrango Cristian Alonso\\
+     & Morales Aigaje Matias Benjamin\\
+    \textbf{Carrera:} & Software\\
+    \textbf{Nivel y Paralelo:} & Quinto - A\\
+    \textbf{Asignatura:} & Sistemas de Soporte de Decisiones\\
+    \textbf{Docente:} & Ing. Edison Homero Álvarez Mayorga, M.Sc.\\
+    \textbf{Fecha:} & 14/09/2026 \\
+\end{tabularx}
+\end{flushleft}
+
+\section{INFORME DE CONSULTA}
+
+\setcounter{subsection}{5} % Conserva la numeración 2.6 y 2.7 del formato
+
+\subsection{Temas de la consulta}
+
+Consulte los siguientes temas referidos al Servicio de Análisis de SQL Server:
+
+\begin{itemize}[leftmargin=*, itemsep=0.15em]
+    \item Uso de dimensiones
+    \item Cálculos
+    \item KPI
+    \item Acciones
+    \item Particiones
+    \item Agregaciones
+    \item Perspectivas
+    \item Traducciones
+\end{itemize}
+
+Para cada tema consulte en detalle y realice un ejemplo práctico de aplicación.
+
+\subsection{Desarrollo de la Consulta}
+
+\input{desarrollo}
+
+\subsection{Referencias bibliográficas}
+
+\begin{enumerate}[label={[\arabic*]}, leftmargin=*, itemsep=0.4em, before=\raggedright]
+    \item R. Kimball and M. Ross, \textit{The Data Warehouse Toolkit: The Definitive Guide to Dimensional Modeling}, 3rd ed. Indianapolis, IN, USA: John Wiley \& Sons, 2013.
+
+    \item C. Webb, A. Ferrari, and M. Russo, \textit{Expert Cube Development with SSAS Multidimensional Models}. Birmingham, UK: Packt Publishing, 2014.
+
+    \item B. Knight, S. Cameron, D. Knight, and B. Scholl, \textit{Professional Microsoft SQL Server 2014 Analysis Services with MDX and DAX}. Indianapolis, IN, USA: Wrox, John Wiley \& Sons, 2014.
+
+    \item A. Vaisman and E. Zimányi, \textit{Data Warehouse Systems: Design and Implementation}. Berlin, Germany: Springer-Verlag, 2014.
+
+    \item Microsoft Corporation, ``Modelos multidimensionales en SQL Server Analysis Services,'' Microsoft Learn, 2024. [En línea]. Disponible en: \url{https://learn.microsoft.com/es-es/analysis-services/multidimensional-models/}
+\end{enumerate}
+
+\end{document}

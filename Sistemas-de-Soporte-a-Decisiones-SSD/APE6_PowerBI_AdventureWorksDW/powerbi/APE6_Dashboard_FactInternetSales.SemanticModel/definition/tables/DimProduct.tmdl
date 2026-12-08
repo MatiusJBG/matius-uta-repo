@@ -1,0 +1,91 @@
+/// Catálogo de productos AdventureWorksDW con Categoría y Subcategoría.
+table DimProduct
+	lineageTag: 26133d9b-379f-42c3-9483-8c2e235ae6ac
+
+	column ProductKey
+		dataType: int64
+		isHidden
+		isKey
+		lineageTag: 1f0f89e2-8ae9-440e-98c6-c8810c4cd23f
+		summarizeBy: none
+		sourceColumn: ProductKey
+
+	column CodigoProducto
+		dataType: string
+		lineageTag: 1087bb79-50b9-496d-b933-61fa861ba8af
+		summarizeBy: none
+		sourceColumn: CodigoProducto
+
+	column Producto
+		dataType: string
+		lineageTag: 61e43799-ab78-41ec-aad7-13b358e3acab
+		summarizeBy: none
+		sourceColumn: Producto
+
+	column Categoria
+		dataType: string
+		lineageTag: a796b494-1149-4f9c-87af-a3fdd1228ed4
+		summarizeBy: none
+		sourceColumn: Categoria
+
+	column Subcategoria
+		dataType: string
+		lineageTag: 11581d8b-d77a-428f-9ae6-e098fd357923
+		summarizeBy: none
+		sourceColumn: Subcategoria
+
+	column Color
+		dataType: string
+		lineageTag: deee9a83-63df-4ca4-94e3-35f471fa3f5b
+		summarizeBy: none
+		sourceColumn: Color
+
+	column CostoEstandar
+		dataType: double
+		formatString: \$#,0.00;(\$#,0.00);\$#,0.00
+		lineageTag: c74da3b0-8ca4-4c04-876c-fa9f5bb8eabf
+		summarizeBy: none
+		sourceColumn: CostoEstandar
+
+	column PrecioLista
+		dataType: double
+		formatString: \$#,0.00;(\$#,0.00);\$#,0.00
+		lineageTag: cfcec43d-c7c2-4460-a5cd-40a380961dab
+		summarizeBy: none
+		sourceColumn: PrecioLista
+
+	column MargenUnitario = DimProduct[PrecioLista] - DimProduct[CostoEstandar]
+		dataType: decimal
+		formatString: \$#,0.00;(\$#,0.00);\$#,0.00
+		lineageTag: e2cddd7c-c367-4ff1-8f46-9a7534e72f18
+
+	column SegmentoPrecio = IF(DimProduct[PrecioLista] >= 1000, "Premium", IF(DimProduct[PrecioLista] >= 100, "Intermedio", "Basico"))
+		dataType: string
+		lineageTag: 1d5a9876-3d5b-42df-a209-2e0812ede3ce
+
+	hierarchy Jerarquia_Producto
+		lineageTag: ef741449-4e29-4e73-a9c1-e0f0081eeac0
+
+		level Categoria
+			lineageTag: 892ee703-9873-4402-96ca-7e01abc26187
+			column: Categoria
+
+		level Subcategoria
+			lineageTag: 5cf4bc6a-3869-4ea4-a4af-53bc71b277b2
+			column: Subcategoria
+
+		level Producto
+			lineageTag: 84f9820e-7a92-47ff-a755-b30173aaaf9e
+			column: Producto
+
+	partition DimProduct = m
+		mode: import
+		source =
+				let
+				    Origen = Sql.Database(".\TABULAR", "AdventureWorks_BI_DM"),
+				    Tabla = Origen{[Schema="dbo",Item="vw_APE6_DimProduct"]}[Data]
+				in
+				    Tabla
+
+	annotation PBI_ResultType = Table
+

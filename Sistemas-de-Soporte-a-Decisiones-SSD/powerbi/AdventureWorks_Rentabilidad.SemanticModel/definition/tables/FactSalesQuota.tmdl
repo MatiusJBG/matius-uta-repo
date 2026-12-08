@@ -1,0 +1,70 @@
+/// Cuotas trimestrales históricas por ejecutivo de ventas.
+table FactSalesQuota
+	lineageTag: 501e0414-6c45-422a-8d49-a6f9772e2dc8
+
+	column QuotaKey
+		dataType: int64
+		isHidden
+		lineageTag: ece2eb60-256f-4051-af1b-b7b23f06be57
+		summarizeBy: none
+		sourceColumn: QuotaKey
+
+	column QuotaDateKey
+		dataType: int64
+		isHidden
+		lineageTag: f2d53e84-e0a0-4ba7-b06c-98314b4dd1ee
+		summarizeBy: none
+		sourceColumn: QuotaDateKey
+
+	column SalesPersonKey
+		dataType: int64
+		isHidden
+		lineageTag: 33bccfc9-9930-40a7-9533-d5db9de6f578
+		summarizeBy: none
+		sourceColumn: SalesPersonKey
+
+	column TerritoryKey
+		dataType: int64
+		isHidden
+		lineageTag: 5b8b93b9-08f8-4741-9443-0e4370e7272b
+		summarizeBy: none
+		sourceColumn: TerritoryKey
+
+	column PeriodStartDate
+		dataType: dateTime
+		formatString: yyyy-MM-dd
+		lineageTag: d522acf0-05ba-426d-b629-076fb168aade
+		summarizeBy: none
+		sourceColumn: PeriodStartDate
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column PeriodEndDate
+		dataType: dateTime
+		formatString: yyyy-MM-dd
+		lineageTag: 1ce45efd-540a-4019-8783-0b70e3fd21af
+		summarizeBy: none
+		sourceColumn: PeriodEndDate
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column SalesQuota
+		dataType: double
+		isHidden
+		lineageTag: 96c362f6-774b-4224-84ea-542f460dd711
+		summarizeBy: sum
+		sourceColumn: SalesQuota
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	partition FactSalesQuota = m
+		mode: import
+		source =
+				let
+				    Origen = Sql.Database(".\TABULAR", "AdventureWorks_BI_DM"),
+				    Tabla = Origen{[Schema="bi",Item="FactSalesQuota"]}[Data]
+				in
+				    Tabla
+
+	annotation PBI_ResultType = Table
+

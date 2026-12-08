@@ -1,0 +1,760 @@
+<?xml version="1.0"?>
+<DTS:Executable xmlns:DTS="www.microsoft.com/SqlServer/Dts"
+  DTS:refId="Package"
+  DTS:CreationDate="9/15/2026 7:33:30 AM"
+  DTS:CreationName="Microsoft.Package"
+  DTS:CreatorComputerName="DESTROYER"
+  DTS:CreatorName="DESTROYER\Matius"
+  DTS:DTSID="{A2D10443-73C9-4975-A0CD-E63708E13C8D}"
+  DTS:ExecutableType="Microsoft.Package"
+  DTS:LastModifiedProductVersion="17.0.1016.0"
+  DTS:LocaleID="12298"
+  DTS:ObjectName="Package"
+  DTS:PackageType="5"
+  DTS:VersionGUID="{11F4445E-D731-458A-A734-60EEDD748449}">
+  <DTS:Property
+    DTS:Name="PackageFormatVersion">8</DTS:Property>
+  <DTS:Variables />
+  <DTS:Executables>
+    <!-- ================= CONTENEDOR FLUJO SECUENCIAL ================= -->
+    <DTS:Executable
+      DTS:refId="Package\Contenedor Flujo Secuencial (HEFESTO)"
+      DTS:CreationName="STOCK:SEQUENCE"
+      DTS:Description="Contenedor de Secuencia para el Flujo Secuencial"
+      DTS:DTSID="{E8FC951A-6304-4B58-89C2-765241F2D441}"
+      DTS:ExecutableType="STOCK:SEQUENCE"
+      DTS:LocaleID="-1"
+      DTS:ObjectName="Contenedor Flujo Secuencial (HEFESTO)">
+      <DTS:Variables />
+      <DTS:Executables>
+        <DTS:Executable
+          DTS:refId="Package\Contenedor Flujo Secuencial (HEFESTO)\DFT - Carga dimCategorias"
+          DTS:CreationName="Microsoft.Pipeline"
+          DTS:Description="Tarea Flujo de Datos dimCategorias"
+          DTS:DTSID="{F08A5073-490A-4498-918B-3DC6BCA8A912}"
+          DTS:ExecutableType="Microsoft.Pipeline"
+          DTS:LocaleID="-1"
+          DTS:ObjectName="DFT - Carga dimCategorias">
+          <DTS:Variables />
+          <DTS:ObjectData>
+            <pipeline version="1" />
+          </DTS:ObjectData>
+        </DTS:Executable>
+        <DTS:Executable
+          DTS:refId="Package\Contenedor Flujo Secuencial (HEFESTO)\DFT - Carga dimSubCategorias"
+          DTS:CreationName="Microsoft.Pipeline"
+          DTS:Description="Tarea Flujo de Datos dimSubCategorias (Depende de dimCategorias)"
+          DTS:DTSID="{2C2169C2-4AFC-4295-85F9-9D2916E15D85}"
+          DTS:ExecutableType="Microsoft.Pipeline"
+          DTS:LocaleID="-1"
+          DTS:ObjectName="DFT - Carga dimSubCategorias">
+          <DTS:Variables />
+          <DTS:ObjectData>
+            <pipeline version="1" />
+          </DTS:ObjectData>
+        </DTS:Executable>
+        <DTS:Executable
+          DTS:refId="Package\Contenedor Flujo Secuencial (HEFESTO)\DFT - Carga dimModelo"
+          DTS:CreationName="Microsoft.Pipeline"
+          DTS:Description="Tarea Flujo de Datos dimModelo"
+          DTS:DTSID="{41DDF97C-F82E-4543-B96E-FAB193DC1B52}"
+          DTS:ExecutableType="Microsoft.Pipeline"
+          DTS:LocaleID="-1"
+          DTS:ObjectName="DFT - Carga dimModelo">
+          <DTS:Variables />
+          <DTS:ObjectData>
+            <pipeline version="1" />
+          </DTS:ObjectData>
+        </DTS:Executable>
+        <DTS:Executable
+          DTS:refId="Package\Contenedor Flujo Secuencial (HEFESTO)\DFT - Carga dimProductos"
+          DTS:CreationName="Microsoft.Pipeline"
+          DTS:Description="Tarea Flujo de Datos dimProductos (Depende de dimSubCategorias y dimModelo)"
+          DTS:DTSID="{A884211E-AF12-4F2B-9444-8E745AD9E1CB}"
+          DTS:ExecutableType="Microsoft.Pipeline"
+          DTS:LocaleID="-1"
+          DTS:ObjectName="DFT - Carga dimProductos">
+          <DTS:Variables />
+          <DTS:ObjectData>
+            <pipeline version="1" />
+          </DTS:ObjectData>
+        </DTS:Executable>
+        <DTS:Executable
+          DTS:refId="Package\Contenedor Flujo Secuencial (HEFESTO)\DFT - Carga dimClientes"
+          DTS:CreationName="Microsoft.Pipeline"
+          DTS:Description="Tarea Flujo de Datos dimClientes"
+          DTS:DTSID="{2DFFB587-14B1-4B4A-B763-E99419D616AD}"
+          DTS:ExecutableType="Microsoft.Pipeline"
+          DTS:LocaleID="-1"
+          DTS:ObjectName="DFT - Carga dimClientes">
+          <DTS:Variables />
+          <DTS:ObjectData>
+            <pipeline version="1" />
+          </DTS:ObjectData>
+        </DTS:Executable>
+        <DTS:Executable
+          DTS:refId="Package\Contenedor Flujo Secuencial (HEFESTO)\DFT - Carga dimFechas"
+          DTS:CreationName="Microsoft.Pipeline"
+          DTS:Description="Tarea Flujo de Datos dimFechas"
+          DTS:DTSID="{E740F084-001B-4BBB-945A-E792BDCA3D72}"
+          DTS:ExecutableType="Microsoft.Pipeline"
+          DTS:LocaleID="-1"
+          DTS:ObjectName="DFT - Carga dimFechas">
+          <DTS:Variables />
+          <DTS:ObjectData>
+            <pipeline version="1" />
+          </DTS:ObjectData>
+        </DTS:Executable>
+        <DTS:Executable
+          DTS:refId="Package\Contenedor Flujo Secuencial (HEFESTO)\DFT - Carga factVentas"
+          DTS:CreationName="Microsoft.Pipeline"
+          DTS:Description="Tarea Flujo de Datos factVentas (Depende de todas las dimensiones)"
+          DTS:DTSID="{546C0E82-11CF-4FD9-AB6E-350FB1EA40B5}"
+          DTS:ExecutableType="Microsoft.Pipeline"
+          DTS:LocaleID="-1"
+          DTS:ObjectName="DFT - Carga factVentas">
+          <DTS:Variables />
+          <DTS:ObjectData>
+            <pipeline version="1" />
+          </DTS:ObjectData>
+        </DTS:Executable>
+      </DTS:Executables>
+      <DTS:PrecedenceConstraints>
+        <DTS:PrecedenceConstraint
+          DTS:refId="Package\Contenedor Flujo Secuencial (HEFESTO).PrecedenceConstraints[Constraint_dimCategorias_dimSubCategorias]"
+          DTS:CreationName=""
+          DTS:DTSID="{4AA3B230-CCFD-42B4-94FB-0CE4F34EB0AF}"
+          DTS:From="Package\Contenedor Flujo Secuencial (HEFESTO)\DFT - Carga dimCategorias"
+          DTS:LogicalAnd="True"
+          DTS:ObjectName="Constraint_dimCategorias_dimSubCategorias"
+          DTS:To="Package\Contenedor Flujo Secuencial (HEFESTO)\DFT - Carga dimSubCategorias" />
+        <DTS:PrecedenceConstraint
+          DTS:refId="Package\Contenedor Flujo Secuencial (HEFESTO).PrecedenceConstraints[Constraint_dimSubCategorias_dimModelo]"
+          DTS:CreationName=""
+          DTS:DTSID="{7EFCED46-922F-41A2-A361-69B27B4AC362}"
+          DTS:From="Package\Contenedor Flujo Secuencial (HEFESTO)\DFT - Carga dimSubCategorias"
+          DTS:LogicalAnd="True"
+          DTS:ObjectName="Constraint_dimSubCategorias_dimModelo"
+          DTS:To="Package\Contenedor Flujo Secuencial (HEFESTO)\DFT - Carga dimModelo" />
+        <DTS:PrecedenceConstraint
+          DTS:refId="Package\Contenedor Flujo Secuencial (HEFESTO).PrecedenceConstraints[Constraint_dimModelo_dimProductos]"
+          DTS:CreationName=""
+          DTS:DTSID="{962D49CC-BAA0-44E3-A255-49F56D46116E}"
+          DTS:From="Package\Contenedor Flujo Secuencial (HEFESTO)\DFT - Carga dimModelo"
+          DTS:LogicalAnd="True"
+          DTS:ObjectName="Constraint_dimModelo_dimProductos"
+          DTS:To="Package\Contenedor Flujo Secuencial (HEFESTO)\DFT - Carga dimProductos" />
+        <DTS:PrecedenceConstraint
+          DTS:refId="Package\Contenedor Flujo Secuencial (HEFESTO).PrecedenceConstraints[Constraint_dimProductos_dimClientes]"
+          DTS:CreationName=""
+          DTS:DTSID="{1F345908-C871-4573-9EDD-8A8CCE8B17CC}"
+          DTS:From="Package\Contenedor Flujo Secuencial (HEFESTO)\DFT - Carga dimProductos"
+          DTS:LogicalAnd="True"
+          DTS:ObjectName="Constraint_dimProductos_dimClientes"
+          DTS:To="Package\Contenedor Flujo Secuencial (HEFESTO)\DFT - Carga dimClientes" />
+        <DTS:PrecedenceConstraint
+          DTS:refId="Package\Contenedor Flujo Secuencial (HEFESTO).PrecedenceConstraints[Constraint_dimClientes_dimFechas]"
+          DTS:CreationName=""
+          DTS:DTSID="{757534A8-7940-47C0-BBBC-6F28C373CA54}"
+          DTS:From="Package\Contenedor Flujo Secuencial (HEFESTO)\DFT - Carga dimClientes"
+          DTS:LogicalAnd="True"
+          DTS:ObjectName="Constraint_dimClientes_dimFechas"
+          DTS:To="Package\Contenedor Flujo Secuencial (HEFESTO)\DFT - Carga dimFechas" />
+        <DTS:PrecedenceConstraint
+          DTS:refId="Package\Contenedor Flujo Secuencial (HEFESTO).PrecedenceConstraints[Constraint_dimFechas_factVentas]"
+          DTS:CreationName=""
+          DTS:DTSID="{240DA716-C62E-46C1-91A0-59662005E689}"
+          DTS:From="Package\Contenedor Flujo Secuencial (HEFESTO)\DFT - Carga dimFechas"
+          DTS:LogicalAnd="True"
+          DTS:ObjectName="Constraint_dimFechas_factVentas"
+          DTS:To="Package\Contenedor Flujo Secuencial (HEFESTO)\DFT - Carga factVentas" />
+      </DTS:PrecedenceConstraints>
+    </DTS:Executable>
+
+    <!-- ================= CONTENEDOR FLUJO EN PARALELO ================= -->
+    <DTS:Executable
+      DTS:refId="Package\Contenedor Flujo en Paralelo (HEFESTO)"
+      DTS:CreationName="STOCK:SEQUENCE"
+      DTS:Description="Contenedor de Secuencia para el Flujo en Paralelo"
+      DTS:DTSID="{18D37DE8-E581-442D-A7B1-7483FEF6876B}"
+      DTS:ExecutableType="STOCK:SEQUENCE"
+      DTS:LocaleID="-1"
+      DTS:ObjectName="Contenedor Flujo en Paralelo (HEFESTO)">
+      <DTS:Variables />
+      <DTS:Executables>
+        <DTS:Executable
+          DTS:refId="Package\Contenedor Flujo en Paralelo (HEFESTO)\DFT - Carga dimCategorias"
+          DTS:CreationName="Microsoft.Pipeline"
+          DTS:Description="Tarea Flujo de Datos dimCategorias (Independiente)"
+          DTS:DTSID="{3905DE33-B4B7-4B1D-9632-04A9887735F2}"
+          DTS:ExecutableType="Microsoft.Pipeline"
+          DTS:LocaleID="-1"
+          DTS:ObjectName="DFT - Carga dimCategorias">
+          <DTS:Variables />
+          <DTS:ObjectData>
+            <pipeline version="1" />
+          </DTS:ObjectData>
+        </DTS:Executable>
+        <DTS:Executable
+          DTS:refId="Package\Contenedor Flujo en Paralelo (HEFESTO)\DFT - Carga dimSubCategorias"
+          DTS:CreationName="Microsoft.Pipeline"
+          DTS:Description="Tarea Flujo de Datos dimSubCategorias (Depende de dimCategorias)"
+          DTS:DTSID="{06697B92-B784-4D4D-9AFE-54F15967AD34}"
+          DTS:ExecutableType="Microsoft.Pipeline"
+          DTS:LocaleID="-1"
+          DTS:ObjectName="DFT - Carga dimSubCategorias">
+          <DTS:Variables />
+          <DTS:ObjectData>
+            <pipeline version="1" />
+          </DTS:ObjectData>
+        </DTS:Executable>
+        <DTS:Executable
+          DTS:refId="Package\Contenedor Flujo en Paralelo (HEFESTO)\DFT - Carga dimModelo"
+          DTS:CreationName="Microsoft.Pipeline"
+          DTS:Description="Tarea Flujo de Datos dimModelo (Independiente)"
+          DTS:DTSID="{BFA8B3B1-A2C7-4F10-ADA7-A0B616A0BDAF}"
+          DTS:ExecutableType="Microsoft.Pipeline"
+          DTS:LocaleID="-1"
+          DTS:ObjectName="DFT - Carga dimModelo">
+          <DTS:Variables />
+          <DTS:ObjectData>
+            <pipeline version="1" />
+          </DTS:ObjectData>
+        </DTS:Executable>
+        <DTS:Executable
+          DTS:refId="Package\Contenedor Flujo en Paralelo (HEFESTO)\DFT - Carga dimProductos"
+          DTS:CreationName="Microsoft.Pipeline"
+          DTS:Description="Tarea Flujo de Datos dimProductos (Depende de dimSubCategorias y dimModelo)"
+          DTS:DTSID="{8D63044C-864B-407D-A93C-BDC9548C5022}"
+          DTS:ExecutableType="Microsoft.Pipeline"
+          DTS:LocaleID="-1"
+          DTS:ObjectName="DFT - Carga dimProductos">
+          <DTS:Variables />
+          <DTS:ObjectData>
+            <pipeline version="1" />
+          </DTS:ObjectData>
+        </DTS:Executable>
+        <DTS:Executable
+          DTS:refId="Package\Contenedor Flujo en Paralelo (HEFESTO)\DFT - Carga dimClientes"
+          DTS:CreationName="Microsoft.Pipeline"
+          DTS:Description="Tarea Flujo de Datos dimClientes (Independiente)"
+          DTS:DTSID="{21E70E84-A806-4949-8DF8-655DB81C7600}"
+          DTS:ExecutableType="Microsoft.Pipeline"
+          DTS:LocaleID="-1"
+          DTS:ObjectName="DFT - Carga dimClientes">
+          <DTS:Variables />
+          <DTS:ObjectData>
+            <pipeline version="1" />
+          </DTS:ObjectData>
+        </DTS:Executable>
+        <DTS:Executable
+          DTS:refId="Package\Contenedor Flujo en Paralelo (HEFESTO)\DFT - Carga dimFechas"
+          DTS:CreationName="Microsoft.Pipeline"
+          DTS:Description="Tarea Flujo de Datos dimFechas (Independiente)"
+          DTS:DTSID="{71836A0F-E967-4DA2-AD9C-6DD5E56F6B93}"
+          DTS:ExecutableType="Microsoft.Pipeline"
+          DTS:LocaleID="-1"
+          DTS:ObjectName="DFT - Carga dimFechas">
+          <DTS:Variables />
+          <DTS:ObjectData>
+            <pipeline version="1" />
+          </DTS:ObjectData>
+        </DTS:Executable>
+        <DTS:Executable
+          DTS:refId="Package\Contenedor Flujo en Paralelo (HEFESTO)\DFT - Carga factVentas"
+          DTS:CreationName="Microsoft.Pipeline"
+          DTS:Description="Tarea Flujo de Datos factVentas (Depende de todas las dimensiones)"
+          DTS:DTSID="{8CB1B37A-F164-4C53-969A-2060E57E560D}"
+          DTS:ExecutableType="Microsoft.Pipeline"
+          DTS:LocaleID="-1"
+          DTS:ObjectName="DFT - Carga factVentas">
+          <DTS:Variables />
+          <DTS:ObjectData>
+            <pipeline version="1" />
+          </DTS:ObjectData>
+        </DTS:Executable>
+      </DTS:Executables>
+      <DTS:PrecedenceConstraints>
+        <!-- dimCategorias -> dimSubCategorias -->
+        <DTS:PrecedenceConstraint
+          DTS:refId="Package\Contenedor Flujo en Paralelo (HEFESTO).PrecedenceConstraints[Constraint_dimCategorias_dimSubCategorias]"
+          DTS:CreationName=""
+          DTS:DTSID="{C142A1FA-E793-4B06-9DCF-032CB566AEFF}"
+          DTS:From="Package\Contenedor Flujo en Paralelo (HEFESTO)\DFT - Carga dimCategorias"
+          DTS:LogicalAnd="True"
+          DTS:ObjectName="Constraint_dimCategorias_dimSubCategorias"
+          DTS:To="Package\Contenedor Flujo en Paralelo (HEFESTO)\DFT - Carga dimSubCategorias" />
+        
+        <!-- dimSubCategorias y dimModelo -> dimProductos -->
+        <DTS:PrecedenceConstraint
+          DTS:refId="Package\Contenedor Flujo en Paralelo (HEFESTO).PrecedenceConstraints[Constraint_dimSubCategorias_dimProductos]"
+          DTS:CreationName=""
+          DTS:DTSID="{7FF5FA4C-8113-48C6-8EE6-46BC8CF839B8}"
+          DTS:From="Package\Contenedor Flujo en Paralelo (HEFESTO)\DFT - Carga dimSubCategorias"
+          DTS:LogicalAnd="True"
+          DTS:ObjectName="Constraint_dimSubCategorias_dimProductos"
+          DTS:To="Package\Contenedor Flujo en Paralelo (HEFESTO)\DFT - Carga dimProductos" />
+        <DTS:PrecedenceConstraint
+          DTS:refId="Package\Contenedor Flujo en Paralelo (HEFESTO).PrecedenceConstraints[Constraint_dimModelo_dimProductos]"
+          DTS:CreationName=""
+          DTS:DTSID="{BF3B0019-ECF5-428A-906C-E54741799FFD}"
+          DTS:From="Package\Contenedor Flujo en Paralelo (HEFESTO)\DFT - Carga dimModelo"
+          DTS:LogicalAnd="True"
+          DTS:ObjectName="Constraint_dimModelo_dimProductos"
+          DTS:To="Package\Contenedor Flujo en Paralelo (HEFESTO)\DFT - Carga dimProductos" />
+
+        <!-- dimProductos, dimClientes y dimFechas -> factVentas -->
+        <DTS:PrecedenceConstraint
+          DTS:refId="Package\Contenedor Flujo en Paralelo (HEFESTO).PrecedenceConstraints[Constraint_dimProductos_factVentas]"
+          DTS:CreationName=""
+          DTS:DTSID="{DBDDFAD1-36F3-477E-8B99-51137AE945EC}"
+          DTS:From="Package\Contenedor Flujo en Paralelo (HEFESTO)\DFT - Carga dimProductos"
+          DTS:LogicalAnd="True"
+          DTS:ObjectName="Constraint_dimProductos_factVentas"
+          DTS:To="Package\Contenedor Flujo en Paralelo (HEFESTO)\DFT - Carga factVentas" />
+        <DTS:PrecedenceConstraint
+          DTS:refId="Package\Contenedor Flujo en Paralelo (HEFESTO).PrecedenceConstraints[Constraint_dimClientes_factVentas]"
+          DTS:CreationName=""
+          DTS:DTSID="{F2712EB1-61E1-40EE-B961-3D323460FA4B}"
+          DTS:From="Package\Contenedor Flujo en Paralelo (HEFESTO)\DFT - Carga dimClientes"
+          DTS:LogicalAnd="True"
+          DTS:ObjectName="Constraint_dimClientes_factVentas"
+          DTS:To="Package\Contenedor Flujo en Paralelo (HEFESTO)\DFT - Carga factVentas" />
+        <DTS:PrecedenceConstraint
+          DTS:refId="Package\Contenedor Flujo en Paralelo (HEFESTO).PrecedenceConstraints[Constraint_dimFechas_factVentas]"
+          DTS:CreationName=""
+          DTS:DTSID="{EBBE3AFF-2174-47C0-A3CC-2DD94CB778C7}"
+          DTS:From="Package\Contenedor Flujo en Paralelo (HEFESTO)\DFT - Carga dimFechas"
+          DTS:LogicalAnd="True"
+          DTS:ObjectName="Constraint_dimFechas_factVentas"
+          DTS:To="Package\Contenedor Flujo en Paralelo (HEFESTO)\DFT - Carga factVentas" />
+      </DTS:PrecedenceConstraints>
+    </DTS:Executable>
+  </DTS:Executables>
+  <DTS:DesignTimeProperties><![CDATA[<?xml version="1.0"?>
+<!--This CDATA section contains the layout information of the package.-->
+<Objects
+  Version="8">
+  <!--Each node below will contain properties that do not affect runtime behavior.-->
+  <Package
+    design-time-name="Package">
+    <LayoutInfo>
+      <GraphLayout
+        Capacity="32" xmlns="clr-namespace:Microsoft.SqlServer.IntegrationServices.Designer.Model.Serialization;assembly=Microsoft.SqlServer.IntegrationServices.Graph" xmlns:mssgle="clr-namespace:Microsoft.SqlServer.Graph.LayoutEngine;assembly=Microsoft.SqlServer.Graph" xmlns:assembly="http://schemas.microsoft.com/winfx/2006/xaml">
+        <!-- ================= CONTAINER 1: FLUJO SECUENCIAL ================= -->
+        <NodeLayout
+          Size="215,42"
+          Id="Package\Contenedor Flujo Secuencial (HEFESTO)\DFT - Carga dimCategorias"
+          TopLeft="35,20" />
+        <NodeLayout
+          Size="233,42"
+          Id="Package\Contenedor Flujo Secuencial (HEFESTO)\DFT - Carga dimSubCategorias"
+          TopLeft="26,100" />
+        <NodeLayout
+          Size="200,42"
+          Id="Package\Contenedor Flujo Secuencial (HEFESTO)\DFT - Carga dimModelo"
+          TopLeft="42,180" />
+        <NodeLayout
+          Size="213,42"
+          Id="Package\Contenedor Flujo Secuencial (HEFESTO)\DFT - Carga dimProductos"
+          TopLeft="36,260" />
+        <NodeLayout
+          Size="204,42"
+          Id="Package\Contenedor Flujo Secuencial (HEFESTO)\DFT - Carga dimClientes"
+          TopLeft="40,340" />
+        <NodeLayout
+          Size="197,42"
+          Id="Package\Contenedor Flujo Secuencial (HEFESTO)\DFT - Carga dimFechas"
+          TopLeft="44,420" />
+        <NodeLayout
+          Size="198,42"
+          Id="Package\Contenedor Flujo Secuencial (HEFESTO)\DFT - Carga factVentas"
+          TopLeft="43,500" />
+        
+        <EdgeLayout
+          Id="Package\Contenedor Flujo Secuencial (HEFESTO).PrecedenceConstraints[Constraint_dimCategorias_dimSubCategorias]"
+          TopLeft="142.5,62">
+          <EdgeLayout.Curve>
+            <mssgle:Curve
+              StartConnector="{assembly:Null}"
+              EndConnector="0,38"
+              Start="0,0"
+              End="0,30.5">
+              <mssgle:Curve.Segments>
+                <mssgle:SegmentCollection
+                  Capacity="5">
+                  <mssgle:LineSegment
+                    End="0,30.5" />
+                </mssgle:SegmentCollection>
+              </mssgle:Curve.Segments>
+            </mssgle:Curve>
+          </EdgeLayout.Curve>
+          <EdgeLayout.Labels>
+            <EdgeLabelCollection />
+          </EdgeLayout.Labels>
+        </EdgeLayout>
+        <EdgeLayout
+          Id="Package\Contenedor Flujo Secuencial (HEFESTO).PrecedenceConstraints[Constraint_dimSubCategorias_dimModelo]"
+          TopLeft="142.5,142">
+          <EdgeLayout.Curve>
+            <mssgle:Curve
+              StartConnector="{assembly:Null}"
+              EndConnector="0,38"
+              Start="0,0"
+              End="0,30.5">
+              <mssgle:Curve.Segments>
+                <mssgle:SegmentCollection
+                  Capacity="5">
+                  <mssgle:LineSegment
+                    End="0,30.5" />
+                </mssgle:SegmentCollection>
+              </mssgle:Curve.Segments>
+            </mssgle:Curve>
+          </EdgeLayout.Curve>
+          <EdgeLayout.Labels>
+            <EdgeLabelCollection />
+          </EdgeLayout.Labels>
+        </EdgeLayout>
+        <EdgeLayout
+          Id="Package\Contenedor Flujo Secuencial (HEFESTO).PrecedenceConstraints[Constraint_dimModelo_dimProductos]"
+          TopLeft="142.5,222">
+          <EdgeLayout.Curve>
+            <mssgle:Curve
+              StartConnector="{assembly:Null}"
+              EndConnector="0,38"
+              Start="0,0"
+              End="0,30.5">
+              <mssgle:Curve.Segments>
+                <mssgle:SegmentCollection
+                  Capacity="5">
+                  <mssgle:LineSegment
+                    End="0,30.5" />
+                </mssgle:SegmentCollection>
+              </mssgle:Curve.Segments>
+            </mssgle:Curve>
+          </EdgeLayout.Curve>
+          <EdgeLayout.Labels>
+            <EdgeLabelCollection />
+          </EdgeLayout.Labels>
+        </EdgeLayout>
+        <EdgeLayout
+          Id="Package\Contenedor Flujo Secuencial (HEFESTO).PrecedenceConstraints[Constraint_dimProductos_dimClientes]"
+          TopLeft="142.5,302">
+          <EdgeLayout.Curve>
+            <mssgle:Curve
+              StartConnector="{assembly:Null}"
+              EndConnector="0,38"
+              Start="0,0"
+              End="0,30.5">
+              <mssgle:Curve.Segments>
+                <mssgle:SegmentCollection
+                  Capacity="5">
+                  <mssgle:LineSegment
+                    End="0,30.5" />
+                </mssgle:SegmentCollection>
+              </mssgle:Curve.Segments>
+            </mssgle:Curve>
+          </EdgeLayout.Curve>
+          <EdgeLayout.Labels>
+            <EdgeLabelCollection />
+          </EdgeLayout.Labels>
+        </EdgeLayout>
+        <EdgeLayout
+          Id="Package\Contenedor Flujo Secuencial (HEFESTO).PrecedenceConstraints[Constraint_dimClientes_dimFechas]"
+          TopLeft="142.5,382">
+          <EdgeLayout.Curve>
+            <mssgle:Curve
+              StartConnector="{assembly:Null}"
+              EndConnector="0,38"
+              Start="0,0"
+              End="0,30.5">
+              <mssgle:Curve.Segments>
+                <mssgle:SegmentCollection
+                  Capacity="5">
+                  <mssgle:LineSegment
+                    End="0,30.5" />
+                </mssgle:SegmentCollection>
+              </mssgle:Curve.Segments>
+            </mssgle:Curve>
+          </EdgeLayout.Curve>
+          <EdgeLayout.Labels>
+            <EdgeLabelCollection />
+          </EdgeLayout.Labels>
+        </EdgeLayout>
+        <EdgeLayout
+          Id="Package\Contenedor Flujo Secuencial (HEFESTO).PrecedenceConstraints[Constraint_dimFechas_factVentas]"
+          TopLeft="142.5,462">
+          <EdgeLayout.Curve>
+            <mssgle:Curve
+              StartConnector="{assembly:Null}"
+              EndConnector="0,38"
+              Start="0,0"
+              End="0,30.5">
+              <mssgle:Curve.Segments>
+                <mssgle:SegmentCollection
+                  Capacity="5">
+                  <mssgle:LineSegment
+                    End="0,30.5" />
+                </mssgle:SegmentCollection>
+              </mssgle:Curve.Segments>
+            </mssgle:Curve>
+          </EdgeLayout.Curve>
+          <EdgeLayout.Labels>
+            <EdgeLabelCollection />
+          </EdgeLayout.Labels>
+        </EdgeLayout>
+
+        <ContainerLayout
+          HeaderHeight="43"
+          IsExpanded="True"
+          PanelSize="290,570"
+          Size="290,613"
+          Id="Package\Contenedor Flujo Secuencial (HEFESTO)"
+          TopLeft="40,30" />
+
+        <!-- ================= CONTAINER 2: FLUJO EN PARALELO ================= -->
+        <NodeLayout
+          Size="215,42"
+          Id="Package\Contenedor Flujo en Paralelo (HEFESTO)\DFT - Carga dimCategorias"
+          TopLeft="30,30" />
+        <NodeLayout
+          Size="233,42"
+          Id="Package\Contenedor Flujo en Paralelo (HEFESTO)\DFT - Carga dimSubCategorias"
+          TopLeft="21,130" />
+        <NodeLayout
+          Size="200,42"
+          Id="Package\Contenedor Flujo en Paralelo (HEFESTO)\DFT - Carga dimModelo"
+          TopLeft="285,30" />
+        <NodeLayout
+          Size="213,42"
+          Id="Package\Contenedor Flujo en Paralelo (HEFESTO)\DFT - Carga dimProductos"
+          TopLeft="150,230" />
+        <NodeLayout
+          Size="204,42"
+          Id="Package\Contenedor Flujo en Paralelo (HEFESTO)\DFT - Carga dimClientes"
+          TopLeft="520,30" />
+        <NodeLayout
+          Size="197,42"
+          Id="Package\Contenedor Flujo en Paralelo (HEFESTO)\DFT - Carga dimFechas"
+          TopLeft="750,30" />
+        <NodeLayout
+          Size="198,42"
+          Id="Package\Contenedor Flujo en Paralelo (HEFESTO)\DFT - Carga factVentas"
+          TopLeft="440,370" />
+
+        <!-- dimCategorias -> dimSubCategorias -->
+        <EdgeLayout
+          Id="Package\Contenedor Flujo en Paralelo (HEFESTO).PrecedenceConstraints[Constraint_dimCategorias_dimSubCategorias]"
+          TopLeft="137.5,72">
+          <EdgeLayout.Curve>
+            <mssgle:Curve
+              StartConnector="{assembly:Null}"
+              EndConnector="0,58"
+              Start="0,0"
+              End="0,50.5">
+              <mssgle:Curve.Segments>
+                <mssgle:SegmentCollection
+                  Capacity="5">
+                  <mssgle:LineSegment
+                    End="0,50.5" />
+                </mssgle:SegmentCollection>
+              </mssgle:Curve.Segments>
+            </mssgle:Curve>
+          </EdgeLayout.Curve>
+          <EdgeLayout.Labels>
+            <EdgeLabelCollection />
+          </EdgeLayout.Labels>
+        </EdgeLayout>
+
+        <!-- dimSubCategorias -> dimProductos -->
+        <EdgeLayout
+          Id="Package\Contenedor Flujo en Paralelo (HEFESTO).PrecedenceConstraints[Constraint_dimSubCategorias_dimProductos]"
+          TopLeft="137.5,172">
+          <EdgeLayout.Curve>
+            <mssgle:Curve
+              StartConnector="{assembly:Null}"
+              EndConnector="75,58"
+              Start="0,0"
+              End="75,50.5">
+              <mssgle:Curve.Segments>
+                <mssgle:SegmentCollection
+                  Capacity="5">
+                  <mssgle:LineSegment
+                    End="0,25" />
+                  <mssgle:CubicBezierSegment
+                    Point1="0,25"
+                    Point2="0,29"
+                    Point3="4,29" />
+                  <mssgle:LineSegment
+                    End="71,29" />
+                  <mssgle:CubicBezierSegment
+                    Point1="71,29"
+                    Point2="75,29"
+                    Point3="75,33" />
+                  <mssgle:LineSegment
+                    End="75,50.5" />
+                </mssgle:SegmentCollection>
+              </mssgle:Curve.Segments>
+            </mssgle:Curve>
+          </EdgeLayout.Curve>
+          <EdgeLayout.Labels>
+            <EdgeLabelCollection />
+          </EdgeLayout.Labels>
+        </EdgeLayout>
+
+        <!-- dimModelo -> dimProductos -->
+        <EdgeLayout
+          Id="Package\Contenedor Flujo en Paralelo (HEFESTO).PrecedenceConstraints[Constraint_dimModelo_dimProductos]"
+          TopLeft="385,72">
+          <EdgeLayout.Curve>
+            <mssgle:Curve
+              StartConnector="{assembly:Null}"
+              EndConnector="-85,158"
+              Start="0,0"
+              End="-85,150.5">
+              <mssgle:Curve.Segments>
+                <mssgle:SegmentCollection
+                  Capacity="5">
+                  <mssgle:LineSegment
+                    End="0,85" />
+                  <mssgle:CubicBezierSegment
+                    Point1="0,85"
+                    Point2="0,89"
+                    Point3="-4,89" />
+                  <mssgle:LineSegment
+                    End="-81,89" />
+                  <mssgle:CubicBezierSegment
+                    Point1="-81,89"
+                    Point2="-85,89"
+                    Point3="-85,93" />
+                  <mssgle:LineSegment
+                    End="-85,150.5" />
+                </mssgle:SegmentCollection>
+              </mssgle:Curve.Segments>
+            </mssgle:Curve>
+          </EdgeLayout.Curve>
+          <EdgeLayout.Labels>
+            <EdgeLabelCollection />
+          </EdgeLayout.Labels>
+        </EdgeLayout>
+
+        <!-- dimProductos -> factVentas -->
+        <EdgeLayout
+          Id="Package\Contenedor Flujo en Paralelo (HEFESTO).PrecedenceConstraints[Constraint_dimProductos_factVentas]"
+          TopLeft="256.5,272">
+          <EdgeLayout.Curve>
+            <mssgle:Curve
+              StartConnector="{assembly:Null}"
+              EndConnector="230,98"
+              Start="0,0"
+              End="230,90.5">
+              <mssgle:Curve.Segments>
+                <mssgle:SegmentCollection
+                  Capacity="5">
+                  <mssgle:LineSegment
+                    End="0,50" />
+                  <mssgle:CubicBezierSegment
+                    Point1="0,50"
+                    Point2="0,54"
+                    Point3="4,54" />
+                  <mssgle:LineSegment
+                    End="226,54" />
+                  <mssgle:CubicBezierSegment
+                    Point1="226,54"
+                    Point2="230,54"
+                    Point3="230,58" />
+                  <mssgle:LineSegment
+                    End="230,90.5" />
+                </mssgle:SegmentCollection>
+              </mssgle:Curve.Segments>
+            </mssgle:Curve>
+          </EdgeLayout.Curve>
+          <EdgeLayout.Labels>
+            <EdgeLabelCollection />
+          </EdgeLayout.Labels>
+        </EdgeLayout>
+
+        <!-- dimClientes -> factVentas -->
+        <EdgeLayout
+          Id="Package\Contenedor Flujo en Paralelo (HEFESTO).PrecedenceConstraints[Constraint_dimClientes_factVentas]"
+          TopLeft="622,72">
+          <EdgeLayout.Curve>
+            <mssgle:Curve
+              StartConnector="{assembly:Null}"
+              EndConnector="-55,298"
+              Start="0,0"
+              End="-55,290.5">
+              <mssgle:Curve.Segments>
+                <mssgle:SegmentCollection
+                  Capacity="5">
+                  <mssgle:LineSegment
+                    End="0,170" />
+                  <mssgle:CubicBezierSegment
+                    Point1="0,170"
+                    Point2="0,174"
+                    Point3="-4,174" />
+                  <mssgle:LineSegment
+                    End="-51,174" />
+                  <mssgle:CubicBezierSegment
+                    Point1="-51,174"
+                    Point2="-55,174"
+                    Point3="-55,178" />
+                  <mssgle:LineSegment
+                    End="-55,290.5" />
+                </mssgle:SegmentCollection>
+              </mssgle:Curve.Segments>
+            </mssgle:Curve>
+          </EdgeLayout.Curve>
+          <EdgeLayout.Labels>
+            <EdgeLabelCollection />
+          </EdgeLayout.Labels>
+        </EdgeLayout>
+
+        <!-- dimFechas -> factVentas -->
+        <EdgeLayout
+          Id="Package\Contenedor Flujo en Paralelo (HEFESTO).PrecedenceConstraints[Constraint_dimFechas_factVentas]"
+          TopLeft="848.5,72">
+          <EdgeLayout.Curve>
+            <mssgle:Curve
+              StartConnector="{assembly:Null}"
+              EndConnector="-280,298"
+              Start="0,0"
+              End="-280,290.5">
+              <mssgle:Curve.Segments>
+                <mssgle:SegmentCollection
+                  Capacity="5">
+                  <mssgle:LineSegment
+                    End="0,170" />
+                  <mssgle:CubicBezierSegment
+                    Point1="0,170"
+                    Point2="0,174"
+                    Point3="-4,174" />
+                  <mssgle:LineSegment
+                    End="-276,174" />
+                  <mssgle:CubicBezierSegment
+                    Point1="-276,174"
+                    Point2="-280,174"
+                    Point3="-280,178" />
+                  <mssgle:LineSegment
+                    End="-280,290.5" />
+                </mssgle:SegmentCollection>
+              </mssgle:Curve.Segments>
+            </mssgle:Curve>
+          </EdgeLayout.Curve>
+          <EdgeLayout.Labels>
+            <EdgeLabelCollection />
+          </EdgeLayout.Labels>
+        </EdgeLayout>
+
+        <ContainerLayout
+          HeaderHeight="43"
+          IsExpanded="True"
+          PanelSize="980,570"
+          Size="980,613"
+          Id="Package\Contenedor Flujo en Paralelo (HEFESTO)"
+          TopLeft="370,30" />
+      </GraphLayout>
+    </LayoutInfo>
+  </Package>
+</Objects>]]></DTS:DesignTimeProperties>
+</DTS:Executable>

@@ -1,0 +1,34 @@
+model Model
+	culture: es-MX
+	defaultPowerBIDataSourceVersion: powerBI_V3
+	sourceQueryCulture: es-EC
+	dataAccessOptions
+		legacyRedirects
+		returnErrorValuesAsNull
+
+annotation __PBI_TimeIntelligenceEnabled = 0
+
+annotation PBI_QueryOrder = ["DimDate","DimChannel","DimTerritory","DimSalesPerson","DimSpecialOffer","DimProduct","DimCustomer","FactSales","FactSalesQuota","DimRiesgoSegmento","_Medidas"]
+
+annotation PBI_ProTooling = ["DevMode"]
+
+ref table DimDate
+ref table DimChannel
+ref table DimTerritory
+ref table DimSalesPerson
+ref table DimSpecialOffer
+ref table DimProduct
+ref table DimCustomer
+ref table FactSales
+ref table FactSalesQuota
+ref table DimRiesgoSegmento
+ref table _Medidas
+
+ref role Junta_Directiva
+ref role Ejecutivo_Dinamico
+ref role Region_NorthAmerica
+ref role Region_Europe
+ref role Region_Pacific
+
+ref cultureInfo es-MX
+

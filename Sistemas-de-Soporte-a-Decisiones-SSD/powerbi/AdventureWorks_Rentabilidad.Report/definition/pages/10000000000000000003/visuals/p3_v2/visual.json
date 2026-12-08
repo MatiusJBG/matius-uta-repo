@@ -1,0 +1,148 @@
+{
+  "position": {
+    "width": 976,
+    "y": 240,
+    "z": 302,
+    "x": 920,
+    "tabOrder": 302,
+    "height": 410
+  },
+  "name": "p3_v2",
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.14.0/schema.json",
+  "visual": {
+    "query": {
+      "queryState": {
+        "Y": {
+          "projections": [
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "_Medidas"
+                    }
+                  },
+                  "Property": "Ventas B2B Ejecutivo"
+                }
+              },
+              "nativeQueryRef": "Ventas B2B Ejecutivo",
+              "queryRef": "_Medidas.Ventas B2B Ejecutivo"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "_Medidas"
+                    }
+                  },
+                  "Property": "Cuota Asignada"
+                }
+              },
+              "nativeQueryRef": "Cuota Asignada",
+              "queryRef": "_Medidas.Cuota Asignada"
+            }
+          ]
+        },
+        "Category": {
+          "projections": [
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "DimDate"
+                    }
+                  },
+                  "Property": "QuotaPeriodLabel"
+                }
+              },
+              "nativeQueryRef": "QuotaPeriodLabel",
+              "active": true,
+              "queryRef": "DimDate.QuotaPeriodLabel"
+            }
+          ]
+        },
+        "Y2": {
+          "projections": [
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "_Medidas"
+                    }
+                  },
+                  "Property": "Cumplimiento Cuota %"
+                }
+              },
+              "nativeQueryRef": "Cumplimiento Cuota %",
+              "queryRef": "_Medidas.Cumplimiento Cuota %"
+            }
+          ]
+        }
+      },
+      "sortDefinition": {
+        "sort": [
+          {
+            "field": {
+              "Column": {
+                "Expression": {
+                  "SourceRef": {
+                    "Entity": "DimDate"
+                  }
+                },
+                "Property": "QuotaPeriodLabel"
+              }
+            },
+            "direction": "Ascending"
+          }
+        ]
+      }
+    },
+    "visualContainerObjects": {
+      "subTitle": [
+        {
+          "properties": {
+            "text": {
+              "expr": {
+                "Literal": {
+                  "Value": "'Los 12 ciclos trimestrales de cuota muestran cumplimiento entre 79.6% y 89.1%'"
+                }
+              }
+            },
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "title": [
+        {
+          "properties": {
+            "text": {
+              "expr": {
+                "Literal": {
+                  "Value": "'Evolución Trimestral: Ventas B2B vs Cuota y Cumplimiento %'"
+                }
+              }
+            },
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            }
+          }
+        }
+      ]
+    },
+    "visualType": "lineClusteredColumnComboChart",
+    "drillFilterOtherVisuals": true
+  }
+}

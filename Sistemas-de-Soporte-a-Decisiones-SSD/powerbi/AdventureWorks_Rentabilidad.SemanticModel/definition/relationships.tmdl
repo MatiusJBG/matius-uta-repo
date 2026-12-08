@@ -1,0 +1,40 @@
+relationship 37666153-6542-40bd-96de-3d4255896827
+	fromColumn: FactSales.OrderDateKey
+	toColumn: DimDate.DateKey
+
+relationship 7832c351-cd6c-4bfa-979a-35b48188d53c
+	fromColumn: FactSales.ProductKey
+	toColumn: DimProduct.ProductKey
+
+relationship 356b9a17-84ef-40f2-b857-eb5a53b54d75
+	fromColumn: FactSales.CustomerKey
+	toColumn: DimCustomer.CustomerKey
+
+relationship 60039855-0d48-4dd9-ae83-21bdd7b47dc1
+	fromColumn: FactSales.SalesPersonKey
+	toColumn: DimSalesPerson.SalesPersonKey
+
+relationship c0369553-50cb-4f3d-ba3f-7114047ecae4
+	fromColumn: FactSales.TerritoryKey
+	toColumn: DimTerritory.TerritoryKey
+
+relationship 06d3d76a-e17f-47d0-af01-38a61ccc1dd2
+	fromColumn: FactSales.ChannelKey
+	toColumn: DimChannel.ChannelKey
+
+relationship eb20dfee-95e1-4379-b39c-ff1dfd97b6a3
+	fromColumn: FactSales.PromotionKey
+	toColumn: DimSpecialOffer.PromotionKey
+
+relationship 3c869377-0cd9-4922-8b22-fed4003b1ce1
+	fromColumn: FactSalesQuota.QuotaDateKey
+	toColumn: DimDate.DateKey
+
+relationship a59aa1cb-187c-4abb-8c8b-1d86b100dd4e
+	fromColumn: FactSalesQuota.SalesPersonKey
+	toColumn: DimSalesPerson.SalesPersonKey
+
+relationship 4bc1bfd4-b320-4c58-b90b-36d4dfe3a55a
+	fromColumn: FactSalesQuota.TerritoryKey
+	toColumn: DimTerritory.TerritoryKey
+

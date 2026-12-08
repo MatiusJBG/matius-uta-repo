@@ -1,0 +1,138 @@
+/* ============================================================================
+   MEDIDAS DAX — EXAMEN DSS VARIANTE 2: OPTIMIZACIÓN DE INVENTARIOS Y LOGÍSTICA
+   Base de datos : DW_Logistica (DESTROYER\TABULAR)
+   Tabla contenedora en Power BI : _Medidas
+   ============================================================================ */
+
+-- ===================== 01. ENVÍOS (VENTAS) =====================
+
+Pedidos =
+DISTINCTCOUNT ( FactEnvios[NumeroPedido] )
+
+Unidades vendidas =
+SUM ( FactEnvios[Cantidad] )
+
+Flete total =
+SUM ( FactEnvios[FleteAsignado] )
+
+-- Transición de contexto: por cada pedido, CALCULATE convierte la fila en filtro
+Lead time promedio (días) =
+AVERAGEX (
+    VALUES ( FactEnvios[NumeroPedido] ),
+    CALCULATE ( MAX ( FactEnvios[DiasLeadTime] ) )
+)
+
+Pedidos fuera de SLA =
+SUMX (
+    VALUES ( FactEnvios[NumeroPedido] ),
+    VAR _lead = CALCULATE ( MAX ( FactEnvios[DiasLeadTime] ) )
+    VAR _sla  = CALCULATE ( MAXX ( FactEnvios, RELATED ( DimTransportista[SLADias] ) ) )
+    RETURN IF ( _lead > _sla, 1, 0 )
+)
+
+% Cumplimiento SLA =
+VAR _total = [Pedidos]
+RETURN DIVIDE ( _total - [Pedidos fuera de SLA], _total )
+
+-- Función iterativa por fila (X-function) con RELATED
+Penalización SLA envíos =
+SUMX (
+    FactEnvios,
+    VAR _sla    = RELATED ( DimTransportista[SLADias] )
+    VAR _pct    = RELATED ( DimTransportista[PenalidadPctDia] )
+    VAR _exceso = MAX ( 0, FactEnvios[DiasLeadTime] - _sla )
+    RETURN _exceso * _pct * FactEnvios[FleteAsignado]
+)
+
+
+-- ===================== 02. COMPRAS (LOGÍSTICA DE ENTRADA) =====================
+
+Órdenes de compra =
+DISTINCTCOUNT ( FactCompras[NumeroOrdenCompra] )
+
+Días de retraso =
+SUM ( FactCompras[DiasRetraso] )
+
+OC retrasadas (fallos críticos) =
+CALCULATE (
+    DISTINCTCOUNT ( FactCompras[NumeroOrdenCompra] ),
+    FactCompras[DiasRetraso] > 0
+)
+
+Penalización SLA compras =
+SUMX (
+    FactCompras,
+    FactCompras[DiasRetraso]
+        * RELATED ( DimTransportista[PenalidadPctDia] )
+        * FactCompras[FleteAsignado]
+)
+
+Penalización total =
+[Penalización SLA envíos] + [Penalización SLA compras]
+
+Flete compras =
+SUM ( FactCompras[FleteAsignado] )
+
+% Flete sobre compra =
+DIVIDE ( [Flete compras], SUM ( FactCompras[ImporteLinea] ) )
+
+Tasa de rechazo =
+DIVIDE ( SUM ( FactCompras[CantidadRechazada] ), SUM ( FactCompras[CantidadRecibida] ) )
+
+
+-- ===================== 03. DISPERSIÓN TEMPORAL =====================
+
+Desv. estándar lead time compras =
+STDEVX.P ( FactCompras, FactCompras[DiasLeadTime] )
+
+Retraso máximo (días) =
+MAX ( FactCompras[DiasRetraso] )
+
+
+-- ===================== 04. INTELIGENCIA DE TIEMPO =====================
+
+Flete total mes anterior =
+CALCULATE ( [Flete total], DATEADD ( DimFecha[Fecha], -1, MONTH ) )
+
+Var. flete vs mes anterior % =
+VAR _act = [Flete total]
+VAR _ant = [Flete total mes anterior]
+RETURN DIVIDE ( _act - _ant, _ant )
+
+Flete total acumulado año =
+TOTALYTD ( [Flete total], DimFecha[Fecha] )
+
+-- Uso explícito de relación inactiva por fecha de vencimiento
+Pedidos por vencimiento =
+CALCULATE (
+    [Pedidos],
+    USERELATIONSHIP ( DimFecha[FechaKey], FactEnvios[FechaVencimientoKey] )
+)
+
+
+-- ===================== 05. INVENTARIO =====================
+
+Stock total =
+SUM ( FactInventario[Cantidad] )
+
+Productos bajo punto de reorden =
+COUNTROWS (
+    FILTER (
+        VALUES ( DimProducto[ProductoKey] ),
+        VAR _stock   = [Stock total]
+        VAR _reorden = CALCULATE ( MAX ( DimProducto[PuntoReorden] ) )
+        RETURN NOT ISBLANK ( _stock ) && _stock < _reorden
+    )
+)
+
+Productos agotados con demanda =
+COUNTROWS (
+    FILTER (
+        VALUES ( DimProducto[ProductoKey] ),
+        VAR _stock = [Stock total]
+        RETURN NOT ISBLANK ( _stock ) && _stock = 0 && [Unidades vendidas] > 0
+    )
+)
+
+Stock vs demanda (x) =
+DIVIDE ( [Stock total], [Unidades vendidas] )

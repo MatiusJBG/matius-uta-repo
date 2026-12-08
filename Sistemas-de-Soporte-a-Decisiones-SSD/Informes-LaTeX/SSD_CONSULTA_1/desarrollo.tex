@@ -1,0 +1,602 @@
+\subsubsection{Uso de dimensiones}
+
+En SQL Server Analysis Services (SSAS), el Uso de Dimensiones (Dimension Usage) define la relación arquitectónica entre los grupos de medidas (tablas de hechos) y las dimensiones del cubo. Esta configuración determina cómo el motor de almacenamiento (MOLAP) filtra, agrega y proyecta los hechos a lo largo de los distintos ejes de coordenadas analíticas.
+
+SSAS clasifica las relaciones de dimensiones en los siguientes tipos fundamentales:
+
+\begingroup\small\sloppy\setlength{\tabcolsep}{4pt}\hyphenpenalty=0\exhyphenpenalty=0
+\begin{longtable}{@{} >{\raggedright\arraybackslash}p{3.09cm} >{\raggedright\arraybackslash}p{5.92cm} >{\raggedright\arraybackslash}p{5.60cm} @{}}
+\rowcolor{encabezadoSSAS}
+{}\textcolor{white}{\textbf{Tipo de Relación}} & \textcolor{white}{\textbf{Descripción Técnica}} & \textcolor{white}{\textbf{Caso de Uso Típico}} \\
+\midrule
+\endfirsthead
+\rowcolor{encabezadoSSAS}
+{}\textcolor{white}{\textbf{Tipo de Relación}} & \textcolor{white}{\textbf{Descripción Técnica}} & \textcolor{white}{\textbf{Caso de Uso Típico}} \\
+\midrule
+\endhead
+\bottomrule
+\endlastfoot
+{}Normal (Regular) & La tabla de hechos y la dimensión se unen directamente mediante una clave externa (FK) y clave principal (PK).\allowbreak{} & Relación estándar 1 a N (ej.\allowbreak{} factVentas $\rightarrow$ dimClientes).\allowbreak{} \\
+{}Referenciada (Referenced) & La tabla de hechos se conecta a una dimensión a través de otra dimensión intermedia (esquema en copo de nieve).\allowbreak{} & Cuando se expone una tabla de grano superior (ej.\allowbreak{} Categoría) como dimensión separada.\allowbreak{} \\
+{}De Hechos (Fact /\allowbreak{} Degenerate) & La dimensión comparte la misma tabla subyacente que el grupo de medidas.\allowbreak{} & Atributos transaccionales sin tabla propia (ej.\allowbreak{} OrdenID, número de factura).\allowbreak{} \\
+{}Muchos a Muchos (Many-\allowbreak{}to-\allowbreak{}Many) & La dimensión se relaciona con los hechos mediante una tabla puente intermedia.\allowbreak{} & Un cliente con múltiples cuentas o un producto con múltiples promociones concurrentes.\allowbreak{} \\
+{}Sin Relación (No Relationship) & La dimensión no tiene intersección analítica con ese grupo de medidas específico.\allowbreak{} & Cubos multitemáticos donde una dimensión solo aplica a ciertos hechos.\allowbreak{} \\
+\end{longtable}
+\endgroup
+
+\subapartado{Granularidad y Relaciones de Atributos}
+
+La granularidad especifica el nivel de detalle más bajo al que una dimensión se enlaza con un grupo de medidas (generalmente el atributo clave de la dimensión). Para garantizar el rendimiento óptimo y evitar consultas relacionales costosas en tiempo de ejecución, los atributos dentro de la dimensión deben estructurarse mediante Relaciones de Atributo (Attribute Relationships) rígidas (ej. Producto $\rightarrow$ SubCategoría $\rightarrow$ Categoría), permitiendo a SSAS pre calcular índices de agregación eficientes.
+
+\subapartado{Aplicación Técnica al Modelo Prueba5 (AdventureWorks)}
+
+En la solución Prueba002-SSD, basada en la vista de origen de datos Prueba5.dsv, el modelo físico presenta una estructura en copo de nieve (Snowflake) en el dominio de productos (factVentas $\rightarrow$ dimProductos $\rightarrow$ dimSubCategoria $\rightarrow$ dimCategoria y dimModelo).
+
+Para optimizar el cubo, se adopta la arquitectura recomendada por Microsoft: aplanar el copo de nieve a nivel lógico dentro de la dimensión Dim Productos.dim, manteniendo relaciones de tipo Normal en la matriz de uso de dimensiones del cubo.
+
+\subapartado{Matriz de Uso de Dimensiones del Cubo}
+
+\begingroup\scriptsize\sloppy\setlength{\tabcolsep}{4pt}\hyphenpenalty=0\exhyphenpenalty=0
+\begin{longtable}{@{} >{\raggedright\arraybackslash}p{2.05cm} >{\raggedright\arraybackslash}p{1.99cm} >{\raggedright\arraybackslash}p{1.99cm} >{\raggedright\arraybackslash}p{2.54cm} >{\raggedright\arraybackslash}p{2.51cm} >{\raggedright\arraybackslash}p{2.67cm} @{}}
+\rowcolor{encabezadoSSAS}
+{}\textcolor{white}{\textbf{Grupo de Medidas}} & \textcolor{white}{\textbf{Dimensión del Cubo}} & \textcolor{white}{\textbf{Tipo de Relación}} & \textcolor{white}{\textbf{Atributo de Granularidad}} & \textcolor{white}{\textbf{Columna en Hechos (factVentas)}} & \textcolor{white}{\textbf{Columna en Dimensión}} \\
+\midrule
+\endfirsthead
+\rowcolor{encabezadoSSAS}
+{}\textcolor{white}{\textbf{Grupo de Medidas}} & \textcolor{white}{\textbf{Dimensión del Cubo}} & \textcolor{white}{\textbf{Tipo de Relación}} & \textcolor{white}{\textbf{Atributo de Granularidad}} & \textcolor{white}{\textbf{Columna en Hechos (factVentas)}} & \textcolor{white}{\textbf{Columna en Dimensión}} \\
+\midrule
+\endhead
+\bottomrule
+\endlastfoot
+{}factVentas & Dim Productos & Normal (Regular) & ProductoID (Key) & factVentas.\allowbreak{}ProductoID & dimProductos.\allowbreak{}ProductoID \\
+{}factVentas & Dim Fecha & Normal (Regular) & FechaID (Key) & factVentas.\allowbreak{}FechaID & dimFecha.\allowbreak{}FechaID \\
+{}factVentas & Dim Clientes & Normal (Regular) & ClienteID (Key) & factVentas.\allowbreak{}ClienteID & dimClientes.\allowbreak{}ClienteID \\
+\end{longtable}
+\endgroup
+
+\subapartado{Ejemplo Practico}
+
+\begin{enumerate}[leftmargin=*]
+\item En el Explorador de soluciones, haz doble clic en Dim Productos.dim.
+\end{enumerate}
+
+En el panel central (Estructura de dimensión), observa el panel Vista del origen de datos. Debes ver dimProductos, dimSubCategoria, dimCategoria y dimModelo.
+
+Arrastramos desde esas tablas hacia el panel Atributos los campos descriptivos:
+
+\begin{itemize}[leftmargin=*]
+\item De dimCategoria: Categoria
+\item De dimSubCategoria: SubCategoria
+\item De dimModelo: Modelo
+\item De dimProductos: Producto
+\end{itemize}
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.55\textwidth]{imagenes/image1.png}
+\end{figure}
+
+En el panel Jerarquías, crea una nueva jerarquía llamada Cat-SubCat-Prod:
+
+\begin{itemize}[leftmargin=*]
+\item Nivel 1 (Superior): Categoria
+\item Nivel 2: SubCategoria
+\item Nivel 3 (Detalle): Producto
+\end{itemize}
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.76\textwidth]{imagenes/image2.png}
+\end{figure}
+
+\begin{enumerate}[leftmargin=*]
+\item Definir las Relaciones de Atributos (Attribute Relationships).
+\end{enumerate}
+\begin{itemize}[leftmargin=*]
+\item En el diseñador de Dim Productos.dim, ve a la pestaña Relaciones de atributo.
+\item Verifica o crea el encadenamiento natural:
+\end{itemize}
+
+Producto$\longrightarrow$SubCategoria$\longrightarrow$Categoria
+
+\begin{itemize}[leftmargin=*]
+\item En las propiedades de cada relación, establece RelationshipType = Rigid (Rígida), ya que un producto o subcategoría difícilmente cambia de categoría padre.
+\end{itemize}
+\begin{enumerate}[leftmargin=*]
+\item Configurar el Uso de Dimensiones
+\end{enumerate}
+\begin{itemize}[leftmargin=*]
+\item Abre tu cubo en el diseñador y haz clic en la pestaña Uso de dimensiones (Dimension Usage).
+\item Verás una cuadrícula: las filas son tus dimensiones (Dim Productos, Dim Fecha, Dim Clientes) y las columnas son los grupos de medidas (factVentas).
+\item Haz clic en el botón de puntos suspensivos [...] en la celda de intersección entre Dim Productos y factVentas:
+\end{itemize}
+\begin{itemize}[leftmargin=*]
+\item Tipo de relación: Selecciona Normal.
+\item Atributo de granularidad: Debe estar en Producto ID (o la clave primaria).
+\item Columnas de la tabla de dimensiones: ProductoID.
+\item Columnas de la tabla de medidas: ProductoID.
+\end{itemize}
+\begin{itemize}[leftmargin=*]
+\item Repite la verificación para Dim Fecha (FechaID $\leftrightarrow$ FechaID) y Dim Clientes (ClienteID $\leftrightarrow$ ClienteID).
+\item Guarda todos los cambios (Ctrl + Shift + S).
+\item Compilamos e implementamos.
+\end{itemize}
+\begin{enumerate}[leftmargin=*]
+\item Presentación en EXCEL.
+\end{enumerate}
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.84\textwidth]{imagenes/image3.png}
+\end{figure}
+
+\subsubsection{Cálculos}
+
+\subapartado{Cálculos y Script MDX en SSAS}
+
+En SQL Server Analysis Services, los Cálculos (Calculations) son expresiones escritas en lenguaje MDX (MultiDimensional eXpressions) que se ejecutan sobre el cubo para crear nuevas métricas analíticas a partir de los datos existentes.
+
+A diferencia de las columnas físicas de una base de datos o de las columnas calculadas en una vista de origen de datos (DSV), los Miembros Calculados (Calculated Members) tienen ventajas clave:
+
+\begin{itemize}[leftmargin=*]
+\item Cálculo en tiempo de consulta (Query-time): No ocupan espacio físico de almacenamiento en las particiones MOLAP; se evalúan en memoria RAM al momento en que el usuario ejecuta la consulta.
+\item Resolución de medidas no aditivas: Ciertas métricas de negocio (como precios unitarios, márgenes porcentuales o promedios) no admiten la operación de suma simple. Sumar precios unitarios de diferentes filas arroja una cifra absurda (como los \$27 millones de tu prueba inicial). Los cálculos MDX permiten calcular ratios dinámicas ponderados en cualquier nivel de agregación (por producto, subcategoría o total general).
+\item Centralización de reglas de negocio: La lógica se programa una sola vez en el servidor de análisis. Cualquier cliente (Excel, Power BI, Reporting Services) obtiene el mismo resultado garantizando consistencia semántica corporativa.
+\end{itemize}
+
+\begingroup\scriptsize\sloppy\setlength{\tabcolsep}{4pt}\hyphenpenalty=0\exhyphenpenalty=0
+\begin{longtable}{@{} >{\raggedright\arraybackslash}p{2.22cm} >{\raggedright\arraybackslash}p{3.59cm} >{\raggedright\arraybackslash}p{1.80cm} >{\raggedright\arraybackslash}p{2.85cm} >{\raggedright\arraybackslash}p{3.58cm} @{}}
+\rowcolor{encabezadoSSAS}
+{}\textcolor{white}{\textbf{Nombre del Miembro Calculado}} & \textcolor{white}{\textbf{Expresión MDX}} & \textcolor{white}{\textbf{Formato (Format String)}} & \textcolor{white}{\textbf{Comportamiento si no está vacío (Non-\allowbreak{}Empty Behavior)}} & \textcolor{white}{\textbf{Propósito de Negocio}} \\
+\midrule
+\endfirsthead
+\rowcolor{encabezadoSSAS}
+{}\textcolor{white}{\textbf{Nombre del Miembro Calculado}} & \textcolor{white}{\textbf{Expresión MDX}} & \textcolor{white}{\textbf{Formato (Format String)}} & \textcolor{white}{\textbf{Comportamiento si no está vacío (Non-\allowbreak{}Empty Behavior)}} & \textcolor{white}{\textbf{Propósito de Negocio}} \\
+\midrule
+\endhead
+\bottomrule
+\endlastfoot
+{}[Measures].\allowbreak{}[Descuento Unitario Promedio] & IIF([Measures].\allowbreak{}[Cantidad] = 0, 0, [Measures].\allowbreak{}[Descuento Total] /\allowbreak{} [Measures].\allowbreak{}[Cantidad]) & Currency (\$\#,\#\#0.\allowbreak{}00) & [Measures].\allowbreak{}[Cantidad] & Mide el descuento real otorgado por cada unidad física vendida, protegiendo contra división para cero.\allowbreak{} \\
+{}[Measures].\allowbreak{}[Ventas Netas] & ([Measures].\allowbreak{}[Cantidad] * [Measures].\allowbreak{}[Precio Unitario]) -\allowbreak{} [Measures].\allowbreak{}[Descuento Total] & Currency (\$\#,\#\#0.\allowbreak{}00) & [Measures].\allowbreak{}[Cantidad] & Determina el ingreso neto real facturado deduciendo las rebajas del valor de lista.\allowbreak{} \\
+{}[Measures].\allowbreak{}[Ratio Descuento \%] & IIF(([Measures].\allowbreak{}[Cantidad] * [Measures].\allowbreak{}[Precio Unitario]) = 0, 0, [Measures].\allowbreak{}[Descuento Total] /\allowbreak{} ([Measures].\allowbreak{}[Cantidad] * [Measures].\allowbreak{}[Precio Unitario])) & Percent (0.\allowbreak{}00\%) & [Measures].\allowbreak{}[Descuento Total] & Evalúa la agresividad comercial:\allowbreak{} porcentaje del valor bruto que se sacrificó en descuentos.\allowbreak{} \\
+\end{longtable}
+\endgroup
+
+\subapartado{Ejemplo práctico.}
+
+\begin{itemize}[leftmargin=*]
+\item Crear el Cálculo 1 --- Descuento Unitario Promedio
+\end{itemize}
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=1.00\textwidth]{imagenes/image4.png}
+\end{figure}
+
+\begin{itemize}[leftmargin=*]
+\item Crear el Cálculo 2 --- Ventas Netas
+\end{itemize}
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=1.00\textwidth]{imagenes/image5.png}
+\end{figure}
+
+\begin{itemize}[leftmargin=*]
+\item Crear el Cálculo 3 --- Ratio Descuento \%
+\end{itemize}
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=1.00\textwidth]{imagenes/image6.png}
+\end{figure}
+
+\begin{itemize}[leftmargin=*]
+\item Evidencia en Excel.
+\end{itemize}
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=1.00\textwidth]{imagenes/image7.png}
+\end{figure}
+
+\subsubsection{KPI}
+
+En SQL Server Analysis Services, un KPI (Key Performance Indicator) es una construcción analítica del servidor diseñada para evaluar el grado de éxito de una organización respecto a metas estratégicas y operativas cuantificables.
+
+A diferencia de una medida estática o un cálculo simple, un KPI multidimensional formal en SSAS encapsula cuatro expresiones obligatorias evaluadas dinámicamente mediante MDX:
+
+\begin{itemize}[leftmargin=*]
+\item Valor (Value): Expresión MDX que retorna el dato cuantitativo real observado en el contexto actual (ej. monto facturado o volumen vendido).
+\item Objetivo (Goal): Expresión MDX que calcula el umbral numérico, presupuesto o meta contra la cual se compara el Valor. Puede ser un número fijo, una cuota presupuestada o una función basada en periodos relativos (como un porcentaje de incremento sobre el año previo).
+\item Estado (Status): Expresión MDX condicional normalizada que compara el Valor frente al Objetivo y retorna un número escalar en el rango de [-1,1]:
+\begin{itemize}[leftmargin=*]
+\item 1 (Verde / Favorable): El desempeño cumple o supera la meta fijada.
+\item 0 (Amarillo / Alerta o Tolerancia): El desempeño se encuentra dentro de un margen aceptable de tolerancia, pero por debajo del objetivo ideal.
+\item -1 (Rojo / Crítico): El desempeño no alcanza el umbral mínimo permitido.
+\end{itemize}
+\end{itemize}
+\begin{itemize}[leftmargin=*]
+\item Tendencia (Trend): Expresión MDX que compara el comportamiento del Valor en el miembro temporal activo frente a un periodo temporal predecesor inmediato (generalmente el mes o año anterior mediante ParallelPeriod), devolviendo igualmente \$[-1, 1]\$ (crecimiento, estancamiento o decrecimiento).
+\end{itemize}
+
+El motor SSAS asocia a cada KPI un Indicador Gráfico (Graphic Indicator) predeterminado (semáforos, cilindros, flechas de dirección), el cual es interpretado y renderizado automáticamente por aplicaciones cliente como Excel, Power BI o SQL Server Reporting Services (SSRS).
+
+\subapartado{Especificación Técnica del KPI en el cubo.}
+
+\begingroup\footnotesize\sloppy\setlength{\tabcolsep}{4pt}\hyphenpenalty=0\exhyphenpenalty=0
+\begin{longtable}{@{} >{\raggedright\arraybackslash}p{2.24cm} >{\raggedright\arraybackslash}p{2.85cm} >{\raggedright\arraybackslash}p{3.58cm} >{\raggedright\arraybackslash}p{5.65cm} @{}}
+\rowcolor{encabezadoSSAS}
+{}\textcolor{white}{\textbf{Elemento}} & \textcolor{white}{\textbf{Configuración en SSDT}} & \textcolor{white}{\textbf{Expresión MDX /\allowbreak{} Valor}} & \textcolor{white}{\textbf{Propósito Analítico}} \\
+\midrule
+\endfirsthead
+\rowcolor{encabezadoSSAS}
+{}\textcolor{white}{\textbf{Elemento}} & \textcolor{white}{\textbf{Configuración en SSDT}} & \textcolor{white}{\textbf{Expresión MDX /\allowbreak{} Valor}} & \textcolor{white}{\textbf{Propósito Analítico}} \\
+\midrule
+\endhead
+\bottomrule
+\endlastfoot
+{}Nombre & Name & Cumplimiento Ventas Netas & Identificador del indicador en el explorador de campos.\allowbreak{} \\
+{}Grupo de medidas & Associated measure group & factVentas & Vincula el contexto dimensional del hecho transaccional.\allowbreak{} \\
+{}Valor (Value) & Value Expression & [Measures].\allowbreak{}[Ventas Netas] & Evalúa la facturación neta real ya deducidos los descuentos.\allowbreak{} \\
+{}Objetivo (Goal) & Goal Expression & ([Measures].\allowbreak{}[Cantidad] * [Measures].\allowbreak{}[Precio Unitario]) * 0.\allowbreak{}95 & Meta financiera:\allowbreak{} capturar como mínimo el 95\% del valor de lista (tolerancia máxima de descuento comercial del 5\%).\allowbreak{} \\
+{}Estado (Status) & Status Expression & (Ver capturasen el Paso 3.\allowbreak{}2.\allowbreak{}1) & Retorna 1 si $\geq$100\%, 0 si se sitúa entre el 90\% y 99\%, y -\allowbreak{}1 si es inferior al 90\% de la meta.\allowbreak{} \\
+{}Indicador gráfico & Status indicator & Traffic light (Semáforo de tres colores) & Iconografía visual para clientes conectados.\allowbreak{} \\
+{}Tendencia (Trend) & Trend Expression & (Ver capturas en el Paso 3.\allowbreak{}2.\allowbreak{}1) & Compara las Ventas Netas frente al año anterior utilizando ParallelPeriod.\allowbreak{} \\
+{}Indicador de tendencia & Trend indicator & Standard arrow (Flechas de dirección) & Refleja la trayectoria temporal (subida, plano, bajada).\allowbreak{} \\
+\end{longtable}
+\endgroup
+
+\subapartado{Ejemplo de uso}
+
+\begin{enumerate}[leftmargin=*]
+\item Expresiones MDX del KPI
+\end{enumerate}
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=1.00\textwidth]{imagenes/image8.png}
+\end{figure}
+
+\subapartado{Salida en Excel}
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=1.00\textwidth]{imagenes/image9.png}
+\end{figure}
+
+\subsubsection{Acciones}
+
+En SQL Server Analysis Services, una Acción (Action) es una operación interactiva definida en el servidor que permite al usuario final desencadenar una tarea contextual desde una herramienta cliente (como Excel o Reporting Services) al interactuar con una celda, miembro, nivel o dimensión del cubo.
+
+Las acciones transforman un cubo estático de consulta en una herramienta analítica activa. SSAS soporta tres tipos fundamentales de acciones:
+
+\begingroup\small\sloppy\setlength{\tabcolsep}{4pt}\hyphenpenalty=0\exhyphenpenalty=0
+\begin{longtable}{@{} >{\raggedright\arraybackslash}p{2.94cm} >{\raggedright\arraybackslash}p{3.04cm} >{\raggedright\arraybackslash}p{8.64cm} @{}}
+\rowcolor{encabezadoSSAS}
+{}\textcolor{white}{\textbf{Tipo de Acción}} & \textcolor{white}{\textbf{Objeto Destino (Target)}} & \textcolor{white}{\textbf{Descripción Operativa}} \\
+\midrule
+\endfirsthead
+\rowcolor{encabezadoSSAS}
+{}\textcolor{white}{\textbf{Tipo de Acción}} & \textcolor{white}{\textbf{Objeto Destino (Target)}} & \textcolor{white}{\textbf{Descripción Operativa}} \\
+\midrule
+\endhead
+\bottomrule
+\endlastfoot
+{}Obtención de Detalles (Drillthrough) & Celdas de hechos (Measure Group) & Permite descender desde una cifra agregada hasta las filas transaccionales individuales del origen relacional que componen dicho total.\allowbreak{} \\
+{}URL & Miembros o niveles de dimensión & Construye de forma dinámica una dirección web utilizando nombres o claves de atributos para consultar sistemas externos (CRM, ERP, catálogos en línea).\allowbreak{} \\
+{}Informe (Reporting) & Celdas o miembros & Ejecuta de manera parametrizada un reporte alojado en un servidor de SQL Server Reporting Services (SSRS).\allowbreak{} \\
+\end{longtable}
+\endgroup
+
+\subapartado{Relevancia Técnica del Drillthrough Action}
+
+Por defecto, cuando un usuario intenta ver el detalle de una celda en una tabla dinámica de Excel, el motor relacional intentaría descargar todas las columnas indiscriminadamente. Mediante una Acción de obtención de detalles (Drillthrough Action), el diseñador de SSAS controla y restringe explícitamente qué atributos y columnas de auditoría (VentaID, OrdenID, Cliente, Fecha, etc.) se transfieren al cliente, garantizando gobernanza, seguridad y un uso eficiente del ancho de banda.
+
+\subapartado{Especificación de las Acciones para el cubo.}
+
+\begingroup\small\sloppy\setlength{\tabcolsep}{4pt}\hyphenpenalty=0\exhyphenpenalty=0
+\begin{longtable}{@{} >{\raggedright\arraybackslash}p{3.27cm} >{\raggedright\arraybackslash}p{6.10cm} >{\raggedright\arraybackslash}p{5.24cm} @{}}
+\rowcolor{encabezadoSSAS}
+{}\textcolor{white}{\textbf{Parámetro de Configuración}} & \textcolor{white}{\textbf{Acción 1:\allowbreak{} Auditoría Transaccional}} & \textcolor{white}{\textbf{Acción 2:\allowbreak{} Navegación Externa}} \\
+\midrule
+\endfirsthead
+\rowcolor{encabezadoSSAS}
+{}\textcolor{white}{\textbf{Parámetro de Configuración}} & \textcolor{white}{\textbf{Acción 1:\allowbreak{} Auditoría Transaccional}} & \textcolor{white}{\textbf{Acción 2:\allowbreak{} Navegación Externa}} \\
+\midrule
+\endhead
+\bottomrule
+\endlastfoot
+{}\cellcolor{encabezadoSSAS}\textcolor{white}{\textbf{Nombre de la Acción}} & ObtenerDetalleTransaccional & BuscarProductoEnLinea \\
+{}\cellcolor{encabezadoSSAS}\textcolor{white}{\textbf{Tipo de Acción}} & Obtención de detalles (Drillthrough) & URL \\
+{}\cellcolor{encabezadoSSAS}\textcolor{white}{\textbf{Tipo de Destino (Target Type)}} & Celdas del grupo de medida (Measure group cells) & Miembros de nivel (Level members) \\
+{}\cellcolor{encabezadoSSAS}\textcolor{white}{\textbf{Objeto de Destino (Target Object)}} & factVentas & Dim Productos $\rightarrow$ Nivel:\allowbreak{} Producto \\
+{}\cellcolor{encabezadoSSAS}\textcolor{white}{\textbf{Condición de Activación}} & [Measures].\allowbreak{}[Cantidad] \textgreater{} 0 & (Ninguna /\allowbreak{} Siempre disponible) \\
+{}\cellcolor{encabezadoSSAS}\textcolor{white}{\textbf{Columnas Devueltas /\allowbreak{} Expresión}} & factVentas.\allowbreak{}VentaID, factVentas.\allowbreak{}OrdenID, dimClientes.\allowbreak{}Cliente, dimProductos.\allowbreak{}Producto, dimFecha.\allowbreak{}Fecha, factVentas.\allowbreak{}Cantidad, factVentas.\allowbreak{}PrecioUnitario, factVentas.\allowbreak{}DescuentoTotal & ="[https:\allowbreak{}/\allowbreak{}/\allowbreak{}www.\allowbreak{}google.\allowbreak{}com/\allowbreak{}search?q=AdventureWorks](https:\allowbreak{}/\allowbreak{}/\allowbreak{}www.\allowbreak{}google.\allowbreak{}com/\allowbreak{}search?q=AdventureWorks)+" + [Dim Productos].\allowbreak{}[Producto].\allowbreak{}CurrentMember.\allowbreak{}Name \\
+{}\cellcolor{encabezadoSSAS}\textcolor{white}{\textbf{Máximo de filas devueltas}} & 1000 & No aplica \\
+\end{longtable}
+\endgroup
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=1.00\textwidth]{imagenes/image10.png}
+\end{figure}
+
+\subapartado{Salida en Excel}
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=1.00\textwidth]{imagenes/image11.png}
+\end{figure}
+
+\subsubsection{Particiones}
+
+En SQL Server Analysis Services, una Partición (Partition) es un contenedor físico en disco que almacena una porción específica de los datos de un grupo de medidas (Measure Group).
+
+Todo grupo de medidas en SSAS contiene obligatoriamente al menos una partición predeterminada al crearse. Sin embargo, en bases de datos empresariales o de gran volumen (como AdventureWorks), mantener todas las transacciones en una sola partición degrada el rendimiento. El particionamiento divide la tabla de hechos en segmentos lógicos e independientes (generalmente por rangos de fechas).
+
+\subapartado{Principales Ventajas Arquitecturales de las Particiones:}
+
+\begin{itemize}[leftmargin=*]
+\item Eliminación de Particiones (Partition Elimination / Query Pruning): Cuando un usuario ejecuta una consulta en Excel filtrando por un año específico (ej. Año = 2025), el motor de almacenamiento de SSAS identifica qué partición contiene los datos y descarta físicamente las demás, reduciendo drásticamente la lectura de I/O en disco.
+\item Procesamiento Paralelo e Incremental: Permite procesar múltiples particiones de forma simultánea aprovechando los núcleos del CPU. Además, las particiones históricas (ej. 2024) se procesan una sola vez en la vida y se dejan en modo de solo lectura; únicamente se reprocesa de forma periódica la partición activa del año en curso.
+\item Estrategias Híbridas de Almacenamiento: Cada partición puede tener configuraciones independientes:
+\end{itemize}
+\begin{itemize}[leftmargin=*]
+\item MOLAP (Multidimensional OLAP): Máximo rendimiento con datos y agregaciones copiados en el servidor SSAS.
+\item ROLAP (Relational OLAP): Los datos permanecen en SQL Server relacional sin ocupar espacio adicional en el cubo.
+\item HOLAP (Hybrid OLAP): Hechos en relacional y agregaciones en MOLAP.
+\end{itemize}
+\begin{itemize}[leftmargin=*]
+\item Transparencia Absoluta para el Usuario: Las particiones son un detalle de implementación físico interno. Las herramientas cliente (Excel, Power BI) consultan el grupo de medidas como una única entidad unificada sin necesidad de saber cuántas particiones existen por debajo.
+\end{itemize}
+
+\subapartado{Ejemplo de aplicación.}
+
+\subapartado{Especificación Técnica de las Particiones para factVentas}
+
+\begingroup\scriptsize\sloppy\setlength{\tabcolsep}{4pt}\hyphenpenalty=0\exhyphenpenalty=0
+\begin{longtable}{@{} >{\raggedright\arraybackslash}p{2.22cm} >{\raggedright\arraybackslash}p{3.97cm} >{\raggedright\arraybackslash}p{2.25cm} >{\raggedright\arraybackslash}p{2.39cm} >{\raggedright\arraybackslash}p{3.20cm} @{}}
+\rowcolor{encabezadoSSAS}
+{}\textcolor{white}{\textbf{Nombre de Partición}} & \textcolor{white}{\textbf{Consulta de Origen SQL (Filtro WHERE)}} & \textcolor{white}{\textbf{Periodo Asignado}} & \textcolor{white}{\textbf{Modo Almacenamiento}} & \textcolor{white}{\textbf{Estrategia de Mantenimiento}} \\
+\midrule
+\endfirsthead
+\rowcolor{encabezadoSSAS}
+{}\textcolor{white}{\textbf{Nombre de Partición}} & \textcolor{white}{\textbf{Consulta de Origen SQL (Filtro WHERE)}} & \textcolor{white}{\textbf{Periodo Asignado}} & \textcolor{white}{\textbf{Modo Almacenamiento}} & \textcolor{white}{\textbf{Estrategia de Mantenimiento}} \\
+\midrule
+\endhead
+\bottomrule
+\endlastfoot
+{}factVentas\_\allowbreak{}2024 & SELECT * FROM [dbo].\allowbreak{}[factVentas] WHERE FechaID \textgreater{}= 20240101 AND FechaID \textless{}= 20241231 & Histórico 2024 & MOLAP & Estática (Solo lectura, no se reprocesa) \\
+{}factVentas\_\allowbreak{}2025 & SELECT * FROM [dbo].\allowbreak{}[factVentas] WHERE FechaID \textgreater{}= 20250101 AND FechaID \textless{}= 20251231 & Consolidado 2025 & MOLAP & Procesamiento mensual \\
+{}factVentas\_\allowbreak{}2026\_\allowbreak{}Actual & SELECT * FROM [dbo].\allowbreak{}[factVentas] WHERE FechaID \textgreater{}= 20260101 & Operativo 2026 & MOLAP & Procesamiento incremental diario (Process Data) \\
+\end{longtable}
+\endgroup
+
+\subapartado{Ejemplo practico}
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=1.00\textwidth]{imagenes/image12.png}
+\end{figure}
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=1.00\textwidth]{imagenes/image13.png}
+\end{figure}
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=1.00\textwidth]{imagenes/image14.png}
+\end{figure}
+
+\subapartado{Salida de Excel}
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=1.00\textwidth]{imagenes/image15.png}
+\end{figure}
+
+\subsubsection{Agregaciones}
+
+En SQL Server Analysis Services, una Agregación (Aggregation) es un conjunto de datos numéricos precalculados y resumidos que se almacenan físicamente dentro de las particiones MOLAP a un nivel de grano superior al de la tabla de hechos base.
+
+Cuando un usuario final solicita métricas consolidadas en una herramienta cliente (por ejemplo, el total de ventas agrupado por Categoría y Año), el motor de SSAS tiene dos formas de responder:
+
+\begin{itemize}[leftmargin=*]
+\item Sin Agregaciones: Escanear millones de filas individuales en la tabla de hechos factVentas, realizar las operaciones de suma en memoria y devolver el resultado. Esta aproximación degrada los tiempos de respuesta y satura el CPU.
+\item Con Agregaciones: Consultar directamente una estructura precalculada (cuboide) almacenada en disco. El motor localiza la celda precalculada y retorna la respuesta en milisegundos sin tocar las filas individuales.
+\end{itemize}
+
+\subapartado{La Ley de Rendimientos Decrecientes y la Explosión Combinatoria}
+
+Un error común en arquitectura OLAP es intentar precalcular todas las combinaciones posibles de atributos de todas las dimensiones 2NEsto genera la denominada explosión combinatoria, provocando que el tamaño del cubo en disco crezca de manera desmedida y que los tiempos de procesamiento en los ciclos de ETL se vuelvan inmanejables.La mejor práctica de Microsoft establece diseñar agregaciones hasta alcanzar una ganancia de rendimiento estimada de entre el 25\% y el 35\% (Regla del 30\%). A partir de ese umbral, cada porcentaje adicional de ganancia exige un costo exponencial en espacio de disco y tiempo de procesamiento.
+
+\subapartado{Ejemplo de aplicación.}
+
+\subapartado{Especificación Técnica del Diseño de Agregaciones para el cubo.}
+
+\begingroup\scriptsize\sloppy\setlength{\tabcolsep}{4pt}\hyphenpenalty=0\exhyphenpenalty=0
+\begin{longtable}{@{} >{\raggedright\arraybackslash}p{2.03cm} >{\raggedright\arraybackslash}p{2.35cm} >{\raggedright\arraybackslash}p{2.39cm} >{\raggedright\arraybackslash}p{2.21cm} >{\raggedright\arraybackslash}p{5.05cm} @{}}
+\rowcolor{encabezadoSSAS}
+{}\textcolor{white}{\textbf{Dimensión}} & \textcolor{white}{\textbf{Atributo /\allowbreak{} Nivel}} & \textcolor{white}{\textbf{Tipo de Granularidad}} & \textcolor{white}{\textbf{Frecuencia de Consulta}} & \textcolor{white}{\textbf{Criterio de Inclusión}} \\
+\midrule
+\endfirsthead
+\rowcolor{encabezadoSSAS}
+{}\textcolor{white}{\textbf{Dimensión}} & \textcolor{white}{\textbf{Atributo /\allowbreak{} Nivel}} & \textcolor{white}{\textbf{Tipo de Granularidad}} & \textcolor{white}{\textbf{Frecuencia de Consulta}} & \textcolor{white}{\textbf{Criterio de Inclusión}} \\
+\midrule
+\endhead
+\bottomrule
+\endlastfoot
+{}Dim Fecha & Año & Superior & Alta (95\%) & Incluido:\allowbreak{} Base para comparativas interanuales y KPIs.\allowbreak{} \\
+{}Dim Fecha & Trimestre /\allowbreak{} Mes & Intermedio & Media (60\%) & Incluido:\allowbreak{} Resuelve estacionalidades sin descender al día.\allowbreak{} \\
+{}Dim Fecha & Fecha (Día) & Grano Base & Baja (10\%) & Excluido:\allowbreak{} Grano atómico de la tabla de hechos.\allowbreak{} \\
+{}Dim Productos & Categoria & Superior & Alta (90\%) & Incluido:\allowbreak{} Informes gerenciales y segmentadores principales.\allowbreak{} \\
+{}Dim Productos & SubCategoria & Intermedio & Alta (80\%) & Incluido:\allowbreak{} Análisis operativo por familias de productos.\allowbreak{} \\
+{}Dim Productos & Producto & Grano Base & Media (25\%) & Excluido:\allowbreak{} Se consulta al vuelo o vía Drillthrough.\allowbreak{} \\
+{}Dim Clientes & Tipo & Superior & Media (50\%) & Incluido:\allowbreak{} Segmentación comercial mayorista vs minorista.\allowbreak{} \\
+\end{longtable}
+\endgroup
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=1.00\textwidth]{imagenes/image16.png}
+\end{figure}
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.97\textwidth]{imagenes/image17.png}
+\end{figure}
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.97\textwidth]{imagenes/image18.png}
+\end{figure}
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.97\textwidth]{imagenes/image19.png}
+\end{figure}
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=1.00\textwidth]{imagenes/image20.png}
+\end{figure}
+
+\subapartado{Salida en Excel}
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=1.00\textwidth]{imagenes/image21.png}
+\end{figure}
+
+\subsubsection{Perspectivas}
+
+En SQL Server Analysis Services, una Perspectiva (Perspective) es una vista o subconjunto virtual predefinido del cubo que reduce su complejidad exponiendo únicamente las medidas, dimensiones, jerarquías, cálculos y KPIs relevantes para un área o rol específico de la organización.
+
+A medida que un cubo empresarial crece incorporando múltiples tablas de hechos y decenas de dimensiones, el árbol de campos se vuelve abrumador para el usuario final. Las perspectivas resuelven esta sobrecarga cognitiva mediante la simplificación de metadatos.
+
+\subapartado{Diferencia Crítica: Perspectiva vs. Seguridad por Roles}
+
+Un error conceptual recurrente en defensas de BI es confundir las perspectivas con un mecanismo de seguridad:
+
+\begin{itemize}[leftmargin=*]
+\item Una Perspectiva NO es un mecanismo de seguridad: No impide que un usuario malintencionado consulte los datos ocultos mediante una consulta MDX directa. Su propósito exclusivo es la usabilidad y organización visual.
+\item La Seguridad se gestiona mediante Roles: En SSAS, la restricción de acceso a datos confidenciales (como salarios o clientes restringidos) se delega a la carpeta Roles mediante permisos de lectura/escritura y filtros dimensionales MDX.
+\end{itemize}
+
+\subapartado{Ejemplo de aplicación.}
+
+\subapartado{Especificación de las Perspectivas para el cubo.}
+
+\begingroup\footnotesize\sloppy\setlength{\tabcolsep}{4pt}\hyphenpenalty=0\exhyphenpenalty=0
+\begin{longtable}{@{} >{\raggedright\arraybackslash}p{4.51cm} >{\raggedright\arraybackslash}p{2.92cm} >{\raggedright\arraybackslash}p{3.46cm} >{\raggedright\arraybackslash}p{3.44cm} @{}}
+\rowcolor{encabezadoSSAS}
+{}\textcolor{white}{\textbf{Objeto /\allowbreak{} Medida}} & \textcolor{white}{\textbf{Cubo Completo (Prueba5)}} & \textcolor{white}{\textbf{Perspectiva:\allowbreak{} "Ventas y Clientes"}} & \textcolor{white}{\textbf{Perspectiva:\allowbreak{} "Gestión de Productos"}} \\
+\midrule
+\endfirsthead
+\rowcolor{encabezadoSSAS}
+{}\textcolor{white}{\textbf{Objeto /\allowbreak{} Medida}} & \textcolor{white}{\textbf{Cubo Completo (Prueba5)}} & \textcolor{white}{\textbf{Perspectiva:\allowbreak{} "Ventas y Clientes"}} & \textcolor{white}{\textbf{Perspectiva:\allowbreak{} "Gestión de Productos"}} \\
+\midrule
+\endhead
+\bottomrule
+\endlastfoot
+{}Cantidad & Visible & Visible & Visible \\
+{}Precio Unitario & Visible & Visible & Oculto \\
+{}Descuento Total & Visible & Visible & Oculto \\
+{}Ventas Netas (MDX) & Visible & Visible & Oculto \\
+{}KPI Cumplimiento Ventas & Visible & Visible & Oculto \\
+{}Dim Clientes & Visible & Visible & Oculto \\
+{}Dim Fecha & Visible & Visible & Visible \\
+{}Dim Productos & Visible & Visible & Visible \\
+{}Atributo Modelo & Visible & Oculto & Visible \\
+\end{longtable}
+\endgroup
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=1.00\textwidth]{imagenes/image22.png}
+\end{figure}
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=1.00\textwidth]{imagenes/image23.png}
+\end{figure}
+
+\subapartado{Al abrirse el panel derecho de campos de tabla dinámica en Excel:}
+
+\begin{itemize}[leftmargin=*]
+\item Muestra al docente que la dimensión Dim Clientes NO existe en la lista.
+\item Muestra que no hay medidas financieras ni descuentos; solo aparece Cantidad.
+\end{itemize}
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.61\textwidth]{imagenes/image24.png}
+\end{figure}
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=1.00\textwidth]{imagenes/image25.png}
+\end{figure}
+
+\subsubsection{Traducciones}
+
+En SQL Server Analysis Services, las Traducciones (Translations) constituyen la funcionalidad nativa del servidor que permite la internacionalización y localización de los metadatos del cubo sin requerir la duplicación de bases de datos, particiones ni estructuras de hechos.
+
+Mediante las traducciones, un único cubo centralizado puede servir simultáneamente a usuarios de diferentes filiales internacionales. Cuando una aplicación cliente (como Excel, Power BI o Reporting Services) se conecta a SSAS, envía en el protocolo de enlace OLE DB el identificador de configuración regional del sistema operativo o de la sesión denominado LCID (Locale Identifier). El motor de SSAS intercepta este código y resuelve dinámicamente los nombres de las medidas, jerarquías, atributos y carpetas en el idioma correspondiente.
+
+\subapartado{Traducción de Metadatos vs. Traducción de Datos}
+
+Es imperativo distinguir dos niveles de traducción en SSAS:
+
+\begin{itemize}[leftmargin=*]
+\item Traducción de Metadatos (Estructural): Traduce los nombres de los objetos analíticos (nombres de medidas, carpetas de visualización, nombres de dimensiones y atributos). Esta es la funcionalidad estándar implementada en el diseñador del cubo y dimensiones.
+\item Traducción de Datos (Contenido): Traduce los valores de las filas almacenadas en las tablas (por ejemplo, traducir el valor "Bicicleta" por "Bicycle"). Para ello, la dimensión en la base de datos relacional debe disponer de columnas dedicadas en distintos idiomas (ej. SpanishCategoryName, EnglishCategoryName), las cuales se mapean en la pestaña Traducciones de la dimensión apuntando al atributo correspondiente.
+\end{itemize}
+
+Ejemplo de aplicación
+
+\begingroup\scriptsize\sloppy\setlength{\tabcolsep}{4pt}\hyphenpenalty=0\exhyphenpenalty=0
+\begin{longtable}{@{} >{\raggedright\arraybackslash}p{2.71cm} >{\raggedright\arraybackslash}p{2.82cm} >{\raggedright\arraybackslash}p{3.31cm} >{\raggedright\arraybackslash}p{3.61cm} >{\raggedright\arraybackslash}p{1.58cm} @{}}
+\rowcolor{encabezadoSSAS}
+{}\textcolor{white}{\textbf{Tipo de Objeto}} & \textcolor{white}{\textbf{Contenedor}} & \textcolor{white}{\textbf{Nombre Base (Español)}} & \textcolor{white}{\textbf{Traducción Oficial (English -\allowbreak{} US)}} & \textcolor{white}{\textbf{LCID}} \\
+\midrule
+\endfirsthead
+\rowcolor{encabezadoSSAS}
+{}\textcolor{white}{\textbf{Tipo de Objeto}} & \textcolor{white}{\textbf{Contenedor}} & \textcolor{white}{\textbf{Nombre Base (Español)}} & \textcolor{white}{\textbf{Traducción Oficial (English -\allowbreak{} US)}} & \textcolor{white}{\textbf{LCID}} \\
+\midrule
+\endhead
+\bottomrule
+\endlastfoot
+{}Cubo & Raíz & Prueba5 & Sales Analytics Cube & 1033 \\
+{}Grupo de Medidas & Hechos & Fact Ventas & Sales Fact & 1033 \\
+{}Medida Base & factVentas & Cantidad & Order Quantity & 1033 \\
+{}Medida Base & factVentas & Precio Unitario & Unit Price & 1033 \\
+{}Medida Base & factVentas & Descuento Total & Total Discount Amount & 1033 \\
+{}Miembro Calculado & Cálculos & Ventas Netas & Net Sales & 1033 \\
+{}Miembro Calculado & Cálculos & Descuento Unitario Promedio & Average Unit Discount & 1033 \\
+{}KPI & KPIs & Cumplimiento Ventas Netas & Net Sales Goal Fulfillment & 1033 \\
+{}Dimensión & Dimensión & Dim Productos & Product Dimension & 1033 \\
+{}Atributo & Dim Productos & Categoria & Category & 1033 \\
+{}Atributo & Dim Productos & SubCategoria & Subcategory & 1033 \\
+{}Atributo & Dim Productos & Producto & Product Name & 1033 \\
+{}Atributo & Dim Productos & Modelo & Product Model & 1033 \\
+{}Dimensión & Dimensión & Dim Clientes & Customer Dimension & 1033 \\
+{}Atributo & Dim Clientes & Cliente & Customer Name & 1033 \\
+{}Atributo & Dim Clientes & Tipo & Customer Type & 1033 \\
+{}Dimensión & Dimensión & Dim Fecha & Date Dimension & 1033 \\
+{}Atributo & Dim Fecha & Año & Year & 1033 \\
+{}Atributo & Dim Fecha & Mes & Month & 1033 \\
+\end{longtable}
+\endgroup
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=1.00\textwidth]{imagenes/image26.png}
+\end{figure}
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.66\textwidth]{imagenes/image27.png}
+\end{figure}

@@ -1,0 +1,19 @@
+rem ===========================================================================
+rem Ejecucion desatendida del paquete con la utilidad oficial DTExec (64 bits)
+rem ===========================================================================
+"C:\Program Files\Microsoft SQL Server\170\DTS\Binn\DTExec.exe" /F "ETL_AdventureWorksDW.dtsx" /Reporting EW
+
+Microsoft (R) SQL Server Execute Package Utility
+Version 17.0.1000.7 for 64-bit
+Copyright (C) 2025 Microsoft. All rights reserved.
+Started:  23:11:13
+Warning: 2026-11-18 23:11:14.02
+   Code: 0x80049304
+   Source: DFT_Carga_DimTerritorio SSIS.Pipeline
+   Description: Warning: Could not open global shared memory to communicate
+   with performance DLL; data flow performance counters are not available.
+End Warning
+DTExec: The package execution returned DTSER_SUCCESS (0).
+Started:  23:11:13
+Finished: 23:11:14
+Elapsed:  1.609 seconds

@@ -1,0 +1,10 @@
+/// Visibilidad restringida únicamente a la región Europe.
+role Region_Europe
+	modelPermission: read
+
+	tablePermission DimCustomer = DimCustomer[AssignedTerritoryGroup] = "Europe"
+
+	tablePermission DimTerritory = DimTerritory[TerritoryGroup] = "Europe"
+
+	annotation PBI_Id = e2a7735191b7430c9bc7efbcd59c25e1
+

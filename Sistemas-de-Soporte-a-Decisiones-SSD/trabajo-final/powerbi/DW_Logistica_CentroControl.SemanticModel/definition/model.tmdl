@@ -1,0 +1,25 @@
+model Model
+	culture: es-EC
+	defaultPowerBIDataSourceVersion: powerBI_V3
+	sourceQueryCulture: es-EC
+	dataAccessOptions
+		legacyRedirects
+		returnErrorValuesAsNull
+
+annotation PBI_QueryOrder = ["DimFecha","DimTransportista","DimGeografia","DimProducto","DimProveedor","DimUbicacion","FactEnvios","FactCompras","FactInventario","_Medidas"]
+
+annotation __PBI_TimeIntelligenceEnabled = 0
+
+annotation PBI_ProTooling = ["DevMode","DaxQueryView_Desktop"]
+
+ref table DimFecha
+ref table DimTransportista
+ref table DimGeografia
+ref table DimProducto
+ref table DimProveedor
+ref table DimUbicacion
+ref table FactEnvios
+ref table FactCompras
+ref table FactInventario
+ref table _Medidas
+

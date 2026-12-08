@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<ProjectSettings xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:xsd="http://www.w3.org/2001/XMLSchema">
+  <WorkspaceDatabase>APE5_Tabular_AdventureWorksDW_Workspace</WorkspaceDatabase>
+  <WorkspaceServer>DESTROYER\TABULAR</WorkspaceServer>
+  <UseIntegratedWorkspace>false</UseIntegratedWorkspace>
+</ProjectSettings>

@@ -1,0 +1,11 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/gitIntegration/platformProperties/2.0.0/schema.json",
+  "metadata": {
+    "type": "Report",
+    "displayName": "DW_Logistica_CentroControl"
+  },
+  "config": {
+    "version": "2.0",
+    "logicalId": "d1060002-0002-4002-8002-000000000002"
+  }
+}

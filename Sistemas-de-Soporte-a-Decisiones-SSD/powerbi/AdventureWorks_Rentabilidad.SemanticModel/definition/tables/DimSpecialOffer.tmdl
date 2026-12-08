@@ -1,0 +1,53 @@
+/// Promociones y descuentos aplicados en detalle de pedido.
+table DimSpecialOffer
+	lineageTag: 72ebac27-c417-41cb-8f1e-265628d198c5
+
+	column PromotionKey
+		dataType: int64
+		isHidden
+		lineageTag: a8594c26-2935-4a5d-9735-d727651c6e4c
+		summarizeBy: none
+		sourceColumn: PromotionKey
+
+	column OfferDescription
+		dataType: string
+		lineageTag: 13be4257-6032-4715-a45b-44a149db39f0
+		summarizeBy: none
+		sourceColumn: OfferDescription
+
+	column OfferType
+		dataType: string
+		lineageTag: b24985b1-42b1-433f-936b-42c0f826b750
+		summarizeBy: none
+		sourceColumn: OfferType
+
+	column OfferCategory
+		dataType: string
+		lineageTag: 4122dc3f-5262-4fa1-aab4-e41256796af1
+		summarizeBy: none
+		sourceColumn: OfferCategory
+
+	column DiscountPct
+		dataType: double
+		formatString: 0.0%
+		lineageTag: 4537fc01-392f-492a-b133-e458a33fb672
+		summarizeBy: none
+		sourceColumn: DiscountPct
+
+	column IsDiscountApplied
+		dataType: boolean
+		lineageTag: 0a13b958-d939-4be5-8ce0-c4f882cbd264
+		summarizeBy: none
+		sourceColumn: IsDiscountApplied
+
+	partition DimSpecialOffer = m
+		mode: import
+		source =
+				let
+				    Origen = Sql.Database(".\TABULAR", "AdventureWorks_BI_DM"),
+				    Tabla = Origen{[Schema="bi",Item="DimSpecialOffer"]}[Data]
+				in
+				    Tabla
+
+	annotation PBI_ResultType = Table
+

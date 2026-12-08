@@ -1,0 +1,345 @@
+-- ============================================================================
+-- Adventure Works Cycles - Catálogo de medidas DAX (tabla _Medidas, TMDL)
+-- Se listan las medidas con su nombre, formato y expresión; los bloques VAR/RETURN
+-- implementan variables y la transición de contexto descrita en el apartado 2.2.
+-- ============================================================================
+
+
+-- ============================================================================
+-- 01. Ingresos y Costos
+-- ============================================================================
+
+-- Ingresos Brutos   |   Formato: $#,0
+SUM(FactSales[GrossAmount])
+
+-- Descuentos Totales   |   Formato: $#,0
+SUM(FactSales[DiscountAmount])
+
+-- Tasa Descuento %   |   Formato: 0.00%
+VAR _Bruto = [Ingresos Brutos]
+VAR _Desc = [Descuentos Totales]
+RETURN
+    DIVIDE(_Desc, _Bruto, 0)
+
+-- Ingresos Netos   |   Formato: $#,0
+SUM(FactSales[NetSalesAmount])
+
+-- Costo Estándar (COGS)   |   Formato: $#,0
+SUM(FactSales[COGSAmount])
+
+-- Flete Asignado   |   Formato: $#,0
+SUM(FactSales[AllocatedFreight])
+
+-- Unidades Vendidas   |   Formato: #,0
+SUM(FactSales[OrderQty])
+
+-- Pedidos Únicos   |   Formato: #,0
+DISTINCTCOUNT(FactSales[SalesOrderID])
+
+-- Ingreso Bruto Lista   |   Formato: $#,0
+SUMX(FactSales, FactSales[ListPriceAtSale] * FactSales[OrderQty])
+
+-- Brecha Precio Mayorista   |   Formato: $#,0
+VAR _PrecioLista = [Ingreso Bruto Lista]
+VAR _IngresoBruto = [Ingresos Brutos]
+RETURN
+    _PrecioLista - _IngresoBruto
+
+
+-- ============================================================================
+-- 02. Rentabilidad y Márgenes
+-- ============================================================================
+
+-- Utilidad Bruta   |   Formato: $#,0
+VAR _Neto = [Ingresos Netos]
+VAR _Costo = [Costo Estándar (COGS)]
+RETURN
+    _Neto - _Costo
+
+-- Margen Bruto %   |   Formato: 0.00%
+VAR _Neto = [Ingresos Netos]
+VAR _UtilidadBruta = [Utilidad Bruta]
+RETURN
+    DIVIDE(_UtilidadBruta, _Neto, 0)
+
+-- Utilidad Operativa   |   Formato: $#,0
+VAR _Neto = [Ingresos Netos]
+VAR _Costo = [Costo Estándar (COGS)]
+VAR _Flete = [Flete Asignado]
+RETURN
+    _Neto - _Costo - _Flete
+
+-- Margen Operativo %   |   Formato: 0.00%
+VAR _Neto = [Ingresos Netos]
+VAR _UtilidadOp = [Utilidad Operativa]
+RETURN
+    DIVIDE(_UtilidadOp, _Neto, 0)
+
+-- Margen Operativo Año Anterior %   |   Formato: 0.00%
+VAR _MargenPrev =
+    CALCULATE(
+        [Margen Operativo %],
+        DATEADD(DimDate[FullDate], -1, YEAR)
+    )
+RETURN
+    _MargenPrev
+
+-- Variación Margen YoY (pp)   |   Formato: +0.0%;-0.0%;0.0%
+VAR _Actual = [Margen Operativo %]
+VAR _Anterior = [Margen Operativo Año Anterior %]
+RETURN
+    IF(
+        NOT ISBLANK(_Anterior),
+        (_Actual - _Anterior) * 100,
+        BLANK()
+    )
+
+-- Impacto Flete %   |   Formato: 0.00%
+VAR _Neto = [Ingresos Netos]
+VAR _Flete = [Flete Asignado]
+RETURN
+    DIVIDE(_Flete, _Neto, 0)
+
+-- Productos en Pérdida   |   Formato: #,0
+VAR _ProductosNegativos =
+    FILTER(
+        VALUES(DimProduct[ProductKey]),
+        VAR _OpProd = CALCULATE([Utilidad Operativa])
+        RETURN
+            NOT ISBLANK(_OpProd) && _OpProd < 0
+    )
+RETURN
+    COUNTROWS(_ProductosNegativos)
+
+-- Pérdida Operativa Productos Críticos   |   Formato: $#,0
+SUMX(
+    VALUES(DimProduct[ProductKey]),
+    VAR _OpProd = [Utilidad Operativa]
+    RETURN
+        IF(_OpProd < 0, _OpProd, 0)
+)
+
+
+-- ============================================================================
+-- 03. Cuotas y Ejecutivos
+-- ============================================================================
+
+-- Cuota Asignada   |   Formato: $#,0
+SUM(FactSalesQuota[SalesQuota])
+
+-- Ventas B2B Ejecutivo   |   Formato: $#,0
+CALCULATE(
+    [Ingresos Netos],
+    DimChannel[ChannelKey] = 1
+)
+
+-- Cumplimiento Cuota %   |   Formato: 0.0%
+VAR _VentasB2B = [Ventas B2B Ejecutivo]
+VAR _Cuota = [Cuota Asignada]
+RETURN
+    DIVIDE(_VentasB2B, _Cuota, BLANK())
+
+-- Brecha vs Cuota   |   Formato: +$#,0;-$#,0;$0
+VAR _VentasB2B = [Ventas B2B Ejecutivo]
+VAR _Cuota = [Cuota Asignada]
+RETURN
+    IF(NOT ISBLANK(_Cuota), _VentasB2B - _Cuota, BLANK())
+
+-- Ejecutivos Sobre Meta   |   Formato: #,0
+VAR _EjecutivosEnMeta =
+    FILTER(
+        VALUES(DimSalesPerson[SalesPersonKey]),
+        DimSalesPerson[SalesPersonKey] <> -1
+            && NOT ISBLANK([Cuota Asignada])
+            && [Cumplimiento Cuota %] >= 1
+    )
+RETURN
+    COUNTROWS(_EjecutivosEnMeta)
+
+-- Margen Operativo B2B %   |   Formato: 0.00%
+CALCULATE(
+    [Margen Operativo %],
+    DimChannel[ChannelKey] = 1
+)
+
+-- Descuento Promedio B2B %   |   Formato: 0.00%
+CALCULATE(
+    [Tasa Descuento %],
+    DimChannel[ChannelKey] = 1
+)
+
+
+-- ============================================================================
+-- 04. Riesgo Abandono Corporativo
+-- ============================================================================
+
+-- Tiendas Corporativas B2B   |   Formato: #,0
+VAR _SoloUnRepRLS = COUNTROWS(ALL(DimSalesPerson)) = 1
+VAR _Tiendas =
+    FILTER(
+        VALUES(DimCustomer[CustomerKey]),
+        CALCULATE(MAX(DimCustomer[CustomerType])) = "Corporativo B2B"
+            && (NOT _SoloUnRepRLS || [Frecuencia Pedidos B2B] > 0)
+    )
+RETURN
+    COUNTROWS(_Tiendas)
+
+-- Última Compra Cliente   |   Formato: yyyy-MM-dd
+VAR _LastKey =
+    CALCULATE(
+        MAX(FactSales[OrderDateKey]),
+        REMOVEFILTERS(DimDate)
+    )
+RETURN
+    IF(
+        NOT ISBLANK(_LastKey),
+        LOOKUPVALUE(DimDate[FullDate], DimDate[DateKey], _LastKey),
+        BLANK()
+    )
+
+-- Días Sin Compra   |   Formato: #,0
+VAR _MaxGlobalKey =
+    CALCULATE(
+        MAX(FactSales[OrderDateKey]),
+        REMOVEFILTERS()
+    )
+VAR _FechaCorte = LOOKUPVALUE(DimDate[FullDate], DimDate[DateKey], _MaxGlobalKey)
+VAR _UltimaCompra = [Última Compra Cliente]
+RETURN
+    IF(
+        NOT ISBLANK(_UltimaCompra),
+        INT(_FechaCorte - _UltimaCompra),
+        BLANK()
+    )
+
+-- Frecuencia Pedidos B2B   |   Formato: #,0
+CALCULATE(
+    DISTINCTCOUNT(FactSales[SalesOrderID]),
+    REMOVEFILTERS(DimDate),
+    DimCustomer[CustomerType] = "Corporativo B2B"
+)
+
+-- Cadencia Promedio Días   |   Formato: #,0.0
+VAR _Pedidos = [Frecuencia Pedidos B2B]
+VAR _FirstKey = CALCULATE(MIN(FactSales[OrderDateKey]), REMOVEFILTERS(DimDate))
+VAR _LastKey = CALCULATE(MAX(FactSales[OrderDateKey]), REMOVEFILTERS(DimDate))
+VAR _FirstDate = IF(NOT ISBLANK(_FirstKey), LOOKUPVALUE(DimDate[FullDate], DimDate[DateKey], _FirstKey))
+VAR _LastDate = IF(NOT ISBLANK(_LastKey), LOOKUPVALUE(DimDate[FullDate], DimDate[DateKey], _LastKey))
+RETURN
+    IF(
+        _Pedidos >= 2,
+        DIVIDE(INT(_LastDate - _FirstDate), _Pedidos - 1, 90),
+        IF(_Pedidos = 1, 90, BLANK())
+    )
+
+-- Ratio Retraso Cadencia   |   Formato: 0.00x
+VAR _Recency = [Días Sin Compra]
+VAR _Cadencia = [Cadencia Promedio Días]
+RETURN
+    IF(
+        NOT ISBLANK(_Recency),
+        DIVIDE(_Recency, MAX(_Cadencia, 30), 0),
+        BLANK()
+    )
+
+-- Score Riesgo Abandono (0-100)   |   Formato: 0.0
+VAR _EsB2B = CALCULATE(MAX(DimCustomer[CustomerType])) = "Corporativo B2B"
+VAR _SoloUnRepRLS = COUNTROWS(ALL(DimSalesPerson)) = 1
+VAR _Pedidos = [Frecuencia Pedidos B2B]
+VAR _Recency = [Días Sin Compra]
+VAR _Ratio = [Ratio Retraso Cadencia]
+VAR _ScoreRecency = MIN(60, DIVIDE(_Recency, 365, 0) * 60)
+VAR _ScoreCadence = MIN(40, DIVIDE(MAX(_Ratio - 1, 0), 3, 0) * 40)
+RETURN
+    IF(
+        NOT _EsB2B || (_SoloUnRepRLS && _Pedidos = 0),
+        BLANK(),
+        IF(
+            _Pedidos = 0,
+            100,
+            IF(NOT ISBLANK(_Recency), ROUND(_ScoreRecency + _ScoreCadence, 1), BLANK())
+        )
+    )
+
+-- Nivel Riesgo Abandono   |   Formato: @
+VAR _EsB2B = CALCULATE(MAX(DimCustomer[CustomerType])) = "Corporativo B2B"
+VAR _SoloUnRepRLS = COUNTROWS(ALL(DimSalesPerson)) = 1
+VAR _Pedidos = [Frecuencia Pedidos B2B]
+VAR _Recency = [Días Sin Compra]
+RETURN
+    IF(
+        NOT HASONEVALUE(DimCustomer[CustomerKey]) || NOT _EsB2B || (_SoloUnRepRLS && _Pedidos = 0),
+        BLANK(),
+        SWITCH(
+            TRUE(),
+            _Pedidos = 0, "0. Sin Compras (Inactivo)",
+            _Recency > 365, "1. Crítico (>365 días)",
+            _Recency > 180, "2. Alto (181-365 días)",
+            _Recency > 120, "3. Medio (121-180 días)",
+            "4. Bajo (Activo <=120 días)"
+        )
+    )
+
+-- Tiendas en Riesgo Alto o Crítico   |   Formato: #,0
+VAR _EnRiesgo =
+    FILTER(
+        VALUES(DimCustomer[CustomerKey]),
+        CALCULATE(MAX(DimCustomer[CustomerType])) = "Corporativo B2B"
+            && [Frecuencia Pedidos B2B] > 0
+            && [Días Sin Compra] > 180
+    )
+RETURN
+    COUNTROWS(_EnRiesgo)
+
+-- Ingresos Históricos en Riesgo   |   Formato: $#,0
+SUMX(
+    FILTER(
+        VALUES(DimCustomer[CustomerKey]),
+        CALCULATE(MAX(DimCustomer[CustomerType])) = "Corporativo B2B"
+            && [Frecuencia Pedidos B2B] > 0
+            && [Días Sin Compra] > 180
+    ),
+    CALCULATE([Ingresos Netos], REMOVEFILTERS(DimDate))
+)
+
+-- Proyección Ingreso Anual en Riesgo   |   Formato: $#,0
+SUMX(
+    FILTER(
+        VALUES(DimCustomer[CustomerKey]),
+        CALCULATE(MAX(DimCustomer[CustomerType])) = "Corporativo B2B"
+            && [Frecuencia Pedidos B2B] > 0
+            && [Días Sin Compra] > 180
+    ),
+    VAR _Hist = CALCULATE([Ingresos Netos], REMOVEFILTERS(DimDate))
+    VAR _Score = [Score Riesgo Abandono (0-100)]
+    RETURN
+        (_Hist / 3.0) * DIVIDE(_Score, 100, 0)
+)
+
+-- Tiendas por Segmento Riesgo   |   Formato: #,0
+VAR _Seg = SELECTEDVALUE(DimRiesgoSegmento[SegmentoRiesgo])
+VAR _SoloUnRepRLS = COUNTROWS(ALL(DimSalesPerson)) = 1
+VAR _Tiendas =
+    FILTER(
+        VALUES(DimCustomer[CustomerKey]),
+        CALCULATE(MAX(DimCustomer[CustomerType])) = "Corporativo B2B"
+            && (NOT _SoloUnRepRLS || [Frecuencia Pedidos B2B] > 0)
+            && (ISBLANK(_Seg) || [Nivel Riesgo Abandono] = _Seg)
+    )
+RETURN
+    COUNTROWS(_Tiendas)
+
+-- Ingresos Históricos por Segmento   |   Formato: $#,0
+VAR _Seg = SELECTEDVALUE(DimRiesgoSegmento[SegmentoRiesgo])
+VAR _SoloUnRepRLS = COUNTROWS(ALL(DimSalesPerson)) = 1
+RETURN
+    SUMX(
+        FILTER(
+            VALUES(DimCustomer[CustomerKey]),
+            CALCULATE(MAX(DimCustomer[CustomerType])) = "Corporativo B2B"
+                && (NOT _SoloUnRepRLS || [Frecuencia Pedidos B2B] > 0)
+                && (ISBLANK(_Seg) || [Nivel Riesgo Abandono] = _Seg)
+        ),
+        CALCULATE([Ingresos Netos], REMOVEFILTERS(DimDate))
+    )
+

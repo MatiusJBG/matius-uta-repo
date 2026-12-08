@@ -1,0 +1,33 @@
+/*
+===============================================================================
+  APE 5 - Creacion de una estructura Tabular (SSAS Tabular)
+  Instancia SSAS: DESTROYER\TABULAR | Modelo: APE5_Tabular_AdventureWorksDW
+  Consultas DAX de verificacion de medidas e inteligencia de tiempo
+===============================================================================
+*/
+
+-- 1. Resumen anual con Inteligencia de Tiempo (YoY)
+EVALUATE
+SUMMARIZECOLUMNS (
+    DimDate[Anio],
+    "Ventas Totales", [Ventas Totales],
+    "Costo Total", [Costo Total],
+    "Utilidad Bruta", [Utilidad Bruta],
+    "Margen Bruto %", [Margen Bruto %],
+    "Total Ordenes", [Total Ordenes],
+    "Ventas Anio Anterior", [Ventas Anio Anterior],
+    "Crecimiento YoY %", [Crecimiento YoY %]
+)
+ORDER BY DimDate[Anio];
+
+-- 2. Rentabilidad por Categoria de Producto
+EVALUATE
+SUMMARIZECOLUMNS (
+    DimProduct[Categoria],
+    "Ventas Totales", [Ventas Totales],
+    "Utilidad Bruta", [Utilidad Bruta],
+    "Margen Bruto %", [Margen Bruto %],
+    "Unidades Vendidas", [Unidades Vendidas],
+    "Clientes Activos", [Clientes Activos]
+)
+ORDER BY [Ventas Totales] DESC;

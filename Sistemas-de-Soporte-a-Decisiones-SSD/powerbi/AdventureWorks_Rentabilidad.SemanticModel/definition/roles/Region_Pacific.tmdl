@@ -1,0 +1,10 @@
+/// Visibilidad restringida únicamente a la región Pacific.
+role Region_Pacific
+	modelPermission: read
+
+	tablePermission DimCustomer = DimCustomer[AssignedTerritoryGroup] = "Pacific"
+
+	tablePermission DimTerritory = DimTerritory[TerritoryGroup] = "Pacific"
+
+	annotation PBI_Id = c13ba5aeb6794973b8f1812a988b4e62
+
