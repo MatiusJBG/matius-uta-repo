@@ -1,0 +1,288 @@
+SW-VTP-SERVER
+
+enable
+conf t
+hostname SW-VTP-SERVER
+line console 0
+password 12345
+login
+exit
+enable secret 12345
+service password-encryption
+vlan 10
+name Sucursal1
+vlan 20
+name Sucursal2
+vlan 30
+name Sucursal3
+vlan 40
+name Sucursal4
+vlan 99
+name ADMIN
+exit
+vtp version 2
+vtp domain examen
+vtp mode server
+vtp password 12345
+end
+conf t
+interface fa0/24
+switchport trunk encapsulation dot1q
+switchport mode trunk
+switchport trunk allowed vlan 10,20,30,40,99
+switchport trunk native vlan 99
+exit
+ip routing 
+int vlan 10
+description Gateway de la VLAN 10
+ip address 192.168.1.1 255.255.255.0
+no shut
+int vlan 20
+description Gateway de la VLAN 20
+ip address 192.168.2.1 255.255.255.0
+no shut
+int vlan 30
+description Gateway de la VLAN 30
+ip address 192.168.3.1 255.255.255.0
+no shut
+int vlan 40
+description Gateway de la VLAN 40
+ip address 192.168.4.1 255.255.255.0
+no shut
+int vlan 99
+description Gateway de la VLAN 99
+ip address 192.168.99.1 255.255.255.0
+no shut
+end
+wr
+
+
+SW-VTP-CLIENT5
+
+enable
+conf t
+hostname SW-VTP-CLIENT5
+line console 0
+password 12345
+login
+exit
+enable secret 12345
+service password-encryption
+vtp version 2
+vtp domain examen
+vtp mode client
+vtp password 12345
+end
+conf t
+int range fa0/1-8
+switchport mode trunk
+switchport trunk allowed vlan 10,20,30,40,99
+switchport trunk native vlan 99
+int fa0/24
+switchport mode trunk
+switchport trunk allowed vlan 10,20,30,40,99
+switchport trunk native vlan 99
+exit
+do wr
+
+----ETHERNET CHANNEL
+conf t
+interface range fa0/1 - 2
+channel-group 1 mode active
+exit
+interface port-channel 1
+switchport mode trunk
+switchport trunk allowed vlan 10,20,30,40,99
+exit
+interface range fa0/3 - 4
+switchport mode trunk
+channel-group 2 mode active
+exit 
+interface port-channel 2
+switchport mode trunk
+switchport trunk allowed vlan 10,20,30,40,99
+exit
+interface range fa0/5 - 6
+switchport mode trunk
+channel-group 3 mode active
+exit 
+interface port-channel 3
+switchport mode trunk
+switchport trunk allowed vlan 10,20,30,40,99
+exit
+interface range fa0/7 - 8
+switchport mode trunk
+channel-group 4 mode active
+exit 
+interface port-channel 4
+switchport mode trunk
+switchport trunk allowed vlan 10,20,30,40,99
+end
+wr
+
+SW-VTP-CLIENT1
+enable
+conf t
+hostname SW-VTP-CLIENT1
+line console 0
+password 12345
+login
+exit
+enable secret 12345
+service password-encryption
+vtp version 2
+vtp domain examen
+vtp mode client
+vtp password 12345
+end
+conf t
+int range fa0/1-2
+switchport mode trunk
+switchport trunk allowed vlan 10,20,30,40,99
+switchport trunk native vlan 99
+int fa0/20
+switchport mode access 
+switchport access vlan 10
+int fa0/21
+switchport mode access 
+switchport access vlan 20
+int fa0/22
+switchport mode access 
+switchport access vlan 30
+do wr
+
+----ETHERNET CHANNEL
+interface range fa0/1 - 2
+channel-group 1 mode active
+exit
+interface port-channel 1
+switchport mode trunk
+switchport trunk allowed vlan 10,20,30,40,99
+exit
+do wr
+
+
+SW-VTP-CLIENT2
+enable
+conf t
+hostname SW-VTP-CLIENT2
+line console 0
+password 12345
+login
+exit
+enable secret 12345
+service password-encryption
+vtp version 2
+vtp domain examen
+vtp mode client
+vtp password 12345
+end
+conf t
+int range fa0/3-4
+switchport mode trunk
+switchport trunk allowed vlan 10,20,30,40,99
+switchport trunk native vlan 99
+int fa0/20
+switchport mode access 
+switchport access vlan 10
+int fa0/21
+switchport mode access 
+switchport access vlan 20
+int fa0/22
+switchport mode access 
+switchport access vlan 40
+exit
+do wr
+
+----ETHERNET CHANNEL
+interface range fa0/3 - 4
+channel-group 2 mode active
+exit
+interface port-channel 2
+switchport mode trunk
+switchport trunk allowed vlan 10,20,30,40,99
+exit
+do wr
+
+SW-VTP-CLIENT3
+enable
+conf t
+hostname SW-VTP-CLIENT3
+line console 0
+password 12345
+login
+exit
+enable secret 12345
+service password-encryption
+vtp version 2
+vtp domain examen
+vtp mode client
+vtp password 12345
+end
+conf t
+int range fa0/5-6
+switchport mode trunk
+switchport trunk allowed vlan 10,20,30,40,99
+switchport trunk native vlan 99
+int fa0/20
+switchport mode access 
+switchport access vlan 10
+int fa0/21
+switchport mode access 
+switchport access vlan 40
+int fa0/22
+switchport mode access 
+switchport access vlan 30
+exit
+do wr
+
+----ETHERNET CHANNEL
+interface range fa0/5 - 6
+channel-group 3 mode active
+exit
+interface port-channel 3
+switchport mode trunk
+switchport trunk allowed vlan 10,20,30,40,99
+exit
+do wr
+
+
+SW-VTP-CLIENT4
+enable
+conf t
+hostname SW-VTP-CLIENT4
+line console 0
+password 12345
+login
+exit
+enable secret 12345
+service password-encryption
+vtp version 2
+vtp domain examen
+vtp mode client
+vtp password 12345
+end
+conf t
+int range fa0/7-8
+switchport mode trunk
+switchport trunk allowed vlan 10,20,30,40,99
+switchport trunk native vlan 99
+exit
+do wr
+interface fa0/20
+switchport mode trunk
+switchport trunk allowed vlan 10,20,30,40,99
+no shutdown
+exit
+do wr
+
+----ETHERNET CHANNEL
+interface range fa0/7 - 8
+channel-group 4 mode active
+exit
+interface port-channel 4
+switchport mode trunk
+switchport trunk allowed vlan 10,20,30,40,99
+exit
+do wr
+

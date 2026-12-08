@@ -1,0 +1,287 @@
+SW0 - VTP Server
+
+enable
+conf t
+hostname SW0
+line console 0
+password 12345
+login
+exit
+enable secret 12345
+line vty 0 4
+password 12345
+login
+end
+conf t
+service password-encryption
+vlan 10
+name Red1
+vlan 20
+name Red2
+vlan 30
+name Red3
+vlan 40
+name Red4
+vlan 99
+name Admin
+exit
+vtp version 2
+vtp domain dominio
+vtp mode server
+vtp password 12345
+end
+conf t
+int range fa0/20-24
+switchport mode trunk
+switchport trunk allowed vlan 10,20,30,99
+switchport trunk native vlan 99
+end
+wr
+
+
+SW2 - VTP Transparent
+enable
+conf t
+hostname SW2
+line console 0
+password 12345
+login
+exit
+enable secret 12345
+line vty 0 4
+password 12345
+login
+end
+conf t
+service password-encryption
+vtp version 2
+vtp domain dominio
+vtp mode transparent
+vtp password 12345
+end
+conf t
+int range fa0/20-24
+switchport mode trunk
+switchport trunk allowed vlan 10,20,30,99
+switchport trunk native vlan 99
+end
+wr
+conf t
+spanning-tree vlan 20 root primary
+end
+wr
+
+SW1 - VTP CLIENT
+
+enable
+conf t
+hostname SW1
+line console 0
+password 12345
+login
+exit
+enable secret 12345
+line vty 0 4
+password 12345
+login
+end
+conf t
+service password-encryption
+vtp version 2
+vtp domain dominio
+vtp mode client
+vtp password 12345
+end
+conf t
+int fa0/20
+switchport mode trunk
+switchport trunk allowed vlan 10,20,30,99
+switchport trunk native vlan 99
+int fa0/23
+switchport mode trunk
+switchport trunk allowed vlan 10,20,30,99
+switchport trunk native vlan 99
+end
+wr
+conf t
+spanning-tree vlan 10 root primary
+end
+wr
+
+
+SW3 - VTP CLIENT
+enable
+conf t
+hostname SW3
+line console 0
+password 12345
+login
+exit
+enable secret 12345
+line vty 0 4
+password 12345
+login
+end
+conf t
+service password-encryption
+vtp version 2
+vtp domain dominio
+vtp mode client
+vtp password 12345
+end
+conf t
+int range fa0/22-23
+switchport mode trunk
+switchport trunk allowed vlan 10,20,30,99
+switchport trunk native vlan 99
+end
+wr
+conf t
+spanning-tree vlan 30 root primary
+end
+wr
+
+
+
+SW4 - VTP CLIENT
+enable
+conf t
+hostname SW4
+line console 0
+password 12345
+login
+exit
+enable secret 12345
+line vty 0 4
+password 12345
+login
+end
+conf t
+service password-encryption
+vtp version 2
+vtp domain dominio
+vtp mode client
+vtp password 12345
+end
+conf t
+int range fa0/20-21
+switchport mode trunk
+switchport trunk allowed vlan 10,20,30,99
+switchport trunk native vlan 99
+int range fa0/24
+switchport mode trunk
+switchport trunk allowed vlan 10,20,30,99
+switchport trunk native vlan 99
+end
+wr
+
+
+SW5 - VTP CLIENT
+enable
+conf t
+hostname SW5
+line console 0
+password 12345
+login
+exit
+enable secret 12345
+line vty 0 4
+password 12345
+login
+end
+conf t
+service password-encryption
+vtp version 2
+vtp domain dominio
+vtp mode client
+vtp password 12345
+end
+conf t
+int range fa0/21-22
+switchport mode trunk
+switchport trunk allowed vlan 10,20,30,99
+switchport trunk native vlan 99
+int range fa0/24
+switchport mode trunk
+switchport trunk allowed vlan 10,20,30,99
+switchport trunk native vlan 99
+end
+wr
+conf t
+
+end
+wr
+
+
+
+RESULTADOS
+
+VLAN 1
+Puertos FWB:
+Fa0/20-24
+Puertos BLK:
+N/A
+
+VLAN 10
+Puertos FWD:
+Fa0/20-24
+Puertos BLK:
+N/A
+
+VLAN 20
+Puertos FWD:
+Fa0/20-24
+Puertos BLK:
+N/A
+
+VLAN 30
+Puertos FWD:
+Fa0/20-24
+Puertos BLK:
+N/A
+
+VLAN 99
+Puertos FWD:
+Fa0/24
+Puertos BLK:
+Fa0/20-23
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+

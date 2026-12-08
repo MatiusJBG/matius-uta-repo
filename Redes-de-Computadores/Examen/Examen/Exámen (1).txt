@@ -1,0 +1,287 @@
+SW-VTP-Server
+enable
+conf t
+hostname SW-VTP-SERVER
+vlan 10
+name Red1
+vlan 20
+name Red2
+vlan 30
+name Red3
+vlan 40
+name Red4
+vlan 99
+name Admin
+exit
+vtp version 2
+vtp domain redes
+vtp mode server
+vtp password 12345
+end
+conf t
+int range fa0/1-2
+switchport mode trunk
+switchport trunk allowed vlan 10,20,30,99
+switchport trunk native vlan 99
+exit
+int vlan 10
+ip address 192.168.1.1 255.255.255.0
+no shut
+int vlan 20
+ip address 192.168.2.1 255.255.255.0
+no shut
+int vlan 30
+ip address 192.168.3.1 255.255.255.0
+no shut
+int vlan 40
+ip address 192.168.4.1 255.255.255.0
+no shut
+int vlan 99
+ip address 192.168.99.1 255.255.255.0
+no shut
+end
+wr
+
+
+SW-VTP-CLIENT1
+enable
+conf t
+hostname SW-VTP-CLIENT1
+vtp version 2
+vtp domain redes
+vtp mode client
+vtp password 12345
+end
+conf t
+int range fa0/1-6
+switchport mode trunk
+switchport trunk allowed vlan 10,20,30,99
+switchport trunk native vlan 99
+exit
+spanning-tree vlan 99 root primary
+end
+wr
+
+SW-VTP-CLIENT2
+enable
+conf t
+hostname SW-VTP-CLIENT2
+vtp version 2
+vtp domain redes
+vtp mode client
+vtp password 12345
+end
+conf t
+int range fa0/1-3
+switchport mode trunk
+switchport trunk allowed vlan 10,20,30,99
+switchport trunk native vlan 99
+exit
+spanning-tree vlan 10 root primary
+end
+wr
+conf t
+int fa0/20
+switchport mode access 
+switchport access vlan 10
+int fa0/21
+switchport mode access 
+switchport access vlan 20
+end
+wr
+
+SW-VTP-CLIENT3
+enable
+conf t
+hostname SW-VTP-CLIENT3
+vtp version 2
+vtp domain dominio
+vtp mode client
+vtp password 12345
+end
+conf t
+int range fa0/1-4
+switchport mode trunk
+switchport trunk allowed vlan 10,20,30,99
+switchport trunk native vlan 99
+end
+wr
+
+SW-VTP-CLIENT4
+enable
+conf t
+hostname SW-VTP-CLIENT4
+vtp version 2
+vtp domain dominio
+vtp mode client
+vtp password 12345
+end
+conf t
+int range fa0/1-3
+switchport mode trunk
+switchport trunk allowed vlan 10,20,30,99
+switchport trunk native vlan 99
+exit
+spanning-tree vlan 30 root primary
+end
+conf t
+int fa0/20
+switchport mode access 
+switchport access vlan 30
+int fa0/21
+switchport mode access 
+switchport access vlan 40
+end
+wr
+
+SW-VTP-CLIENT5
+enable
+conf t
+hostname SW-VTP-CLIENT5
+vtp version 2
+vtp domain dominio
+vtp mode client
+vtp password 12345
+end
+conf t
+int fa0/1
+switchport mode trunk
+switchport trunk allowed vlan 10,20,30,99
+switchport trunk native vlan 99
+exit
+spanning-tree vlan 20 root primary
+end
+conf t
+int fa0/20
+switchport mode access 
+switchport access vlan 10
+int fa0/21
+switchport mode access 
+switchport access vlan 20
+end
+wr
+
+SW-VTP-CLIENT6
+enable
+conf t
+hostname SW-VTP-CLIENT6
+vtp version 2
+vtp domain dominio
+vtp mode client
+vtp password 12345
+end
+conf t
+int fa0/1
+switchport mode trunk
+switchport trunk allowed vlan 10,20,30,99
+switchport trunk native vlan 99
+exit
+spanning-tree vlan 30 root primary
+end
+conf t
+int fa0/20
+switchport mode access 
+switchport access vlan 30
+int fa0/21
+switchport mode access 
+switchport access vlan 40
+end
+wr
+
+
+
+
+
+
+---------------------------------
+SW-CLIENT1
+enable
+configure terminal
+interface range fa0/5 - 6
+switchport mode trunk
+switchport trunk allowed vlan 20,99
+switchport trunk native vlan 99
+channel-group 1 mode active
+exit
+interface port-channel 1
+switchport mode trunk
+switchport trunk allowed vlan 20,99
+switchport trunk native vlan 99
+exit
+---------------------------------------
+SW-CLIENT 4
+enable
+configure terminal
+interface range fa0/1 - 2
+switchport mode trunk
+switchport trunk allowed vlan 20,99
+switchport trunk native vlan 99
+channel-group 1 mode active
+exit
+interface port-channel 1
+switchport mode trunk
+switchport trunk allowed vlan 20,99
+switchport trunk native vlan 99
+exit
+_____________________________________________________
+SW-CLIENT 1
+enable
+configure terminal
+interface range fa0/1 - 2
+switchport mode trunk
+switchport trunk allowed vlan 10,20,30,40,,99
+switchport trunk native vlan 99
+channel-group 2 mode active
+exit
+interface port-channel 2 
+switchport mode trunk
+switchport trunk allowed vlan 10,20,30,40,99
+switchport trunk native vlan 99
+exit
+---------------------------------------------
+SERVER
+enable
+configure terminal
+interface range fa0/1 - 2
+switchport mode trunk
+switchport trunk allowed vlan 10,20,30,40,99
+switchport trunk native vlan 99
+channel-group 2 mode active
+exit
+interface port-channel 2 
+switchport mode trunk
+switchport trunk allowed vlan 10,20,30,40,99
+switchport trunk native vlan 99
+exit
+________________________________________________________
+CLIENT 1
+enable
+configure terminal
+interface range fa0/3 -4 
+switchport mode trunk
+switchport trunk allowed vlan 10,99
+switchport trunk native vlan 99
+channel-group 3 mode active
+exit
+interface port-channel 3 
+switchport mode trunk
+switchport trunk allowed vlan 10,99
+switchport trunk native vlan 99
+exit
+
+---------------------------------------
+CLIENT 2
+enable
+configure terminal
+interface range fa0/1 -2 
+switchport mode trunk
+switchport trunk allowed vlan 10,99
+switchport trunk native vlan 99
+channel-group 3 mode active
+exit
+interface port-channel 3 
+switchport mode trunk
+switchport trunk allowed vlan 10,99
+switchport trunk native vlan 99
+exit
+

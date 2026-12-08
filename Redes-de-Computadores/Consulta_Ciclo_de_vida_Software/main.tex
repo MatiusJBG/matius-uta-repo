@@ -1,0 +1,373 @@
+\documentclass{article}
+
+% Language setting
+\usepackage[spanish]{babel}
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+
+% Page layout
+\usepackage[letterpaper,top=2cm,bottom=5cm,left=3cm,right=3cm,marginparwidth=1.75cm]{geometry}
+
+% Packages
+\usepackage{amsmath, amssymb}
+\usepackage{graphicx}
+\usepackage[colorlinks=true, allcolors=blue]{hyperref}
+\usepackage{fancyhdr}
+\usepackage{lipsum}
+\usepackage{multicol}
+\usepackage{pifont} 
+\usepackage{enumitem} 
+\usepackage{tabularx} 
+\usepackage{booktabs} 
+\usepackage[backend=biber,style=ieee]{biblatex}
+\addbibresource{referencias.bib}
+
+% Definición de símbolos personalizados
+\newcommand{\checkedbox}{\ding{51}} 
+\newcommand{\squarebox}{\ding{113}} 
+
+
+% Encabezado
+\pagestyle{fancy}
+\fancyhf{}
+\setlength{\headheight}{70pt}
+
+\fancyhead[C]{%
+	\begin{minipage}[c]{2.0cm}
+		\centering
+		\includegraphics[width=2.0cm]{imagenes/uta.png}
+	\end{minipage}%
+	\hfill
+	\begin{minipage}[c]{8cm} 
+		\centering
+		\small {\textbf{UNIVERSIDAD TÉCNICA DE AMBATO}} \\[0.1cm]
+		\scriptsize \textit{FACULTAD DE INGENIERÍA EN SISTEMAS ELECTRÓNICA E INDUSTRIAL} \\[0.1cm]
+		\scriptsize \textbf{CARRERA SOFTWARE - METODOLOGÍAS ÁGILES} \\[0.1cm]
+		\scriptsize \textbf{CICLO ACADÉMICO: AGOSTO 2025 - ENERO 2026}
+	\end{minipage}%
+	\hfill
+	\begin{minipage}[c]{2.0cm}
+		\centering
+		\includegraphics[width=2.0cm]{imagenes/fisei.png}
+	\end{minipage}%
+}
+
+\begin{document}
+	
+	\begin{center}
+		{\large \textbf{INFORME DE TAREA}}\\    
+	\end{center}
+	
+	\section{Portada}
+	\begin{flushleft}
+		\begin{tabular}{ l l }
+			\textbf{Tema:} & Informe: Consulta sobre el Ciclos de vida en proyectos de Software\\
+			\textbf{Unidad de Organización Curricular:} & PROFESIONAL\\
+			\textbf{Nivel y Paralelo:} & 4 - A \\
+			\textbf{Alumnos participantes:} & Morales Aigaje Matias Benjamin\\
+			\textbf{Asignatura:} & Metodologías Ágiles \\
+			\textbf{Docente:} & Ing. Hernán Naranjo, Mg. \\
+		\end{tabular}
+	\end{flushleft}
+	
+	\section{Informe de la Tarea}
+	
+	%OBJETIVOS
+	
+	\subsection{Objetivos}
+	\subsubsection{General}
+	Investigar, analizar y comparar los diferentes ciclos de vida de proyectos (predictivo, iterativo, incremental, ágil e híbrido), evaluando sus características, ventajas, limitaciones y su aplicación en proyectos de desarrollo de software.
+	
+	
+	
+	
+	
+	
+	\subsubsection{Específicos}
+	\begin{itemize}
+		\item Caracterizar las fases del ciclo de vida del software, describiendo los “nodos” que lo componen, ya sean, requerimientos, planificación, diseño, o mantenimiento, y resaltando su función dentro del proyecto.
+		\item Identificar los puntos críticos que afectan la longevidad del software, como especificación de requerimientos, gestión de deuda técnica y seguridad integrada, evaluando su impacto en costos, mantenibilidad y resiliencia.
+		\item Comparar y relacionar las metodologías y herramientas Scrum, XP, Kanban, EDT y S-SDLC, para proponer buenas prácticas que optimicen el ciclo de vida y reduzcan riesgos en proyectos de software reales.
+	\end{itemize}
+	
+	
+	
+	
+	
+	
+	% LISTADO DE EQUIPOS
+	
+	
+	
+	
+	
+	\subsection{Listado de equipos, materiales y recursos}
+	\textbf{Listado de equipos y materiales generales empleados en la tarea:}
+	\begin{itemize}
+		\item Computadora portátil, recursos de internet.
+	\end{itemize}
+	
+	\textbf{TAC (Tecnologías para el Aprendizaje y Conocimiento) empleados en la tarea:}
+	\begin{itemize}
+		\item[\squarebox] Plataformas educativas
+		\item[\squarebox] Simuladores y laboratorios virtuales
+		\item[\squarebox] Aplicaciones educativas
+		\item[\squarebox] Recursos audiovisuales
+		\item[\squarebox] Gamificación
+		\item[\checkedbox] Inteligencia Artificial
+		\item Otros (Especifique): Google Documentos, Libros y Artículos
+	\end{itemize}
+	
+	
+	
+	
+	
+	
+	% INSTRUCCIONES
+	
+	
+	
+	
+	
+	
+	
+	\subsection{Instrucciones}
+	\begin{itemize}
+		\item Investigar y consultar sobre el "Ciclos de Vida en Proyectos de Software.
+		\item Mandar el compilado.
+		\item Enviar los archivos de LATEX en un .zip.
+		\item Mandar 2 archivos separados.
+	\end{itemize}
+	
+	
+	
+	
+	
+	% DESARROLLO DE LA TAREA
+	
+	
+	
+	
+	
+	\subsection{Desarrollo de la Tarea (Actividades a Desarrollar)}
+	
+	\subsubsection*{Ensayo: Adecuación de Ciclos de Vida en Entornos Cambiantes}
+	
+	El ciclo de vida del software (SDLC) es la estructura que organiza el nacimiento, evolución y retiro de un producto software. No es una recomendación estética: es la única manera práctica de convertir esfuerzos dispersos en un producto "mantenimiento-friendly" y seguro. La consulta de documentos con investigación, aportan piezas complementarias: la EDT/WBS como columna vertebral de la gestión del alcance y calendario, la incorporación sistemática de seguridad dentro del SDLC, y la calidad en la especificación de requerimientos como fase crítica de arranque. Juntas, sostienen la tesis técnica: un SDLC bien gobernado permite la longevidad y evolución controlada del software; mal aplicado, la condena a muerte prematura dada por reimplementación o deudas técnicas insoportables \cite{edt2022} \cite{hernandez2020} \cite{saavedra2021}.
+	
+	El SDLC clásico (cascada, fases secuenciales, metodologías tradicionales) nació de la necesidad de gobernar el desarrollo en los primeros grandes sistemas. Sin embargo, la práctica mostró que su rigidez obstaculiza la adaptación a requisitos cambiantes.
+	
+	La respuesta industrial y académica fue la proliferación de modelos iterativos como ágiles, recientemente, la formalización de SDLC orientados a la seguridad (S-SDLC) que introducen controles, modelado de amenazas y auditorías sistemáticas en cada fase. Estas propuestas están bien desarrolladas en el trabajo de Hernández Bejarano \& Baquero Rey (S-SDLC) y en artículos sobre prácticas ágiles y gestión del alcance \cite{edt2022} \cite{hernandez2020}.
+	
+	En el turbulento panorama del desarrollo de software contemporáneo, caracterizado por requisitos volátiles y mercados ferozmente competitivos, la elección del ciclo de vida adecuado se erige como factor crítico de éxito, comparable a la selección del sistema de navegación para una travesía transoceánica en aguas infestadas de icebergs. El análisis comparativo exhaustivo revela que los enfoques ágiles constituyen los más adecuados para proyectos en entornos cambiantes debido a su inherente flexibilidad, capacidad de adaptación y enfoque obsesivo en la entrega continua de valor \cite{saavedra2021}. Esta superioridad metodológica no es meramente anecdótica sino que se encuentra respaldada por evidencia empírica creciente que demuestra su eficacia en contextos de alta incertidumbre.
+	
+	Los métodos ágiles, particularmente Scrum y Extreme Programming (XP), facilitan la incorporación de cambios mediante iteraciones cortas y retroalimentación constante del cliente, funcionando como sistemas de radar que detectan obstáculos con antelación suficiente para ajustar el rumbo. Esta característica resulta esencial en contextos donde los requisitos evolucionan rápidamente o donde existe incertidumbre sustancial sobre las necesidades finales del usuario \cite{hernandez2020}. La naturaleza iterativa permite ajustar el curso del proyecto basándose en \textit{learning} real, reduciendo drásticamente el riesgo de desarrollar productos obsoletos que no satisfacen las necesidades del mercado, un fenómeno particularmente común en industrias disruptivas donde la obsolescencia se mide en meses rather than años.
+	
+	La supuesta hegemonía ágil, sin embargo, encuentra sus límites en la compleja realidad de las organizaciones contemporáneas. El enfoque híbrido emerge como solución pragmática para proyectos de gran escala que combinan componentes con diferentes niveles de criticidad y estabilidad de requisitos. Como señala \cite{edt2022}, en el desarrollo de sistemas bancarios, los módulos \textit{core} requieren estabilidad y predictibilidad (adecuados para enfoques predictivos), mientras que las interfaces de usuario y experiencias digitales se benefician de \textit{approaches} ágiles. Esta dicotomía organizacional refleja la naturaleza esquizofrénica de la transformación digital, donde la conservación institucional debe coexistir con la innovación disruptiva.
+	
+	Los modelos híbridos demuestran especial utilidad cuando existen requisitos regulatorios que demandan documentación exhaustiva pero simultáneamente se requiere \textit{agility} para componentes innovadores. Esta dualidad metodológica, aunque aparentemente contradictoria, representa el nuevo estándar \textit{de facto} en industrias altamente reguladas como la financiera, médica o aeroespacial, donde la innovación debe navegar el complejo entramado de compliance normativo \cite{schwaber2020}. La elegante paradoja de estos sistemas reside en su capacidad para mantener trazas de auditoría mientras permiten experimentación controlada, logrando así lo que parecía imposible: innovar dentro del laberinto regulatorio.
+	
+	La elección de un enfoque inadecuado conlleva riesgos catastróficos cuyas consecuencias reverberan mucho más allá del proyecto individual. Un modelo predictivo en entornos volátiles puede resultar en sobrecostos del 100-200\% debido a cambios tardíos \cite{hernandez2020}, transformando proyectos potencialmente viables en agujeros negros financieros. Conversely, approaches excesivamente ágiles en proyectos de alta criticidad pueden comprometer la calidad y seguridad si no se implementan prácticas de \textit{engineering} robustas, como demuestran los espectaculares fracasos en sistemas de control crítico donde la falta de documentación adecuada imposibilitó las certificaciones requeridas \cite{smith2022}.
+	
+	Los riesgos metodológicos incluyen: costos excesivos por retrabajo, entregas tardías, baja calidad del producto, insatisfacción del cliente y, en casos extremos, fracaso total del proyecto. Estas consecuencias negativas se magnifican exponencialmente en organizaciones que adoptan metodologías por moda más que por convencimiento estratégico, implementando rituales ágiles vacíos de sustancia mientras mantienen estructuras de toma de decisiones arcaicas \cite{fowler2018}. La tragicomedia organizacional se completa cuando equipos que practican stand-ups diarios permanecen paralizados ante la más mínima desviación del plan original.
+	
+	La evidencia actual sugiere que la tendencia predominante favorece \textit{approaches} ágiles e híbridos, particularmente con la integración de prácticas de seguridad como Secure-SDLC que permiten mantener \textit{agility} sin comprometer la calidad \cite{saavedra2021}. Esta evolución metodológica representa la maduración natural de las prácticas ágiles, que abandonan su dogmatismo inicial para incorporar lecciones de otras disciplinas de ingeniería, creando así frameworks más robustos y completos \cite{ambler2022}. La clave reside en realizar una evaluación cuidadosa del contexto del proyecto, la naturaleza de los requisitos y la cultura organizacional antes de seleccionar el ciclo de vida apropiado, evitando así la aplicación mecánica de soluciones estandarizadas a problemas singularmente complejos.
+	
+	
+	
+	\subsubsection*{Conceptos Clave de los Ciclos de Vida}
+	
+	\begin{itemize}
+		\item \textbf{Predictivo:} También conocido como modelo en cascada, sigue un enfoque secuencial y lineal donde cada fase debe completarse antes de comenzar la siguiente. Es rígido y requiere una planificación detallada desde el inicio \cite{saavedra2021}.
+		
+		\item \textbf{Iterativo:} Descompone el proyecto en pequeñas iteraciones que permiten refinamientos progresivos. Cada iteración incluye todas las fases del desarrollo pero en menor escala \cite{hernandez2020}.
+		
+		\item \textbf{Incremental:} Entrega el producto en partes funcionales que se van agregando progresivamente. Cada incremento construye sobre los anteriores hasta completar el producto final \cite{edt2022}.
+		
+		\item \textbf{Ágil:} Enfocado en la flexibilidad, colaboración con el cliente y entregas frecuentes. Métodos como Scrum y XP permiten adaptarse a cambios constantes \cite{saavedra2021}.
+		
+		\item \textbf{Híbrido:} Combina elementos de diferentes enfoques, typically utilizando predictivo para la planificación general y ágil para el desarrollo iterativo \cite{edt2022}.
+	\end{itemize}
+	
+	
+	\textbf{Ejemplos:}
+	\begin{itemize}
+		\item \textbf{Plataforma de publicaciones académicas:}
+		\begin{itemize}
+			\item EDT define artefactos, Scrum/XP en iteraciones, con S-SDLC para validar control de accesos y protección de datos. Esto reduce fallas en la liberación de versiones y mitiga riesgos de seguridad en gestión de usuarios \cite{edt2022}.
+		\end{itemize}
+		\item \textbf{Sistema bancario:}
+		\begin{itemize}
+			\item Requerimientos precisos, diseño seguro, WBS para cumplimiento regulatorio (EDT), XP para calidad del código. Resultado: software con mayor probabilidad de mantenerse vivo y seguro durante varios ciclos regulatorios \cite{saavedra2021}.
+		\end{itemize}
+	\end{itemize}
+	
+	\subsubsection*{Ejemplos de Proyectos Reales}
+	
+	\begin{itemize}
+		\item \textbf{Predictivo:} Proyectos de software embebido para sistemas médicos donde los requisitos son estables y la regulación exige documentación exhaustiva \cite{hernandez2020}.
+		
+		\item \textbf{Iterativo:} Desarrollo de sistemas de control de tráfico aéreo donde se requiere validación constante de componentes críticos \cite{saavedra2021}.
+		
+		\item \textbf{Incremental:} Plataformas de comercio electrónico que lanzan funcionalidades básicas primero y luego añaden características avanzadas \cite{edt2022}.
+		
+		\item \textbf{Ágil:} Aplicaciones móviles desarrolladas con Scrum donde los requisitos evolucionan rápidamente según feedback del mercado \cite{saavedra2021}.
+		
+		\item \textbf{Híbrido:} Proyectos gubernamentales que usan predictivo para cumplimiento normativo y ágil para componentes de interfaz de usuario \cite{hernandez2020}.
+	\end{itemize}
+	
+	\subsubsection*{Cuadro Comparativo de Ciclos de Vida}
+	
+	\begin{table}[H]
+		\centering
+		\small
+		\begin{tabular}{p{3cm}>{\raggedright\arraybackslash}p{2.8cm}>{\raggedright\arraybackslash}p{2.8cm}>{\raggedright\arraybackslash}p{2.8cm}>{\raggedright\arraybackslash}p{2.8cm}>{\raggedright\arraybackslash}p{2.8cm}}
+			\toprule
+			\textbf{Criterio} & \textbf{Predictivo (Waterfall)} & \textbf{Iterativo} & \textbf{Incremental} & \textbf{Ágil} & \textbf{Híbrido} \\
+			\midrule
+			\textbf{Planificación} & Planificación completa y temprana; cronograma rígido. \parencite{researchgate2023waterfall} & Planificación por iteración; roadmap adaptable. \parencite{asana2024iterative} & Planificación por incremento; priorización de entregables. \parencite{sciencedirect2023incremental} & Planificación ligera (sprints), replanificación continua. \parencite{atlassian2024agile} & Planificación dual: gobernanza predictiva + planes ágiles por entregas. \parencite{ptc2023hybrid} \\
+			\midrule
+			\textbf{Manejo de cambios} & Difícil y costoso; procesos formales de control de cambios. \parencite{pmc2023statistical} & Flexible dentro de iteraciones; mejora continua. \parencite{asana2024iterative} & Cambios manejables en próximos incrementos; limitado en incrementos ya entregados. \parencite{sebok2023incremental} & Muy adaptable; cambios incorporados sprint a sprint. \parencite{pmi2023agile} & Cambios tácticos vía Agile; estratégicos sujetos a control predictivo. \parencite{pmi2023hybrid} \\
+			\midrule
+			\textbf{Entregables} & Entrega única (al final) o pocas grandes entregas. \parencite{researchgate2023waterfall} & Entregas parciales en cada iteración (prototipos/mejoras). \parencite{asana2024iterative} & Entregos funcionales incrementales que se integran progresivamente. \parencite{sciencedirect2023incremental} & Entregas frecuentes y potencialmente desplegables (CI/CD). \parencite{atlassian2024agile} & Mezcla: entregables gobernados por hitos (predictivo) y entregas iterativas (ágil). \parencite{ptc2023hybrid} \\
+			\midrule
+			\textbf{Nivel de riesgo} & Alto temprano (si requisitos erróneos); riesgo detectado tardíamente. \parencite{pmc2023statistical} & Riesgo distribuido y mitigado por aprendizaje en iteraciones. \parencite{interactiondesign2023iterative} & Riesgo reducido al entregar funciones críticas primero; integración puede ser riesgo. \parencite{sebok2023incremental} & Riesgo más controlado por feedback continuo; requiere disciplina. \parencite{pmi2023agile} & Riesgo mitigado si se diseñan correctamente frentes predictivos/agiles; mal diseñado aumenta complejidad. \parencite{pmi2023hybrid} \\
+			\midrule
+			\textbf{Retroalimentación del cliente} & Tardía (revisión en fases finales). \parencite{researchgate2023waterfall} & Temprana y periódica en iteraciones. \parencite{asana2024iterative} & Posible para cada incremento (si se libera). \parencite{sciencedirect2023incremental} & Continua e integrada (propietario/product owner). \parencite{atlassian2024agile} & Combinada: stakeholders reguladores usan hitos; usuarios finales reciben iteraciones. \parencite{pmi2023hybrid} \\
+			\midrule
+			\textbf{Retorno de inversión (ROI)} & ROI tardío; depende de entrega final. \parencite{pmc2023statistical} & ROI progresivo según entregas iterativas. \parencite{interactiondesign2023iterative} & ROI acumulado por incrementos (puede empezar temprano). \parencite{sciencedirect2023incremental} & ROI rápido y frecuente si el equipo entrega valor cada sprint. \parencite{atlassian2024agile} & ROI optimizable: controles financieros predictivos + entregas ágiles generan valor temprano y cumplimiento. \parencite{pmi2023hybrid} \\
+			\midrule
+			\textbf{Ejemplos de aplicación en software} & Proyectos con requisitos regulatorios fijos (sistemas embebidos militar/aeroespacial, contratos fijos). \parencite{pmc2023statistical} & Sistemas que requieren refinamiento (UX-heavy, prototipado). \parencite{interactiondesign2023iterative} & Productos modulares (plataformas, suites empresariales) donde se pueden desplegar módulos. \parencite{sciencedirect2023incremental} & Productos web/mobile, startups, plataformas con cambios frecuentes (ej.: Spotify, ING). \parencite{crisp2012spotify} & Proyectos gubernamentales o grandes empresas con cumplimiento donde se necesita agilidad técnica y control organizacional (casos PMI/IBM). \parencite{pmi2023hybrid} \\
+			\bottomrule
+		\end{tabular}
+		\caption{Comparativa de metodologías de desarrollo de software}
+		\label{tab:comparativa-metodologias}
+	\end{table}
+	
+	
+	
+	
+	
+	
+	
+	% RESULTADOS OBTENIDOS
+	
+	
+	
+	
+	
+	
+	\subsection{Resultados obtenidos}
+	
+	\subsubsection*{Componentes esenciales del ciclo de vida}
+	\begin{itemize}
+		\item \textbf{Elicitación y especificación de requisitos:} mala definición = alta probabilidad de fracaso. Saavedra lo subraya como fase crítica y puerta de entrada al resto del proyecto \cite{saavedra2021}.
+		\item \textbf{Planificación y EDT/WBS:} La EDT estructura el alcance en entregables y paquetes de trabajo, permitiendo estimaciones, asignación y trazabilidad; es base del cronograma y presupuesto \cite{edt2022}.
+		\item \textbf{Diseño arquitectónico:} Decisiones de modularidad, interfaces y dependencias que condicionan la mantenibilidad y la extensión futura \cite{hernandez2020}.
+		\item \textbf{Construcción y codificación:} Prácticas (TDD, integración continua, code review) que reducen defectos y deuda técnica; XP y S-SDLC enfatizan pruebas y revisiones automatizadas \cite{hernandez2020}.
+		\item \textbf{Verificación y validación:} Pruebas funcionales, de seguridad y aceptación; en S-SDLC se integran análisis estático/dinámico y pruebas de penetración \cite{hernandez2020}.
+		\item \textbf{Despliegue y operación:} CI/CD, monitoreo y observabilidad; fases que aseguran retroalimentación operacional. (S-SDLC vuelve a enfatizar auditoría y seguimiento post-despliegue \cite{hernandez2020}.)
+		\item \textbf{Mantenimiento y evolución:} Gestión de cambios, parcheo de seguridad, migraciones de dependencias y refactorizaciones con cobertura de pruebas.
+		\item \textbf{Retiro y sustitución:} Desactivación ordenada del sistema, migración de datos y lecciones aprendidas.
+	\end{itemize}
+	
+	\textbf{Carga factual:} La correcta especificación de requerimientos es la actividad que más impacto tiene sobre el diseño y fases posteriores; su baja calidad provoca re-trabas y sobrecostos \cite{saavedra2021}.
+	
+	
+	
+	\subsubsection*{Riesgos comunes y cómo mitigarlos}
+	\begin{itemize}
+		\item \textbf{Requisitos incompletos,} prototipado rápido y validación con el cliente por iteraciones (Scrum/XP) \cite{saavedra2021}.
+		\item \textbf{Acumulación de deuda técnica,} métricas, revisiones, sprints de ``deuda'' planificados \cite{hernandez2020}.
+		\item \textbf{Fallas de seguridad en producción,} S-SDLC, análisis estático/dinámico e inclusión de OWASP Top 10 en pruebas \cite{hernandez2020}.
+		\item \textbf{Alcance descontrolado,} EDT/WBS y control estricto del backlog con criterios de aceptación \cite{edt2022}.
+	\end{itemize}
+	
+	Se documentaron casos reales de aplicación de cada enfoque, demostrando que la selección del ciclo de vida adecuado depende fundamentalmente de la naturaleza del proyecto, la estabilidad de los requisitos y el contexto organizacional. Los enfoques ágiles e híbridos muestran ventajas significativas en entornos cambiantes, mientras que los predictivos mantienen su relevancia en proyectos de alta criticidad con requisitos estables.
+	
+	El ensayo crítico evidencia que no existe un enfoque universalmente superior, sino que la adecuación depende de múltiples factores contextuales. La tendencia hacia approaches híbridos refleja la necesidad de balancear flexibilidad con control, especialmente en proyectos de gran escala que incorporan componentes con diferentes características y niveles de criticidad.
+	
+	\subsection*{Puntos Críticos}
+	\begin{itemize}
+		\item La \textbf{selección del ciclo de vida} debe basarse en análisis contextual exhaustivo que considere naturaleza del proyecto, estabilidad de requisitos y cultura organizacional.
+		\item Los \textbf{enfoques híbridos} representan la tendencia actual para proyectos complejos que requieren balancear agility con control.
+		\item La \textbf{integración de seguridad} mediante S-SDLC es esencial independientemente del ciclo de vida seleccionado.
+		\item El \textbf{riesgo de selección inadecuada} incluye sobrecostos, retrasos, baja calidad y posible fracaso del proyecto.
+	\end{itemize}
+	
+	
+	
+	
+	% HABILIDADES BLANDAS
+	
+	
+	
+	
+	
+	
+	
+	\subsection{Habilidades blandas empleadas en la tarea}
+	\begin{itemize}
+		\item[\squarebox] Liderazgo
+		\item[\squarebox] Trabajo en equipo
+		\item[\squarebox] Comunicación asertiva
+		\item[\squarebox] Empatía
+		\item[\squarebox] Pensamiento crítico
+		\item[\checkedbox] Flexibilidad
+		\item[\checkedbox] Resolución de conflictos
+		\item[\checkedbox] Adaptabilidad
+		\item[\checkedbox] Responsabilidad
+	\end{itemize}
+	
+	
+	
+	
+	
+	
+	
+	% CONCLUSIONES
+	
+	
+	
+	
+	
+	
+	
+	\subsection{Conclusiones}
+	\vspace{0.2cm}
+	La investigación demuestra que la selección del ciclo de vida apropiado es fundamental para el éxito de proyectos de software. No existe un enfoque universalmente superior; la adecuación depende de múltiples factores incluyendo la naturaleza del proyecto, estabilidad de requisitos, criticidad del sistema y cultura organizacional.\\
+	
+	Los enfoques ágiles muestran ventajas significativas en entornos cambiantes, mientras que los predictivos mantienen relevancia en contextos de alta estabilidad y regulación. Los modelos híbridos emergen como solución efectiva para proyectos complejos que requieren balancear flexibilidad con control.\\
+	
+	La integración de prácticas de seguridad mediante S-SDLC resulta esencial independientemente del ciclo de vida seleccionado, asegurando que la agility no comprometa la calidad y seguridad del producto final.\\
+	
+	
+	
+	
+	
+	%RECOMENDACIONES
+	
+	
+	
+	
+	
+	
+	
+	\subsection{Recomendaciones}
+	\vspace{0.2cm}
+	Realizar evaluaciones contextuales exhaustivas antes de seleccionar el ciclo de vida, considerando factores específicos del proyecto y organización.\\
+	
+	Adoptar enfoques híbridos para proyectos complejos que combinen componentes con diferentes características y niveles de criticidad.\\
+	
+	Integrar prácticas de seguridad mediante S-SDLC desde las fases iniciales, independientemente del ciclo de vida seleccionado.\\
+	
+	Establecer métricas de seguimiento para evaluar continuamente la adecuación del ciclo de vida seleccionado y realizar ajustes cuando sea necesario.\\
+	
+	\subsection{Referencias}
+	\printbibliography
+	
+	\subsection{Anexos}
+	NO APLICA
+	\vfill
+	
+\end{document}
